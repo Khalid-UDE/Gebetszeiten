@@ -1,0 +1,24 @@
+# Gebetszeiten – Arbeitsregeln
+
+## Merksatz (vom Projektinhaber, verbindlich)
+Bei religiösen Inhalten dürfen keine Fehler passieren. Koran, Hadith, Duas, Übersetzungen, Quellenangaben,
+Gebetszeiten und Qibla werden nach jeder Änderung von **mindestens einem unabhängigen Subagenten** gegen eine
+zweite Quelle geprüft, bevor etwas veröffentlicht wird. Gefundene Fehler werden behoben und erneut geprüft.
+
+## Quellen (nur diese, Texte unverändert übernehmen)
+- Koran Arabisch: Uthmani-Text (Tanzil / Quran.com, King-Fahd-Komplex). Zweitquelle zum Abgleich jeweils die andere.
+- Koran Deutsch: Bubenheim/Elyas über QuranEnc (Quelle nennen, nicht verändern, neueste Fassung).
+- Rezitation: EveryAyah.com (Vers für Vers), QuranicAudio/Quran.com (Wort-Zeitstempel).
+- Hadith: Sahih al-Bukhari, Sahih Muslim (Arabisch + Englisch); deutsche Übersetzung von HadeethEnc, wo vorhanden,
+  sonst eigene Übersetzung aus dem Arabischen, gegen das Englische geprüft und als solche gekennzeichnet.
+  Zitiert wird mit Hadith-Nummer, nicht mit Seitenzahl.
+- Duas: Hisnul Muslim + Duas aus dem Koran, jeweils Arabisch · Transliteration · Deutsch · Quelle.
+- Umstrittene Deutungen (z. B. „Wunder des Korans“) als umstritten kennzeichnen.
+
+## Geplante Arbeit (Reihenfolge)
+1. Koran hören + mitlesen (6 Rezitatoren: Yasser Al-Dosari, Maher Al-Muaiqly, Abdul Basit, As-Sudais,
+   Ash-Shuraim, Alafasy), Lesefortschritt (604 Seiten, auch fürs gedruckte Buch), Suren-Tracker.
+2. Duas & Alltagssätze mit schlauer Suche und Lern-Tracker.
+3. Hadithe (Bukhari, Muslim) nach Büchern/Kapiteln, schlaue Suche, Lese-Tracker.
+4. Wunder des Korans (mit Vers, Erklärung, Kennzeichnung umstritten/verbreitet).
+Neuer Tab „Lernen“ (Bereiche Heute · Koran · Hadithe · Duas), Design wie die bestehende App.

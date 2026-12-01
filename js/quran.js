@@ -94,6 +94,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
       return false;
     }
     if (token !== s.token) return true; // inzwischen etwas anderes gewählt
+    const prev = s.session ? { session: s.session, timing: s.timing, src: audio.src, time: audio.currentTime, hold: s.hold } : null;
     s.session = { mode, s: surah, a: Math.max(1, Math.min(ayah || 1, timing.v.length)), reciter };
     s.timing = timing;
     s.repLeft = repeatCount() - 1;
@@ -107,7 +108,16 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     const ok = await whenReady();
     if (token !== s.token) return true;
     s.loading = false;
-    if (!ok) { s.want = false; emit(); onError("Aufnahme konnte nicht geladen werden"); return false; }
+    if (!ok) {
+      s.want = false;
+      if (prev && prev.src && prev.src !== audio.src) {
+        // vorherige Wiedergabe wiederherstellen (pausiert), damit Leiste und Ton zusammenpassen
+        s.session = prev.session; s.timing = prev.timing; s.hold = prev.hold;
+        audio.src = prev.src;
+        if (await whenReady()) seekTo(prev.time, s.session.a);
+      }
+      emit(); onError("Aufnahme konnte nicht geladen werden"); return false;
+    }
     onError(null);
     seekTo(verseStart(timing, s.session.a), s.session.a);
     remember();
@@ -217,7 +227,13 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
   audio.addEventListener("ended", ended);
   function cancelRaf() { if (s.raf && typeof cancelAnimationFrame === "function") cancelAnimationFrame(s.raf); s.raf = 0; }
 
-  const play = () => { s.want = true; return audio.play().catch(() => {}); };
+  // Nach einem Ladefehler neu laden statt stumm play() zu rufen
+  const play = () => {
+    const ses = s.session;
+    if (ses && (audio.error || audio.networkState === 3)) return open(ses.mode, ses.s, ses.a, true, s.hold);
+    s.want = true;
+    return audio.play().catch(() => {});
+  };
 
   // iOS gibt Ton nur frei, wenn play() direkt in der Tipp-Aktion kommt. Danach dürfen Laden und
   // Weiterschalten auch später (nach Netzwerk-Warten) abspielen.

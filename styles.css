@@ -200,7 +200,7 @@ ul.times{list-style:none;margin:0;padding:2px 6px 4px 16px}
 .qpinfo strong{font-size:14.5px;line-height:1.25;display:flex;min-width:0}
 .qbn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .qbv{white-space:nowrap;flex:none}
-.qpinfo span{font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qbSub{font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qsleep{width:auto;min-width:40px;display:flex;gap:3px;padding:0 6px;font-size:12px;font-weight:600}
 .qsleep[aria-pressed="true"]{background:rgba(255,255,255,.18)}
 .qpopts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:6px}
@@ -208,3 +208,4 @@ ul.times{list-style:none;margin:0;padding:2px 6px 4px 16px}
 body.has-qbar main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px + var(--qbar-h,90px))}
 [dir="rtl"] .qstat .lbl,[dir="rtl"] .qv .qar{letter-spacing:0}
 .qpplay span{display:grid}
+@media (max-width:360px){.qpbtn{width:32px}.qsleep span{display:none}.qpinfo strong{font-size:13.5px}}

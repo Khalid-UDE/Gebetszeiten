@@ -209,3 +209,50 @@ body.has-qbar main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px + 
 [dir="rtl"] .qstat .lbl,[dir="rtl"] .qv .qar{letter-spacing:0}
 .qpplay span{display:grid}
 @media (max-width:360px){.qpbtn{width:32px}.qsleep span{display:none}.qpinfo strong{font-size:13.5px}}
+
+/* Lernen · Duas */
+.dsearch{padding:0}
+.dmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dlist,.dsublist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dgroup details{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.dgroup summary{padding:12px 14px;font-weight:600;cursor:pointer;list-style-position:inside}
+.dgroup .dsublist{padding:0 10px 10px}
+.dcard{width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.dtitle{font-weight:600}
+.dar{font-family:var(--quran);font-size:19px;line-height:1.9;text-align:right}
+.dar.big{font-size:clamp(22px,6vw,26px);line-height:2.1;margin:0}
+.dsub{color:var(--muted);font-size:13.5px}
+.dref{font-size:12px;color:var(--faint)}
+.dbadge{align-self:flex-start;font-size:12px;font-weight:600;color:var(--accent);background:var(--soft);border-radius:999px;padding:2px 9px}
+.dhead{margin:0;font-family:var(--display);font-size:24px;line-height:1.2}
+.dpart{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.dfield{border-top:1px solid var(--line);padding-top:8px}
+.dfield p{margin:2px 0 0}
+.dfield .t{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dhide .dar,.dhide .dtr p{filter:blur(7px);user-select:none}
+.dlearn{display:flex;flex-direction:column;gap:10px}
+.dtoggle{display:flex;align-items:center;gap:8px;font-size:14px}
+.dtoggle input{width:20px;height:20px;accent-color:var(--accent)}
+.dnav{display:flex;justify-content:space-between}
+.daudio{display:flex;flex-direction:column;gap:8px}
+
+/* Modus-Umschalter und Lern-Karte */
+.qseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;width:100%}
+.qseg button{border:0;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:13.5px;min-height:44px;padding:6px 4px;cursor:pointer}
+.qseg button+button{border-inline-start:1px solid var(--line)}
+.qseg button[aria-pressed="true"]{background:var(--card);color:var(--oncard)}
+.qlearn{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:5;background:var(--card);color:var(--oncard);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.qlearn-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.qlearn-top strong{font-family:var(--display);font-size:16px}
+.qlearn-top span{font-size:13px;opacity:.9}
+.qlearn-ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qlbtn{width:44px;height:44px;border:1px solid rgba(255,255,255,.7);background:transparent;color:var(--oncard);border-radius:22px;font:inherit;font-size:22px;line-height:1;cursor:pointer}
+.qlplay{width:48px;height:48px;border-radius:24px;border:0;background:var(--oncard);color:var(--card);font-size:20px;cursor:pointer}
+.qlearn-ctrl .chips{margin-inline-start:auto;gap:4px}
+.qlearn .chip{border-color:rgba(255,255,255,.6);color:var(--oncard)}
+.qlearn .chip[aria-pressed="true"]{background:var(--oncard);color:var(--card);border-color:var(--oncard)}
+/* Lernen: aktueller Vers hervorgehoben, übrige blasser */
+.qtext.learning .qv{opacity:.35;transition:opacity .2s}
+.qtext.learning .qv.now{opacity:1;background:var(--soft);border-radius:10px;padding-inline:8px}
+.qv.now .w{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.qtext.learning .qv{transition:none}}

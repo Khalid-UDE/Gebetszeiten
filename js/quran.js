@@ -1,18 +1,21 @@
 // Koran: Daten laden und Wiedergabe steuern (ohne Oberfläche, damit es testbar bleibt).
 //
-// Drei Arten zu hören:
-//  - "listen": fortlaufendes Hören. Nur hier wird der Hör-Stand (Sure/Vers) gespeichert.
-//  - "free":   eine beliebige Sure frei hören. Ändert keinen Stand.
+// Arten:
+//  - "listen": Weiterhören – läuft Vers für Vers und von Sure zu Sure.
+//  - "free":   Nur anhören – diese eine Sure, hält an ihrem Ende an.
+//  Bei beiden ist der Hör-Stand immer die zuletzt gehörte Stelle.
 //  - "learn":  Lernen mit eigenem Stand und Vers-Wiederholung.
 // Der Stand merkt sich nur die Stelle, nie den Rezitator: weiter geht es immer mit dem gewählten.
+// Eine Sure, die bis zum Ende gehört wurde, wird als „gehört“ abgehakt (von Hand änderbar).
 
+// Mitlesen läuft bei allen Vers für Vers (exakt berechnete Versgrenzen, siehe tools/build_verses.py)
 export const RECITERS = [
-  { id: "yasser", name: "Yasser Al-Dosari", words: true },
-  { id: "maher", name: "Maher Al-Muaiqly", words: false },
-  { id: "abdulbasit", name: "Abdul Basit", words: true },
-  { id: "sudais", name: "As-Sudais", words: true },
-  { id: "shuraim", name: "Ash-Shuraim", words: true },
-  { id: "alafasy", name: "Alafasy", words: true }
+  { id: "yasser", name: "Yasser Al-Dosari" },
+  { id: "maher", name: "Maher Al-Muaiqly" },
+  { id: "abdulbasit", name: "Abdul Basit" },
+  { id: "sudais", name: "As-Sudais" },
+  { id: "shuraim", name: "Ash-Shuraim" },
+  { id: "alafasy", name: "Alafasy" }
 ];
 export const SURAHS = 114;
 export const PAGES = 604;
@@ -66,10 +69,15 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
   const q = () => store();
 
   const emit = () => onUpdate(snapshot());
+  // Browser runden currentTime auf Mikrosekunden (16.319 → 16.318999): auf ganze ms runden,
+  // sonst landet ein exakter Versanfang im vorigen Vers
+  const nowMs = () => Math.round(audio.currentTime * 1000);
   function snapshot() {
     const ses = s.session;
-    const pos = ses && s.timing ? locate(s.timing, audio.currentTime * 1000) : { v: -1, w: -1, after: false, unsure: false };
-    return { session: ses ? { ...ses } : null, playing: !audio.paused, pos, sleepLeft: s.sleepAt ? Math.max(0, s.sleepAt - Date.now()) : 0, loading: s.loading };
+    const pos = ses && s.timing ? locate(s.timing, nowMs()) : { v: -1, w: -1, after: false, unsure: false };
+    const total = repeatCount();
+    return { session: ses ? { ...ses } : null, playing: !audio.paused, pos, sleepLeft: s.sleepAt ? Math.max(0, s.sleepAt - Date.now()) : 0, loading: s.loading,
+      verses: s.timing ? s.timing.v.length : 0, rep: { total, round: total === 0 ? 0 : total - s.repLeft } };
   }
 
   // Metadaten abwarten – mit Zeitlimit, damit nichts ewig „lädt“
@@ -142,7 +150,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     if (!ses) return;
     if (s.hold && ses.s === s.hold.s && ses.a < s.hold.a) return;
     s.hold = null;
-    if (ses.mode === "listen") q().listen = { s: ses.s, a: ses.a };
+    if (ses.mode === "listen" || ses.mode === "free") q().listen = { s: ses.s, a: ses.a };
     else if (ses.mode === "learn") q().learn = { s: ses.s, a: ses.a };
     store.save();
   }
@@ -150,7 +158,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
   function tick() {
     const ses = s.session;
     if (!ses || !s.timing || s.loading) return;
-    const ms = audio.currentTime * 1000;
+    const ms = nowMs();
     const pos = locate(s.timing, ms);
     let vIdx = Math.max(0, pos.v);
     if (s.guard && Date.now() < s.guard.until && vIdx + 1 < s.guard.a) vIdx = s.guard.a - 1;
@@ -162,6 +170,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
         if (repeatCount() !== 0) s.repLeft--;
         seekTo(verseStart(s.timing, ses.a), ses.a);
         scheduleEdge();
+        s.last = { v: -2, w: -2 }; // nach dem Sprung sicher neu zeichnen
         return emit();
       }
     }
@@ -172,7 +181,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
       setMediaSession(ses);
     }
     // Nächste Sure schon vorladen, damit es bei gesperrtem Bildschirm ohne Pause weitergeht
-    if (ses.mode !== "learn" && ses.s < SURAHS && audio.duration - audio.currentTime < 60) loadTiming(q().reciter, ses.s + 1).catch(() => {});
+    if (ses.mode === "listen" && ses.s < SURAHS && audio.duration - audio.currentTime < 60) loadTiming(q().reciter, ses.s + 1).catch(() => {});
     if (pos.v !== s.last.v || pos.w !== s.last.w) { s.last = { v: pos.v, w: pos.w }; emit(); }
     checkSleep();
   }
@@ -206,7 +215,10 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
       emit();
       return;
     }
-    // Hören und freies Hören: weiter mit der nächsten Sure
+    // Hören: Sure abhaken; beim Weiterhören geht es mit der nächsten Sure weiter
+    (q().heard ||= {})[ses.s] = Date.now();
+    store.save();
+    if (ses.mode === "free") { s.want = false; emit(); return; }
     if (ses.s < SURAHS) await open(ses.mode, ses.s + 1, 1);
     else { if (ses.mode === "listen") { q().listen = { s: 1, a: 1, done: true }; store.save(); } emit(); }
   }
@@ -294,7 +306,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
       const ses = s.session, keepPlaying = s.want || !audio.paused, before = q().reciter;
       q().reciter = id; store.save();
       if (!ses) return emit();
-      const stored = ses.mode === "listen" ? q().listen : ses.mode === "learn" ? q().learn : null;
+      const stored = ses.mode === "learn" ? q().learn : q().listen;
       const hold = stored && stored.s === ses.s ? { s: stored.s, a: stored.a } : null;
       if (!(await open(ses.mode, ses.s, 1, keepPlaying, hold)) && q().reciter === id) {
         q().reciter = before; store.save(); emit(); // Wechsel fehlgeschlagen: alter Rezitator bleibt

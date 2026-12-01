@@ -127,11 +127,26 @@
       <div class="hijri js-hijri"></div>
     </header>
     <nav class="chips" aria-label="Bereich">
-      <button type="button" class="chip" aria-pressed="true">Koran</button>
+      <button type="button" class="chip" data-seg="quran" aria-pressed="true">Koran</button>
+      <button type="button" class="chip" data-seg="duas" aria-pressed="false">Duas</button>
       <button type="button" class="chip" disabled>Hadithe · bald</button>
-      <button type="button" class="chip" disabled>Duas · bald</button>
     </nav>
 
+    <div id="dView" class="view" hidden>
+      <div id="dHome" class="view">
+        <div class="qfilter dsearch">
+          <label class="sr-only" for="dSearch">Dua suchen</label>
+          <input id="dSearch" type="search" placeholder="Suchen, z. B. Gesundheit, Reise, Eltern …" autocomplete="off">
+        </div>
+        <div class="chips" id="dTopics" role="group" aria-label="Themen"></div>
+        <div class="dmeta"><span class="small muted" id="dHint"></span><span class="small ok" id="dCount"></span></div>
+        <ul class="dlist" id="dList"></ul>
+        <p class="foot" id="dCredits"></p>
+      </div>
+      <div id="dDetail" class="view" hidden></div>
+    </div>
+
+    <div id="qView" class="view">
     <div id="qHome" class="view">
       <section class="qstatus">
         <div class="qstat">
@@ -186,16 +201,29 @@
         <span class="qhead-ar" id="qrAr" lang="ar"></span>
       </div>
       <div class="chips">
-        <button type="button" class="chip" id="qrFree">▶ Anhören</button>
-        <button type="button" class="chip" id="qrLearn">Lernen</button>
-        <button type="button" class="chip" id="qrListenHere">Ab hier fortlaufend hören</button>
+        <div class="qseg" role="group" aria-label="Modus">
+          <button type="button" id="qrFree" aria-pressed="false">Nur anhören</button>
+          <button type="button" id="qrListenHere" aria-pressed="false">Weiterhören</button>
+          <button type="button" id="qrLearn" aria-pressed="false">Lernen</button>
+        </div>
       </div>
       <div class="chips">
         <button type="button" class="chip" id="qShowDe" aria-pressed="true">Deutsch</button>
         <button type="button" class="chip" id="qShowTr" aria-pressed="false">Umschrift</button>
-        <button type="button" class="chip" id="qrLearned" aria-pressed="false">Als gelernt markieren</button>
+        <button type="button" class="chip" id="qrHeard" aria-pressed="false">Gehört</button>
+        <button type="button" class="chip" id="qrLearned" aria-pressed="false">Gelernt</button>
       </div>
+      <section class="qlearn" id="qLearnCard" hidden aria-live="polite">
+        <div class="qlearn-top"><strong id="qlVerse">Vers 1 von 1</strong><span id="qlRound"></span></div>
+        <div class="qlearn-ctrl">
+          <button type="button" class="qlbtn" id="qlPrev" aria-label="Vorheriger Vers">‹</button>
+          <button type="button" class="qlplay" id="qlPlay" aria-label="Abspielen">▶</button>
+          <button type="button" class="qlbtn" id="qlNext" aria-label="Nächster Vers">›</button>
+          <div class="chips" id="qlReps" role="group" aria-label="Jeden Vers wiederholen"></div>
+        </div>
+      </section>
       <section class="panel qtext" id="qText"></section>
+    </div>
     </div>
    </div>
 
@@ -267,6 +295,7 @@
     <div class="qpopts" id="qbLearn" hidden><span class="small">Vers wiederholen</span><div class="chips" id="qbReps"></div></div>
    </div>
    <audio id="qAudio" preload="auto"></audio>
+   <audio id="dAudio" preload="none"></audio>
 
    <nav class="tabbar" id="tabbar">
     <button type="button" data-tab="times" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="tabTimes">Gebetszeiten</span></button>

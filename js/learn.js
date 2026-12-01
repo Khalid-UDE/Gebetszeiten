@@ -1,12 +1,13 @@
 // Tab „Lernen“ – Bereich Koran: Suren-Liste, Lese-Ansicht mit Mitlesen, Player, Stände.
 import { RECITERS, SURAHS, PAGES, createPlayer, loadChapters, loadSurah } from "./quran.js";
+import { initDuas } from "./duas.js";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const AR = "٠١٢٣٤٥٦٧٨٩";
 const arNum = n => String(n).replace(/\d/g, d => AR[d]);
 const BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
-const MODE = { listen: "Hören", free: "Freies Hören", learn: "Lernen" };
+const MODE = { listen: "Weiterhören", free: "Nur anhören", learn: "Lernen" };
 const REPS = [[1, "1×"], [3, "3×"], [5, "5×"], [0, "∞"]];
 const SLEEP = [15, 30, 45, 60];
 
@@ -28,6 +29,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     q.listen ||= { s: 1, a: 1 };
     q.learn ||= { s: 1, a: 1 };
     q.learned ||= {};
+    q.heard ||= {};
     q.page ||= 0;
     q.showDe ??= true;
     q.showTr ??= false;
@@ -51,6 +53,16 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     `<button type="button" class="chip mini" data-repsurah>Sure ↻</button>`;
   $("qbSleepMenu").innerHTML = SLEEP.map(m => `<button type="button" class="chip mini" data-sleep="${m}">${m} min</button>`).join("") +
     `<button type="button" class="chip mini" data-sleep="0">Aus</button>`;
+  $("qlReps").innerHTML = REPS.map(([n, l]) => `<button type="button" class="chip mini" data-rep="${n}">${l}</button>`).join("");
+  $("qLearnCard").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    player.prime();
+    if (b.dataset.rep) player.setRepeat(+b.dataset.rep);
+    else if (b.id === "qlPlay") player.toggle();
+    else if (b.id === "qlPrev") player.prev();
+    else if (b.id === "qlNext") player.next();
+  });
   // Platz unten so groß wie die Leiste, damit nichts verdeckt wird
   if ("ResizeObserver" in window) new ResizeObserver(() => document.body.style.setProperty("--qbar-h", `${$("qBar").offsetHeight}px`)).observe($("qBar"));
 
@@ -87,11 +99,10 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qLearnPos").textContent = `${chName(R.s)} · Vers ${R.a}`;
     $("qReciters").innerHTML = RECITERS.map(r =>
       `<button type="button" class="chip" data-reciter="${r.id}" aria-pressed="${r.id === q.reciter}">${esc(r.name)}</button>`).join("");
-    $("qRecNote").textContent = RECITERS.find(r => r.id === q.reciter)?.words ? "Text läuft Wort für Wort mit" : "Text läuft Vers für Vers mit";
+    $("qRecNote").textContent = "Text läuft Vers für Vers mit";
     $("qPage").textContent = `Seite ${q.page} von ${PAGES}`;
     $("qPageBar").style.width = `${(q.page / PAGES) * 100}%`;
-    const learnedCount = Object.keys(q.learned).length;
-    $("qLearnedCount").textContent = `${learnedCount} von ${SURAHS} gelernt`;
+    $("qLearnedCount").textContent = `${Object.keys(q.heard).length} gehört · ${Object.keys(q.learned).length} gelernt`;
     renderList();
   }
 
@@ -102,7 +113,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qList").innerHTML = chapters.filter(c => !f || String(c.n) === f || norm(c.name).includes(norm(f)) || c.ar.includes(f)).map(c =>
       `<li><button type="button" class="qrow" data-open="${c.n}">
         <span class="qn">${c.n}</span>
-        <span class="qname">${esc(c.name)}<small>${c.verses} Verse${q.learned[c.n] ? ` · <span class="ok">gelernt</span>` : ""}</small></span>
+        <span class="qname">${esc(c.name)}<small>${c.verses} Verse${q.heard[c.n] ? ` · <span class="ok">✓ gehört</span>` : ""}${q.learned[c.n] ? ` · <span class="ok">✓ gelernt</span>` : ""}</small></span>
         <span class="qar" lang="ar">${esc(c.ar)}</span>
       </button></li>`).join("") || `<li class="empty">Keine Sure gefunden</li>`;
   }
@@ -119,8 +130,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qrTitle").textContent = c.name;
     $("qrAr").textContent = c.ar;
     $("qrMeta").textContent = `${c.verses} Verse · Seite ${c.pages[0]}${c.pages[1] !== c.pages[0] ? "–" + c.pages[1] : ""} · ${c.place === "makkah" ? "mekkanisch" : "medinensisch"}`;
-    $("qrLearned").setAttribute("aria-pressed", String(Boolean(q.learned[n])));
-    $("qrLearned").innerHTML = q.learned[n] ? `${ICON.check} Gelernt` : "Als gelernt markieren";
+    markToggles();
     $("qShowDe").setAttribute("aria-pressed", String(q.showDe));
     $("qShowTr").setAttribute("aria-pressed", String(q.showTr));
     const showBasmala = c.bismillah && n !== 1;
@@ -135,10 +145,20 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
       `<p class="foot">${esc(data.de)} · Text: Quran.com (Uthmani)</p>`;
     window.scrollTo(0, 0);
     paint(player.snapshot());
+    renderMode(player.snapshot());
     if (focusAyah > 1) document.getElementById(`qv${focusAyah}`)?.scrollIntoView({ block: "center" });
   }
 
+  function markToggles() {
+    const q = store();
+    for (const [id, m, label] of [["qrHeard", q.heard, "Gehört"], ["qrLearned", q.learned, "Gelernt"]]) {
+      $(id).setAttribute("aria-pressed", String(Boolean(m[view.s])));
+      $(id).innerHTML = m[view.s] ? `${ICON.check} ${label}` : `${label} abhaken`;
+    }
+  }
+
   function closeReader() {
+    setTimeout(() => renderBar(player.snapshot()));
     $("qReader").hidden = true;
     $("qHome").hidden = false;
     view = { s: 0, data: null };
@@ -154,7 +174,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     const box = $("qText");
     const target = active ? snap.pos : { v: -2, w: -1, after: false };
     const unsure = active && target.unsure;
-    const byWords = active && RECITERS.find(r => r.id === ses.reciter)?.words;
+    const byWords = false; // einheitlich Vers für Vers
     const prev = paintState;
     const jumpBack = target.v < prev.v || (target.v === prev.v && target.w < prev.w) || !active;
     if (jumpBack || prev.v < -1) box.querySelectorAll(".w.done,.w.now,.qv.now").forEach(el => el.classList.remove("done", "now"));
@@ -174,7 +194,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
           el.classList.toggle("done", i < target.w || (target.after && i === target.w));
           el.classList.toggle("now", i === target.w && !target.after);
         });
-        else ws.forEach(el => { el.classList.remove("done"); el.classList.add("now"); }); // Vers für Vers
+        else ws.forEach(el => { el.classList.remove("done"); el.classList.add("now"); }); // Vers für Vers: aktueller Vers gold
         if (target.v !== prev.v && snap.playing && Date.now() - userScrollAt > 5000) cur.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       }
     }
@@ -182,9 +202,32 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   }
 
   // ---------- Player-Leiste ----------
+  // Modus der Lese-Ansicht sichtbar machen und Lern-Karte zeigen
+  function renderMode(snap) {
+    if (!view.data) return;
+    const ses = snap.session && snap.session.s === view.s ? snap.session : null;
+    const mode = ses?.mode || "";
+    $("qrFree").setAttribute("aria-pressed", String(mode === "free"));
+    $("qrListenHere").setAttribute("aria-pressed", String(mode === "listen"));
+    $("qrLearn").setAttribute("aria-pressed", String(mode === "learn"));
+    const learning = mode === "learn";
+    $("qText").classList.toggle("learning", learning);
+    $("qLearnCard").hidden = !learning;
+    if (!learning) return;
+    $("qlVerse").textContent = `Lernen · Vers ${ses.a} von ${snap.verses}`;
+    const r = snap.rep;
+    $("qlRound").textContent = r.total === 0 ? "Wiederholung ∞" : r.total > 1 ? `Durchgang ${Math.min(r.round, r.total)} von ${r.total}` : "";
+    $("qlPlay").textContent = snap.playing ? "⏸" : "▶";
+    $("qlPlay").setAttribute("aria-label", snap.playing ? "Pause" : "Abspielen");
+    const q = store();
+    $("qlReps").querySelectorAll("[data-rep]").forEach(b => b.setAttribute("aria-pressed", String(q.rep === +b.dataset.rep)));
+  }
+
   function renderBar(snap) {
     const ses = snap.session;
-    $("qBar").hidden = !ses && !errorText;
+    // Beim Lernen in der geöffneten Sure übernimmt die Lern-Karte die Bedienung – Leiste ausblenden
+    const learnCardShown = ses && ses.mode === "learn" && view.data && ses.s === view.s && isShown() && !$("qView").hidden && !$("qReader").hidden;
+    $("qBar").hidden = (!ses && !errorText) || learnCardShown;
     document.body.classList.toggle("has-qbar", !$("qBar").hidden);
     if ("mediaSession" in navigator) try { navigator.mediaSession.playbackState = ses ? (snap.playing ? "playing" : "paused") : "none"; } catch { /* alt */ }
     if (!ses) { $("qbTitle").textContent = errorText; $("qbSub").textContent = ""; return; }
@@ -209,6 +252,8 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   function onUpdate(snap) {
     renderBar(snap);
     paint(snap);
+    renderMode(snap);
+    if (view.data) markToggles(); // z. B. nach automatischem „gehört“
     // Hören läuft in die nächste Sure: Lese-Ansicht folgt, wenn sie die laufende Sure zeigte
     const ss = snap.session?.s || 0;
     // nur folgen, wenn die Wiedergabe von selbst in die nächste Sure läuft (nicht bei Wiederherstellung)
@@ -225,9 +270,25 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   }
 
   // ---------- Bedienung ----------
+  // Beim Vorlesen einer Dua den Koran-Player anhalten (und umgekehrt)
+  const duas = initDuas({ store: getStore, save, beforePlay: () => player.pause() });
+  audio.addEventListener("play", () => { const d = $("dAudio"); if (!d.paused) d.pause(); });
+  let seg = "quran";
+  function showSeg(sg) {
+    seg = sg;
+    $("qView").hidden = sg !== "quran";
+    $("dView").hidden = sg !== "duas";
+    document.querySelectorAll("[data-seg]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.seg === sg)));
+    if (sg === "duas") duas.shown();
+    renderBar(player.snapshot());
+    window.scrollTo(0, 0);
+  }
+
   $("viewLearn").addEventListener("click", async e => {
     const b = e.target.closest("button");
     if (!b) return;
+    if (b.dataset.seg) return showSeg(b.dataset.seg);
+    if (b.closest("#dView") || b.closest("#qLearnCard")) return;
     const q = store();
     player.prime(); // iOS: Ton in der Tipp-Aktion freigeben
     if (b.dataset.open) return openReader(+b.dataset.open);
@@ -250,15 +311,20 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
       case "qBack": return closeReader();
       case "qrFree": return player.free(view.s, 1);
       case "qrLearn": {
+        // Lernen beginnt immer am Versanfang: in einer neuen Sure bei Vers 1, sonst am gespeicherten Vers
         const a = q.learn.s === view.s ? q.learn.a : 1;
         return player.learn(view.s, a);
       }
-      case "qrListenHere": return player.listenFrom(view.s, 1);
-      case "qrLearned": {
-        if (q.learned[view.s]) delete q.learned[view.s]; else q.learned[view.s] = Date.now();
-        save();
-        b.setAttribute("aria-pressed", String(Boolean(q.learned[view.s])));
-        b.innerHTML = q.learned[view.s] ? `${ICON.check} Gelernt` : "Als gelernt markieren";
+      case "qrListenHere": {
+        // in dieser Sure: am Hör-Stand weiter, falls er hier liegt, sonst ab Vers 1
+        const a = q.listen.s === view.s && !q.listen.done ? q.listen.a : 1;
+        return player.listenFrom(view.s, a);
+      }
+      case "qrLearned": case "qrHeard": {
+        // abhaken / enthaken
+        const m = b.id === "qrLearned" ? q.learned : q.heard;
+        if (m[view.s]) delete m[view.s]; else m[view.s] = Date.now();
+        save(); markToggles();
         return;
       }
       case "qShowDe": case "qShowTr": {
@@ -306,6 +372,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
 
   return {
     isPlaying: () => !audio.paused,
+    refresh: () => renderBar(player.snapshot()),
     shown() {
       if (pendingFollow && view.data) { const n = pendingFollow; pendingFollow = 0; openReader(n); }
       else if (!view.data) renderHome();

@@ -117,7 +117,7 @@ def mms_word_spans(A, verses_words):
                 words.append(t); owner.append(vi)
     wav16 = np.interp(np.arange(0, len(A) * 2) / 2, np.arange(len(A)), A).astype(np.float32)  # 8k → 16k
     spans_all = []
-    step = 16000 * 60 * 20  # in Blöcken, damit der Speicher reicht
+    step = 16000 * 30  # in 30-s-Blöcken, damit der Speicher reicht (ganze Suren bräuchten viele GB)
     with torch.inference_mode():
         em = torch.cat([model(torch.from_numpy(wav16[i:i + step]).unsqueeze(0))[0][0] for i in range(0, len(wav16), step)])
     spans = aligner(em, tok(words))
@@ -133,8 +133,8 @@ def mms_word_spans(A, verses_words):
 def build(reciter, n, verses_words, outdir, use_mms):
     rid, folder, ea = RECITERS[reciter]
     url = f"https://cdn.mp3quran.net/audio/{folder}/{n:03d}.mp3"
-    prior = [(t["start_time"], t["end_time"]) for t in json.loads(fetch(f"https://mp3quran.net/api/v3/ayat_timing?surah={n}&read={rid}"))]
-    prior = [p for p in prior]  # ms
+    # Eintrag „ayah 0“ = Einleitung (Isti'adha/Basmala) vor Vers 1 – gehört zu keinem Vers
+    prior = [(t["start_time"], t["end_time"]) for t in json.loads(fetch(f"https://mp3quran.net/api/v3/ayat_timing?surah={n}&read={rid}")) if t["ayah"] >= 1]
     assert len(prior) == len(verses_words), (reciter, n, len(prior), len(verses_words))
     A = decode(fetch(url))
     dur = len(A) / SR * 1000
@@ -178,6 +178,9 @@ def build(reciter, n, verses_words, outdir, use_mms):
                 ok = s is not None and (0 <= a / 1000 <= mm[k][1] - 1.0 if k == 0 else (pe - 0.7 <= a / 1000 <= s + 0.7 and abs(a / 1000 - s) < 2.5))
             v.append([round(a), round(min(b, dur))] + ([None] if ok else [None, 1]))
             if not ok: rep["flagged"].append(k + 1)
+    # lückenlos: jeder Vers endet, wo der nächste beginnt
+    for k in range(len(v) - 1):
+        v[k][1] = v[k + 1][0]
     os.makedirs(os.path.join(outdir, reciter), exist_ok=True)
     with open(os.path.join(outdir, reciter, f"{n:03d}.json"), "w", encoding="utf-8") as f:
         json.dump({"audio": url, "v": v, "method": rep["method"]}, f, separators=(",", ":"))
@@ -194,6 +197,8 @@ def main():
         n = c["n"]
         if only and n not in only:
             continue
+        if os.environ.get("RESUME") and os.path.exists(os.path.join(outdir, reciter, f"{n:03d}.json")):
+            continue  # schon berechnet (Fortsetzen nach Abbruch)
         words = [v["w"] for v in json.load(open(os.path.join(ROOT, "data", "quran", "s", f"{n:03d}.json")))["v"]]
         try:
             r = build(reciter, n, words, outdir, use_mms)

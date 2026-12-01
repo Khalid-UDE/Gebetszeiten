@@ -158,6 +158,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   }
 
   function closeReader() {
+    setTimeout(() => renderBar(player.snapshot()));
     $("qReader").hidden = true;
     $("qHome").hidden = false;
     view = { s: 0, data: null };
@@ -224,7 +225,9 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
 
   function renderBar(snap) {
     const ses = snap.session;
-    $("qBar").hidden = !ses && !errorText;
+    // Beim Lernen in der geöffneten Sure übernimmt die Lern-Karte die Bedienung – Leiste ausblenden
+    const learnCardShown = ses && ses.mode === "learn" && view.data && ses.s === view.s && isShown() && !$("qReader").hidden;
+    $("qBar").hidden = (!ses && !errorText) || learnCardShown;
     document.body.classList.toggle("has-qbar", !$("qBar").hidden);
     if ("mediaSession" in navigator) try { navigator.mediaSession.playbackState = ses ? (snap.playing ? "playing" : "paused") : "none"; } catch { /* alt */ }
     if (!ses) { $("qbTitle").textContent = errorText; $("qbSub").textContent = ""; return; }
@@ -367,6 +370,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
 
   return {
     isPlaying: () => !audio.paused,
+    refresh: () => renderBar(player.snapshot()),
     shown() {
       if (pendingFollow && view.data) { const n = pendingFollow; pendingFollow = 0; openReader(n); }
       else if (!view.data) renderHome();

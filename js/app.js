@@ -359,6 +359,7 @@ function showTab(t) {
   $("viewSettings").hidden = t !== "settings";
   $("viewLearn").hidden = t !== "learn";
   if (t === "learn") learn.shown();
+  learn.refresh();
   document.querySelectorAll("[data-tab]").forEach(b => {
     if (b.dataset.tab === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });

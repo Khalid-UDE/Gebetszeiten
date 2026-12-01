@@ -762,6 +762,115 @@ TAKHRIJ_EXTRA = {'m1691a': ['b6829', 'b6830']}   # ʿUmars Rajm-Predigt
 AGREED_MAIN = {'m1625a': 'b2625', 'm157a': 'b4635', 'm884a': 'b979', 'm1946a': 'b5391', 'm2869': 'b1375'}
 
 
+# ---------------------------------------------------------------- Korrektur aus Druckausgaben (Shamela)
+# Für Einträge, deren Arabisch in ALLEN sunnah.com-Kopien (ghazaliDev, meeAtif, hadith-json) und in der Hauptquelle
+# abgebrochen oder verderbt ist: Text aus der Druckausgabe (Muslim: Abdul-Baqi, Shamela-Buch 1481; Bukhari: al-Bugha,
+# Shamela-Buch 706). Nur für geprüfte Einträge (Liste), Abschnitt = vom Anfang des Eintrags bis zum Beginn des nächsten
+# Eintrags bzw. Ende der Druck-Einheit. Seitenmarken ⦗…⦘, Fußnotenzeichen und Atraf-Klammern werden entfernt.
+PRINT_FIX = {   # ID -> (Sammlung, nächster Eintrag zur Abgrenzung, Begründung)
+    'b7112': ('bukhari', 'b7113', 'abgebrochen (zwei Sätze fehlen)'),
+    'm820a': ('muslim', 'm820b', 'abgebrochen nach „أن هون على أمتي“'),
+    'm886a': ('muslim', 'm886b', 'abgebrochen nach „أخبرني جابر بن عبد الله الأنصاري“'),
+    'm865': ('muslim', 'm866a', 'verderbt („أنحدثاه“)'),
+    'm896': ('muslim', 'm897a', 'verderbt („أنحدثهم“, „أنس بن مالك“ fehlt)'),
+    'm897a': ('muslim', 'm897b', 'verderbt („أنجمعة“)'),
+}
+
+
+def load_print_units(path, kind):
+    pages = [json.loads(l) for l in open(path, encoding='utf-8')]
+    pages.sort(key=lambda d: d['shamela_page_id'])
+    units, cur = [], None
+    pat = r'(?m)^\s*([٠-٩]+)\s*-\s*(?:\(([٠-٩]+)\))?' if kind == 'muslim' else r'(?m)^\s*([٠-٩]+)\s*-\s'
+    for d in pages:
+        body = (d['body'] or '').replace('\r', '\n')
+        starts = list(re.finditer(pat, body))
+        if cur is not None:
+            cur['text'] += '\n' + (body[:starts[0].start()] if starts else body)
+        for i, m in enumerate(starts):
+            end = starts[i + 1].start() if i + 1 < len(starts) else len(body)
+            head = re.sub(r'[\u064B-\u065F\u0670]', '', body[m.end():m.end() + 12]).strip()
+            if head.startswith(('باب', 'كتاب', '(باب', '[باب')):
+                cur = None
+                continue
+            cur = {'text': body[m.end():end]}
+            units.append(cur)
+    for x in units:
+        t = re.split(r'<span data-type=[\'"]title', x['text'])[0]
+        t = re.sub(r'⦗[^⦘]*⦘', '', t)
+        t = re.sub(r'<[^>]+>', ' ', t)
+        t = re.sub(r'\(¬[٠-٩]+\)', '', t)
+        t = re.sub(r'\[[^\]]*\]', ' ', t)
+        t = re.sub(r'\([٠-٩]+\)\s*-\s*', '', t)          # eingebettete Nummern „(٨٩٥) -“
+        x['clean'] = t
+        toks = []
+        for m in re.finditer(r'\S+', t):
+            for part in norm(m.group()).split():
+                toks.append((part, m.start(), m.end()))
+        x['toks'] = toks
+        x['w'] = [p for p, _, _ in toks]
+        x['sh'] = {x['w'][i] + ' ' + x['w'][i + 1] for i in range(len(x['w']) - 1)}
+    return units
+
+
+def _find_seq(w, seq, start=0):
+    k = len(seq)
+    for i in range(start, len(w) - k + 1):
+        if w[i:i + k] == seq:
+            return i
+    return -1
+
+
+def print_segment(units, e, nxt):
+    """Abschnitt der Druckausgabe für Eintrag e (bis zum Beginn von nxt)."""
+    w = e['t'].split()
+    sh = {w[i] + ' ' + w[i + 1] for i in range(len(w) - 1)}
+    if not sh:
+        return None
+    u = max(units, key=lambda x: len(sh & x['sh']))      # Druck-Einheit mit der größten Übereinstimmung
+    s0 = -1
+    for k0 in (0, 1, 2):
+        s0 = _find_seq(u['w'], w[k0:k0 + 5])
+        if s0 >= 0:
+            s0 = max(0, s0 - k0)
+            break
+    if s0 < 0:
+        return None
+    end = len(u['w'])
+    if nxt is not None:
+        nw = nxt['t'].split()
+        for k0 in (0, 1):
+            p2 = _find_seq(u['w'], nw[k0:k0 + 5], s0 + 3)
+            if p2 >= 0:
+                end = p2 - k0 if k0 and u['w'][p2 - 1:p2] else p2
+                break
+    a, b = u['toks'][s0][1], u['toks'][end - 1][2]
+    seg = ' '.join(u['clean'][a:b].split())
+    # Plausibilität: der bisherige Text muss fast vollständig im Abschnitt stehen
+    sw = norm(seg).split()
+    cov = sum(m.size for m in difflib.SequenceMatcher(None, w, sw, autojunk=False).get_matching_blocks()) / max(1, len(w))
+    return seg if cov >= 0.85 and len(sw) >= len(w) * 0.98 else None
+
+
+def apply_print_fixes(colls, src3, report):
+    log = []
+    paths = {'muslim': os.path.join(src3, '1481_pages.jsonl'), 'bukhari': os.path.join(src3, '706_pages.jsonl')}
+    units = {c: load_print_units(p, c) for c, p in paths.items() if os.path.exists(p)}
+    byid = {e['id']: e for c in colls for e in colls[c]}
+    for eid, (c, nid, why) in PRINT_FIX.items():
+        e = byid.get(eid)
+        if not e or c not in units:
+            continue
+        seg = print_segment(units[c], e, byid.get(nid))
+        if not seg:
+            log.append({'id': eid, 'ergebnis': 'nicht ersetzt (Abschnitt nicht eindeutig gefunden)'})
+            continue
+        e['ar'], e['t'] = seg, norm(seg)
+        e['fix'] = 'druck-abdulbaqi' if c == 'muslim' else 'druck-bugha'
+        log.append({'id': eid, 'n': e['n'], 'grund': why, 'quelle': e['fix'], 'neu_ende': seg[-120:]})
+    report['korrekturen_druckausgabe'] = log
+
+
 def muslim_main_for(base, ment_by_base, in_multi_m):
     lst = ment_by_base.get(str(base))
     if lst:
@@ -1012,6 +1121,8 @@ OF_REJECT = {'m715k', 'm715l', 'm1254b', 'm2658b', 'm2658c', 'm2658d', 'm2658e',
              'm2468b', 'm927f', 'm927g', 'm1109b', 'm1109c', 'm1109d', 'm1109e', 'm380b', 'm688b', 'm2653b', 'm14b',
              # Viertprüfung: Nummernverschiebung
              'm1977c', 'm1977d', 'm1977e', 'm1977f', 'm1977g', 'm1977h', 'm1977i', 'm793d'}
+# Haupt einer Grundnummer abweichend von „a“: 189a enthält nur Ketten, der Hadith steht in 189b
+OF_MAIN = {'189': 'm189b'}
 # feste Neugruppierung abgelehnter Nebenketten (Eintrag -> neues Haupt)
 OF_FORCE = {**{f'm1977{c}': 'm1977c' for c in 'defghi'},          # Umm Salama, Opfernder in den zehn Tagen
             **{f'm2658{c}': 'm2658b' for c in 'cdefg'},           # Fiṭra
@@ -1083,6 +1194,8 @@ def mark_side_chains(entries, report_list, rejected):
         if len(lst) < 2:
             continue
         main = next((e for s, e in lst if s.lower() == 'a'), None) or next((e for s, e in lst if s == ''), None) or lst[0][1]
+        if OF_MAIN.get(b):
+            main = next((e for s, e in lst if e['id'] == OF_MAIN[b]), main)
         failed = []
         for s, e in lst:
             if e is main:
@@ -1678,6 +1791,8 @@ def main():
         'bukhari_896': 'Der Satz „حق على كل مسلم أن يغتسل …“ steht im Eintrag „896, 897“ doppelt (nach einem '
                        'Tabulator). Die sunnah.com-Fassung hat ihn ebenfalls doppelt; 896 und 897 sind dort '
                        'zusammengefasst. Unverändert gelassen.',
+        'fix_druckausgabe': 'Abgebrochene/verderbte Texte, die in allen sunnah.com-Kopien gleich sind, kommen aus der '
+                            'Druckausgabe (fix: druck-abdulbaqi / druck-bugha), siehe korrekturen_druckausgabe.',
         'muqaddima_englisch': 'Bei Muqaddima 36, 76, 81, 84, 92 ist das Englisch in der Quelle unvollständig; leer '
                               'gelassen, en_note gesetzt.'}}
     maic = load_maic(os.path.join(a.src2, 'allhadith_bm.json'))
@@ -1685,6 +1800,8 @@ def main():
     for coll in ('bukhari', 'muslim'):
         ents, rows = build_collection(coll, a.src1, a.src2, maic, report)
         colls[coll], rowsd[coll] = ents, rows
+    if a.src3:
+        apply_print_fixes(colls, a.src3, report)
     # Beziehungen
     samples = {'of': [], 'rep': [], 'rep_text': [], 'agreed': []}
     for coll in ('bukhari', 'muslim'):

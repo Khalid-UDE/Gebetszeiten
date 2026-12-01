@@ -100,7 +100,7 @@ export const LT = {
     qUnsureLearn: "imprecise here, repeat off", qUnsure: "follow-along imprecise here",
     qErrData: "Data could not be loaded", qErrAudio: "Recording could not be loaded",
     dSearch: "Search duas", dSearchPh: "Search, e.g. health, travel, parents …", dTopicsLbl: "Topics",
-    dNoAudio: "Recording not available", dPlay: "Recite", dFromQuran: "From the Quran", dBadge: "memorised",
+    dNoAudio: "Recording not available", dPlay: "Listen", dFromQuran: "From the Quran", dBadge: "memorised",
     dTopicsHit: "Topics: {list}", dTopicCount: "{n} duas on “{t}”", dNoHits: "Nothing found – try another word or topic",
     dBack: "‹ All duas", dHisnNr: "Hisnul Muslim · no. {list}", dAnd: "and", dAlso: "Same wording also: {c} (no. {n})",
     dRepSay: "say {n}×", dTr: "Transliteration", dMeaning: "Meaning", dSource: "Source: {s}", dNr: "no. {n}",

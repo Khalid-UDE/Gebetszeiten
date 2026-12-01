@@ -35,6 +35,7 @@ Ausgabe je Hadith (data/hadith/<sammlung>/<buch>.json, Feld "h"):
   see           ähnlicher, aber abweichender Wortlaut (Querverweis, max. 3)
   agreed / agreed_b / agreed_n / agreed_src   Muttafaq ʿalaih nach der Takhrij der Ausgabe al-Bugha
                     („أخرجه مسلم … رقم“): Haupt-Hadith der anderen Sammlung (agreed_more: weitere)
+  agreed_see    Takhrij-Partner, der selbst eine versteckte Wiederholung ist: nur Querverweis, Eintrag bleibt sichtbar
 
 Regeln: Texte werden unverändert übernommen (nur äußere Leerzeichen entfernt). Abweichungen zwischen den Quellen
 werden nicht „repariert“, sondern im Bericht aufgelistet. Deutsche Übersetzungen nur von HadeethEnc und nur bei
@@ -725,8 +726,9 @@ def apply_atraf(entries, units, by_n, report_list, stat, rejected, grenz):
         if m.get('of') or m.get('rep'):
             continue
         ok, why = plausible(e, m)
-        if ok and why == 'grenzfall':
+        if ok and why == 'grenzfall':      # sichere Linie: ohne gemeinsame Inhaltswörter nicht verstecken
             grenz.append((e, m))
+            ok = False
         if not ok:      # Pflichtprüfung nicht bestanden: nicht verstecken, nur Querverweis
             stat['atraf_verworfen_' + why] += 1
             e.setdefault('see', [])
@@ -753,8 +755,11 @@ TAKHRIJ_FIX = {
     ('b6243', 2657): 'm2658a',   # sunnah.com zählt verschoben: Abdul-Baqi 2657 (Anteil an Zinā) = „2658a“
     ('b1358', 2658): 'm2658b',   # Abdul-Baqi 2658 (Fiṭra) = sunnah.com „2658b–g“
     ('b5270', 1691): None,       # Māʿiz-Fassungen; Zuordnung zum Haupt 1691a (ʿUmars Predigt) falsch
+    ('b5569', 1947): 1974,       # Ziffernvertauschung bei Bugha (Salama b. al-Akwaʿ, Opferfleisch)
 }
 TAKHRIJ_EXTRA = {'m1691a': ['b6829', 'b6830']}   # ʿUmars Rajm-Predigt
+# Hauptpartner (Viertprüfung): Muslim-ID -> Bukhari-ID
+AGREED_MAIN = {'m1625a': 'b2625', 'm157a': 'b4635', 'm884a': 'b979', 'm1946a': 'b5391', 'm2869': 'b1375'}
 
 
 def muslim_main_for(base, ment_by_base, in_multi_m):
@@ -785,7 +790,6 @@ def apply_takhrij(bent, ment, units, by_n, report_list, stat, rejected, grenz):
         if not x['mus'] or not by_n.get(x['n']):
             continue
         cands = [byid[i] for i in by_n[x['n']]]
-        cands += [byid[c['rep']] for c in cands if c.get('rep')]
         cids = {c['id'] for c in cands}
         for N in x['mus']:
             fx = next((v for (bid, n0), v in TAKHRIJ_FIX.items() if n0 == N and bid in cids), N)
@@ -801,9 +805,15 @@ def apply_takhrij(bent, ment, units, by_n, report_list, stat, rejected, grenz):
                 continue
             if m.get('of'):
                 m = mbyid[m['of']]
-            b = next((c for c in cands if not c.get('rep') and plausible(m, c)[0]), None)
-            if b is not None and plausible(m, b)[1] == 'grenzfall':
-                grenz.append((m, b))
+            # Hauptpartner nach Inhalt wählen (meiste gemeinsame Inhaltswörter); Grenzfälle nicht verknüpfen
+            ok = []
+            for c in cands:
+                pk, why = plausible(m, c)
+                if pk and why == 'grenzfall':
+                    grenz.append((m, c))
+                elif pk:
+                    ok.append((len(m['_cw'] & c['_cw']), -cands.index(c), c))
+            b = max(ok, key=lambda t: (t[0], t[1]))[2] if ok else None
             if b is None:
                 stat['takhrij_verworfen_plausibilitaet'] += 1
                 rejected.append({'bukhari': cands[0]['n'], 'muslim': m['n'], 'grund': plausible(m, cands[0])[1]})
@@ -811,15 +821,28 @@ def apply_takhrij(bent, ment, units, by_n, report_list, stat, rejected, grenz):
             pairs.append((m, b, N))
     for mid, bids in TAKHRIJ_EXTRA.items():
         m = mbyid[mid]
-        b = next((byid[i] for i in bids if plausible(m, byid[i])[0]), None)
+        b = next((byid[i] for i in bids if plausible(m, byid[i]) == (True, '')), None)
         if b is not None:
             pairs.append((m, b, 0))
             stat['takhrij_ergaenzt'] += 1
+    for mid, bid in AGREED_MAIN.items():      # geprüfte Hauptpartner (Viertprüfung) sicher aufnehmen
+        if mid in mbyid and bid in byid and not byid[bid].get('rep'):
+            pairs.append((mbyid[mid], byid[bid], 0))
     seen = set()
+    # sichtbare Bukhari-Partner zuerst, dann nach gemeinsamen Inhaltswörtern (Hauptpartner nach Inhalt)
+    pairs.sort(key=lambda t: (bool(t[1].get('rep')), AGREED_MAIN.get(t[0]['id']) != t[1]['id'],
+                              -len(t[0]['_cw'] & t[1]['_cw'])))
     for m, b, N in pairs:
         if (m['id'], b['id']) in seen:
             continue
         seen.add((m['id'], b['id']))
+        if 'agreed' not in m and b.get('rep'):
+            # Partner ist selbst eine (versteckte) Wiederholung: nicht auf das rep-Ziel umhängen; Muslim-Eintrag bleibt
+            # sichtbar, Verknüpfung nur als agreed_see (beidseitig)
+            m.setdefault('agreed_see', []).append(b['id'])
+            b.setdefault('agreed_see', []).append(m['id'])
+            stat['takhrij_partner_ist_wiederholung'] += 1
+            continue
         if 'agreed' not in m:
             m['agreed'] = b['id']
         else:
@@ -830,8 +853,21 @@ def apply_takhrij(bent, ment, units, by_n, report_list, stat, rejected, grenz):
             b.setdefault('agreed_more', []).append(m['id'])
         m['agreed_src'] = b['agreed_src'] = 'takhrij'
         report_list.append((m, b))
-    stat['takhrij_paare'] = len(seen)
-    return len(seen)
+    # Bukhari-Seite: „agreed“ nur, wenn der Muslim-Eintrag diesen Bukhari-Eintrag als Hauptpartner hat; sonst agreed_more
+    for b in bent:
+        lst = ([b['agreed']] if b.get('agreed') else []) + b.get('agreed_more', [])
+        if not lst:
+            continue
+        main = next((i for i in lst if mbyid[i].get('agreed') == b['id']), None)
+        b.pop('agreed', None)
+        b.pop('agreed_more', None)
+        if main:
+            b['agreed'] = main
+        rest = [i for i in lst if i != main]
+        if rest:
+            b['agreed_more'] = rest
+    stat['takhrij_paare'] = len(seen) - stat['takhrij_partner_ist_wiederholung']
+    return stat['takhrij_paare']
 
 
 # ---------------------------------------------------------------- Beziehungen (Nebenketten, Wiederholungen, Muttafaq)
@@ -853,7 +889,7 @@ COMPANION = {
     'المسور': 'al-Miswar', 'مخرمه': 'al-Miswar', 'سمره': 'Samura', 'حصين': 'ʿImran', 'عمران': 'ʿImran',
     'الزبير': 'az-Zubair', 'عقبه': 'ʿUqba', 'صفيه': 'Safiyya', 'سوده': 'Sauda', 'رافع': 'Abu Rafiʿ',
     'الاكوع': 'Salama b. al-Akwaʿ', 'المغيره': 'al-Mughira', 'طلحه': 'Talha', 'حكيم': 'Hakim', 'حزام': 'Hakim',
-    'عمرو': 'ʿAbdullah b. ʿAmr'}
+    'عمرو': 'ʿAbdullah b. ʿAmr', 'رومان': 'Umm Ruman', 'عباده': 'ʿUbada'}
 # Namen, die meist Überlieferer (nicht Gefährten) bezeichnen, wenn „بن“ + anderer Vatername folgt
 _TRANSMITTER_FIRST = {'عثمان', 'سهل', 'جرير', 'بلال', 'عمر', 'عمرو', 'كعب', 'ايوب', 'طلحه', 'رافع', 'حكيم', 'عوف',
                       'سلمان', 'المغيره', 'عقبه', 'زينب', 'حاتم'}
@@ -888,6 +924,44 @@ def _companions(e):
     return out
 
 
+def _primary_companion(e):
+    """Erster eindeutiger Gefährtenname am Isnad-Ende bzw. Matn-Anfang (Erzähler, z. B. Umm Rūmān)."""
+    w = e['t'].split()
+    k = len(w) - len(e['_mw'])
+    for i in range(max(0, k - 6), min(len(w), k + 8)):
+        x = w[i]
+        x2 = x[1:] if x.startswith('و') and x[1:] in COMPANION else x
+        if x2 not in COMPANION:
+            continue
+        prev = w[i - 1] if i else ''
+        nxt = w[i + 1] if i + 1 < len(w) else ''
+        if x2 == 'موسي' and prev not in ('ابي', 'ابا', 'ابو'):
+            continue
+        if (x2 in _TRANSMITTER_FIRST and nxt == 'بن' and i + 2 < len(w) and w[i + 2] not in _COMPANION_FATHER
+                and not (x2 == 'عمر' and prev in ('بن', 'ابن'))):
+            continue
+        return COMPANION[x2]
+    return None
+
+
+EN_HEAD_NAMES = {'huraira': 'Abu Huraira', 'hurairah': 'Abu Huraira', "a'isha": 'ʿAisha', 'aisha': 'ʿAisha',
+                 'anas': 'Anas', "ibn 'umar": 'ʿUmar/Ibn ʿUmar', 'ibn umar': 'ʿUmar/Ibn ʿUmar',
+                 "abdullah b. 'umar": 'ʿUmar/Ibn ʿUmar', "ibn 'abbas": 'Ibn ʿAbbas', 'ibn abbas': 'Ibn ʿAbbas',
+                 'jabir': 'Jabir', "abu sa'id": 'Abu Saʿid', 'abu musa': 'Abu Musa', "ibn mas'ud": 'Ibn Masʿud',
+                 'abdullah b. mas': 'Ibn Masʿud', 'abu dharr': 'Abu Dharr', 'hudhaifa': 'Hudhaifa',
+                 'umm salama': 'Umm Salama', 'maimuna': 'Maimuna', 'al-bara': 'al-Baraʾ', 'sahl b. sa': 'Sahl',
+                 'abu qatada': 'Abu Qatada', "abdullah b. 'amr": 'ʿAbdullah b. ʿAmr', 'zaid b. khalid': 'Zaid b. Khalid',
+                 'abu ayyub': 'Abu Ayyub', "mu'adh": 'Muʿadh', 'abu bakra': 'Abu Bakra', 'samura': 'Samura',
+                 "nu'man": 'an-Nuʿman', 'abu talha': 'Abu Talha', 'usama': 'Usama', 'asid': 'Hudhaifa b. Asid',
+                 'um ruman': 'Umm Ruman', 'umm ruman': 'Umm Ruman', "'ubada": 'ʿUbada', 'ubada': 'ʿUbada'}
+
+
+def _en_head(e):
+    """Gefährtennamen in den ersten 160 Zeichen des Englischen (Kopf)."""
+    t = (e.get('en') or '')[:160].lower().replace('`', "'").replace('’', "'")
+    return {v for k, v in EN_HEAD_NAMES.items() if k in t}
+
+
 def _en_names(e):
     en = e.get('en') or ''
     m = (re.match(r"\s*(?:And narrated|Narrated|Narrates)\s+([^:]{1,90}):", en)
@@ -909,6 +983,8 @@ def content_info(colls):
         e['_formula'] = bool(FORMULA_WORDS & set(e['_mw'][:12]))
         e['_cs'] = _companions(e)
         e['_en'] = _en_names(e)
+        e['_cp'] = _primary_companion(e)
+        e['_eh'] = _en_head(e)
 
 
 # Befunde der Zweitprüfung (hadith_review2.md): falsche bzw. fragliche Verknüpfungen (anderer Gefährte/anderer Inhalt)
@@ -920,11 +996,38 @@ _KB_REP = ('b1059-b1044 b1137-b462 b1161-b380 b1214-b684 b1365-b1269 b1483-b397 
            'b4524-b3389 b7412-b4812 b6833-b2314 b3388-b2593')
 _KB_AGREED = ('m373-b304 m1791-b4068 m673a-b117 m766-b2801 m2657a-b6243 m2658a-b1358 m2769a-b1375 m694a-b1081 '
               'm1254-b1022 m1691a-b5270 m912-b1044 m453-b378 m1559a-b2127 m2680a-b5467 m1402a-b4615 m1397a-b1188 '
-              'm79a-b304 m558-b671 m563-b856 m1957a-b5514 m2514a-b3514')
+              'm79a-b304 m558-b671 m563-b856 m1957a-b5514 m2514a-b3514 '
+              # Drittprüfung (hadith_review3.md)
+              'm47a-b3331 m586a-b1044 m1231-b1558 m1232a-b1558 m1257a-b1532 m1211a-b328 m1947-b5569 m2069a-b5828')
+_KB_REP += (' b6018-b3331 b6136-b3331 b6138-b3331 b6475-b3331 b1432-b481 b4143-b2593 b4691-b2593 b4751-b2593'
+            ' b6987-b6983 b6366-b1044'
+            # Viertprüfung (hadith_review4.md)
+            ' b38-b35 b4353-b1558 b2924-b2788 m793a-b5048 b7071-b6874')
 KNOWN_BAD = {tuple(x.split('-')) for x in (_KB_REP + ' ' + _KB_AGREED).split()}
 # Muslim-Nebenketten mit Nummernverschiebung bei sunnah.com: nicht unter das Haupt der Grundnummer
-OF_REJECT = {'m715k', 'm715l', 'm1254b', 'm2658b', 'm2658c', 'm2658d', 'm2658e', 'm2658f', 'm2658g'}
-OF_NO_REGROUP = {'m715k', 'm715l', 'm1254b'}
+OF_REJECT = {'m715k', 'm715l', 'm1254b', 'm2658b', 'm2658c', 'm2658d', 'm2658e', 'm2658f', 'm2658g',
+             # Drittprüfung: Nummernverschiebung / anderer Gefährte
+             'm1691c', 'm1691d', 'm1691e', 'm1691f', 'm2558b', 'm2625b', 'm2625c', 'm1252c', 'm1255b',
+             'm21c', 'm1092b', 'm1092d', 'm2061b', 'm2062b', 'm2286d', 'm1596b', 'm1596c', 'm2645c', 'm347b',
+             'm2468b', 'm927f', 'm927g', 'm1109b', 'm1109c', 'm1109d', 'm1109e', 'm380b', 'm688b', 'm2653b', 'm14b',
+             # Viertprüfung: Nummernverschiebung
+             'm1977c', 'm1977d', 'm1977e', 'm1977f', 'm1977g', 'm1977h', 'm1977i', 'm793d'}
+# feste Neugruppierung abgelehnter Nebenketten (Eintrag -> neues Haupt)
+OF_FORCE = {**{f'm1977{c}': 'm1977c' for c in 'defghi'},          # Umm Salama, Opfernder in den zehn Tagen
+            **{f'm2658{c}': 'm2658b' for c in 'cdefg'},           # Fiṭra
+            'm1691e': 'm1691d', 'm1691f': 'm1691d'}               # Jābir, Steinigung Māʿiz
+OF_NO_REGROUP = {'m715k', 'm715l', 'm1254b', 'm2558b', 'm1252c', 'm1255b', 'm793d'}
+
+
+def companion_differs(a, b):
+    """Erzähler am Isnad-Ende/Matn-Anfang verschieden (arabisch) UND englische Kopfnamen ohne Überschneidung."""
+    if a['_eh'] and b['_eh']:
+        if a['_eh'] & b['_eh']:
+            return False
+        if a['_cp'] and b['_cp']:
+            return a['_cp'] != b['_cp']
+        return not (a['_cs'] & b['_cs']) if (a['_cs'] and b['_cs']) else False
+    return bool(a['_cp'] and b['_cp'] and a['_cp'] != b['_cp'] and not (a['_en'] & b['_en']))
 
 
 def plausible(a, b):
@@ -933,6 +1036,8 @@ def plausible(a, b):
         return False, 'pruefbericht'
     if not (a['_en'] & b['_en']) and a['_cs'] and b['_cs'] and not (a['_cs'] & b['_cs']):
         return False, 'anderer_gefaehrte'
+    if companion_differs(a, b):
+        return False, 'anderer_gefaehrte_erzaehler'
     common = len(a['_cw'] & b['_cw'])
     if common == 0 and (a['_formula'] or b['_formula']):
         return False, 'nur_einleitungsformel'
@@ -966,8 +1071,14 @@ def mark_side_chains(entries, report_list, rejected):
     n = 0
 
     def side_ok(e, m):
-        # Nebenkette muss zum Haupt passen (Nummernverschiebungen bei sunnah.com, z. B. 715k/l, 1254b, 2658b–g)
-        return e['id'] not in OF_REJECT
+        # Nebenkette muss zum Haupt passen: keine Nummernverschiebung (715k/l, 1254b, 2658b–g …) und gleicher Gefährte
+        # (gleicher Inhalt von einem anderen Gefährten = eigener Hadith, nur „see“)
+        if e['id'] in OF_REJECT:
+            return False, 'Prüfbericht (Nummernverschiebung/anderer Gefährte)'
+        # Gefährte nur über die Namen im englischen Kopf (Nebenketten bestehen oft nur aus einer Kette)
+        if e['_eh'] and m['_eh'] and not (e['_eh'] & m['_eh']):
+            return False, 'anderer Gefährte'
+        return True, ''
     for b, lst in groups.items():
         if len(lst) < 2:
             continue
@@ -976,23 +1087,53 @@ def mark_side_chains(entries, report_list, rejected):
         for s, e in lst:
             if e is main:
                 continue
-            if not side_ok(e, main):
+            ok, why = side_ok(e, main)
+            if not ok:
                 failed.append(e)
-                rejected.append({'eintrag': e['n'], 'haupt': main['n'], 'grund': 'Matn/Gefährte passt nicht zum Haupt'})
+                rejected.append({'eintrag': e['n'], 'haupt': main['n'], 'grund': why})
+                e.setdefault('see', [])
+                if main['id'] not in e['see']:
+                    e['see'].append(main['id'])
                 continue
             e['of'] = main['id']
             main.setdefault('alt', []).append(e['n'])
             n += 1
             report_list.append((e, main))
-        # abgelehnte untereinander neu gruppieren (erster = Haupt)
-        if failed:
-            m2 = failed[0]
-            for e in failed[1:]:
-                if e['id'] not in OF_NO_REGROUP and len(e['_cw'] & m2['_cw']) >= 2:
-                    e['of'] = m2['id']
-                    m2.setdefault('alt', []).append(e['n'])
-                    n += 1
-                    report_list.append((e, m2))
+        # abgelehnte untereinander neu gruppieren: unter dem ersten mit gleichem Gefährten und gemeinsamem Inhalt
+        mains2 = []
+        for e in failed:
+            m2 = None
+            if e['id'] not in OF_NO_REGROUP:
+                m2 = next((x for x in mains2 if len(e['_cw'] & x['_cw']) >= 2 and e['_eh'] & x['_eh']), None)
+            if m2 is None:
+                mains2.append(e)
+                continue
+            e['of'] = m2['id']
+            e['see'] = [i for i in e.get('see', []) if i != m2['id']] or None
+            if not e['see']:
+                e.pop('see')
+            m2.setdefault('alt', []).append(e['n'])
+            n += 1
+            report_list.append((e, m2))
+    # feste Neugruppierung
+    byid = {e['id']: e for e in entries}
+    for eid, tid in OF_FORCE.items():
+        e, t = byid.get(eid), byid.get(tid)
+        if not e or not t:
+            continue
+        if e.get('of') == tid:
+            e.pop('see', None)
+            continue
+        if e.get('of'):
+            old_m = byid[e['of']]
+            old_m['alt'] = [x for x in old_m.get('alt', []) if x != e['n']]
+            if not old_m['alt']:
+                old_m.pop('alt')
+        else:
+            n += 1
+        e['of'] = tid
+        e.pop('see', None)
+        t.setdefault('alt', []).append(e['n'])
     return n
 
 
@@ -1089,6 +1230,63 @@ def mark_repeats(entries, report_list):
             e['see'] = see[e['id']]
             nsee += 1
     return nrep, nsee
+
+
+# Formeln, die bei der Ähnlichkeit nicht zählen („مَن … إيمانًا واحتسابًا غُفر له ما تقدَّم من ذنبه“, Segensformeln)
+PROMO_FORMULA = {'ايمانا', 'واحتسابا', 'غفر', 'له', 'ما', 'تقدم', 'من', 'ذنبه', 'صلي', 'الله', 'عليه', 'وسلم',
+                 'قال', 'رسول', 'النبي', 'نحن', 'الاخرون', 'السابقون'}
+
+
+def promote_see(entries, extra_pairs, report_list, stat):
+    """Echte Doppelungen, die nur als „see“ verknüpft sind (oder per „وانظر“ bei al-Bugha): rep setzen, wenn gleicher
+    Gefährte, gemeinsame Inhaltswörter und Matn-Ähnlichkeit auf Wortebene ≥ 0,6."""
+    byid = {e['id']: e for e in entries}
+    pos = {e['id']: k for k, e in enumerate(entries)}
+    pairs = set()
+    for e in entries:
+        for t in e.get('see', []) or []:
+            if t in byid:
+                pairs.add(tuple(sorted((e['id'], t), key=lambda i: pos[i])))
+    for a, b in extra_pairs:
+        if a in byid and b in byid and a != b:
+            pairs.add(tuple(sorted((a, b), key=lambda i: pos[i])))
+    cand = collections.defaultdict(list)
+    for a, b in pairs:
+        m, e = byid[a], byid[b]          # m früher, e später
+        if e.get('rep') or e.get('of') or e.get('reps') or m.get('rep') or m.get('of'):
+            continue
+        if len(e['_mw']) < 5 or len(m['_mw']) < 5:
+            continue
+        ok, why = plausible(e, m)
+        if not ok or why:
+            continue
+        sim = difflib.SequenceMatcher(None, [w for w in e['_mw'] if w not in PROMO_FORMULA],
+                                      [w for w in m['_mw'] if w not in PROMO_FORMULA], autojunk=False).ratio()
+        if sim >= 0.6:
+            cand[e['id']].append((sim, m['id']))
+    n = 0
+    for eid in sorted(cand, key=lambda i: pos[i]):
+        e = byid[eid]
+        if e.get('reps'):
+            continue
+        sim, mid = max(cand[eid])
+        m = byid[mid]
+        if m.get('rep'):
+            continue
+        e['rep'], e['rep_src'] = m['id'], 'text'
+        m.setdefault('reps', []).append(e['n'])
+        if e.get('see'):
+            e['see'] = [i for i in e['see'] if i != mid]
+            if not e['see']:
+                e.pop('see')
+        if m.get('see'):
+            m['see'] = [i for i in m['see'] if i != eid]
+            if not m['see']:
+                m.pop('see')
+        report_list.append((e, m, sim))
+        n += 1
+    stat['see_zu_rep'] = n
+    return n
 
 
 def mark_agreed(bent, ment, report_list):
@@ -1425,6 +1623,7 @@ def write_collection(coll, entries, rows, outdir, meta1):
                 h['de_id'] = e['de_id']
             for k in ('de_part', 'fix', 'en_fix', 'en_src', 'en_note', 'n_note', 'of', 'of_b', 'alt', 'rep', 'rep_b',
                       'rep_n', 'rep_src', 'reps', 'see', 'agreed', 'agreed_b', 'agreed_n', 'agreed_src', 'agreed_more',
+                      'agreed_see',
                       'src'):
                 if e.get(k):
                     h[k] = e[k]
@@ -1509,6 +1708,14 @@ def main():
         report['bugha_nicht_zugeordnet'] = [e['n'] for e in colls['bukhari'] if e['id'] not in emap]
         n_atraf = apply_atraf(colls['bukhari'], units, by_n, samples['rep'], bst, rej['rep'], grenz)
     n_rep, n_see = mark_repeats(colls['bukhari'], samples['rep_text'])
+    extra = []
+    if a.src3:
+        for x in units:
+            if x['see'] and by_n.get(x['n']):
+                for mm in x['see']:
+                    if by_n.get(mm):
+                        extra.append((by_n[x['n']][0], by_n[mm][0]))
+    n_promo = promote_see(colls['bukhari'], extra, samples['rep_text'], bst)
     if a.src3:
         n_agr = apply_takhrij(colls['bukhari'], colls['muslim'], units, by_n, samples['agreed'], bst, rej['agreed'], grenz)
     report['atraf_takhrij'] = dict(bst)
@@ -1582,8 +1789,9 @@ def main():
                     sys.exit(f'Build-Check: Titel {c} {bk["b"]} {k} leer oder mit Steuerzeichen')
     with open(os.path.join(a.out, 'index.json'), 'w', encoding='utf-8') as f:
         json.dump(index, f, ensure_ascii=False, separators=(',', ':'))
-    stats['bukhari'].update(wiederholungen_rep_atraf=n_atraf, wiederholungen_rep_textvergleich=n_rep,
-                            querverweise_see=n_see)
+    stats['bukhari'].update(wiederholungen_rep_atraf=n_atraf, wiederholungen_rep_textvergleich=n_rep + n_promo,
+                            querverweise_see=sum(1 for e in colls['bukhari'] if e.get('see')))
+    stats['muslim']['querverweise_see'] = sum(1 for e in colls['muslim'] if e.get('see'))
     stats['muttafaq_agreed'] = n_agr
     stats['muttafaq_bukhari_mit_mehreren_muslim'] = sum(1 for e in colls['bukhari'] if e.get('agreed_more'))
     stats['unique_all'] = index['unique_all']

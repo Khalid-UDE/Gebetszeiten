@@ -1,5 +1,5 @@
 // Service Worker: Offline-Betrieb und Push-Benachrichtigungen.
-const VERSION = "gz-v17";
+const VERSION = "gz-v18";
 const SHELL = [
   "./", "index.html", "styles.css", "manifest.webmanifest",
   "js/app.js", "js/learn.js", "js/quran.js", "js/duas.js", "js/icons.js", "js/hadith.js", "js/wunder.js", "js/today.js", "js/activity.js", "js/learn-i18n.js", "js/qibla.js", "js/geomag.js", "js/praytimes.js", "js/i18n.js", "js/diyanet.js", "js/location.js", "js/push.js", "js/config.js",

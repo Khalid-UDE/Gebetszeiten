@@ -3,7 +3,7 @@
   "n": 202,
   "parts": [
    {
-    "ar": "بارَكَ اللهُ لَكَ في أَهْلِكَ وَمالِك، إِنَّما جَـزاءُ السَّلَفِ الْحَمْدُ والأَداء",
+    "ar": "بارَكَ اللهُ لَكَ في أَهْلِكَ وَمالِك، إِنَّما جَزاءُ السَّلَفِ الْحَمْدُ والأَداء",
     "tr": "Bārakallāhu laka fī ahlika wa mālik, innamā jazā'us-salafi ‘l-ḥamdu wa‘l-adā'.",
     "de": "Möge Allah dich in deiner Familie und deinem Besitz segnen. Der Lohn für ein Darlehen ist wahrlich nur Lob und Rückzahlung.",
     "rep": 1
@@ -14,13 +14,16 @@
   "tags": [
    "Alltag"
   ],
-  "title_de": "Für den Geldgeber bei Rückzahlung einer Schuld"
+  "title_de": "Für den Geldgeber bei Rückzahlung einer Schuld",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 203,
   "parts": [
    {
-    "ar": "اللّهُـمَّ إِنّـي أَعـوذُبِكَ أَنْ أُشْـرِكَ بِكَ وَأَنا أَعْـلَمْ، وَأَسْتَـغْفِرُكَ لِما لا أَعْـلَم",
+    "ar": "اللّهُمَّ إِنّي أَعوذُ بِكَ أَنْ أُشْرِكَ بِكَ وَأَنا أَعْلَمْ، وَأَسْتَغْفِرُكَ لِما لا أَعْلَم",
     "tr": "Allāhumma innī a`ūdhu bika an ushrika bika wa anā a`lam, wa astaghfiruka limā lā a`lam.",
     "de": "O Allah, ich suche Zuflucht bei Dir davor, Dir wissentlich etwas beizugesellen, und ich bitte Dich um Vergebung für das, was ich nicht weiß.",
     "rep": 1
@@ -32,7 +35,11 @@
    "Schutz",
    "Vergebung"
   ],
-  "title_de": "Aus Furcht vor Schirk (Beigesellung)"
+  "title_de": "Aus Furcht vor Schirk (Beigesellung)",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: أَعوذُبِكَ → أَعوذُ بِكَ (fehlendes Leerzeichen)"
+  ]
  },
  {
   "n": 204,
@@ -56,7 +63,7 @@
   "n": 205,
   "parts": [
    {
-    "ar": "اللّهُـمَّ لا طَيْـرَ إِلاّ طَيْـرُك، وَلا خَـيْرَ إِلاّ خَـيْرُك، وَلا إِلهَ غَيْـرُك",
+    "ar": "اللّهُمَّ لا طَيْرَ إِلاّ طَيْرُك، وَلا خَيْرَ إِلاّ خَيْرُك، وَلا إِلهَ غَيْرُك",
     "tr": "Allāhumma lā ṭayra illā ṭayruk, wa lā khayra illā khayruk, wa lā ilāha ghayruk.",
     "de": "O Allah, es gibt kein Vorzeichen außer Deinem Vorzeichen, nichts Gutes außer Deinem Guten, und es gibt keinen Gott außer Dir.",
     "rep": 1
@@ -68,13 +75,16 @@
    "Schutz",
    "Alltag"
   ],
-  "title_de": "Gegen den Glauben an böse Vorzeichen"
+  "title_de": "Gegen den Glauben an böse Vorzeichen",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 206,
   "parts": [
    {
-    "ar": "بِسْـمِ اللهِ وَالْحَمْـدُ لله، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾ الحَمْـدُ لله، الحَمْـدُ لله، الحَمْـدُ لله، اللهُ أكْـبَر، اللهُ أكْـبَر، اللهُ أكْـبَر، سُـبْحانَكَ اللّهُـمَّ إِنّي ظَلَـمْتُ نَفْسي فَاغْـفِرْ لي، فَإِنَّهُ لا يَغْفِـرُ الذُّنوبَ إِلاّ أَنْـت",
+    "ar": "بِسْمِ اللهِ وَالْحَمْدُ لله، سُبْحَـٰنَ ٱلَّذِى سَخَّرَ لَنَا هَـٰذَا وَمَا كُنَّا لَهُۥ مُقْرِنِينَ ﴿١٣﴾ وَإِنَّآ إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ ﴿١٤﴾ الحَمْدُ لله، الحَمْدُ لله، الحَمْدُ لله، اللهُ أكْبَر، اللهُ أكْبَر، اللهُ أكْبَر، سُبْحانَكَ اللّهُمَّ إِنّي ظَلَمْتُ نَفْسي فَاغْفِرْ لي، فَإِنَّهُ لا يَغْفِرُ الذُّنوبَ إِلاّ أَنْت",
     "tr": "Bismillāh, walḥamdulillāh. Subḥāna ‘lladhī sakhkhara lanā hādhā wa mā kunnā lahu muqrinīn. Wa innā ilā Rabbinā lamunqalibūn. Alḥamdulillāh, alḥamdulillāh, alḥamdulillāh, Allāhu Akbar, Allāhu Akbar, Allāhu Akbar, Subḥānaka ‘llāhumma innī ẓalamtu nafsī, faghfir lī, fa innahu lā yaghfirudh-dhunūba illā ant.",
     "de": "Im Namen Allahs, und alles Lob gehört Allah. „Preis sei demjenigen, Der uns dies dienstbar gemacht hat! Wir wären hierzu ja nicht imstande gewesen. Und wir werden ganz gewiß zu unserem Herrn zurückkehren.“ Alles Lob gehört Allah, alles Lob gehört Allah, alles Lob gehört Allah. Allah ist am größten, Allah ist am größten, Allah ist am größten. Preis sei Dir, o Allah, ich habe mir selbst Unrecht zugefügt, so vergib mir, denn niemand vergibt die Sünden außer Dir.",
     "rep": 1
@@ -85,13 +95,17 @@
   "tags": [
    "Reise"
   ],
-  "title_de": "Beim Besteigen eines Reittiers oder Fahrzeugs"
+  "title_de": "Beim Besteigen eines Reittiers oder Fahrzeugs",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: Koranpassage (Sure 43:13 (Ende)–14) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)"
+  ]
  },
  {
   "n": 207,
   "parts": [
    {
-    "ar": "\"اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾ اللَّهُمَّ إِنّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا البِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَليفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ\"،",
+    "ar": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَـٰنَ ٱلَّذِى سَخَّرَ لَنَا هَـٰذَا وَمَا كُنَّا لَهُۥ مُقْرِنِينَ ﴿١٣﴾ وَإِنَّآ إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ ﴿١٤﴾ اللَّهُمَّ إِنّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا البِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَليفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
     "tr": "Allāhu Akbar, Allāhu Akbar, Allāhu Akbar, Subḥāna ‘l-ladhi sakhkhara lanā hādhā wa mā kunnā lahu muqrinīn. Wa innā ilā Rabbinā lamunqalibūn. Allāhumma innā nas'aluka fī safarinā hādha ‘l-birra wat-taqwā, Wa mina ‘l-`amali mā tarḍā, Allāhumma hawwin `alaynā safaranā hādhā waṭwi `annā bu`dah, Allāhumma antas-sāḥibu fis-safar, wa ‘l-khalīfatu fil-ahl, Allāhumma innī a`ūdhu bika min wa`thā'is-safar, wa ka'ābati ‘l-manẓar, wa sū'il-munqalabi fil-māli wa ‘l-ahl.",
     "de": "Allah ist am größten, Allah ist am größten, Allah ist am größten. „Preis sei demjenigen, Der uns dies dienstbar gemacht hat! Wir wären hierzu ja nicht imstande gewesen. Und wir werden ganz gewiß zu unserem Herrn zurückkehren.“ O Allah, wir bitten Dich auf dieser unserer Reise um Frömmigkeit und Gottesfurcht und um Taten, mit denen Du zufrieden bist. O Allah, mache uns diese unsere Reise leicht und verkürze uns ihre Entfernung. O Allah, Du bist der Gefährte auf der Reise und der Stellvertreter (Beschützer) bei der Familie. O Allah, ich suche Zuflucht bei Dir vor den Mühen der Reise, vor einem betrüblichen Anblick und vor einer schlimmen Heimkehr (zu Unglück) bei Besitz und Familie.",
     "rep": 1
@@ -108,13 +122,18 @@
   "tags": [
    "Reise"
   ],
-  "title_de": "Bittgebet für die Reise"
+  "title_de": "Bittgebet für die Reise",
+  "korrektur": [
+   "Teil 1: وَالْأَهْلِ\"، → وَالْأَهْلِ (überzähliges Anführungszeichen und Komma am Ende)",
+   "Teil 1: \"اللَّهُ أَكْبَرُ، اللَّهُ → اللَّهُ أَكْبَرُ، اللَّهُ (überzähliges Anführungszeichen am Anfang)",
+   "Teil 1: Koranpassage (Sure 43:13 (Ende)–14) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)"
+  ]
  },
  {
   "n": 208,
   "parts": [
    {
-    "ar": "أللّـهُمَّ رَبَّ السَّـمواتِ السّـبْعِ وَما أَظْلَلَـن، وَرَبَّ الأَراضيـنَ السّـبْعِ وَما أقْلَلْـن، وَرَبَّ الشَّيـاطينِ وَما أَضْلَلْـن، وَرَبَّ الرِّياحِ وَما ذَرَيْـن، أَسْـأَلُـكَ خَيْـرَ هذهِ الْقَـرْيَةِ وَخَيْـرَ أَهْلِـها، وَخَيْـرَ ما فيها، وَأَعـوذُ بِكَ مِنْ شَـرِّها وَشَـرِّ أَهْلِـها، وَشَـرِّ ما فيها",
+    "ar": "اللّهُمَّ رَبَّ السَّمواتِ السّبْعِ وَما أَظْلَلْن، وَرَبَّ الأَراضينَ السّبْعِ وَما أقْلَلْن، وَرَبَّ الشَّياطينِ وَما أَضْلَلْن، وَرَبَّ الرِّياحِ وَما ذَرَيْن، أَسْأَلُكَ خَيْرَ هذهِ الْقَرْيَةِ وَخَيْرَ أَهْلِها، وَخَيْرَ ما فيها، وَأَعوذُ بِكَ مِنْ شَرِّها وَشَرِّ أَهْلِها، وَشَرِّ ما فيها",
     "tr": "Allāhumma Rabbas-samāwātis-sab`i wa mā aẓlaln, Wa Rabba ‘l-arāḍīnas-sab`i wa mā aqlaln, wa Rabbash-shayāṭīni wa mā aḍlaln, wa Rabbar-riyāḥi wa mā dharayn. As'aluka khayra hādhihi ‘l-qaryah, wa khayra ahlihā, wa khayra māfīhā, wa a`ūdhu bika min sharrihā, wa sharri ahlihā, wa sharri mā fīhā.",
     "de": "O Allah, Herr der sieben Himmel und dessen, was sie überschatten, Herr der sieben Erden und dessen, was sie tragen, Herr der Satane und dessen, was sie in die Irre führen, und Herr der Winde und dessen, was sie verwehen: Ich bitte Dich um das Gute dieser Ortschaft, um das Gute ihrer Bewohner und um das Gute dessen, was in ihr ist, und ich suche Zuflucht bei Dir vor ihrem Übel, vor dem Übel ihrer Bewohner und vor dem Übel dessen, was in ihr ist.",
     "rep": 1
@@ -125,13 +144,19 @@
   "tags": [
    "Reise"
   ],
-  "title_de": "Beim Betreten einer Stadt oder eines Dorfes"
+  "title_de": "Beim Betreten einer Stadt oder eines Dorfes",
+  "zweifel": "Hauptquelle „الأَراضينَ“ (Umschrift „arāḍīna“), Zweitquelle „الأَرَضِينَ“ (araḍīna) – zwei Pluralformen von „Erde“, gleiche Bedeutung; Wortlaut der Hauptquelle beibehalten.",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: أللّهُمَّ → اللّهُمَّ (Hamza auf dem Alif von „Allāhumma“ falsch)",
+   "Teil 1: أَظْلَلَن → أَظْلَلْن (Fatha statt Sukun auf dem zweiten Lam („aẓlalna“))"
+  ]
  },
  {
   "n": 209,
   "parts": [
    {
-    "ar": "لا إلهَ إلاّ اللّه وحدَهُ لا شريكَ لهُ، لهُ المُلْـكُ ولهُ الحَمْـد، يُحْيـي وَيُميـتُ وَهُوَ حَيٌّ لا يَمـوت، بِيَـدِهِ الْخَـيْرُ وَهوَ على كلّ شيءٍ قدير",
+    "ar": "لا إلهَ إلاّ اللّه وحدَهُ لا شريكَ لهُ، لهُ المُلْكُ ولهُ الحَمْد، يُحْيي وَيُميتُ وَهُوَ حَيٌّ لا يَموت، بِيَدِهِ الْخَيْرُ وَهوَ على كلّ شيءٍ قدير",
     "tr": "Lā ilāha illallāh waḥdahu lā sharīka lah, Lahu ‘l-mulku wa lahu ‘l-ḥamd, Yuḥyī wa yumīt, wa huwa ḥayyun lā yamūt, Biyadihi ‘l-khayr, wa huwa `alā kulli shay'in Qadīr.",
     "de": "Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber. Ihm gehört die Herrschaft, und Ihm gehört das Lob. Er macht lebendig und lässt sterben, und Er ist lebendig und stirbt nicht. In Seiner Hand ist das Gute, und Er hat zu allem die Macht.",
     "rep": 1
@@ -143,13 +168,16 @@
    "Alltag",
    "Gedenken (Dhikr)"
   ],
-  "title_de": "Beim Betreten des Marktes"
+  "title_de": "Beim Betreten des Marktes",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 210,
   "parts": [
    {
-    "ar": "بِسْـمِ اللهِ",
+    "ar": "بِسْمِ اللهِ",
     "tr": "Bismillāh.",
     "de": "Im Namen Allahs.",
     "rep": 1
@@ -160,13 +188,16 @@
   "tags": [
    "Reise"
   ],
-  "title_de": "Wenn das Reittier (oder Fahrzeug) strauchelt"
+  "title_de": "Wenn das Reittier (oder Fahrzeug) strauchelt",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 211,
   "parts": [
    {
-    "ar": "أَسْتَـوْدِعُكُـمُ اللَّهَ الَّذي لا تَضـيعُ وَدائِعُـه",
+    "ar": "أَسْتَوْدِعُكُمُ اللَّهَ الَّذي لا تَضيعُ وَدائِعُه",
     "tr": "Astawdi`ukumu ‘llāha ‘l-ladhi lā taḍī`u wadā'i`uh.",
     "de": "Ich vertraue euch Allah an, bei Dem anvertraute Dinge nicht verloren gehen.",
     "rep": 1
@@ -178,13 +209,16 @@
    "Reise",
    "Familie"
   ],
-  "title_de": "Bittgebet des Reisenden für die Zurückbleibenden"
+  "title_de": "Bittgebet des Reisenden für die Zurückbleibenden",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 212,
   "parts": [
    {
-    "ar": "أَسْتَـوْدِعُ اللَّهَ ديـنَكَ وَأَمانَتَـكَ، وَخَـواتيـمَ عَمَـلِك",
+    "ar": "أَسْتَوْدِعُ اللَّهَ دينَكَ وَأَمانَتَكَ، وَخَواتيمَ عَمَلِك",
     "tr": "Astawdi`ullāha dīnak, wa amānatak, wa khawātīma `amalik.",
     "de": "Ich vertraue Allah deine Religion, das dir Anvertraute und die Abschlüsse deiner Taten an.",
     "rep": 1
@@ -195,13 +229,16 @@
   "tags": [
    "Reise"
   ],
-  "title_de": "Bittgebet des Zurückbleibenden für den Reisenden"
+  "title_de": "Bittgebet des Zurückbleibenden für den Reisenden",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 213,
   "parts": [
    {
-    "ar": "زَوَّدَكَ اللَّهُ التقْوى، وَغَفَـرَذَنْـبَكَ، وَيَسَّـرَ لَكَ الخَـيْرَ حَيْـثُما كُنْـت",
+    "ar": "زَوَّدَكَ اللَّهُ التقْوى، وَغَفَرَ ذَنْبَكَ، وَيَسَّرَ لَكَ الخَيْرَ حَيْثُما كُنْت",
     "tr": "Zawwadaka ‘llāhut-taqwā, wa ghafara dhanbak, wa yassara laka ‘l-khayra ḥaythu mā kunt.",
     "de": "Möge Allah dir Gottesfurcht als Wegzehrung geben, deine Sünden vergeben und dir das Gute leicht machen, wo immer du bist.",
     "rep": 1
@@ -212,7 +249,11 @@
   "tags": [
    "Reise"
   ],
-  "title_de": "Bittgebet des Zurückbleibenden für den Reisenden"
+  "title_de": "Bittgebet des Zurückbleibenden für den Reisenden",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: وَغَفَرَذَنْبَكَ → وَغَفَرَ ذَنْبَكَ (fehlendes Leerzeichen)"
+  ]
  },
  {
   "n": 214,
@@ -236,7 +277,7 @@
   "n": 215,
   "parts": [
    {
-    "ar": "سَمِـعَ سـامِعٌ بِحَمْـدِ اللهِ وَحُسْـنِ بَلائِـهِ عَلَيْـنا. رَبَّنـا صـاحِبْـنا وَأَفْـضِل عَلَيْـنا عائِذاً باللهِ مِنَ النّـار",
+    "ar": "سَمِعَ سامِعٌ بِحَمْدِ اللهِ وَحُسْنِ بَلائِهِ عَلَيْنا. رَبَّنا صاحِبْنا وَأَفْضِل عَلَيْنا عائِذاً باللهِ مِنَ النّار",
     "tr": "Sami`a sāmi`un biḥamdillāhi wa ḥusni balā'ihi `alaynā. Rabbanā ṣāḥibnā, wa afḍil `alaynā, `ā'idhan billāhi minan-nār.",
     "de": "Ein Hörender hat (unser) Lob Allahs und (unser Bekenntnis zu) Seiner schönen Gunst an uns gehört. Unser Herr, sei unser Begleiter und erweise uns Deine Huld – (dies spreche ich) Zuflucht suchend bei Allah vor dem (Höllen)feuer.",
     "rep": 1
@@ -249,13 +290,16 @@
    "Schutz"
   ],
   "title_de": "Bittgebet des Reisenden bei Anbruch der Morgendämmerung",
-  "zweifel": "Zweitquelle (hisnmuslim.com) vokalisiert سَمَّعَ (sammaʿa) statt سَمِـعَ (samiʿa); laut Quellenhinweis (an-Nawawi) sind beide Lesarten überliefert."
+  "zweifel": "Zweitquelle (hisnmuslim.com) vokalisiert سَمَّعَ (sammaʿa) statt سَمِـعَ (samiʿa); laut Quellenhinweis (an-Nawawi) sind beide Lesarten überliefert.",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 216,
   "parts": [
    {
-    "ar": "أَعـوذُ بِكَلِـماتِ اللّهِ التّـامّاتِ مِنْ شَـرِّ ما خَلَـق",
+    "ar": "أَعوذُ بِكَلِماتِ اللّهِ التّامّاتِ مِنْ شَرِّ ما خَلَق",
     "tr": "A`ūdhu bikalimāti ‘llāhit-tāmmāti min sharri mā khalaq.",
     "de": "Ich suche Zuflucht bei den vollkommenen Worten Allahs vor dem Übel dessen, was Er erschaffen hat.",
     "rep": 1
@@ -267,7 +311,10 @@
    "Reise",
    "Schutz"
   ],
-  "title_de": "Beim Rasten an einem Ort (auf Reisen und sonst)"
+  "title_de": "Beim Rasten an einem Ort (auf Reisen und sonst)",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 217,
@@ -547,7 +594,7 @@
   "n": 232,
   "parts": [
    {
-    "ar": "اللَّهُمَّ لاَ تُؤَاخِذْنِي بِمَا يَقُولُونَ وَاغْفِرْ لِي مَا لاَ يَعْلَمُونَ [وَاجْعَلْنِي خَيْرًا مِمَّا يَظُّنُّونَ]",
+    "ar": "اللَّهُمَّ لاَ تُؤَاخِذْنِي بِمَا يَقُولُونَ وَاغْفِرْ لِي مَا لاَ يَعْلَمُونَ [وَاجْعَلْنِي خَيْرًا مِمَّا يَظُنُّونَ]",
     "tr": "Allāhumma lā tu'ākhidhnī bimā yaqūlūn, waghfir lī mā lā ya`lamūn [waj`alnī khayran mimmā yaẓunnūn].",
     "de": "O Allah, ziehe mich nicht zur Rechenschaft für das, was sie sagen, und vergib mir, was sie nicht wissen, [und mache mich besser als das, was sie (von mir) denken].",
     "rep": 1
@@ -559,7 +606,10 @@
    "Gäste & Begegnung",
    "Vergebung"
   ],
-  "title_de": "Wenn man gelobt wird"
+  "title_de": "Wenn man gelobt wird",
+  "korrektur": [
+   "Teil 1: يَظُّنُّونَ → يَظُنُّونَ (falsche Schadda auf dem Za (auch Zweitquelle))"
+  ]
  },
  {
   "n": 233,
@@ -576,7 +626,8 @@
   "tags": [
    "Hadsch & Umra"
   ],
-  "title_de": "Die Talbiya für den Pilger (Hadsch oder Umra)"
+  "title_de": "Die Talbiya für den Pilger (Hadsch oder Umra)",
+  "zweifel": "Hauptquelle „والمُلْكُ“ (Nominativ), Zweitquelle „وَالْمُلْكَ“ (Akkusativ, die bekanntere Vokalisierung bei al-Bukhari/Muslim) – beide grammatisch möglich und überliefert, Sinn gleich; Vokalisierung der Hauptquelle beibehalten."
  },
  {
   "n": 234,
@@ -599,7 +650,7 @@
   "n": 235,
   "parts": [
    {
-    "ar": "﴿رَبَّنَا آتِنَا في الدُّنْيَا حسَنَةً وفي الآخِرَةِ حسَنةً وقِنَا عذَابَ النَّارِ﴾",
+    "ar": "رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْـَٔاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ ﴿٢٠١﴾",
     "tr": "Rabbanā ātinā fid-dunyā ḥasanah wa fi ‘l-ākhirati ḥasanah wa qinā `adhāban-nār.",
     "de": "Unser Herr, gib uns im Diesseits Gutes und im Jenseits Gutes, und bewahre uns vor der Strafe des (Höllen)feuers!",
     "rep": 1
@@ -610,13 +661,16 @@
   "tags": [
    "Hadsch & Umra"
   ],
-  "title_de": "Zwischen der Jemenitischen Ecke und dem Schwarzen Stein"
+  "title_de": "Zwischen der Jemenitischen Ecke und dem Schwarzen Stein",
+  "korrektur": [
+   "Teil 1: Koranpassage (Sure 2:201 ab „رَبَّنَآ“) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)"
+  ]
  },
  {
   "n": 236,
   "parts": [
    {
-    "ar": "لَمَّا دَنَا النَّبِيُّ صلى الله عليه وسلم مِنَ الصَّفَا قَرَأَ: ﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَآئِرِ اللَّهِ﴾ \"أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ\"",
+    "ar": "لَمَّا دَنَا النَّبِيُّ صلى الله عليه وسلم مِنَ الصَّفَا قَرَأَ: إِنَّ ٱلصَّفَا وَٱلْمَرْوَةَ مِن شَعَآئِرِ ٱللَّهِ \"أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ\"",
     "tr": "Innaṣ-Ṣafā wa ‘l-Marwata min sha`ā'irillāh. Abda'u bimā bada'allāhu bih.",
     "de": "Als der Prophet (ﷺ) sich as-Safa näherte, rezitierte er: „Gewiß, as-Safa und al-Marwa gehören zu den (Orten der) Kulthandlungen Allahs.“ – „Ich beginne mit dem, womit Allah begonnen hat.“",
     "rep": 1
@@ -639,15 +693,18 @@
   "tags": [
    "Hadsch & Umra"
   ],
-  "title_de": "Auf den Hügeln as-Safa und al-Marwa"
+  "title_de": "Auf den Hügeln as-Safa und al-Marwa",
+  "korrektur": [
+   "Teil 1: Koranpassage (Sure 2:158, Teilvers) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s); Hizb-Zeichen ۞ weggelassen"
+  ]
  },
  {
   "n": 237,
   "parts": [
    {
-    "ar": "خير الدعاء دعاء يوم عرفة ، وخيرُ ما قلت أنا والنبيُّون من قبلي : لا إله إلا الله وحدهُ لا شريك لهُ ، لهُ الملكُ ولهُ الحمدُ وهو على كل شيء قدير.",
+    "ar": "قال النبي صلى الله عليه وسلم: خير الدعاء دعاء يوم عرفة، وخيرُ ما قلت أنا والنبيُّون من قبلي: لا إله إلا الله وحدهُ لا شريك لهُ، لهُ الملكُ ولهُ الحمدُ وهو على كل شيء قدير.",
     "tr": "Lā 'ilāha 'illallāhu waḥdahu lā sharīka lahu, lahul-mulku wa lahul-ḥamdu wa huwa `alā kulli shay'in qadīr.",
-    "de": "Das beste Bittgebet ist das Bittgebet am Tag von Arafa, und das Beste, was ich und die Propheten vor mir gesagt haben, ist: „Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber. Ihm gehört die Herrschaft, und Ihm gehört das Lob, und Er hat zu allem die Macht.“",
+    "de": "Der Prophet (ﷺ) sagte: Das beste Bittgebet ist das Bittgebet am Tag von Arafa, und das Beste, was ich und die Propheten vor mir gesagt haben, ist: „Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber. Ihm gehört die Herrschaft, und Ihm gehört das Lob, und Er hat zu allem die Macht.“",
     "rep": 1
    }
   ],
@@ -658,7 +715,11 @@
    "Gedenken (Dhikr)"
   ],
   "title_de": "Am Tag von Arafa",
-  "zweifel": "Zweitquelle (hisnmuslim.com) beginnt mit „قَالَ النَّبِيُّ صلى الله عليه وسلم“ (Der Prophet ﷺ sagte); im arabischen Quelltext fehlt diese Einleitung (im Englischen vorhanden). Inhalt sonst gleich."
+  "korrektur": [
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Teil 1: خير الدعاء → قال النبي صلى الله عليه وسلم: خير الدعاء (Einleitung ergänzt – steht im Englischen der Hauptquelle („The Prophet (ﷺ) said“) und in der Zweitquelle)",
+   "Teil 1 (Deutsch): Das beste Bittgebet → Der Prophet (ﷺ) sagte: Das beste Bittgebet (an die ergänzte Einleitung angepasst)"
+  ]
  },
  {
   "n": 238,
@@ -699,7 +760,7 @@
   "n": 240,
   "parts": [
    {
-    "ar": "سُـبْحانَ الله",
+    "ar": "سُبْحانَ الله",
     "tr": "Subḥānallāh!",
     "de": "Preis sei Allah!",
     "rep": 1
@@ -711,13 +772,16 @@
    "Freude",
    "Gedenken (Dhikr)"
   ],
-  "title_de": "Beim Staunen und bei Erfreulichem"
+  "title_de": "Beim Staunen und bei Erfreulichem",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 241,
   "parts": [
    {
-    "ar": "اللهُ أَكْـبَر",
+    "ar": "اللهُ أَكْبَر",
     "tr": "Allāhu Akbar!",
     "de": "Allah ist am größten!",
     "rep": 1
@@ -729,7 +793,10 @@
    "Freude",
    "Gedenken (Dhikr)"
   ],
-  "title_de": "Beim Staunen und bei Erfreulichem"
+  "title_de": "Beim Staunen und bei Erfreulichem",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 242,
@@ -828,7 +895,7 @@
   "n": 247,
   "parts": [
    {
-    "ar": "أَعُوذُ بكَلِمَاتِ اللهِ التَّامَّاتِ الَّتِي لَا يُجَاوِزُهُنَّ بَرٌّ ولَا فَاجرٌ مِنْ شّرِّ مَا خَلقَ، وبَرَأَ وذَرَأَ، ومِنْ شَرِّ مَا يَنْزِلُ مِنَ السَّمَاءِ وِمنْ شَرِّ مَا يَعْرُجُ فيهَا، ومِن شَرِّ مَا ذَرَأَ في الأَرْضِ ومِنْ شَرِّ مَا يَخْرُجُ مِنْهَا، وِمنْ شَرِّ فِتَنِ اللَّيْلِ والنَّهارِ، ومِنْ شَرِّ كُلِّ طارِقٍ إِلَّا طَارِقاً يَطْرُقُ بخَيْرٍ يَا رَحْمَنُ",
+    "ar": "أَعُوذُ بكَلِمَاتِ اللهِ التَّامَّاتِ الَّتِي لَا يُجَاوِزُهُنَّ بَرٌّ ولَا فَاجرٌ مِنْ شَرِّ مَا خَلقَ، وبَرَأَ وذَرَأَ، ومِنْ شَرِّ مَا يَنْزِلُ مِنَ السَّمَاءِ وَمِنْ شَرِّ مَا يَعْرُجُ فيهَا، ومِن شَرِّ مَا ذَرَأَ في الأَرْضِ ومِنْ شَرِّ مَا يَخْرُجُ مِنْهَا، وَمِنْ شَرِّ فِتَنِ اللَّيْلِ والنَّهارِ، ومِنْ شَرِّ كُلِّ طارِقٍ إِلَّا طَارِقاً يَطْرُقُ بخَيْرٍ يَا رَحْمَنُ",
     "tr": "A`ūdhu bikalimāti ‘llāhit-tāmmāti ‘llatī lā yujāwizuhunna barrun wa lā fājirun min sharri mā khalaq, wa bara'a wa dhara', wa min sharri mā yanzilu minas-samā', wa min sharri mā ya`ruju fīhā, wa min sharri mā dhara'a fi ‘l-arḍ, wa min sharri ma yakhruju minhā, wa min sharri fitani ‘llayli wannahār, wa min sharri kulli ṭāriqin illā ṭāriqan yaṭruqu bikhayr yā Rahmān.",
     "de": "Ich suche Zuflucht bei den vollkommenen Worten Allahs, die weder ein Frommer noch ein Sittenloser überschreiten kann, vor dem Übel dessen, was Er erschaffen, hervorgebracht und verbreitet hat, vor dem Übel dessen, was vom Himmel herabkommt, und vor dem Übel dessen, was zu ihm aufsteigt, vor dem Übel dessen, was Er auf der Erde verbreitet hat, und vor dem Übel dessen, was aus ihr hervorkommt, vor dem Übel der Versuchungen der Nacht und des Tages und vor dem Übel jedes nächtlichen Besuchers, außer einem nächtlichen Besucher, der mit Gutem kommt, o Allerbarmer!",
     "rep": 1
@@ -839,7 +906,11 @@
   "tags": [
    "Schutz"
   ],
-  "title_de": "Gegen die List der aufsässigen Satane"
+  "title_de": "Gegen die List der aufsässigen Satane",
+  "korrektur": [
+   "Teil 1: شّرِّ → شَرِّ (Schadda statt Fatha auf dem Schin)",
+   "Teil 1: وِمنْ → وَمِنْ (Kasra auf dem Waw statt auf dem Mim)"
+  ]
  },
  {
   "n": 248,
@@ -914,7 +985,7 @@
   "n": 252,
   "parts": [
    {
-    "ar": ".وَقَالَ صلى الله عليه وسلم: أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ فَأَكثِرُوا الدُّعَاءَ.",
+    "ar": "وَقَالَ صلى الله عليه وسلم: أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ فَأَكثِرُوا الدُّعَاءَ.",
     "tr": "",
     "de": "",
     "rep": 1
@@ -926,13 +997,16 @@
    "Gebet",
    "Vergebung"
   ],
-  "title_de": "Um Vergebung bitten und bereuen"
+  "title_de": "Um Vergebung bitten und bereuen",
+  "korrektur": [
+   "Teil 1: .وَقَالَ → وَقَالَ (verirrter Punkt am Anfang)"
+  ]
  },
  {
   "n": 253,
   "parts": [
    {
-    "ar": ".وَقَالَ صلى الله عليه وسلم: إِنَّهُ لَيُغَانُ عَلَى قَلْبِي وَإِنِّي لأَسْتَغْفِرُ اللَّهَ فِي الْيَوْمِ مِائَةَ مَرَّةٍ.",
+    "ar": "وَقَالَ صلى الله عليه وسلم: إِنَّهُ لَيُغَانُ عَلَى قَلْبِي وَإِنِّي لأَسْتَغْفِرُ اللَّهَ فِي الْيَوْمِ مِائَةَ مَرَّةٍ.",
     "tr": "",
     "de": "",
     "rep": 1
@@ -944,7 +1018,10 @@
    "Vergebung"
   ],
   "title_de": "Um Vergebung bitten und bereuen",
-  "zweifel": "Die englische Quellübersetzung („It is a heavy thing for my heart if I do not …“) ist frei; das Deutsche folgt dem Arabischen (لَيُغَانُ عَلَى قَلْبِي = mein Herz wird wie von einem Schleier bedeckt)."
+  "zweifel": "Die englische Quellübersetzung („It is a heavy thing for my heart if I do not …“) ist frei; das Deutsche folgt dem Arabischen (لَيُغَانُ عَلَى قَلْبِي = mein Herz wird wie von einem Schleier bedeckt).",
+  "korrektur": [
+   "Teil 1: .وَقَالَ → وَقَالَ (verirrter Punkt am Anfang)"
+  ]
  },
  {
   "n": 254,
@@ -1111,7 +1188,7 @@
   "n": 263,
   "parts": [
    {
-    "ar": "كَانَ الرَّجُلُ إِذَا أَسْلَمَ عَلَّمَهُ النَّبيُّ صلى الله عليه وسلم الصَّلاَةَ ثُمَّ أَمَرَهُ أَنْ يَدْعُوَ بِهَؤُلاَءِ الْكَلِمَاتِ: اللَّهُمَّ اغْفِرِ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي وَارْزُقْنِي",
+    "ar": "كَانَ الرَّجُلُ إِذَا أَسْلَمَ عَلَّمَهُ النَّبيُّ صلى الله عليه وسلم الصَّلاَةَ ثُمَّ أَمَرَهُ أَنْ يَدْعُوَ بِهَؤُلاَءِ الْكَلِمَاتِ: اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي وَارْزُقْنِي",
     "tr": "Allāhummaghfir lī, warḥamnī, waḥdinī, wa `āfinī warzuqnī.",
     "de": "Wenn ein Mann den Islam annahm, lehrte ihn der Prophet (ﷺ) das Gebet; dann wies er ihn an, mit diesen Worten zu bitten: „O Allah, vergib mir, erbarme Dich meiner, leite mich recht, gewähre mir Wohlergehen und versorge mich.“",
     "rep": 1
@@ -1123,7 +1200,10 @@
    "Gedenken (Dhikr)",
    "Vergebung"
   ],
-  "title_de": "Vorzug von Tasbih, Tahmid, Tahlil und Takbir"
+  "title_de": "Vorzug von Tasbih, Tahmid, Tahlil und Takbir",
+  "korrektur": [
+   "Teil 1: اغْفِرِ لِي → اغْفِرْ لِي (Kasra statt Sukun auf dem Ra (auch Zweitquelle))"
+  ]
  },
  {
   "n": 264,
@@ -1153,7 +1233,7 @@
   "n": 265,
   "parts": [
    {
-    "ar": "الباقيات الصالحات : سبحان الله والحمد لله ، ولا إله إلا الله، والله أكبر ،و لا حول ولا قوة إلا بالله.",
+    "ar": "الباقيات الصالحات: سبحان الله والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله.",
     "tr": "Subḥānallāh. Walḥamdu lillāh. Wa lā ilāha illallāh Wallāhu Akbar Wa lā ḥawla wa lā quwwata illā billāh.",
     "de": "Die bleibenden guten Werke (al-Bāqiyāt aṣ-Ṣāliḥāt) sind: ‚Preis sei Allah‘, ‚Alles Lob gehört Allah‘, ‚Es gibt keinen Gott außer Allah‘, ‚Allah ist am größten‘ und ‚Es gibt keine Kraft und keine Macht außer durch Allah‘.",
     "rep": 1
@@ -1164,7 +1244,11 @@
   "tags": [
    "Gedenken (Dhikr)"
   ],
-  "title_de": "Vorzug von Tasbih, Tahmid, Tahlil und Takbir"
+  "title_de": "Vorzug von Tasbih, Tahmid, Tahlil und Takbir",
+  "korrektur": [
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Teil 1: ،و لا حول → ، ولا حول (Leerzeichen falsch gesetzt)"
+  ]
  },
  {
   "n": 266,
@@ -1188,7 +1272,7 @@
   "n": 267,
   "parts": [
    {
-    "ar": "إِذَا كَانَ جُنْحُ اللَّيْلِ – أَوْ أَمْسَيْتُم – فَـكُفُّوا صِبْيانَـكُم، فَإِنَّ الشَّيَاطِينَ تَنْتَشِرُ حِينَئِذٍ، فَإِذَا ذَهَبَ سَاعَةٌ مِنَ اللَّيلِ فَخَلُّوهُمْ، وَأَغْلِقُوا الأَبْوَابَ وَاذْكُرُوا اسْمَ اللَّهِ؛ فَإِنَّ الشَّيطَانَ لاَ يَفْتَحُ بَاباً مُغلَقاً، وَأَوْكُوا قِرَبَكُمْ، وَاذْكُرُوا اسْمَ اللَّهِ، وَخَمِّرُوا آنِيَتَكُم، وَاذْكُرُوا اسْمَ اللَّهِ، وَلَوْ أَنْ تَعْرُضُوا عَلَيْهَا شَيْئاً، وَأَطْفِئُوا مَصَابِيحَكُمْ.",
+    "ar": "إِذَا كَانَ جُنْحُ اللَّيْلِ – أَوْ أَمْسَيْتُم – فَكُفُّوا صِبْيانَكُم، فَإِنَّ الشَّيَاطِينَ تَنْتَشِرُ حِينَئِذٍ، فَإِذَا ذَهَبَ سَاعَةٌ مِنَ اللَّيلِ فَخَلُّوهُمْ، وَأَغْلِقُوا الأَبْوَابَ وَاذْكُرُوا اسْمَ اللَّهِ؛ فَإِنَّ الشَّيطَانَ لاَ يَفْتَحُ بَاباً مُغلَقاً، وَأَوْكُوا قِرَبَكُمْ، وَاذْكُرُوا اسْمَ اللَّهِ، وَخَمِّرُوا آنِيَتَكُم، وَاذْكُرُوا اسْمَ اللَّهِ، وَلَوْ أَنْ تَعْرُضُوا عَلَيْهَا شَيْئاً، وَأَطْفِئُوا مَصَابِيحَكُمْ.",
     "tr": "",
     "de": "",
     "rep": 1
@@ -1202,6 +1286,9 @@
    "Schutz"
   ],
   "title_de": "Umfassende gute Verhaltensweisen",
-  "zweifel": "Zweitquelle (hisnmuslim.com) beginnt mit „قَالَ النَّبِيُّ صلى الله عليه وسلم“; im Quelltext (und im Englischen) fehlt die Einleitung. Hadith-Text sonst gleich."
+  "zweifel": "Zweitquelle (hisnmuslim.com) beginnt mit „قَالَ النَّبِيُّ صلى الله عليه وسلم“; im Quelltext (und im Englischen) fehlt die Einleitung. Hadith-Text sonst gleich.",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  }
 ]

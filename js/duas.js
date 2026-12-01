@@ -74,7 +74,7 @@ export function initDuas({ store, save }) {
 
   function card(it) {
     const learned = q().learned[it.id];
-    const p = it.parts?.[0];
+    const p = it.parts?.find(x => !x.hinweis);
     return `<li><button type="button" class="dcard" data-dua="${esc(it.id)}">
       <span class="dtitle">${esc(it.title)}${learned ? ' <span class="dbadge">auswendig</span>' : ""}</span>
       ${p ? `<span class="dar" lang="ar" dir="rtl">${esc(p.ar.length > 90 ? p.ar.slice(0, 90) + " …" : p.ar)}</span>` : ""}
@@ -119,7 +119,7 @@ export function initDuas({ store, save }) {
       <button type="button" class="btn link qback" data-dback>‹ Alle Duas</button>
       <div><h2 class="dhead">${esc(it.title)}</h2><span class="small muted">${esc(it.src === "quran" ? "Aus dem Koran" : `Hisnul Muslim · Nr. ${it.n}`)}</span></div>
       ${it.note ? `<p class="hint small">${esc(it.note)}</p>` : ""}
-      ${(it.parts || []).map(p => `<section class="panel dpart${hide ? " dhide" : ""}">
+      ${(it.parts || []).map(p => p.hinweis ? `<p class="hint small">${esc(p.de)}</p>` : `<section class="panel dpart${hide ? " dhide" : ""}">
         <p class="dar big" lang="ar" dir="rtl">${esc(p.ar)}</p>
         ${p.rep > 1 ? `<span class="dbadge">${p.rep}× sprechen</span>` : ""}
         <div class="dfield dtr"><span class="t">Umschrift</span><p>${esc(p.tr || "–")}</p></div>

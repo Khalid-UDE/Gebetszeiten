@@ -71,10 +71,17 @@ def main():
             n = it["n"]
             title = it.get("title_de", "")
             ch = chapters.setdefault(title, {"c": len(chapters) + 1, "de": title})
-            items.append({"id": f"h{n}", "src": "hisn", "n": n, "c": ch["c"], "parts": it.get("parts", []),
+            clean = lambda ps: [{k: v for k, v in p.items() if k in ("ar", "tr", "de", "rep", "hinweis")} for p in ps]
+            if it.get("vorspann"):  # Zeile 75a der Quelle: Kapitel-Einleitung vor Nr. 75
+                vs = it["vorspann"]
+                items.append({"id": "h75a", "src": "hisn", "n": "75a", "sort": 74.5, "c": ch["c"],
+                              "parts": clean([{"ar": vs.get("ar", ""), "tr": vs.get("tr", ""), "de": vs.get("de", ""), "rep": 1}]),
+                              "note": vs.get("note", ""), "kind": "dua", "tags": it.get("tags", []), "ref": src.get(75, {}).get("ref", "")})
+            items.append({"id": f"h{n}", "src": "hisn", "n": n, "sort": n, "c": ch["c"], "parts": clean(it.get("parts", [])),
                           "note": it.get("note", ""), "kind": it.get("kind", "dua"), "tags": it.get("tags", []),
                           "ref": src.get(n, {}).get("ref", "")})
-    items.sort(key=lambda x: x["n"])
+    items.sort(key=lambda x: x["sort"])
+    for x in items: x.pop("sort")
     qd = []
     for verses, title, tags in QURAN_DUAS:
         parts = []

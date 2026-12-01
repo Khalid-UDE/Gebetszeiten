@@ -3,7 +3,7 @@
   "n": 135,
   "parts": [
    {
-    "ar": "يقرأ قوله تعالى هُوَ الأوَّلُ، وَالآخِـرُ، وَالظّـاهِـرُ، وَالْبـاطِـنُ، وَهُوَ بِكُلِّ شَيءٍ عَلـيم",
+    "ar": "يقرأ قوله تعالى: هُوَ ٱلْأَوَّلُ وَٱلْـَٔاخِرُ وَٱلظَّـٰهِرُ وَٱلْبَاطِنُ ۖ وَهُوَ بِكُلِّ شَىْءٍ عَلِيمٌ ﴿٣﴾",
     "tr": "Huwa ‘l-Awwalu wa ‘l-Ākhir, waẓ-Ẓāhiru wal-Bāṭin, wa huwa bikulli shay'in `Alīm.",
     "de": "(Er rezitiert das Wort Allahs, des Erhabenen:) Er ist der Erste und der Letzte, der Offenbare und der Verborgene. Und Er weiß über alles Bescheid.",
     "rep": 1
@@ -15,13 +15,18 @@
    "Sorgen & Angst",
    "Schutz"
   ],
-  "title_de": "Bei Zweifeln im Glauben"
+  "title_de": "Bei Zweifeln im Glauben",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: Koranpassage (Sure 57:3) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)",
+   "Teil 1: يقرأ قوله تعالى هُوَ → يقرأ قوله تعالى: هُوَ (Doppelpunkt vor dem Koranzitat)"
+  ]
  },
  {
   "n": 136,
   "parts": [
    {
-    "ar": "اللّهُـمَّ اكْفِـني بِحَلالِـكَ عَنْ حَـرامِـك، وَأَغْنِـني بِفَضْـلِكِ عَمَّـنْ سِـواك",
+    "ar": "اللّهُمَّ اكْفِني بِحَلالِكَ عَنْ حَرامِك، وَأَغْنِني بِفَضْلِكَ عَمَّنْ سِواك",
     "tr": "Allāhummak-finī biḥalālika `an ḥarāmik, wa 'aghninī bi faḍlika `amman siwāk.",
     "de": "O Allah, lass mir das, was Du erlaubt hast, genügen, sodass ich das, was Du verboten hast, nicht brauche, und mache mich durch Deine Huld unabhängig von allen außer Dir.",
     "rep": 1
@@ -34,7 +39,10 @@
    "Sorgen & Angst"
   ],
   "title_de": "Zur Begleichung von Schulden",
-  "zweifel": "Beide Quellen vokalisieren „بِفَضْـلِكِ“ (Kasra auf dem Kaf = weibliche Anrede); grammatisch richtig wäre „بِفَضْلِكَ“ (Fatha). Unverändert übernommen – bitte prüfen."
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: بِفَضْلِكِ → بِفَضْلِكَ (Kasra (weibliche Anrede) statt Fatha (auch Zweitquelle))"
+  ]
  },
  {
   "n": 137,
@@ -167,7 +175,7 @@
   "n": 144,
   "parts": [
    {
-    "ar": "قَدَّرَ اللهُ وَما شـاءَ فَعَـل",
+    "ar": "قَدَّرَ اللهُ وَما شاءَ فَعَل",
     "tr": "Qaddarallāhu wa mā shā'a fa`al.",
     "de": "Allah hat es so bestimmt, und was Er will, das tut Er.",
     "rep": 1
@@ -180,7 +188,10 @@
    "Sorgen & Angst"
   ],
   "title_de": "Bei einem Missgeschick oder Misserfolg",
-  "zweifel": "Quelle vokalisiert „قَدَّرَ اللهُ“ (Allah hat bestimmt), Zweitquelle „قَدَرُ اللَّهِ“ (Allahs Bestimmung); Englisch „It is the Decree of Allah“. Gleiche Konsonanten, Sinn gleich – Vokalisierung bitte prüfen."
+  "zweifel": "Hauptquelle vokalisiert „قَدَّرَ اللهُ“ (Allah hat bestimmt, Umschrift „Qaddarallāhu“), Zweitquelle „قَدَرُ اللَّهِ“ (Allahs Bestimmung, so nach meiner Kenntnis bei Muslim Nr. 2664; Englisch „It is the Decree of Allah“). Beide Formen sind verbreitet, Sinn gleich; Wortlaut der Hauptquelle beibehalten.",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 145,
@@ -192,7 +203,7 @@
     "rep": 1
    },
    {
-    "ar": "وَيَرُدُّ عَلَيْهِ الْمُهَــــــنَّأُ فَيَقُولُ: بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ، وَجَزَاكَ اللَّهُ خَيْراً، وَرَزَقَكَ اللَّهُ مِثْلَهُ، وَأَجْزَلَ ثَوَابَكَ.",
+    "ar": "وَيَرُدُّ عَلَيْهِ الْمُهَنَّأُ فَيَقُولُ: بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ، وَجَزَاكَ اللَّهُ خَيْراً، وَرَزَقَكَ اللَّهُ مِثْلَهُ، وَأَجْزَلَ ثَوَابَكَ.",
     "tr": "Bārakallahu laka wa bāraka `alayk, wa jazākallāhu khayra, wa razaqakallāhu mithlah, wa ajzala thawābak.",
     "de": "(Der Beglückwünschte erwidert ihm:) Allah gebe dir Segen und lasse Segen auf dir ruhen, Allah vergelte es dir mit Gutem, Allah beschere dir Gleiches, und Er mache deinen Lohn reichlich.",
     "rep": 1
@@ -205,13 +216,16 @@
    "Familie",
    "Freude"
   ],
-  "title_de": "Glückwunsch zur Geburt und die Erwiderung"
+  "title_de": "Glückwunsch zur Geburt und die Erwiderung",
+  "korrektur": [
+   "Teil 2: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 146,
   "parts": [
    {
-    "ar": "كان رسول الله صلى الله عليه وسلم يعوذ الحسن والحسين \" أعيذكما بكلمات الله التامة ، من كل شيطان وهامة ، ومن كل عينِ لامة \"",
+    "ar": "كان رسول الله صلى الله عليه وسلم يعوذ الحسن والحسين \" أعيذكما بكلمات الله التامة، من كل شيطان وهامة، ومن كل عينٍ لامة \"",
     "tr": "U`īthukumā bikalimāti ‘llāhit-tāmmati min kulli shayṭānin wa hāmmah, wa min kulli `aynin lāmmah",
     "de": "(Der Gesandte Allahs (ﷺ) pflegte für al-Hasan und al-Husain Schutz zu erbitten:) „Ich stelle euch beide unter den Schutz der vollkommenen Worte Allahs vor jedem Satan und jedem giftigen Getier und vor jedem schädigenden (bösen) Blick.“",
     "rep": 1
@@ -223,13 +237,17 @@
    "Kinder",
    "Schutz"
   ],
-  "title_de": "Kinder unter Allahs Schutz stellen"
+  "title_de": "Kinder unter Allahs Schutz stellen",
+  "korrektur": [
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Teil 1: عينِ لامة → عينٍ لامة (Tanwin fehlte („ʿaynin lāmmah“))"
+  ]
  },
  {
   "n": 147,
   "parts": [
    {
-    "ar": "لا بأْسَ طَهـورٌ إِنْ شـاءَ الله",
+    "ar": "لا بأْسَ طَهورٌ إِنْ شاءَ الله",
     "tr": "Lā ba'sa ṭahūrun in shā Allāh.",
     "de": "Kein Grund zur Sorge – (es ist) eine Reinigung, so Allah will.",
     "rep": 1
@@ -240,13 +258,16 @@
   "tags": [
    "Gesundheit"
   ],
-  "title_de": "Beim Krankenbesuch"
+  "title_de": "Beim Krankenbesuch",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 148,
   "parts": [
    {
-    "ar": "أَسْـأَلُ اللهَ العَـظيـم، رَبَّ العَـرْشِ العَـظيـم أَنْ يَشْفـيك . سبع مرات",
+    "ar": "أَسْأَلُ اللهَ العَظيم، رَبَّ العَرْشِ العَظيم أَنْ يَشْفيك. سبع مرات",
     "tr": "As'alullāha ‘l-`Aẓīma Rabba ‘l-`Arshil-`Aẓīmi an yashfiyak.",
     "de": "Ich bitte Allah, den Allgewaltigen, den Herrn des gewaltigen Thrones, dich zu heilen. (Siebenmal.)",
     "rep": 7
@@ -257,7 +278,11 @@
   "tags": [
    "Gesundheit"
   ],
-  "title_de": "Beim Krankenbesuch"
+  "title_de": "Beim Krankenbesuch",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
+  ]
  },
  {
   "n": 149,
@@ -282,7 +307,7 @@
   "n": 150,
   "parts": [
    {
-    "ar": "أللّهُـمَّ اغْفِـرْ لي وَارْحَمْـني وَأَلْحِقْـني بِالرَّفـيقِ الأّعْلـى",
+    "ar": "اللّهُمَّ اغْفِرْ لي وَارْحَمْني وَأَلْحِقْني بِالرَّفيقِ الأَعْلى",
     "tr": "Allāhumma’ghfir lī warḥamnī wa alḥiqnī bir-rafīqi ‘l-'A`alā.",
     "de": "O Allah, vergib mir, erbarme Dich meiner und vereine mich mit der höchsten Gefährtenschaft (im Paradies).",
     "rep": 1
@@ -296,13 +321,17 @@
    "Vergebung"
   ],
   "title_de": "Für den Kranken ohne Hoffnung auf Genesung",
-  "zweifel": "Orthographie der Quelle: „أللّهُـمَّ“ (Hamza auf dem Alif) und „الأّعْلـى“ (Schadda auf dem Alif); Zweitquelle „اللَّهُمَّ … الْأَعْلَى“. Nur Schreibweise, unverändert übernommen."
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: أللّهُمَّ → اللّهُمَّ (Hamza auf dem Alif von „Allāhumma“ falsch)",
+   "Teil 1: الأّعْلى → الأَعْلى (Schadda statt Fatha auf dem Alif)"
+  ]
  },
  {
   "n": 151,
   "parts": [
    {
-    "ar": "جعل النبي صلى الله عليه وسلم عند موته يدخل يديه في الماء فيمسح بهما وجههُ ويقول : لا إله إلا الله إن للموت لسكرات",
+    "ar": "جعل النبي صلى الله عليه وسلم عند موته يدخل يديه في الماء فيمسح بهما وجههُ ويقول: لا إله إلا الله إن للموت لسكرات",
     "tr": "Lā ilāha illallāh inna li ‘lmawti la’sakarāt.",
     "de": "(Als der Prophet (ﷺ) im Sterben lag, tauchte er seine Hände ins Wasser, strich sich damit über das Gesicht und sagte:) Es gibt keinen Gott außer Allah. Wahrlich, der Tod hat (seine) Qualen.",
     "rep": 1
@@ -313,13 +342,16 @@
   "tags": [
    "Tod & Trauer"
   ],
-  "title_de": "Für den Kranken ohne Hoffnung auf Genesung"
+  "title_de": "Für den Kranken ohne Hoffnung auf Genesung",
+  "korrektur": [
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
+  ]
  },
  {
   "n": 152,
   "parts": [
    {
-    "ar": "لا إلهَ إلاّ اللّهُ وَاللّهُ أَكْبَـر، لا إلهَ إلاّ اللّهُ وحْـدَهُ، لا إلهَ إلاّ اللّهُ وحْـدَهُ لا شَريكَ لهُ، لا إلهَ إلاّ اللّهُ لهُ المُلكُ ولهُ الحَمْد، لا إلهَ إلاّ اللّهُ وَلا حَـوْلَ وَلا قُـوَّةَ إِلاّ بِالله",
+    "ar": "لا إلهَ إلاّ اللّهُ وَاللّهُ أَكْبَر، لا إلهَ إلاّ اللّهُ وحْدَهُ، لا إلهَ إلاّ اللّهُ وحْدَهُ لا شَريكَ لهُ، لا إلهَ إلاّ اللّهُ لهُ المُلكُ ولهُ الحَمْد، لا إلهَ إلاّ اللّهُ وَلا حَوْلَ وَلا قُوَّةَ إِلاّ بِالله",
     "tr": "Lā ilāha illallāh wallāhu Akbar, lā ilāha illallāhu waḥdah, lā ilāha illallāh waḥdahu lā sharīka lah, lā ilāha illallāh lahu ‘l-mulku wa lahu ‘l-ḥamd, lā ilāha illallāh wa lā ḥawla wa lā quwwata illā billāh.",
     "de": "Es gibt keinen Gott außer Allah, und Allah ist größer. Es gibt keinen Gott außer Allah allein. Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber. Es gibt keinen Gott außer Allah, Ihm gehört die Herrschaft, und Ihm gebührt das Lob. Es gibt keinen Gott außer Allah, und es gibt keine Macht und keine Kraft außer durch Allah.",
     "rep": 1
@@ -332,7 +364,10 @@
    "Gesundheit",
    "Gedenken (Dhikr)"
   ],
-  "title_de": "Für den Kranken ohne Hoffnung auf Genesung"
+  "title_de": "Für den Kranken ohne Hoffnung auf Genesung",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 153,
@@ -355,7 +390,7 @@
   "n": 154,
   "parts": [
    {
-    "ar": "إِنّا للهِ وَإِنَا إِلَـيْهِ راجِعـون ، اللهُـمِّ اْجُـرْني في مُصـيبَتي، وَاخْلُـفْ لي خَيْـراً مِنْـها",
+    "ar": "إِنَّا لِلَّهِ وَإِنَّآ إِلَيْهِ رَٰجِعُونَ ﴿١٥٦﴾، اللّهُمَّ أْجُرْني في مُصيبَتي، وَاخْلُفْ لي خَيْراً مِنْها",
     "tr": "Innā lillāhi wa innā ilayhi rāji`ūn, Allāhumma-jurni fī muṣībatī wa 'khluf lī khayran minhā.",
     "de": "Wir gehören Allah, und zu Ihm kehren wir zurück. O Allah, belohne mich in meinem Unglück und gib mir dafür Besseres als Ersatz.",
     "rep": 1
@@ -369,13 +404,19 @@
    "Sorgen & Angst"
   ],
   "title_de": "Bei einem Unglück",
-  "zweifel": "Quelle vokalisiert „اللهُـمِّ“ (Kasra statt Fatha auf dem Mim); Zweitquelle korrekt „اللَّهُمَّ“ – Vokalisierungsfehler der Quelle, unverändert übernommen. Außerdem „وَإِنَا“ ohne Schadda (Zweitquelle „وَإِنَّا“) und „وَاخْلُـفْ“ (Zweitquelle „وَأَخْلِفْ“; Sinn gleich). Das Englische „take me out of my plight“ gibt „أْجُرْني“ (belohne mich) ungenau wieder; übersetzt nach dem Arabischen."
+  "zweifel": "Hauptquelle „وَاخْلُفْ لي“ (Umschrift „wa 'khluf“), Zweitquelle „وَأَخْلِفْ لِي“ (so nach meiner Kenntnis bei Muslim Nr. 918) – Sinn gleich, Wortlaut der Hauptquelle beibehalten. Das Englische „take me out of my plight“ gibt „أْجُرْني“ (belohne mich) ungenau wieder; übersetzt nach dem Arabischen.",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Teil 1: اللهُمِّ اْجُرْني → اللّهُمَّ أْجُرْني (Kasra statt Fatha auf dem Mim von „Allāhumma“; Hamza von „أْجُرْني“ fehlte)",
+   "Teil 1: Koranpassage (Sure 2:156, Versende) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s); dabei fehlende Schadda in „وَإِنَّآ“ korrigiert"
+  ]
  },
  {
   "n": 155,
   "parts": [
    {
-    "ar": "اللهُـمِّ اغْفِـرْ لِـفلان باسـمه وَارْفَعْ دَرَجَتَـهُ في المَهْـدِييـن ، وَاخْـلُفْـهُ في عَقِـبِهِ في الغابِـرين، وَاغْفِـرْ لَنـا وَلَـهُ يا رَبَّ العـالَمـين، وَافْسَـحْ لَهُ في قَبْـرِهِ وَنَـوِّرْ لَهُ فيه",
+    "ar": "اللّهُمَّ اغْفِرْ لِفلان باسمه وَارْفَعْ دَرَجَتَهُ في المَهْدِيين، وَاخْلُفْهُ في عَقِبِهِ في الغابِرين، وَاغْفِرْ لَنا وَلَهُ يا رَبَّ العالَمين، وَافْسَحْ لَهُ في قَبْرِهِ وَنَوِّرْ لَهُ فيه",
     "tr": "Allāhumma’ghfir li (name of the person) warfa` darajatahu fi ‘l-mahdiyyīn, wakhlufhu fī `aqibihi fi ‘l-ghābirīn, wagh’fir-lanā wa lahu yā Rabba ‘l-`ālamīn, wafsaḥ lahu fī qabrihi wa nawwir lahu fīh.",
     "de": "O Allah, vergib … (den Namen nennen) und erhöhe seine Stufe unter den Rechtgeleiteten. Sei Du an seiner Stelle für seine Nachkommen unter den Hinterbliebenen da. Vergib uns und ihm, o Herr der Weltenbewohner, mache ihm sein Grab weit und gib ihm Licht darin.",
     "rep": 1
@@ -387,13 +428,18 @@
    "Tod & Trauer"
   ],
   "title_de": "Beim Schließen der Augen des Verstorbenen",
-  "zweifel": "Quelle vokalisiert „اللهُـمِّ“ (Kasra statt Fatha auf dem Mim); Zweitquelle korrekt „اللَّهُمَّ“ – Vokalisierungsfehler der Quelle, unverändert übernommen. Das Englische „Send him along the path of those who came before“ gibt „وَاخْلُفْهُ في عَقِبِهِ في الغابرين“ ungenau wieder; übersetzt nach dem Arabischen."
+  "zweifel": "Das Englische „Send him along the path of those who came before“ gibt „وَاخْلُفْهُ في عَقِبِهِ في الغابرين“ ungenau wieder; übersetzt nach dem Arabischen.",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Teil 1: اللهُمِّ → اللّهُمَّ (Kasra statt Fatha auf dem Mim von „Allāhumma“)"
+  ]
  },
  {
   "n": 156,
   "parts": [
    {
-    "ar": "اللهُـمِّ اغْفِـرْ لَهُ وَارْحَمْـه ، وَعافِهِ وَاعْفُ عَنْـه ، وَأَكْـرِمْ نُزُلَـه ، وَوَسِّـعْ مُدْخَـلَه ، وَاغْسِلْـهُ بِالْمـاءِ وَالثَّـلْجِ وَالْبَـرَدْ ، وَنَقِّـهِ مِنَ الْخطـايا كَما نَـقّيْتَ الـثَّوْبَ الأَبْيَـضَ مِنَ الدَّنَـسْ ، وَأَبْـدِلْهُ داراً خَـيْراً مِنْ دارِه ، وَأَهْلاً خَـيْراً مِنْ أَهْلِـه ، وَزَوْجَـاً خَـيْراً مِنْ زَوْجِه ، وَأَدْخِـلْهُ الْجَـنَّة ، وَأَعِـذْهُ مِنْ عَذابِ القَـبْر [وَعَذابِ النّـار]",
+    "ar": "اللّهُمَّ اغْفِرْ لَهُ وَارْحَمْه، وَعافِهِ وَاعْفُ عَنْه، وَأَكْرِمْ نُزُلَه، وَوَسِّعْ مُدْخَلَه، وَاغْسِلْهُ بِالْماءِ وَالثَّلْجِ وَالْبَرَدْ، وَنَقِّهِ مِنَ الْخطايا كَما نَقّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسْ، وَأَبْدِلْهُ داراً خَيْراً مِنْ دارِه، وَأَهْلاً خَيْراً مِنْ أَهْلِه، وَزَوْجَاً خَيْراً مِنْ زَوْجِه، وَأَدْخِلْهُ الْجَنَّة، وَأَعِذْهُ مِنْ عَذابِ القَبْر [وَعَذابِ النّار]",
     "tr": "Allāhumma’ghfir lahu warḥamh, wa `āfihi, wa`fu `anh, wa akrim nuzulah, wa wassi` mudkhalah, wagh’silhu bi ‘lmā'i wath-thalji walbarad, wa naqqihi mina ‘l-khaṭāyā kamā naqqaytath-thawba ‘l-abyaḍa minad-danas, wa abdilhu dāran khayran min dārih, wa ahlan khayran min ahlih, wa zawjan khayran min zawjih, wa adkhilhu ‘l-jannah, wa a`idhhu min `adhābi ‘l-qabri [wa `adhābin-nār].",
     "de": "O Allah, vergib ihm und erbarme Dich seiner, gewähre ihm Wohlergehen und verzeih ihm. Bereite ihm eine ehrenvolle Aufnahme und mache seinen Eingang weit. Wasche ihn mit Wasser, Schnee und Hagel und reinige ihn von den Verfehlungen, wie Du das weiße Gewand vom Schmutz gereinigt hast. Gib ihm im Tausch eine Wohnstätte, die besser ist als seine Wohnstätte, eine Familie, die besser ist als seine Familie, und einen Ehepartner, der besser ist als sein Ehepartner. Lass ihn ins Paradies eintreten und bewahre ihn vor der Strafe des Grabes [und vor der Strafe des (Höllen)feuers].",
     "rep": 1
@@ -407,13 +453,17 @@
    "Vergebung"
   ],
   "title_de": "Für den Verstorbenen im Totengebet",
-  "zweifel": "Quelle vokalisiert „اللهُـمِّ“ (Kasra statt Fatha auf dem Mim); Zweitquelle korrekt „اللَّهُمَّ“ – Vokalisierungsfehler der Quelle, unverändert übernommen."
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Teil 1: اللهُمِّ → اللّهُمَّ (Kasra statt Fatha auf dem Mim von „Allāhumma“)"
+  ]
  },
  {
   "n": 157,
   "parts": [
    {
-    "ar": "اللهُـمِّ اغْفِـرْ لِحَيِّـنا وَمَيِّتِـنا، وَشـاهِدِنا وَغائِبِـنا ، وَصَغيـرِنا وَكَبيـرِنا ، وَذَكَـرِنا وَأُنْثـانا . اللهُـمِّ مَنْ أَحْيَيْـتَهُ مِنّا فَأَحْيِـهِ عَلى الإِسْلام ، وَمَنْ تَوَفَّـيْتَهُ مِنّا فَتَوَفَّـهُ عَلى الإِيـمان ، اللهُـمِّ لا تَحْـرِمْنـا أَجْـرَه ، وَلا تُضِـلَّنا بَعْـدَه",
+    "ar": "اللّهُمَّ اغْفِرْ لِحَيِّنا وَمَيِّتِنا، وَشاهِدِنا وَغائِبِنا، وَصَغيرِنا وَكَبيرِنا، وَذَكَرِنا وَأُنْثانا. اللّهُمَّ مَنْ أَحْيَيْتَهُ مِنّا فَأَحْيِهِ عَلى الإِسْلام، وَمَنْ تَوَفَّيْتَهُ مِنّا فَتَوَفَّهُ عَلى الإِيمان، اللّهُمَّ لا تَحْرِمْنا أَجْرَه، وَلا تُضِلَّنا بَعْدَه",
     "tr": "Allāhumma’ghfir liḥayyinā, wa mayyitinā, wa shāhidinā, wa ghā'ibinā, wa ṣaghīrinā wa kabīrinā, wa dhakarinā wa unthānā. Allāhumma man aḥyaytahu minnā fa aḥyihi `ala ‘l-Islām, wa man tawaffaytahu minnā fatawaffahu `alal-īmān, Allāhumma lā taḥrimnā ajrah wa lā tuḍillanā ba`dah.",
     "de": "O Allah, vergib unseren Lebenden und unseren Toten, unseren Anwesenden und unseren Abwesenden, unseren Kleinen und unseren Großen, unseren Männern und unseren Frauen. O Allah, wen von uns Du am Leben erhältst, den lass im Islam leben, und wen von uns Du abberufst, den lass im Glauben sterben. O Allah, verwehre uns nicht den Lohn für ihn und lass uns nach ihm nicht in die Irre gehen.",
     "rep": 1
@@ -427,13 +477,17 @@
    "Vergebung"
   ],
   "title_de": "Für den Verstorbenen im Totengebet",
-  "zweifel": "Quelle vokalisiert „اللهُـمِّ“ (Kasra statt Fatha auf dem Mim); Zweitquelle korrekt „اللَّهُمَّ“ – Vokalisierungsfehler der Quelle, unverändert übernommen."
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Teil 1: اللهُمِّ → اللّهُمَّ (Kasra statt Fatha auf dem Mim von „Allāhumma“)"
+  ]
  },
  {
   "n": 158,
   "parts": [
    {
-    "ar": "اللهُـمِّ إِنَّ فُلانَ بْنَ فُلانٍ في ذِمَّـتِك ، وَحَبْـلِ جِـوارِك ، فَقِـهِ مِنْ فِتْـنَةِ الْقَـبْرِ وَعَذابِ النّـار ، وَأَنْتَ أَهْلُ الْوَفـاءِ وَالْـحَقِّ ، فَاغْفِـرْ لَهُ وَارْحَمْـهُ ، إِنَّكَ أَنْتَ الغَـفورُ الـرَّحيم",
+    "ar": "اللّهُمَّ إِنَّ فُلانَ بْنَ فُلانٍ في ذِمَّتِك، وَحَبْلِ جِوارِك، فَقِهِ مِنْ فِتْنَةِ الْقَبْرِ وَعَذابِ النّار، وَأَنْتَ أَهْلُ الْوَفاءِ وَالْحَقِّ، فَاغْفِرْ لَهُ وَارْحَمْهُ، إِنَّكَ أَنْتَ الغَفورُ الرَّحيم",
     "tr": "Allāhumma inna [name the person] fī dhimmatik, wa ḥabli jiwārik, faqihi min fitnati ‘l-qabri wa `adhābin-nār, wa anta ahlu ‘l-wafā'i wa ‘l-ḥaqq. Faghfir lahu warḥamh innaka anta ‘l-Ghafūrur-Raḥīm.",
     "de": "O Allah, … (Name), Sohn des … (Name des Vaters), steht unter Deinem Schutz und am Seil Deiner Nähe. So bewahre ihn vor der Prüfung des Grabes und vor der Strafe des (Höllen)feuers. Du bist der, dem Treue (zum Versprechen) und Wahrheit gebühren. So vergib ihm und erbarme Dich seiner. Wahrlich, Du bist der Allvergebende, der Barmherzige.",
     "rep": 1
@@ -447,13 +501,17 @@
    "Vergebung"
   ],
   "title_de": "Für den Verstorbenen im Totengebet",
-  "zweifel": "Quelle vokalisiert „اللهُـمِّ“ (Kasra statt Fatha auf dem Mim); Zweitquelle korrekt „اللَّهُمَّ“ – Vokalisierungsfehler der Quelle, unverändert übernommen."
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Teil 1: اللهُمِّ → اللّهُمَّ (Kasra statt Fatha auf dem Mim von „Allāhumma“)"
+  ]
  },
  {
   "n": 159,
   "parts": [
    {
-    "ar": "اللهُـمِّ عَبْـدُكَ وَابْنُ أَمَـتِك، احْتـاجَ إِلى رَحْمَـتِك، وَأَنْتَ غَنِـيٌّ عَنْ عَذابِـه، إِنْ كانَ مُحْـسِناً فَزِدْ في حَسَـناتِه، وَإِنْ كانَ مُسـيئاً فَتَـجاوَزْ عَنْـه",
+    "ar": "اللّهُمَّ عَبْدُكَ وَابْنُ أَمَتِك، احْتاجَ إِلى رَحْمَتِك، وَأَنْتَ غَنِيٌّ عَنْ عَذابِه، إِنْ كانَ مُحْسِناً فَزِدْ في حَسَناتِه، وَإِنْ كانَ مُسيئاً فَتَجاوَزْ عَنْه",
     "tr": "Allāhumma `abduka wabnu 'amatik iḥtāja ilā raḥmatik, wa anta ghaniyyun `an `adhābih, in kāna muḥsinan fazid fī ḥasanātih, wa in kāna musī'an fatajāwaz `anh.",
     "de": "O Allah, (er ist) Dein Diener und der Sohn Deiner Dienerin. Er ist Deiner Barmherzigkeit bedürftig, und Du bist auf seine Bestrafung nicht angewiesen. Wenn er Gutes getan hat, so vermehre seine guten Taten; und wenn er Böses getan hat, so sieh darüber hinweg.",
     "rep": 1
@@ -467,19 +525,22 @@
    "Vergebung"
   ],
   "title_de": "Für den Verstorbenen im Totengebet",
-  "zweifel": "Quelle vokalisiert „اللهُـمِّ“ (Kasra statt Fatha auf dem Mim); Zweitquelle korrekt „اللَّهُمَّ“ – Vokalisierungsfehler der Quelle, unverändert übernommen."
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: اللهُمِّ → اللّهُمَّ (Kasra statt Fatha auf dem Mim von „Allāhumma“)"
+  ]
  },
  {
   "n": 160,
   "parts": [
    {
-    "ar": "\"اللهم أعذه من عذاب القبر \"",
+    "ar": "اللهم أعذه من عذاب القبر",
     "tr": "Allāhumma a`idh’hu min `adhābi ‘l-qabr",
     "de": "O Allah, bewahre ihn vor der Strafe des Grabes.",
     "rep": 1
    },
    {
-    "ar": "وإن قال: \"اللهم اجعله فرطاً وذخراً لوالديه ، وشفيعاً مجاباً . اللهم ثقل به موازينها وأعظم به أجورهما ، وألحقهُ بصالح المؤمنين ، واجعلهُ في كفالة إبراهيم ، وقه برحمتك عذاب الجحيم ، وأبدله داراً خيراً من داره ، وأهلاً خيراً من أهله ، اللهم اغفر لاسلافنا ، وأفراطنا ، ومن سبقنا بالإيمان \" فحسن",
+    "ar": "وإن قال: \"اللهم اجعله فرطاً وذخراً لوالديه، وشفيعاً مجاباً. اللهم ثقل به موازينهما وأعظم به أجورهما، وألحقهُ بصالح المؤمنين، واجعلهُ في كفالة إبراهيم، وقه برحمتك عذاب الجحيم، وأبدله داراً خيراً من داره، وأهلاً خيراً من أهله، اللهم اغفر لأسلافنا، وأفراطنا، ومن سبقنا بالإيمان\" فحسن",
     "tr": "Allāhumma ‘j`alhu faraṭan wa dhukhran liwālidayh, wa shafī`an mujāban. Allāhumma thaqqil bihi mawāzīnahumā wa a`ẓim bihi ujūrahumā, wa alḥiqhu biṣāliḥi ‘l-mu'minīn, waj`alhu fī kafālati Ibrāhīm, wa qihi biraḥmatika `adhāba ‘l-jaḥīm, wa abdilhu dāran khayran min dārih, wa ahlan khayran min ahlih, Allāhumma’ghfir li aslāfinā wa afrāṭinā wa man sabaqanā bil īmān.",
     "de": "(Und wenn er sagt:) O Allah, mache ihn zu einem Vorausgegangenen (der für sie vorsorgt) und zu einem Schatz für seine Eltern und zu einem Fürsprecher, dessen Fürsprache angenommen wird. O Allah, mache durch ihn ihre Waagschalen schwer und ihren Lohn groß. Lass ihn sich den Rechtschaffenen unter den Gläubigen anschließen, gib ihn in die Obhut Ibrahims und bewahre ihn durch Deine Barmherzigkeit vor der Strafe der Hölle. Gib ihm im Tausch eine Wohnstätte, die besser ist als seine Wohnstätte, und eine Familie, die besser ist als seine Familie. O Allah, vergib unseren Vorfahren, unseren (vor uns verstorbenen) Kindern und denen, die uns im Glauben vorausgegangen sind. (… so ist das gut.)",
     "rep": 1
@@ -493,13 +554,19 @@
    "Gebet"
   ],
   "title_de": "Für ein verstorbenes Kind im Totengebet",
-  "zweifel": "Inhaltliche Abweichung: Quelle „ثقل به موازينها“ (ihre [Singular fem.] Waagschalen), Zweitquelle „مَوَازِينَهُمَا“ (die Waagschalen der beiden [Eltern]); Umschrift „mawāzīnahumā“, Englisch „their scales“ – in der Quelle fehlt vermutlich ein „م“. Deutsch „ihre Waagschalen“ passt zu beiden. Arabischer Quelltext ist unvokalisiert; „لاسلافنا“ ohne Hamza (Zweitquelle „لِأَسْلاَفِنَا“)."
+  "korrektur": [
+   "Teil 2: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Teil 1: \"اللهم أعذه من عذاب القبر \" → اللهم أعذه من عذاب القبر (überzählige Anführungszeichen)",
+   "Teil 2: موازينها → موازينهما (Mim fehlte („mawāzīnahumā“, die Waagschalen der Eltern); Umschrift und Zweitquelle ebenso)",
+   "Teil 2: لاسلافنا → لأسلافنا (Hamza fehlte)",
+   "Teil 2: بالإيمان \" فحسن → بالإيمان\" فحسن (Leerzeichen vor Anführungszeichen)"
+  ]
  },
  {
   "n": 161,
   "parts": [
    {
-    "ar": "اللهُـمِّ اجْعَلْـهُ لَنا فَرَطـاً، وَسَلَـفاً وَأَجْـراً",
+    "ar": "اللّهُمَّ اجْعَلْهُ لَنا فَرَطاً، وَسَلَفاً وَأَجْراً",
     "tr": "Allāhumma’j`alhu lanā faraṭan, wa salafan, wa ajra.",
     "de": "O Allah, mache ihn für uns zu einem Vorausgegangenen, zu einem Vorläufer und zu (einem Grund für) Lohn.",
     "rep": 1
@@ -513,19 +580,22 @@
    "Gebet"
   ],
   "title_de": "Für ein verstorbenes Kind im Totengebet",
-  "zweifel": "Quelle vokalisiert „اللهُـمِّ“ (Kasra statt Fatha auf dem Mim); Zweitquelle korrekt „اللَّهُمَّ“ – Vokalisierungsfehler der Quelle, unverändert übernommen."
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: اللهُمِّ → اللّهُمَّ (Kasra statt Fatha auf dem Mim von „Allāhumma“)"
+  ]
  },
  {
   "n": 162,
   "parts": [
    {
-    "ar": "\"إن لله ما أخذ وله ما أعطى . وكل شيء عنده بأجل مُسمى ... فلتصبر ولتحتسب \"",
+    "ar": "إن لله ما أخذ وله ما أعطى. وكل شيء عنده بأجل مُسمى... فلتصبر ولتحتسب",
     "tr": "Inna lillāhi mā akhadh, wa lahu mā a`tā, wa kullu shay'in `indahu bi ajalin musammā . . . faltaṣbir wa ‘l-taḥtasib .",
     "de": "Allah gehört, was Er genommen hat, und Ihm gehört, was Er gegeben hat, und alles hat bei Ihm eine festgesetzte Frist … So sei geduldig und erhoffe den Lohn (von Allah).",
     "rep": 1
    },
    {
-    "ar": "وإن قال : \"أعظم الله أجرك ، وأحسن عزاءك وغفر لميتك\" فحسن",
+    "ar": "وإن قال: \"أعظم الله أجرك، وأحسن عزاءك وغفر لميتك\" فحسن",
     "tr": "A`ẓamallāhu ajrak, wa 'aḥsana `azā'ak, wa ghafara limayyitik.",
     "de": "(Und wenn er sagt:) Allah mache deinen Lohn groß, schenke dir schönen Trost und vergebe deinem Verstorbenen. (… so ist das gut.)",
     "rep": 1
@@ -537,13 +607,19 @@
    "Tod & Trauer",
    "Gäste & Begegnung"
   ],
-  "title_de": "Beileidsbekundung"
+  "title_de": "Beileidsbekundung",
+  "korrektur": [
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Teil 2: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Teil 1: \"إن لله → إن لله (überzähliges Anführungszeichen)",
+   "Teil 1: ولتحتسب \" → ولتحتسب (überzähliges Anführungszeichen)"
+  ]
  },
  {
   "n": 163,
   "parts": [
    {
-    "ar": "بِسْـمِ اللهِ وَعَلـى سُـنَّةِ رَسـولِ الله",
+    "ar": "بِسْمِ اللهِ وَعَلى سُنَّةِ رَسولِ الله",
     "tr": "Bismillāh wa `alā sunnati Rasūlillāh.",
     "de": "Im Namen Allahs und nach der Sunna des Gesandten Allahs.",
     "rep": 1
@@ -554,7 +630,10 @@
   "tags": [
    "Tod & Trauer"
   ],
-  "title_de": "Beim Hineinlegen des Verstorbenen ins Grab"
+  "title_de": "Beim Hineinlegen des Verstorbenen ins Grab",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 164,
@@ -578,9 +657,9 @@
   "n": 165,
   "parts": [
    {
-    "ar": "السَّلامُ عَلَـيْكُمْ أَهْلَ الدِّيارِ مِنَ المؤْمِنيـنَ وَالْمُسْلِمين، وَإِنّا إِنْ شاءَ اللهُ بِكُـمْ لاحِقـون، نَسْـاَلُ اللهَ لنـا وَلَكُـمْ العـافِيَة",
-    "tr": "Assalāmu `alaykum ahlad-diyāri minal-mu'minīna wa ‘l-muslimīn, wa innā in shā' Allāhu bikum lāḥiqūn nas'alullāha lanā wa lakumul-`āfiyah.",
-    "de": "Friede sei mit euch, ihr Bewohner dieser Stätten, von den Gläubigen und den Muslimen. Und wir werden, so Allah will, zu euch stoßen. Wir bitten Allah für uns und für euch um Wohlergehen.",
+    "ar": "السَّلامُ عَلَيْكُمْ أَهْلَ الدِّيارِ مِنَ المؤْمِنينَ وَالْمُسْلِمين، وَإِنّا إِنْ شاءَ اللهُ بِكُمْ لاحِقون، [وَيَرْحَمُ اللهُ المُسْتَقْدِمِينَ مِنّا وَالمُسْتَأْخِرِينَ] نَسْأَلُ اللهَ لنا وَلَكُمُ العافِيَة",
+    "tr": "Assalāmu `alaykum ahlad-diyāri minal-mu'minīna wa ‘l-muslimīn, wa innā in shā' Allāhu bikum lāḥiqūn, [wa yarḥamullāhul-mustaqdimīna minnā wal-musta'khirīn] nas'alullāha lanā wa lakumul-`āfiyah.",
+    "de": "Friede sei mit euch, ihr Bewohner dieser Stätten, von den Gläubigen und den Muslimen. Und wir werden, so Allah will, zu euch stoßen. [Allah erbarme Sich derer von uns, die vorausgegangen sind, und derer, die später kommen.] Wir bitten Allah für uns und für euch um Wohlergehen.",
     "rep": 1
    }
   ],
@@ -590,13 +669,21 @@
    "Tod & Trauer"
   ],
   "title_de": "Beim Besuch der Gräber",
-  "zweifel": "Inhaltliche Abweichung: Englisch und Zweitquelle enthalten zusätzlich „[وَيَرْحَمُ اللَّهُ الْمُسْتَقْدِمِينَ مِنَّا وَالْمُسْتَأْخِرِينَ]“ („Allah erbarme Sich derer von uns, die vorausgegangen sind, und derer, die später kommen“, laut Referenz bei Muslim); im arabischen Quelltext und in der Umschrift fehlt dieser Teil – nicht übernommen. Außerdem Quelle „نَسْـاَلُ“ (wir bitten, Umschrift „nas'alu“), Zweitquelle „أَسْأَلُ“ (ich bitte), Englisch „I ask“."
+  "zweifel": "Hauptquelle „نَسْأَلُ اللهَ“ (wir bitten, Umschrift „nas'alu“), Zweitquelle „أَسْأَلُ اللَّهَ“ (ich bitte), Englisch „I ask“ – beide Fassungen überliefert, Wortlaut der Hauptquelle beibehalten. Der Zusatz in eckigen Klammern stammt laut Quellenangabe aus Muslim (2/671).",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: نَسْاَلُ → نَسْأَلُ (Hamza fehlte)",
+   "Teil 1: وَلَكُمْ العافِيَة → وَلَكُمُ العافِيَة (Sukun vor Wasla; „lakumul-ʿāfiyah“)",
+   "Teil 1: لاحِقون، نَسْأَلُ → لاحِقون، [وَيَرْحَمُ اللهُ المُسْتَقْدِمِينَ مِنّا وَالمُسْتَأْخِرِينَ] نَسْأَلُ (Zusatz in Klammern ergänzt – steht im Englischen der Hauptquelle („[May Allah have mercy on the first of us and the last of us]“, Muslim) und in der Zweitquelle)",
+   "Teil 1 (Umschrift): lāḥiqūn nas → lāḥiqūn, [wa yarḥamullāhul-mustaqdimīna minnā wal-musta'khirīn] nas (an den ergänzten Zusatz angepasst)",
+   "Teil 1 (Deutsch): zu euch stoßen. Wir bitten → zu euch stoßen. [Allah erbarme Sich derer von uns, die vorausgegangen sind, und derer, die später kommen.] Wir bitten (an den ergänzten Zusatz angepasst)"
+  ]
  },
  {
   "n": 166,
   "parts": [
    {
-    "ar": "اللّهُـمَّ إِنَّـي أَسْـأَلُـكَ خَيْـرَها، وَأَعـوذُ بِكَ مِنْ شَـرِّها",
+    "ar": "اللّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَها، وَأَعوذُ بِكَ مِنْ شَرِّها",
     "tr": "Allāhumma innī as'aluka khayrahā, wa a`ūdhu bika min sharrihā.",
     "de": "O Allah, ich bitte Dich um sein (des Windes) Gutes und nehme Zuflucht bei Dir vor seinem Übel.",
     "rep": 1
@@ -609,13 +696,16 @@
    "Schutz"
   ],
   "title_de": "Bei starkem Wind",
-  "zweifel": "Quelle vokalisiert „إِنَّـي“ (Fatha statt Kasra auf dem Nun); Zweitquelle korrekt „إِنِّي“. Nur Vokalzeichen, unverändert übernommen."
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: إِنَّي → إِنِّي (Fatha statt Kasra unter dem Nun)"
+  ]
  },
  {
   "n": 167,
   "parts": [
    {
-    "ar": "اللّهُـمَّ إِنَّـي أَسْـأَلُـكَ خَيْـرَها، وَخَيْـرَ ما فيهـا، وَخَيْـرَ ما اُرْسِلَـتْ بِه، وَأَعـوذُ بِكَ مِنْ شَـرِّها، وَشَـرِّ ما فيهـا، وَشَـرِّ ما اُرْسِلَـتْ بِه",
+    "ar": "اللّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَها، وَخَيْرَ ما فيها، وَخَيْرَ ما أُرْسِلَتْ بِه، وَأَعوذُ بِكَ مِنْ شَرِّها، وَشَرِّ ما فيها، وَشَرِّ ما أُرْسِلَتْ بِه",
     "tr": "Allāhumma innī as'aluka khayrahā, wa khayra mā fīhā, wa khayra mā ursilat bih, wa a`ūdhu bika min sharrihā, wa sharri mā fīhā, wa sharri mā ursilat bih.",
     "de": "O Allah, ich bitte Dich um sein (des Windes) Gutes, um das Gute dessen, was in ihm ist, und um das Gute dessen, womit er gesandt wurde. Und ich nehme Zuflucht bei Dir vor seinem Übel, vor dem Übel dessen, was in ihm ist, und vor dem Übel dessen, womit er gesandt wurde.",
     "rep": 1
@@ -628,13 +718,17 @@
    "Schutz"
   ],
   "title_de": "Bei starkem Wind",
-  "zweifel": "Quelle vokalisiert „إِنَّـي“ (Fatha statt Kasra auf dem Nun); Zweitquelle korrekt „إِنِّي“. Nur Vokalzeichen, unverändert übernommen."
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: إِنَّي → إِنِّي (Fatha statt Kasra unter dem Nun)",
+   "Teil 1: اُرْسِلَتْ → أُرْسِلَتْ (Hamza fehlte („ursilat“))"
+  ]
  },
  {
   "n": 168,
   "parts": [
    {
-    "ar": "سُبْـحانَ الّذي يُسَبِّـحُ الـرَّعْدُ بِحَمْـدِهِ، وَالملائِكـةُ مِنْ خيـفَته",
+    "ar": "سُبْحانَ الّذي يُسَبِّحُ ٱلرَّعْدُ بِحَمْدِهِۦ وَٱلْمَلَـٰٓئِكَةُ مِنْ خِيفَتِهِۦ",
     "tr": "Subḥāna ‘l-ladhī yusabbiḥur-ra`du bi ḥamdihi wa ‘l-malā'ikatu min khīfatih.",
     "de": "Preis sei Dem, Den der Donner mit Seinem Lob preist und (desgleichen) die Engel aus Furcht vor Ihm.",
     "rep": 1
@@ -646,13 +740,17 @@
    "Wetter",
    "Gedenken (Dhikr)"
   ],
-  "title_de": "Beim Hören des Donners"
+  "title_de": "Beim Hören des Donners",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: Koranpassage (Sure 13:13, Teilvers) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s); das „وَ“ von „وَيُسَبِّحُ“ entfällt wie im überlieferten Wortlaut nach „سُبْحانَ الّذي“"
+  ]
  },
  {
   "n": 169,
   "parts": [
    {
-    "ar": "اللّهُمَّ اسْقِـنا غَيْـثاً مُغيـثاً مَريئاً مُريـعاً، نافِعـاً غَيْـرَ ضار، عاجِـلاً غَـيْرَ آجِل",
+    "ar": "اللّهُمَّ اسْقِنا غَيْثاً مُغيثاً مَريئاً مُريعاً، نافِعاً غَيْرَ ضار، عاجِلاً غَيْرَ آجِل",
     "tr": "Allāhumma ‘asqinā ghaythan mughīthan marī'an murī`a, nāfi`an ghayra ḍārr, `ājilan ghayra ājil.",
     "de": "O Allah, gib uns Regen, der Hilfe bringt, bekömmlich und fruchtbringend, nützlich und nicht schädlich, bald und nicht verzögert.",
     "rep": 1
@@ -663,13 +761,17 @@
   "tags": [
    "Wetter"
   ],
-  "title_de": "Bitte um Regen"
+  "title_de": "Bitte um Regen",
+  "zweifel": "Hauptquelle „مُرِيعاً“ (murīʿan, Umschrift ebenso), Zweitquelle „مَرِيعاً“ (marīʿan) – beide Lesarten sind überliefert (fruchtbringend); Wortlaut der Hauptquelle beibehalten.",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 170,
   "parts": [
    {
-    "ar": "اللّهُمَّ أغِثْنـا، اللّهُمَّ أغِثْنـا، اللّهُمَّ أغِثْنـا",
+    "ar": "اللّهُمَّ أغِثْنا، اللّهُمَّ أغِثْنا، اللّهُمَّ أغِثْنا",
     "tr": "Allāhumma aghithnā, Allāhumma aghithnā, Allāhumma aghithnā.",
     "de": "O Allah, hilf uns (mit Regen)! O Allah, hilf uns (mit Regen)! O Allah, hilf uns (mit Regen)!",
     "rep": 1
@@ -680,13 +782,16 @@
   "tags": [
    "Wetter"
   ],
-  "title_de": "Bitte um Regen"
+  "title_de": "Bitte um Regen",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 171,
   "parts": [
    {
-    "ar": "اللّهُمَّ اسْقِ عِبادَكَ وَبَهـائِمَك، وَانْشُـرْ رَحْمَـتَكَ وَأَحْيِي بَلَـدَكَ المَيِّـت",
+    "ar": "اللّهُمَّ اسْقِ عِبادَكَ وَبَهائِمَك، وَانْشُرْ رَحْمَتَكَ وَأَحْيِ بَلَدَكَ المَيِّت",
     "tr": "Allāhumma’sqi `ibādaka wa bahā'imak, wanshur raḥmatak, wa aḥyi baladaka ‘l-mayyit",
     "de": "O Allah, gib Deinen Dienern und Deinem Vieh zu trinken, breite Deine Barmherzigkeit aus und belebe Dein totes Land.",
     "rep": 1
@@ -698,13 +803,16 @@
    "Wetter"
   ],
   "title_de": "Bitte um Regen",
-  "zweifel": "Beide Quellen „وَأَحْيِي“; nach der üblichen Grammatik (Imperativ) wäre „وَأَحْيِ“ zu erwarten. Unverändert übernommen."
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: وَأَحْيِي → وَأَحْيِ (Imperativ ohne langes Ya; Umschrift „wa aḥyi“)"
+  ]
  },
  {
   "n": 172,
   "parts": [
    {
-    "ar": "اللّهُمَّ صَيِّـباً نافِـعاً",
+    "ar": "اللّهُمَّ صَيِّباً نافِعاً",
     "tr": "Allāhumma ṣayyiban nāfi`a.",
     "de": "O Allah, (lass es) einen ergiebigen, nützlichen Regen (sein).",
     "rep": 1
@@ -715,13 +823,16 @@
   "tags": [
    "Wetter"
   ],
-  "title_de": "Wenn es regnet"
+  "title_de": "Wenn es regnet",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 173,
   "parts": [
    {
-    "ar": "مُطِـرْنا بِفَضْـلِ اللهِ وَرَحْمَـتِه",
+    "ar": "مُطِرْنا بِفَضْلِ اللهِ وَرَحْمَتِه",
     "tr": "Muṭirnā bifaḍlillāhi wa raḥmatih.",
     "de": "Wir haben Regen erhalten durch Allahs Huld und Seine Barmherzigkeit.",
     "rep": 1
@@ -733,13 +844,16 @@
    "Wetter",
    "Dankbarkeit"
   ],
-  "title_de": "Nach dem Regen"
+  "title_de": "Nach dem Regen",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 174,
   "parts": [
    {
-    "ar": "اللّهُمَّ حَوالَيْنا وَلا عَلَيْـنا، اللّهُمَّ عَلى الآكـامِ وَالظِّـراب، وَبُطـونِ الأوْدِية، وَمَنـابِتِ الشَّجـر",
+    "ar": "اللّهُمَّ حَوالَيْنا وَلا عَلَيْنا، اللّهُمَّ عَلى الآكامِ وَالظِّراب، وَبُطونِ الأوْدِية، وَمَنابِتِ الشَّجر",
     "tr": "Allāhumma ḥawālaynā wa lā `alaynā. Allāhumma `ala ‘l-ākāmi waẓ-ẓirāb, wa buṭūni ‘l-awdiyati, wa manābitish-shajar.",
     "de": "O Allah, (lass es regnen) rings um uns und nicht auf uns. O Allah, auf die Anhöhen und Hügel, in die Talsohlen und dorthin, wo die Bäume wachsen.",
     "rep": 1
@@ -751,13 +865,16 @@
    "Wetter"
   ],
   "title_de": "Bitte um Aufklaren des Himmels",
-  "zweifel": "Das Englische „pastures, hills“ gibt „الآكام والظراب“ (Anhöhen und Hügel) ungenau wieder; übersetzt nach dem Arabischen."
+  "zweifel": "Das Englische „pastures, hills“ gibt „الآكام والظراب“ (Anhöhen und Hügel) ungenau wieder; übersetzt nach dem Arabischen.",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 175,
   "parts": [
    {
-    "ar": "اللهُ أَكْـبَر، اللّهُمَّ أَهِلَّـهُ عَلَيْـنا بِالأمْـنِ وَالإيمـان، والسَّلامَـةِ والإسْلام، وَالتَّـوْفيـقِ لِما تُحِـبُّ رَبَّنـا وَتَـرْضـى، رَبُّنـا وَرَبُّكَ الله",
+    "ar": "اللهُ أَكْبَر، اللّهُمَّ أَهِلَّهُ عَلَيْنا بِالأمْنِ وَالإيمان، والسَّلامَةِ والإسْلام، وَالتَّوْفيقِ لِما تُحِبُّ رَبَّنا وَتَرْضى، رَبُّنا وَرَبُّكَ الله",
     "tr": "Allāhu Akbar, Allāhumma ahillahu `alayna bi ‘l-amni wa ‘l-īmān, was-salāmati wa ‘l-'Islām, wat-tawfīqi limā tuḥibbu Rabbanā wa tarḍā, Rabbunā wa Rabbukallāh.",
     "de": "Allah ist größer. O Allah, lass ihn (den Neumond) über uns aufgehen mit Sicherheit und Glauben, mit Unversehrtheit und Islam und mit dem Gelingen zu dem, was Du liebst, unser Herr, und woran Du Wohlgefallen hast. Unser Herr und dein Herr ist Allah.",
     "rep": 1
@@ -769,13 +886,16 @@
    "Alltag",
    "Gedenken (Dhikr)"
   ],
-  "title_de": "Beim Sichten der Mondsichel"
+  "title_de": "Beim Sichten der Mondsichel",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 176,
   "parts": [
    {
-    "ar": "ذَهَـبَ الظَّمَـأُ، وَابْتَلَّـتِ العُـروق، وَثَبَـتَ الأجْـرُ إِنْ شـاءَ الله",
+    "ar": "ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ العُروق، وَثَبَتَ الأجْرُ إِنْ شاءَ الله",
     "tr": "Dhahabaẓ-ẓama', wabtallati ‘l-`urūq, wa thabata ‘l-'ajru in shā Allāh.",
     "de": "Der Durst ist vergangen, die Adern sind befeuchtet, und der Lohn ist sicher, so Allah will.",
     "rep": 1
@@ -786,13 +906,16 @@
   "tags": [
    "Essen"
   ],
-  "title_de": "Beim Fastenbrechen"
+  "title_de": "Beim Fastenbrechen",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 177,
   "parts": [
    {
-    "ar": "اللّهُـمَّ إِنَّـي أَسْـأَلُـكَ بِرَحْمَـتِكَ الّتي وَسِـعَت كُلَّ شيء، أَنْ تَغْـفِرَ لي",
+    "ar": "اللّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الّتي وَسِعَت كُلَّ شيء، أَنْ تَغْفِرَ لي",
     "tr": "Allāhumma innī as'aluka bi raḥmatika ‘l-latī wasi`at kulla shay' an taghfira lī.",
     "de": "O Allah, ich bitte Dich bei Deiner Barmherzigkeit, die alles umfasst, dass Du mir vergibst.",
     "rep": 1
@@ -805,7 +928,10 @@
    "Vergebung"
   ],
   "title_de": "Beim Fastenbrechen",
-  "zweifel": "Quelle vokalisiert „إِنَّـي“ (Fatha statt Kasra auf dem Nun); Zweitquelle korrekt „إِنِّي“. Nur Vokalzeichen, unverändert übernommen."
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: إِنَّي → إِنِّي (Fatha statt Kasra unter dem Nun)"
+  ]
  },
  {
   "n": 178,
@@ -857,7 +983,7 @@
   "n": 180,
   "parts": [
    {
-    "ar": "الْحَمْـدُ للهِ الَّذي أَطْعَمَنـي هـذا وَرَزَقَنـيهِ مِنْ غَـيْرِ حَوْلٍ مِنِّي وَلا قُوَّة",
+    "ar": "الْحَمْدُ للهِ الَّذي أَطْعَمَني هذا وَرَزَقَنيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلا قُوَّة",
     "tr": "Alhamdu lillāhi ‘l-ladhī aṭ`amanī hādhā, wa razaqanīhi min ghayri ḥawlin minnī wa lā quwwah.",
     "de": "(Alles) Lob gehört Allah, Der mir dies zu essen gegeben und es mir beschert hat, ohne dass ich dazu Macht oder Kraft hatte.",
     "rep": 1
@@ -869,13 +995,16 @@
    "Essen",
    "Dankbarkeit"
   ],
-  "title_de": "Nach dem Essen"
+  "title_de": "Nach dem Essen",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 181,
   "parts": [
    {
-    "ar": "الْحَمْـدُ للهِ حَمْـداً كَثـيراً طَيِّـباً مُبـارَكاً فيه، غَيْرَ مَكْفِيٍّ وَلا مُوَدَّعٍ وَلا مُسْتَغْـنىً عَنْـهُ رَبَّـنا",
+    "ar": "الْحَمْدُ للهِ حَمْداً كَثيراً طَيِّباً مُبارَكاً فيه، غَيْرَ مَكْفِيٍّ وَلا مُوَدَّعٍ وَلا مُسْتَغْنىً عَنْهُ رَبَّنا",
     "tr": "Alhamdu lillāhi ḥamdan kathīran tayyiban mubārakan fīh, ghayra makfiyyin wa lā muwadda`in, wa lā mustaghnan `anhu Rabbanā.",
     "de": "(Alles) Lob gehört Allah, ein reichliches, gutes, gesegnetes Lob – ein Lob, das nie genügt, das nie aufgegeben wird und auf das man nie verzichten kann, o unser Herr.",
     "rep": 1
@@ -888,13 +1017,16 @@
    "Dankbarkeit"
   ],
   "title_de": "Nach dem Essen",
-  "zweifel": "Die Bedeutung von „غَيْرَ مَكْفِيٍّ“ wird von den Gelehrten unterschiedlich erklärt (u. a. „das Lob genügt nie“ / „Er bedarf keiner Versorgung“); auch das Englische ist unsicher („cannot [be compensated for …]“). Zweitquelle setzt „مَكْفِيٍّ وَلاَ“ in eckige Klammern. Übersetzung bitte gegenprüfen."
+  "zweifel": "Die Bedeutung von „غَيْرَ مَكْفِيٍّ“ wird von den Gelehrten unterschiedlich erklärt (u. a. „das Lob genügt nie“ / „Er bedarf keiner Versorgung“); auch das Englische ist unsicher („cannot [be compensated for …]“). Zweitquelle setzt „مَكْفِيٍّ وَلاَ“ in eckige Klammern. Übersetzung bitte gegenprüfen.",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 182,
   "parts": [
    {
-    "ar": "اللّهُـمَّ بارِكْ لَهُمْ فيما رَزَقْـتَهُم، وَاغْفِـرْ لَهُـمْ وَارْحَمْهُمْ",
+    "ar": "اللّهُمَّ بارِكْ لَهُمْ فيما رَزَقْتَهُم، وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",
     "tr": "Allāhumma bārik lahum fī mā razaqtahum, wagh’fir lahum warḥamhum.",
     "de": "O Allah, segne ihnen das, womit Du sie versorgt hast, vergib ihnen und erbarme Dich ihrer.",
     "rep": 1
@@ -906,13 +1038,16 @@
    "Gäste & Begegnung",
    "Essen"
   ],
-  "title_de": "Bittgebet des Gastes für den Gastgeber"
+  "title_de": "Bittgebet des Gastes für den Gastgeber",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 183,
   "parts": [
    {
-    "ar": "اللّهُـمَّ أَطْعِمْ مَن أَطْعَمَني، وَاسْقِ مَن سقاني",
+    "ar": "اللّهُمَّ أَطْعِمْ مَن أَطْعَمَني، وَاسْقِ مَن سقاني",
     "tr": "Allāhumma aṭ`im man aṭ`amanī wasqi man saqānī.",
     "de": "O Allah, gib dem zu essen, der mir zu essen gegeben hat, und gib dem zu trinken, der mir zu trinken gegeben hat.",
     "rep": 1
@@ -925,13 +1060,16 @@
    "Gäste & Begegnung"
   ],
   "title_de": "Für den, der einem zu essen oder zu trinken gibt",
-  "zweifel": "Referenz in der Quelle „Muslim 3/126“ – vermutlich Tippfehler für 3/1626 (bitte bei der Quellenangabe prüfen)."
+  "zweifel": "Referenz in der Quelle „Muslim 3/126“ – vermutlich Tippfehler für 3/1626 (bitte bei der Quellenangabe prüfen).",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 184,
   "parts": [
    {
-    "ar": "أَفْطَـرَ عِنْدَكُم الصّـائِمونَ وَأَكَلَ طَعامَـكُمُ الأبْـرار، وَصَلَّـتْ عَلَـيْكُمُ الملائِكَـة",
+    "ar": "أَفْطَرَ عِنْدَكُم الصّائِمونَ وَأَكَلَ طَعامَكُمُ الأبْرار، وَصَلَّتْ عَلَيْكُمُ الملائِكَة",
     "tr": "Afṭara `indakumuṣ-ṣā'imūn, wa akala ṭa`āmakumu ‘l-'abrār, wa ṣallat `alaykumu ‘l-malā'ikah.",
     "de": "Bei euch haben die Fastenden ihr Fasten gebrochen, die Rechtschaffenen haben eure Speise gegessen, und die Engel haben für euch (um Segen) gebetet.",
     "rep": 1
@@ -943,13 +1081,16 @@
    "Essen",
    "Gäste & Begegnung"
   ],
-  "title_de": "Beim Fastenbrechen bei Gastgebern"
+  "title_de": "Beim Fastenbrechen bei Gastgebern",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 185,
   "parts": [
    {
-    "ar": "إِذَا دُعِيَ أَحَدُكُمْ فَلْيُجِبْ، فَإِنْ كَانَ صَائِماً فَلْيُصَلِّ، وَإِنْ كَانَ مُفْطِراً فَلْيَطْعَمْ ، وَمَعْنَى فَلْيُصَلِّ أَيْ فَلْيَدْعُ.",
+    "ar": "إِذَا دُعِيَ أَحَدُكُمْ فَلْيُجِبْ، فَإِنْ كَانَ صَائِماً فَلْيُصَلِّ، وَإِنْ كَانَ مُفْطِراً فَلْيَطْعَمْ، وَمَعْنَى فَلْيُصَلِّ أَيْ فَلْيَدْعُ.",
     "tr": "",
     "de": "„Wenn einer von euch (zum Essen) eingeladen wird, soll er der Einladung folgen. Fastet er, so soll er beten; fastet er nicht, so soll er essen.“ Mit „soll er beten“ ist gemeint: Er soll (für den Gastgeber) Bittgebete sprechen.",
     "rep": 1
@@ -961,7 +1102,10 @@
    "Essen",
    "Gäste & Begegnung"
   ],
-  "title_de": "Wenn der Fastende zum Essen eingeladen wird"
+  "title_de": "Wenn der Fastende zum Essen eingeladen wird",
+  "korrektur": [
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
+  ]
  },
  {
   "n": 186,
@@ -984,7 +1128,7 @@
   "n": 187,
   "parts": [
    {
-    "ar": "اللّهُـمَّ بارِكْ لَنا في ثَمَـرِنا، وَبارِكْ لَنا في مَدينَتِنـا، وَبارِكْ لَنا في صاعِنـا، وَبارِكْ لَنا في مُدِّنا",
+    "ar": "اللّهُمَّ بارِكْ لَنا في ثَمَرِنا، وَبارِكْ لَنا في مَدينَتِنا، وَبارِكْ لَنا في صاعِنا، وَبارِكْ لَنا في مُدِّنا",
     "tr": "Allahumma bārik lanā fī thamarinā, wa bārik lanā fī madīnatinā wa bārik lanā fī ṣā`inā, wa bārik lanā fī muddinā.",
     "de": "O Allah, segne uns unsere Früchte, segne uns unsere Stadt, segne uns unser Sa‘ und segne uns unser Mudd.",
     "rep": 1
@@ -996,7 +1140,10 @@
    "Essen",
    "Alltag"
   ],
-  "title_de": "Beim Anblick der ersten Früchte"
+  "title_de": "Beim Anblick der ersten Früchte",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 188,
@@ -1032,7 +1179,7 @@
   "n": 189,
   "parts": [
    {
-    "ar": "يَهْـديكُـمُ اللهُ وَيُصْـلِحُ بالَـكُم",
+    "ar": "يَهْديكُمُ اللهُ وَيُصْلِحُ بالَكُم",
     "tr": "Yahdīkumullāhu wa yuṣliḥu bālakum.",
     "de": "Allah leite euch recht und bringe eure Angelegenheiten in Ordnung.",
     "rep": 1
@@ -1044,13 +1191,16 @@
    "Alltag",
    "Gäste & Begegnung"
   ],
-  "title_de": "Wenn ein Nichtmuslim niest und Allah lobt"
+  "title_de": "Wenn ein Nichtmuslim niest und Allah lobt",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 190,
   "parts": [
    {
-    "ar": "بارَكَ اللّهُ لَك، وَبارَكَ عَلَـيْك، وَجَمَعَ بَيْـنَكُما في خَـيْر",
+    "ar": "بارَكَ اللّهُ لَك، وَبارَكَ عَلَيْك، وَجَمَعَ بَيْنَكُما في خَيْر",
     "tr": "Bārakallāhu lak, wa bāraka `alayk, wa jama`a baynakumā fī khayr.",
     "de": "Allah gebe dir Segen, lasse Segen auf dir ruhen und vereine euch beide im Guten.",
     "rep": 1
@@ -1062,7 +1212,10 @@
    "Ehe",
    "Freude"
   ],
-  "title_de": "Glückwunsch an Neuvermählte"
+  "title_de": "Glückwunsch an Neuvermählte",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 191,
@@ -1085,7 +1238,7 @@
   "n": 192,
   "parts": [
    {
-    "ar": "بِسْمِ الله اللّهُـمَّ جَنِّبْنا الشَّيْـطانَ، وَجَنِّبِ الشَّـيْطانَ ما رَزَقْـتَنا",
+    "ar": "بِسْمِ الله اللّهُمَّ جَنِّبْنا الشَّيْطانَ، وَجَنِّبِ الشَّيْطانَ ما رَزَقْتَنا",
     "tr": "Bismillāh. Allāhumma jannibnash-Shayṭān, wa jannibish-Shayṭāna mā razaqtanā.",
     "de": "Im Namen Allahs. O Allah, halte den Satan von uns fern und halte den Satan von dem fern, womit Du uns versorgst.",
     "rep": 1
@@ -1097,13 +1250,16 @@
    "Ehe",
    "Schutz"
   ],
-  "title_de": "Vor dem ehelichen Verkehr"
+  "title_de": "Vor dem ehelichen Verkehr",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 193,
   "parts": [
    {
-    "ar": "أَعـوذُ بِاللهِ مِنَ الشَّيْـطانِ الرَّجيـم",
+    "ar": "أَعوذُ بِاللهِ مِنَ الشَّيْطانِ الرَّجيم",
     "tr": "A`ūdhu billāhi minash-Shayṭānir-rajīm.",
     "de": "Ich nehme Zuflucht bei Allah vor dem gesteinigten Satan.",
     "rep": 1
@@ -1115,13 +1271,16 @@
    "Schutz",
    "Alltag"
   ],
-  "title_de": "Bei Zorn"
+  "title_de": "Bei Zorn",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 194,
   "parts": [
    {
-    "ar": "الْحَمْـدُ للهِ الّذي عافاني مِمّا ابْتَـلاكَ بِهِ، وَفَضَّلَـني عَلى كَثيـرٍ مِمَّنْ خَلَـقَ تَفْضـيلا",
+    "ar": "الْحَمْدُ للهِ الّذي عافاني مِمّا ابْتَلاكَ بِهِ، وَفَضَّلَني عَلى كَثيرٍ مِمَّنْ خَلَقَ تَفْضيلا",
     "tr": "Alhamdu lillāhi ‘l-ladhī `āfānī mimmab-talāka bihi wa faḍḍalanī `alā kathīrin mimman khalaqa tafḍīlā.",
     "de": "(Alles) Lob gehört Allah, Der mich vor dem bewahrt hat, womit Er dich geprüft hat, und mich vor vielen von denen, die Er erschaffen hat, deutlich bevorzugt hat.",
     "rep": 1
@@ -1133,13 +1292,16 @@
    "Dankbarkeit",
    "Gesundheit"
   ],
-  "title_de": "Beim Anblick eines Heimgesuchten"
+  "title_de": "Beim Anblick eines Heimgesuchten",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 195,
   "parts": [
    {
-    "ar": "عن ابن عمر قال : كان يعد لرسول الله صلى الله عليه وسلم في المجلس الواحد مائة مرة من قبل أن يقوم \"رب اغفر لي وتب علي إنك أنت التواب الغفور\"",
+    "ar": "عن ابن عمر قال: كان يعد لرسول الله صلى الله عليه وسلم في المجلس الواحد مائة مرة من قبل أن يقوم \"رب اغفر لي وتب علي إنك أنت التواب الغفور\"",
     "tr": "Rabbigh’fir lī wa tub `alayy innaka antat-Tawwābu ‘l-Ghafūr.",
     "de": "(Ibn Umar sagte: Beim Gesandten Allahs (ﷺ) zählte man in einer einzigen Sitzung hundertmal, bevor er aufstand:) Mein Herr, vergib mir und nimm meine Reue an; wahrlich, Du bist der Reue-Annehmende, der Allvergebende.",
     "rep": 100
@@ -1152,14 +1314,17 @@
    "Gedenken (Dhikr)"
   ],
   "title_de": "In einer Sitzung oder Versammlung",
-  "zweifel": "Das Englische lässt „hundertmal“ (مائة مرة) aus; aus dem Arabischen übernommen (rep 100). Zweitquelle hat zusätzlich „رضي الله عنه“ nach Ibn Umar."
+  "zweifel": "Das Englische lässt „hundertmal“ (مائة مرة) aus; aus dem Arabischen übernommen (rep 100). Zweitquelle hat zusätzlich „رضي الله عنه“ nach Ibn Umar.",
+  "korrektur": [
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
+  ]
  },
  {
   "n": 196,
   "parts": [
    {
-    "ar": "سُبْحـانَكَ اللّهُـمَّ وَبِحَمدِك، أَشْهَـدُ أَنْ لا إِلهَ إِلاّ أَنْتَ أَسْتَغْفِرُكَ وَأَتوبُ إِلَـيْك",
-    "tr": "Subhānaka Allāhumma wa biḥamdik, ash-hadu an lā ilāha illā ant, astaghfiruka wa atību ilayk.",
+    "ar": "سُبْحانَكَ اللّهُمَّ وَبِحَمدِك، أَشْهَدُ أَنْ لا إِلهَ إِلاّ أَنْتَ أَسْتَغْفِرُكَ وَأَتوبُ إِلَيْك",
+    "tr": "Subhānaka Allāhumma wa biḥamdik, ash-hadu an lā ilāha illā ant, astaghfiruka wa atūbu ilayk.",
     "de": "Preis sei Dir, o Allah, und Lob sei Dir. Ich bezeuge, dass es keinen Gott gibt außer Dir. Ich bitte Dich um Vergebung und wende mich Dir in Reue zu.",
     "rep": 1
    }
@@ -1172,7 +1337,10 @@
    "Gäste & Begegnung"
   ],
   "title_de": "Sühne für eine Versammlung (Kaffarat al-Madschlis)",
-  "zweifel": "Umschrift der Quelle „atību ilayk“ – richtig wäre „atūbu ilayk“ (أَتوبُ). Unverändert übernommen, bitte korrigieren."
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1 (Umschrift): atību → atūbu (Tippfehler der Umschrift (أَتوبُ))"
+  ]
  },
  {
   "n": 197,
@@ -1196,7 +1364,7 @@
   "n": 198,
   "parts": [
    {
-    "ar": "جَزاكَ اللهُ خَـيْراً",
+    "ar": "جَزاكَ اللهُ خَيْراً",
     "tr": "Jazākallāhu khayra.",
     "de": "Allah vergelte es dir mit Gutem.",
     "rep": 1
@@ -1208,13 +1376,16 @@
    "Dankbarkeit",
    "Gäste & Begegnung"
   ],
-  "title_de": "Für den, der einem Gutes tut"
+  "title_de": "Für den, der einem Gutes tut",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 199,
   "parts": [
    {
-    "ar": ".مَنْ حَفِظَ عَشْرَ آيَاتٍ مِنْ أَوَّلِ سُورَةِ الْكَهْفِ عُصِمَ مِنَ الدَّجَّالِ ، وَالْاسْتِعَاذَةُ بِاللَّهِ مِنْ فِتْنَتِهِ عَقِبَ التَّشَهُّدِ الْأَخِيرِ مِنْ كُلِّ صَلاَةٍ.",
+    "ar": "مَنْ حَفِظَ عَشْرَ آيَاتٍ مِنْ أَوَّلِ سُورَةِ الْكَهْفِ عُصِمَ مِنَ الدَّجَّالِ، وَالْاسْتِعَاذَةُ بِاللَّهِ مِنْ فِتْنَتِهِ عَقِبَ التَّشَهُّدِ الْأَخِيرِ مِنْ كُلِّ صَلاَةٍ.",
     "tr": "",
     "de": "„Wer sich zehn Verse vom Anfang der Sure al-Kahf einprägt, wird vor dem Daddschal (dem falschen Messias) geschützt.“ Ferner: die Zufluchtnahme bei Allah vor seiner Versuchung nach dem letzten Taschahhud in jedem Gebet.",
     "rep": 1
@@ -1227,13 +1398,17 @@
    "Gebet"
   ],
   "title_de": "Schutz vor dem Daddschal",
-  "zweifel": "Der arabische Quelltext beginnt mit einem einzelnen Punkt „.“ (vermutlich Satzzeichen-Artefakt) – unverändert übernommen. Das Englische vermengt die beiden Punkte (Auswendiglernen / Zufluchtnahme nach dem Taschahhud); übersetzt nach dem Arabischen."
+  "zweifel": "Das Englische vermengt die beiden Punkte (Auswendiglernen / Zufluchtnahme nach dem Taschahhud); übersetzt nach dem Arabischen.",
+  "korrektur": [
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Teil 1: .مَنْ حَفِظَ → مَنْ حَفِظَ (verirrter Punkt am Anfang)"
+  ]
  },
  {
   "n": 200,
   "parts": [
    {
-    "ar": "أَحَبَّـكَ الّذي أَحْبَبْـتَني لَه",
+    "ar": "أَحَبَّكَ الّذي أَحْبَبْتَني لَه",
     "tr": "Aḥabbaka ‘lladhī aḥbabtanī lah.",
     "de": "Möge Der dich lieben, um Dessentwillen du mich liebst.",
     "rep": 1
@@ -1244,7 +1419,10 @@
   "tags": [
    "Gäste & Begegnung"
   ],
-  "title_de": "Für den, der sagt: „Ich liebe dich um Allahs willen“"
+  "title_de": "Für den, der sagt: „Ich liebe dich um Allahs willen“",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+  ]
  },
  {
   "n": 201,

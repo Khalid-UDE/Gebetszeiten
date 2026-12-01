@@ -774,8 +774,6 @@ AGREED_MAIN = {'m1625a': 'b2625', 'm157a': 'b4635', 'm884a': 'b979', 'm1946a': '
 # Wert: (Befund, trägt Inhalt?)  – „Inhalt“ = fehlender Teil gehört zum Matn/zur Rahmenerzählung (Nachübersetzung)
 PRINT_APPEND = {
     'b7112': ('zwei Sätze fehlen („وإن هؤلاء الذين بين أظهركم … وإن ذاك الذي بمكة …“)', True),
-    'b3024': ('Fortsetzung (Fath 3025) fehlt im Arabischen: „وسلوا الله العافية … اهزمهم وانصرنا عليهم“', True),
-    'b1373': ('Zusatz fehlt: „زاد غندر: عذاب القبر حق“', True),
     'm820a': ('Schluss fehlt ab „أن هوّن على أمتي“ (zweite/dritte Rückfrage, sieben Lesarten, Bittgebete)', True),
     'm886a': ('Schluss fehlt ab „أخبرني جابر …“ („أن لا أذان للصلاة يوم الفطر …“)', True),
     'm897c': ('Schluss fehlt ab „فجعلت“ („تمطر حواليها وما تمطر بالمدينة قطرة …“)', True),
@@ -911,7 +909,11 @@ def _print_text(u, i, j):
     """Originaltext (mit Taschkil) der Druck-Wörter i..j-1."""
     if j <= i:
         return ''
-    return ' '.join(u['clean'][u['toks'][i][1]:u['toks'][j - 1][2]].split())
+    t = u['clean'][u['toks'][i][1]:u['toks'][j - 1][2]]
+    # Zeichen des Drucks wie im übrigen Text ausschreiben
+    t = t.replace('ﷺ', ' صلى الله عليه وسلم ').replace('﵁', ' رضى الله عنه ').replace('﵂', ' رضى الله عنها ')
+    t = t.replace('﵄', ' رضى الله عنهما ').replace('﷿', ' عز وجل ')
+    return ' '.join(t.split())
 
 
 def patch_append(units, e, nxt):
@@ -1024,6 +1026,18 @@ def patch_merge(units, e):
 
 # Einzelkorrekturen nach Sichtprüfung (Druckfehler des Drucks nicht übernehmen bzw. Fall ohne passenden Druckabschnitt)
 MANUAL_PATCH = {
+    # m820a: Abschreibfehler des Drucks (Shamela) nach ʿAbd al-Bāqī/islamweb berichtigt
+    'm820a': [('رددتها', 'رَدَدْتُكَهَا'), ('تسألينها', 'تَسْأَلُنِيهَا'),
+              # Druck-Schreibung mit Schadda vor Fatha (\u0651\u064e)
+              ('\u0641\u0642\u0644\u062a: \u0627\u0644\u0644\u0651\u064e\u0647\u064f\u0645\u0651\u064e! '
+               '\u0627\u063a\u0652\u0641\u0650\u0631\u0652 \u0644\u0650\u0623\u064f\u0645\u0651\u064e'
+               '\u062a\u0650\u064a.',
+               'فَقُلْتُ: اللَّهُمَّ اغْفِرْ لِأُمَّتِي، اللَّهُمَّ اغْفِرْ لِأُمَّتِي.'),
+              ('يَرْغَبُ إلى', 'يَرْغَبُ إِلَيَّ'), ('حتى إبراهيم', 'حَتَّى إِبْرَاهِيمُ صلى الله عليه وسلم')],
+    'm897c': [('الأكليل', 'الإِكْلِيلِ')],
+    'm142g': [('عَلَى مَعْقِلَ بْنَ يَسَارٍ', 'عَلَى مَعْقِلِ بْنِ يَسَارٍ')],
+    'm2040h': [('\u064a\u064e\u0639\u0652\u0642\u064f\u0648\u0628\u064e \u0627\u0628\u0646 ',
+                'يَعْقُوبَ بْنَ ')],
     'm2163b': [('\u0623\u064e\u0635\u0652\u062d\u064e\u0627\u0628\u0650 \u0627\u0644\u0646',
                 '\u0623\u064e\u0635\u0652\u062d\u064e\u0627\u0628\u064e \u0627\u0644\u0646')],  # Druck: „أصحابِ“ → „أصحابَ“
 }
@@ -1068,6 +1082,8 @@ def apply_print_fixes(colls, src3, report):
     for c in colls:
         for e in colls[c]:
             for old_s, new_s in MANUAL_PATCH.get(e['id'], []):
+                if old_s not in e['ar']:
+                    log['nicht_ersetzt'].append({'id': e['id'], 'art': 'manuell', 'alt': old_s})
                 if old_s in e['ar']:
                     e['ar'] = e['ar'].replace(old_s, new_s, 1)
                     e['t'] = norm(e['ar'])

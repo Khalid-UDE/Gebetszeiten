@@ -53,6 +53,16 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     `<button type="button" class="chip mini" data-repsurah>Sure ↻</button>`;
   $("qbSleepMenu").innerHTML = SLEEP.map(m => `<button type="button" class="chip mini" data-sleep="${m}">${m} min</button>`).join("") +
     `<button type="button" class="chip mini" data-sleep="0">Aus</button>`;
+  $("qlReps").innerHTML = REPS.map(([n, l]) => `<button type="button" class="chip mini" data-rep="${n}">${l}</button>`).join("");
+  $("qLearnCard").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    player.prime();
+    if (b.dataset.rep) player.setRepeat(+b.dataset.rep);
+    else if (b.id === "qlPlay") player.toggle();
+    else if (b.id === "qlPrev") player.prev();
+    else if (b.id === "qlNext") player.next();
+  });
   // Platz unten so groß wie die Leiste, damit nichts verdeckt wird
   if ("ResizeObserver" in window) new ResizeObserver(() => document.body.style.setProperty("--qbar-h", `${$("qBar").offsetHeight}px`)).observe($("qBar"));
 
@@ -135,6 +145,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
       `<p class="foot">${esc(data.de)} · Text: Quran.com (Uthmani)</p>`;
     window.scrollTo(0, 0);
     paint(player.snapshot());
+    renderMode(player.snapshot());
     if (focusAyah > 1) document.getElementById(`qv${focusAyah}`)?.scrollIntoView({ block: "center" });
   }
 
@@ -182,7 +193,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
           el.classList.toggle("done", i < target.w || (target.after && i === target.w));
           el.classList.toggle("now", i === target.w && !target.after);
         });
-        else ws.forEach(el => { el.classList.remove("done"); el.classList.add("now"); }); // Vers für Vers
+        else ws.forEach(el => { el.classList.remove("done"); el.classList.add("now"); }); // Vers für Vers: aktueller Vers gold
         if (target.v !== prev.v && snap.playing && Date.now() - userScrollAt > 5000) cur.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       }
     }
@@ -190,6 +201,27 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   }
 
   // ---------- Player-Leiste ----------
+  // Modus der Lese-Ansicht sichtbar machen und Lern-Karte zeigen
+  function renderMode(snap) {
+    if (!view.data) return;
+    const ses = snap.session && snap.session.s === view.s ? snap.session : null;
+    const mode = ses?.mode || "";
+    $("qrFree").setAttribute("aria-pressed", String(mode === "free"));
+    $("qrListenHere").setAttribute("aria-pressed", String(mode === "listen"));
+    $("qrLearn").setAttribute("aria-pressed", String(mode === "learn"));
+    const learning = mode === "learn";
+    $("qText").classList.toggle("learning", learning);
+    $("qLearnCard").hidden = !learning;
+    if (!learning) return;
+    $("qlVerse").textContent = `Lernen · Vers ${ses.a} von ${snap.verses}`;
+    const r = snap.rep;
+    $("qlRound").textContent = r.total === 0 ? "Wiederholung ∞" : r.total > 1 ? `Durchgang ${Math.min(r.round, r.total)} von ${r.total}` : "";
+    $("qlPlay").textContent = snap.playing ? "⏸" : "▶";
+    $("qlPlay").setAttribute("aria-label", snap.playing ? "Pause" : "Abspielen");
+    const q = store();
+    $("qlReps").querySelectorAll("[data-rep]").forEach(b => b.setAttribute("aria-pressed", String(q.rep === +b.dataset.rep)));
+  }
+
   function renderBar(snap) {
     const ses = snap.session;
     $("qBar").hidden = !ses && !errorText;
@@ -217,6 +249,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   function onUpdate(snap) {
     renderBar(snap);
     paint(snap);
+    renderMode(snap);
     // Hören läuft in die nächste Sure: Lese-Ansicht folgt, wenn sie die laufende Sure zeigte
     const ss = snap.session?.s || 0;
     // nur folgen, wenn die Wiedergabe von selbst in die nächste Sure läuft (nicht bei Wiederherstellung)
@@ -250,7 +283,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     const b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.seg) return showSeg(b.dataset.seg);
-    if (b.closest("#dView")) return;
+    if (b.closest("#dView") || b.closest("#qLearnCard")) return;
     const q = store();
     player.prime(); // iOS: Ton in der Tipp-Aktion freigeben
     if (b.dataset.open) return openReader(+b.dataset.open);
@@ -273,6 +306,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
       case "qBack": return closeReader();
       case "qrFree": return player.free(view.s, 1);
       case "qrLearn": {
+        // Lernen beginnt immer am Versanfang: in einer neuen Sure bei Vers 1, sonst am gespeicherten Vers
         const a = q.learn.s === view.s ? q.learn.a : 1;
         return player.learn(view.s, a);
       }

@@ -72,7 +72,9 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
   function snapshot() {
     const ses = s.session;
     const pos = ses && s.timing ? locate(s.timing, audio.currentTime * 1000) : { v: -1, w: -1, after: false, unsure: false };
-    return { session: ses ? { ...ses } : null, playing: !audio.paused, pos, sleepLeft: s.sleepAt ? Math.max(0, s.sleepAt - Date.now()) : 0, loading: s.loading };
+    const total = repeatCount();
+    return { session: ses ? { ...ses } : null, playing: !audio.paused, pos, sleepLeft: s.sleepAt ? Math.max(0, s.sleepAt - Date.now()) : 0, loading: s.loading,
+      verses: s.timing ? s.timing.v.length : 0, rep: { total, round: total === 0 ? 0 : total - s.repLeft } };
   }
 
   // Metadaten abwarten – mit Zeitlimit, damit nichts ewig „lädt“

@@ -201,9 +201,11 @@
         <span class="qhead-ar" id="qrAr" lang="ar"></span>
       </div>
       <div class="chips">
-        <button type="button" class="chip" id="qrFree">▶ Nur anhören</button>
-        <button type="button" class="chip" id="qrListenHere">Hier weiterhören</button>
-        <button type="button" class="chip" id="qrLearn">Lernen</button>
+        <div class="qseg" role="group" aria-label="Modus">
+          <button type="button" id="qrFree" aria-pressed="false">Nur anhören</button>
+          <button type="button" id="qrListenHere" aria-pressed="false">Weiterhören</button>
+          <button type="button" id="qrLearn" aria-pressed="false">Lernen</button>
+        </div>
       </div>
       <div class="chips">
         <button type="button" class="chip" id="qShowDe" aria-pressed="true">Deutsch</button>
@@ -211,6 +213,15 @@
         <button type="button" class="chip" id="qrHeard" aria-pressed="false">Gehört</button>
         <button type="button" class="chip" id="qrLearned" aria-pressed="false">Gelernt</button>
       </div>
+      <section class="qlearn" id="qLearnCard" hidden aria-live="polite">
+        <div class="qlearn-top"><strong id="qlVerse">Vers 1 von 1</strong><span id="qlRound"></span></div>
+        <div class="qlearn-ctrl">
+          <button type="button" class="qlbtn" id="qlPrev" aria-label="Vorheriger Vers">‹ Vers</button>
+          <button type="button" class="qlplay" id="qlPlay" aria-label="Abspielen">▶</button>
+          <button type="button" class="qlbtn" id="qlNext" aria-label="Nächster Vers">Vers ›</button>
+        </div>
+        <div class="qlearn-rep"><span class="small">Jeden Vers wiederholen</span><div class="chips" id="qlReps"></div></div>
+      </section>
       <section class="panel qtext" id="qText"></section>
     </div>
     </div>

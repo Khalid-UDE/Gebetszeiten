@@ -235,3 +235,24 @@ body.has-qbar main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px + 
 .dtoggle input{width:20px;height:20px;accent-color:var(--accent)}
 .dnav{display:flex;justify-content:space-between}
 .daudio{display:flex;flex-direction:column;gap:8px}
+
+/* Modus-Umschalter und Lern-Karte */
+.qseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;width:100%}
+.qseg button{border:0;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:13.5px;min-height:44px;padding:6px 4px;cursor:pointer}
+.qseg button+button{border-inline-start:1px solid var(--line)}
+.qseg button[aria-pressed="true"]{background:var(--card);color:var(--oncard)}
+.qlearn{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;background:var(--card);color:var(--oncard);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.qlearn-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.qlearn-top strong{font-family:var(--display);font-size:18px}
+.qlearn-top span{font-size:13px;opacity:.9}
+.qlearn-ctrl{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.qlbtn{border:1px solid rgba(255,255,255,.7);background:transparent;color:var(--oncard);border-radius:10px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}
+.qlplay{width:56px;height:56px;border-radius:28px;border:0;background:var(--oncard);color:var(--card);font-size:22px;cursor:pointer}
+.qlearn-rep{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qlearn .chip{border-color:rgba(255,255,255,.6);color:var(--oncard)}
+.qlearn .chip[aria-pressed="true"]{background:var(--oncard);color:var(--card);border-color:var(--oncard)}
+/* Lernen: aktueller Vers hervorgehoben, übrige blasser */
+.qtext.learning .qv{opacity:.35;transition:opacity .2s}
+.qtext.learning .qv.now{opacity:1;background:var(--soft);border-radius:10px;padding-inline:8px}
+.qv.now .w{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.qtext.learning .qv{transition:none}}

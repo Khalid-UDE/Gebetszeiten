@@ -101,6 +101,8 @@ export function initHadith({ store, save, onActivity = () => {} }) {
   const bookTitle = (coll, b) => index[coll].books.find(x => x.b === b);
   // Buchtitel: Deutsch (falls vorhanden) nur in deutscher Oberfläche, sonst der englische Titel der Quelle
   const bookName = bk => (learnLang() === "de" ? bk.de || bk.en : bk.en || bk.de) || "";
+  // englischer Titel zusätzlich nur, wenn oben der deutsche steht
+  const bookMeta = (coll, bt, data) => `${index[coll].title}${learnLang() === "de" ? ` · ${bt ? bt.en : ""}` : ""} · ${lt("hCount", { n: data.h.filter(isMain).length })}`;
   const isMain = h => !h.of && !h.rep;
   const isRead = (coll, h) => Boolean(S().read[h._k || canon(coll, h)]);
 
@@ -139,14 +141,14 @@ export function initHadith({ store, save, onActivity = () => {} }) {
     if (h.rep) notes.push(lt("hRep", { n: h.rep_n || num(h.rep) }));
     if (h.reps?.length) notes.push(lt("hRepAlso", { list: h.reps.join(", ") }));
     if (h.see?.length) notes.push(lt("hSee", { list: h.see.map(num).join(", ") }));
-    const showEn = s.show.en || (s.show.de && !h.de);
+    const showEn = s.show.en || (s.show.de && (!h.de || h.de_part)); // Auszug: vollständiger Text auf Englisch dazu
     return `${chap ? `<h3 class="hchap">${esc(chap.en || "")}${chap.ar ? ` <span class="qar" lang="ar">${esc(chap.ar)}</span>` : ""}</h3>` : ""}
       <article class="panel hcard${h.of || h.rep ? " hsub" : ""}" id="h-${esc(h.id)}" data-hid="${esc(h.id)}">
         <div class="hhead"><strong>${COLL[coll]} ${esc(h.n)}</strong>${read ? `<span class="ok small">✓ ${lt("hRead")}</span>` : ""}</div>
         ${notes.map(n => `<p class="small muted hnote">${esc(n)}</p>`).join("")}
         ${s.show.ar ? `<p class="har" lang="ar" dir="rtl">${esc(h.ar)}</p>` : ""}
         ${s.show.de && h.de ? `<div class="dfield"><p>${esc(h.de)}</p><span class="small muted">${lt(h.de_src === "HadeethEnc" ? "hDeSrcHe" : "hDeSrcOwn")}</span></div>` : ""}
-        ${showEn ? `<div class="dfield">${s.show.de && !h.de ? `<span class="small muted">${lt("hDeMissing")}</span>` : ""}<p lang="en">${esc(h.en)}</p></div>` : ""}
+        ${showEn ? `<div class="dfield">${s.show.de && !h.de ? `<span class="small muted">${lt("hDeMissing")}</span>` : s.show.de && h.de_part && !s.show.en ? `<span class="small muted">${lt("hDePart")}</span>` : ""}<p lang="en">${esc(h.en)}</p></div>` : ""}
         <button type="button" class="btn ${read ? "outline" : "primary"} hreadbtn" data-hread="${esc(h.id)}">${read ? `✓ ${lt("hRead")}` : lt("hMarkRead")}</button>
       </article>`;
   }
@@ -176,7 +178,7 @@ export function initHadith({ store, save, onActivity = () => {} }) {
     view = { coll, b, data, shown: 0, list: [] };
     const bt = bookTitle(coll, b);
     $("hTitle").textContent = bt ? bookName(bt) : `${COLL[coll]} ${b}`;
-    $("hMeta").textContent = `${index[coll].title} · ${bt ? bt.en : ""} · ${lt("hCount", { n: data.h.filter(isMain).length })}`;
+    $("hMeta").textContent = bookMeta(coll, bt, data);
     $("hTitleAr").textContent = bt?.ar || "";
     const s = S();
     for (const k of ["ar", "de", "en"]) $(`hShow${k[0].toUpperCase()}${k[1]}`).setAttribute("aria-pressed", String(s.show[k]));
@@ -304,7 +306,7 @@ export function initHadith({ store, save, onActivity = () => {} }) {
     if (!$("hBook").hidden && view.data) {
       const bt = bookTitle(view.coll, view.b);
       $("hTitle").textContent = bt ? bookName(bt) : `${COLL[view.coll]} ${view.b}`;
-      $("hMeta").textContent = `${index[view.coll].title} · ${bt ? bt.en : ""} · ${lt("hCount", { n: view.data.h.filter(isMain).length })}`;
+      $("hMeta").textContent = bookMeta(view.coll, bt, view.data);
       renderBookList();
     } else if ($("hBook").hidden) {
       renderHome();

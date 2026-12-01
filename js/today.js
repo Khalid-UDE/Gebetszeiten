@@ -7,8 +7,23 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 const GOAL_LABEL = { qh: "goalQh", ql: "goalQl", h: "goalH", d: "goalD" };
 
 export function initToday({ store, save, locale = () => "de-DE", cards = async () => [], onGo = () => {}, hide = () => [] }) {
+  // „Verse gelernt“ und „Duas gelernt“ zählen nur, was der Nutzer selbst bestätigt hat (Zeitpunkt des Abhakens)
+  function syncConfirmed(a) {
+    const st = store();
+    const per = {};
+    const add = (key, ts) => { if (!ts) return; const k = dayKey(new Date(ts)); (per[k] ||= { ql: 0, d: 0 })[key]++; };
+    Object.values(st.quran?.memorized || {}).forEach(ts => add("ql", ts));
+    Object.values(st.duas?.learned || {}).forEach(ts => add("d", ts));
+    for (const k of new Set([...Object.keys(a.log), ...Object.keys(per)])) {
+      const day = (a.log[k] ||= {});
+      day.ql = per[k]?.ql || 0; day.d = per[k]?.d || 0;
+      delete day.ql_ids; delete day.d_ids;
+    }
+  }
+
   async function render() {
     const a = activity(store());
+    syncConfirmed(a);
     const today = a.log[dayKey()] || {};
     const n = streak(a);
     $("tStreak").textContent = n > 1 ? lt("streakDays", { n }) : n === 1 ? lt("streakOne") : lt("streakNone");

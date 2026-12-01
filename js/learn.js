@@ -5,7 +5,7 @@ import { ICON } from "./icons.js";
 import { initHadith } from "./hadith.js";
 import { initWunder } from "./wunder.js";
 import { initToday } from "./today.js";
-import { logActivity, logOnce } from "./activity.js";
+import { logActivity } from "./activity.js";
 import { lt, setLearnLang, learnLang } from "./learn-i18n.js";
 
 const $ = id => document.getElementById(id);
@@ -34,6 +34,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     q.showDe ??= true;
     q.showTr ??= false;
     q.rep ??= 1;
+    q.memorized ||= {}; // Verse, die der Nutzer selbst als „sitzt“ bestätigt hat: "s:a" → Zeitpunkt
     return q;
   };
   store.save = save;
@@ -66,6 +67,12 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     else if (b.id === "qlPlay") player.toggle();
     else if (b.id === "qlPrev") player.prev();
     else if (b.id === "qlNext") player.next();
+    else if (b.id === "qlGot" && player.session) {
+      // Nutzer bestätigt: dieser Vers sitzt (auswendig)
+      const q = store(), k = `${player.session.s}:${player.session.a}`;
+      if (q.memorized[k]) delete q.memorized[k]; else q.memorized[k] = Date.now();
+      save(); renderMode(player.snapshot()); refreshToday();
+    }
   });
   // Platz unten so groß wie die Leiste, damit nichts verdeckt wird
   if ("ResizeObserver" in window) new ResizeObserver(() => document.body.style.setProperty("--qbar-h", `${$("qBar").offsetHeight}px`)).observe($("qBar"));
@@ -234,6 +241,9 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qlPlay").setAttribute("aria-label", lt(snap.playing ? "qPause" : "qPlay"));
     const q = store();
     $("qlReps").querySelectorAll("[data-rep]").forEach(b => b.setAttribute("aria-pressed", String(q.rep === +b.dataset.rep)));
+    const got = Boolean(q.memorized[`${ses.s}:${ses.a}`]);
+    $("qlGot").setAttribute("aria-pressed", String(got));
+    $("qlGot").textContent = lt(got ? "qlGotDone" : "qlGot");
   }
 
   function renderBar(snap) {
@@ -262,11 +272,10 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qbSleepMenu").hidden = !sleepOpen;
   }
 
-  // Tagesziele: Verse zählen, die bis zum Ende gehört wurden – beim Lernen erst nach allen Wiederholungen
-  // (einmal pro Vers und Tag). Springen mit ‹ › zählt nicht.
-  function countActivity(mode, s, a) {
-    if (mode === "learn") logOnce(getStore(), "ql", `${s}:${a}`);
-    else logActivity(getStore(), "qh");
+  // Tagesziele: gehörte Verse zählen, die bis zum Ende gehört wurden (auch im Lernmodus). Springen zählt nicht.
+  // „Verse gelernt“ zählt NICHT automatisch – nur, wenn der Nutzer „Sitzt ✓“ tippt oder die Sure abhakt.
+  function countActivity() {
+    logActivity(getStore(), "qh");
     save();
     if (seg === "today" && isShown()) today.render();
   }
@@ -411,6 +420,12 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
         // abhaken / enthaken
         const m = b.id === "qrLearned" ? q.learned : q.heard;
         if (m[view.s]) delete m[view.s]; else m[view.s] = Date.now();
+        if (b.id === "qrLearned") {
+          // ganze Sure gelernt: alle ihre Verse als „sitzt“ zählen (bzw. beim Enthaken wieder entfernen)
+          const n = chapters[view.s - 1]?.verses || 0;
+          for (let a = 1; a <= n; a++) { const k = `${view.s}:${a}`; if (m[view.s]) q.memorized[k] ||= m[view.s]; else delete q.memorized[k]; }
+          refreshToday();
+        }
         save(); markToggles();
         return;
       }

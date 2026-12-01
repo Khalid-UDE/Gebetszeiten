@@ -1,6 +1,5 @@
 // Tab „Lernen“ – Bereich Duas: schlaue Suche, Themen, Lernansicht, „auswendig gelernt“.
 import { ICON } from "./icons.js";
-import { logOnce } from "./activity.js";
 import { lt, learnLang, topicName, TOPIC_NAMES, TOPIC_SYN } from "./learn-i18n.js";
 
 const $ = id => document.getElementById(id);
@@ -225,7 +224,6 @@ export function initDuas({ store, save, beforePlay = () => {}, onActivity = () =
       // nur fortsetzen, wenn die geladene Aufnahme wirklich zu dieser Dua gehört
       if (queue.length && queueId === it.id && au.currentTime > 0 && !au.ended) return au.play().catch(() => {});
       current = it.id;
-      logOnce(store(), "d", it.id); save(); onActivity(); // Vorlesen/Üben zählt als „Dua geübt“
       return playList(audioList(it, store().quran?.reciter), loopsWanted);
     }
     if (b.dataset.dloop !== undefined) {
@@ -235,7 +233,8 @@ export function initDuas({ store, save, beforePlay = () => {}, onActivity = () =
     }
     if (b.dataset.dlearned) {
       const id = b.dataset.dlearned, l = q().learned;
-      if (l[id]) delete l[id]; else { l[id] = Date.now(); logOnce(store(), "d", id); onActivity(); }
+      if (l[id]) delete l[id]; else l[id] = Date.now();
+      onActivity(); // „Duas gelernt“ zählt nur das Abhaken als auswendig gelernt
       save();
       return showDetail(view.list[view.idx] || all.find(x => x.id === id));
     }

@@ -381,7 +381,7 @@ def build_collection(coll, src1, src2, maic, report):
                                't': g['t'], 'src': 'fawaz', 'gi': gi}))
         st['nur_hauptquelle'] += 1
         abw.append({'n': n, 'art': 'fehlt in Zweitquelle (Text aus Hauptquelle)', 'hauptquelle_nr': x[0]})
-    for prev, e in sorted(inserts, key=lambda t: -t[0]):
+    for prev, e in sorted(inserts, key=lambda t: (-t[0], -t[1]['gi'])):
         entries.insert(prev + 1, e)
     rep['abgleich'] = dict(st)
     rep['abweichungen'] = abw

@@ -50,9 +50,10 @@ export function search(items, query) {
   const scored = items.map(it => {
     let sc = 0;
     if (it.tags.some(t => topics.includes(t))) sc += 10;
-    const text = norm([it.title || "", it.note, ...(it.parts || []).map(p => `${p.de} ${p.tr}`)].join(" "));
+    const text = norm([it.title || "", it.note, it.alsoText || "", ...(it.parts || []).map(p => `${p.de} ${p.tr}`)].join(" "));
     for (const w of words) if (w.length > 1 && text.includes(w)) sc += 3;
     if (it.ref && norm(it.ref).includes(q)) sc += 2;
+    if (/^\d+$/.test(q) && [it.n, ...(it.also || []).map(a => a.n)].map(String).includes(q)) sc += 20; // Nummer in Hisnul Muslim
     return [sc, it];
   }).filter(([sc]) => sc > 0).sort((a, b) => b[0] - a[0]);
   return { items: scored.map(x => x[1]), topics };
@@ -90,6 +91,7 @@ export function initDuas({ store, save, beforePlay = () => {} }) {
     const b = $("dPlay");
     if (b && b.dataset.st !== String(au.paused)) b.dataset.st = String(au.paused), b.innerHTML = au.paused ? `${ICON.playSm}<span>Vorlesen</span>` : `${ICON.pauseSm}<span>Pause</span>`;
   }
+  let chapName = {};
   let data = null, all = [], view = { list: [], idx: -1 }, hide = false, topic = "";
   const q = () => { const st = store(); st.duas ||= { learned: {} }; return st.duas; };
 
@@ -97,10 +99,15 @@ export function initDuas({ store, save, beforePlay = () => {} }) {
     if (data) return;
     data = await fetch("data/duas/duas.json").then(r => r.json());
     const chap = Object.fromEntries(data.hisn.chapters.map(c => [c.c, c.de]));
+    chapName = chap;
     all = [
-      ...data.hisn.items.map(it => ({ ...it, title: chap[it.c] || "", group: chap[it.c] || "" })),
+      ...data.hisn.items.map(it => ({ ...it, title: chap[it.c] || "", group: chap[it.c] || "",
+        alsoText: (it.also || []).map(a => `${chap[a.c] || ""} ${a.note}`).join(" ") })),
       ...data.quran.map(it => ({ ...it, group: "Aus dem Koran" }))
     ];
+    // zusammengeführte Einträge: „auswendig“ vom zweiten Anlass übernehmen
+    const L = q().learned;
+    for (const it of data.hisn.items) for (const a of it.also || []) if (L[`h${a.n}`]) { L[it.id] ||= L[`h${a.n}`]; delete L[`h${a.n}`]; save(); }
     $("dCredits").textContent = data.credits;
     render();
   }
@@ -112,7 +119,7 @@ export function initDuas({ store, save, beforePlay = () => {} }) {
       <span class="dtitle">${esc(it.title)}${learned ? ' <span class="dbadge">auswendig</span>' : ""}</span>
       ${p ? `<span class="dar" lang="ar" dir="rtl">${esc(p.ar.length > 90 ? p.ar.slice(0, 90) + " …" : p.ar)}</span>` : ""}
       <span class="dsub">${esc(p ? p.de.slice(0, 110) + (p.de.length > 110 ? " …" : "") : it.note.slice(0, 110))}</span>
-      <span class="dref">${esc(it.src === "quran" ? it.ref : `Hisnul Muslim ${it.n}`)}</span>
+      <span class="dref">${esc(it.src === "quran" ? it.ref : `Hisnul Muslim ${[it.n, ...(it.also || []).map(a => a.n)].join(" · ")}`)}</span>
     </button></li>`;
   }
 
@@ -124,15 +131,19 @@ export function initDuas({ store, save, beforePlay = () => {} }) {
     if (topic) list = list.filter(it => it.tags.includes(topic));
     const res = search(list, query);
     view.list = res.items;
-    const learnedCount = Object.keys(q().learned).length;
+    const learnedCount = all.filter(i => i.kind !== "info" && q().learned[i.id]).length;
     $("dCount").textContent = `${learnedCount} von ${all.filter(i => i.kind !== "info").length} auswendig`;
     $("dHint").textContent = query ? `${res.items.length} Treffer${res.topics.length ? ` · Themen: ${res.topics.join(", ")}` : ""}` : topic ? `${res.items.length} Duas zum Thema „${topic}“` : "";
     if (query || topic) {
       $("dList").innerHTML = res.items.slice(0, 80).map(card).join("") || `<li class="empty">Nichts gefunden – anderes Wort oder Thema versuchen</li>`;
     } else {
       // ohne Suche: nach Kapiteln gruppiert
-      const groups = [];
-      for (const it of res.items) { const g = groups.at(-1); if (g && g.name === it.group) g.items.push(it); else groups.push({ name: it.group, items: [it] }); }
+      // gleicher Text an mehreren Stellen (it.also): ein Eintrag, aber unter jedem Anlass aufgeführt
+      const groups = [], byC = new Map();
+      const add = (key, name, it) => { let g = byC.get(key); if (!g) { g = { name, items: [] }; byC.set(key, g); groups.push(g); } g.items.push(it); };
+      for (const it of res.items) add(it.src === "hisn" ? it.c : "q", it.group, it);
+      for (const it of res.items) for (const a of it.also || []) add(a.c, chapName[a.c] || "", it);
+      groups.sort((a, b) => (a === byC.get("q")) - (b === byC.get("q")) || a.items[0].c - b.items[0].c);
       $("dList").innerHTML = groups.map(g => `<li class="dgroup"><details><summary>${esc(g.name)} <span class="muted small">${g.items.length}</span></summary><ul class="dsublist">${g.items.map(card).join("")}</ul></details></li>`).join("");
     }
   }
@@ -150,8 +161,9 @@ export function initDuas({ store, save, beforePlay = () => {} }) {
     const learned = Boolean(q().learned[it.id]);
     $("dDetail").innerHTML = `
       <button type="button" class="btn link qback" data-dback>‹ Alle Duas</button>
-      <div><h2 class="dhead">${esc(it.title)}</h2><span class="small muted">${esc(it.src === "quran" ? "Aus dem Koran" : `Hisnul Muslim · Nr. ${it.n}`)}</span></div>
+      <div><h2 class="dhead">${esc(it.title)}</h2><span class="small muted">${esc(it.src === "quran" ? "Aus dem Koran" : `Hisnul Muslim · Nr. ${[it.n, ...(it.also || []).map(a => a.n)].join(" und ")}`)}</span></div>
       ${it.note ? `<p class="hint small">${esc(it.note)}</p>` : ""}
+      ${(it.also || []).map(a => `<p class="hint small">Gleicher Wortlaut auch: ${esc(chapName[a.c] || "")} (Nr. ${a.n})${a.note ? ` – ${esc(a.note)}` : ""}</p>`).join("")}
       ${(it.parts || []).map(p => p.hinweis ? `<p class="hint small">${esc(p.de)}</p>` : `<section class="panel dpart${hide ? " dhide" : ""}">
         <p class="dar big" lang="ar" dir="rtl">${esc(p.ar)}</p>
         ${p.rep > 1 ? `<span class="dbadge">${p.rep}× sprechen</span>` : ""}
@@ -159,7 +171,7 @@ export function initDuas({ store, save, beforePlay = () => {} }) {
         <div class="dfield"><span class="t">Bedeutung</span><p>${esc(p.de)}</p></div>
         ${p.key ? `<span class="small muted">Koran ${esc(p.key)}</span>` : ""}
       </section>`).join("")}
-      <p class="small muted">Quelle: ${esc(it.ref || "–")}${it.src === "hisn" ? " · Deutsch: eigene Übersetzung aus dem Arabischen" : " · Deutsch: Bubenheim/Elyas"}</p>
+      <p class="small muted">Quelle: ${esc(it.ref || "–")}${(it.also || []).filter(a => a.ref && a.ref !== it.ref).map(a => ` · Nr. ${a.n}: ${esc(a.ref)}`).join("")}${it.src === "hisn" ? " · Deutsch: eigene Übersetzung aus dem Arabischen" : " · Deutsch: Bubenheim/Elyas"}</p>
       ${audioList(it, store().quran?.reciter).length ? `<div class="daudio">
         <button type="button" class="btn primary" id="dPlay">${ICON.playSm}<span>Vorlesen</span></button>
         <div class="chips" role="group" aria-label="Wiederholen">${[[1, "1×"], [3, "3×"], [0, "∞"]].map(([n, l]) =>

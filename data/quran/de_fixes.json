@@ -65,5 +65,15 @@
  {"s": 47, "a": 4, "alt": "besiegen .", "neu": "besiegen.", "grund": "überzähliges Leerzeichen vor Satzzeichen"},
  {"s": 51, "a": 58, "alt": "Feste .", "neu": "Feste.", "grund": "überzähliges Leerzeichen vor Satzzeichen"},
  {"s": 75, "a": 15, "alt": "vorbrächte .", "neu": "vorbrächte.", "grund": "überzähliges Leerzeichen vor Satzzeichen"},
- {"s": 108, "a": 3, "alt": "abgetrennt .", "neu": "abgetrennt.", "grund": "überzähliges Leerzeichen vor Satzzeichen"}
+ {"s": 108, "a": 3, "alt": "abgetrennt .", "neu": "abgetrennt.", "grund": "überzähliges Leerzeichen vor Satzzeichen"},
+ {"s": 7, "a": 92, "alt": "bezichtigen, waren", "neu": "bezichtigten, waren", "grund": "fehlendes t (Zeitform): im selben Vers „bezichtigten“, arab. beide Male كَذَّبُوا (Vergangenheit); Zweitprüfung"},
+ {"s": 22, "a": 41, "alt": "wenn Wir Ihnen eine", "neu": "wenn Wir ihnen eine", "grund": "Großschreibung mitten im Satz; „ihnen“ meint die Gläubigen, nicht Allah; Zweitprüfung"},
+ {"s": 3, "a": 84, "alt": "jemandem von Ihnen,", "neu": "jemandem von ihnen,", "grund": "Großschreibung mitten im Satz; wortgleicher Satz in 2:136 „von ihnen“; Zweitprüfung"},
+ {"s": 22, "a": 42, "alt": "´Ad", "neu": "’Ad", "grund": "Akut statt Ain-Apostroph; sonst überall „’Ad“; Zweitprüfung"},
+ {"s": 2, "a": 136, "alt": "Ya`qub", "neu": "Ya’qub", "grund": "Gravis statt Ain-Apostroph; sonst überall „Ya’qub“; Zweitprüfung"},
+ {"s": 5, "a": 48, "alt": "gegeben hat? prüfe", "neu": "gegeben hat, prüfe", "grund": "Fragezeichen statt Komma in einem Aussagesatz (damit Er euch … prüfe); Zweitprüfung"},
+ {"s": 7, "a": 83, "alt": "Frau; Sie gehörte", "neu": "Frau; sie gehörte", "grund": "Großschreibung nach Semikolon („sie“ = Luts Frau); Zweitprüfung"},
+ {"s": 34, "a": 1, "alt": " Alles) Lob gehört", "neu": "(Alles) Lob gehört", "grund": "fehlende öffnende Klammer (Leerzeichen statt „(“); vgl. 1:2, 35:1 „(Alles) Lob gehört Allah“; Zweitprüfung"},
+ {"s": 18, "a": 88, "alt": "und Wir werden ihm von unserem", "neu": "und wir werden ihm von unserem", "grund": "Großschreibung: Sprecher ist Du ’l-Qarnain (vgl. 18:87 „werden wir ihn strafen“, im selben Satz „unserem“); Zweitprüfung"},
+ {"s": 7, "a": 28, "alt": "darin (vorgefunden, und", "neu": "darin vorgefunden, und", "grund": "überzählige öffnende Klammer ohne Gegenstück; „vorgefunden“ übersetzt وَجَدْنَا (kein Zusatz), Wortlaut unverändert; Zweitprüfung"}
 ]

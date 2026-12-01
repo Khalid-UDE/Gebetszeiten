@@ -41,6 +41,36 @@ def main():
         with open(bp, "w", encoding="utf-8") as o:
             json.dump(book, o, ensure_ascii=False, separators=(",", ":"))
     print(total, "eigene Übersetzungen eingefügt,", skipped, "noch ungeprüft übersprungen")
+    apply_typo_fixes()
+
+
+def apply_typo_fixes():
+    """Offensichtliche Tippfehler in übernommenen Übersetzungen (z. B. HadeethEnc) – dokumentiert in
+    data/hadith/de_fixes.json [{id, alt, neu, grund}]; idempotent."""
+    p = os.path.join(ROOT, "data", "hadith", "de_fixes.json")
+    if not os.path.exists(p):
+        return
+    fixes = {}
+    for f in json.load(open(p, encoding="utf-8")):
+        fixes.setdefault(f["id"], []).append(f)
+    done = 0
+    for bp in sorted(glob.glob(os.path.join(ROOT, "data", "hadith", "*", "*.json"))):
+        if os.sep + "de_own" + os.sep in bp:
+            continue
+        book = json.load(open(bp, encoding="utf-8"))
+        changed = False
+        for h in book["h"]:
+            for f in fixes.get(h["id"], []):
+                c = h.get("de", "").count(f["alt"])
+                if c == 0 and f["neu"] in h.get("de", ""):
+                    continue
+                if c != 1:
+                    raise SystemExit(f"{h['id']}: „{f['alt']}“ kommt {c}× vor")
+                h["de"] = h["de"].replace(f["alt"], f["neu"]); changed = True; done += 1
+        if changed:
+            with open(bp, "w", encoding="utf-8") as o:
+                json.dump(book, o, ensure_ascii=False, separators=(",", ":"))
+    print(done, "Tippfehler in Hadith-Übersetzungen korrigiert")
 
 
 if __name__ == "__main__":

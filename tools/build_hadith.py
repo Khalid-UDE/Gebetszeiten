@@ -623,14 +623,21 @@ def load_bugha(path):
         elif cur is not None:
             cur['foot'] += foot
     for x in units:
-        x['first'], x['ref'] = [], []
-        for b in re.findall(r'\[([^\]]*)\]', x['text']):
+        # nur den Hadith selbst auswerten: was unter einer folgenden Kapitelüberschrift steht (muʿallaq-Texte mit
+        # eigenen Klammern), gehört nicht zu dieser Nummer
+        main = re.split(r'<span data-type=[\'"]title', x['text'])[0]
+        x['first'], x['ref'], x['see'] = [], [], []
+        for b in re.findall(r'\[([^\]]*)\]', main):
             b = b.strip()
-            if b.startswith('ر'):
-                x['ref'] += _bugha_nums(re.sub(r'^ر\s*:?', '', b))
-            elif re.fullmatch(r'[٠-٩،,\s\-]+', b):
-                x['first'] += _bugha_nums(b)
-        x['t'] = norm(re.sub(r'\[[^\]]*\]', ' ', x['text']))
+            parts = re.split(r'و?انظر\s*:?', b, maxsplit=1)
+            head = parts[0].strip(' -،,')
+            if len(parts) > 1:
+                x['see'] += _bugha_nums(parts[1])          # „وانظر“ = Querverweis, keine Wiederholung
+            if head.startswith('ر'):
+                x['ref'] += _bugha_nums(re.sub(r'^ر\s*:?', '', head))
+            elif head and re.fullmatch(r'[٠-٩،,\s\-]+', head):
+                x['first'] += _bugha_nums(head)
+        x['t'] = norm(re.sub(r'\[[^\]]*\]', ' ', re.sub(r'<[^>]+>', ' ', main)))
         w = x['t'].split()
         x['sh2'] = {w[i] + ' ' + w[i + 1] for i in range(len(w) - 1)}
         x['mus'] = []
@@ -665,12 +672,12 @@ def map_bugha(entries, units, minc=0.6):
     return emap, by_n
 
 
-def apply_atraf(entries, units, by_n, report_list, stat):
+def apply_atraf(entries, units, by_n, report_list, stat, rejected):
     """rep/reps aus den Atraf: Wiederholung → Haupt = Erstvorkommen (die Einheit mit der Stellenliste)."""
     byid = {e['id']: e for e in entries}
     pos = {e['id']: k for k, e in enumerate(entries)}
     un = {x['n']: x for x in units}
-    heads = {n for n, x in un.items() if x['first']}
+    heads = {n for n, x in un.items() if x['first'] or x['see']}
     listed = collections.defaultdict(set)
     for n in heads:
         for m in un[n]['first']:
@@ -689,7 +696,7 @@ def apply_atraf(entries, units, by_n, report_list, stat):
         cand = refs & listed[n]
         if len(cand) == 1:
             target[n] = cand.pop(); stat['atraf_verweis_und_liste'] += 1
-        elif not cand and len(refs & heads) == 1:
+        elif not cand and not listed[n] and len(refs & heads) == 1:
             target[n] = (refs & heads).pop(); stat['atraf_nur_verweis'] += 1
         elif not refs and len(listed[n]) == 1:
             target[n] = next(iter(listed[n])); stat['atraf_nur_liste'] += 1
@@ -711,6 +718,14 @@ def apply_atraf(entries, units, by_n, report_list, stat):
     for i in sorted(rep, key=lambda x: pos[x]):
         e, m = byid[i], byid[rep[i]]
         if m.get('of') or m.get('rep'):
+            continue
+        ok, why = plausible(e, m)
+        if not ok:      # Pflichtprüfung nicht bestanden: nicht verstecken, nur Querverweis
+            stat['atraf_verworfen_' + why] += 1
+            e.setdefault('see', [])
+            if m['id'] not in e['see']:
+                e['see'].append(m['id'])
+            rejected.append({'eintrag': e['n'], 'ziel': m['n'], 'grund': why})
             continue
         e['rep'] = m['id']
         e['rep_src'] = 'atraf'

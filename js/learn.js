@@ -2,6 +2,11 @@
 import { RECITERS, SURAHS, PAGES, createPlayer, loadChapters, loadSurah } from "./quran.js";
 import { initDuas } from "./duas.js";
 import { ICON } from "./icons.js";
+import { initHadith } from "./hadith.js";
+import { initWunder } from "./wunder.js";
+import { initToday } from "./today.js";
+import { logActivity, logOnce } from "./activity.js";
+import { lt, setLearnLang } from "./learn-i18n.js";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -13,7 +18,7 @@ const REPS = [[1, "1×"], [3, "3×"], [5, "5×"], [0, "∞"]];
 const SLEEP = [15, 30, 45, 60];
 
 
-export function initLearn({ getStore, save, showTab = () => {}, isShown = () => true }) {
+export function initLearn({ getStore, save, showTab = () => {}, isShown = () => true, getLang = () => "std", locale = () => "de-DE" }) {
   const store = () => {
     const st = getStore();
     st.quran ||= {};
@@ -243,7 +248,25 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qbSleepMenu").hidden = !sleepOpen;
   }
 
+  // Tagesziele: gehörte Verse zählen, beim Lernen jeden fertig gelernten Vers (einmal pro Tag)
+  let actLast = null;
+  function countActivity(snap) {
+    const ses = snap.session;
+    const cur = ses ? { s: ses.s, a: ses.a, mode: ses.mode } : null;
+    const p = actLast;
+    actLast = cur;
+    if (!p || !cur || !snap.playing || p.mode !== cur.mode) return;
+    if (p.s === cur.s && p.a === cur.a) return;
+    const forward = cur.s > p.s || (cur.s === p.s && cur.a === p.a + 1);
+    if (!forward) return; // Springen/Zurück zählt nicht
+    if (cur.mode === "learn") logOnce(getStore(), "ql", `${p.s}:${p.a}`);
+    else logActivity(getStore(), "qh");
+    save();
+    if (seg === "today" && isShown()) today.render();
+  }
+
   function onUpdate(snap) {
+    countActivity(snap);
     renderBar(snap);
     paint(snap);
     renderMode(snap);
@@ -265,24 +288,79 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
 
   // ---------- Bedienung ----------
   // Beim Vorlesen einer Dua den Koran-Player anhalten (und umgekehrt)
-  const duas = initDuas({ store: getStore, save, beforePlay: () => player.pause() });
+  const refreshToday = () => { if (seg === "today" && isShown()) today.render(); };
+  const duas = initDuas({ store: getStore, save, beforePlay: () => player.pause(), onActivity: refreshToday });
   audio.addEventListener("play", () => { const d = $("dAudio"); if (!d.paused) d.pause(); });
-  let seg = "quran";
+  const hadith = initHadith({ store: getStore, save, onActivity: refreshToday });
+  const wunder = initWunder({ store: getStore, save });
+  const today = initToday({ store: getStore, save, locale, cards: todayCards, onGo: goFromToday });
+  const SEGS = ["today", "quran", "hadith", "duas", "wunder"];
+  let seg = SEGS.includes(getStore().learnSeg) ? getStore().learnSeg : "today";
   function showSeg(sg) {
     seg = sg;
+    if (getStore().learnSeg !== sg) { getStore().learnSeg = sg; save(); }
+    $("tView").hidden = sg !== "today";
     $("qView").hidden = sg !== "quran";
+    $("hView").hidden = sg !== "hadith";
     $("dView").hidden = sg !== "duas";
+    $("wView").hidden = sg !== "wunder";
     document.querySelectorAll("[data-seg]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.seg === sg)));
     if (sg === "duas") duas.shown();
+    if (sg === "hadith") hadith.shown();
+    if (sg === "wunder") wunder.shown();
+    if (sg === "today") today.render();
     renderBar(player.snapshot());
     window.scrollTo(0, 0);
   }
+
+  // ---------- Heute: Weiter-Karten ----------
+  async function todayCards() {
+    const q = store();
+    const out = [
+      { go: "listen", label: lt("cListen"), value: q.listen.done ? "–" : `${chName(q.listen.s)} · Vers ${q.listen.a}`, pct: (Object.keys(q.heard).length / 114) * 100 },
+      { go: "learn", label: lt("cLearn"), value: `${chName(q.learn.s)} · Vers ${q.learn.a}`, pct: (Object.keys(q.learned).length / 114) * 100 },
+      { go: "page", label: lt("cPage"), value: lt("pageOf", { p: q.page, t: PAGES }), pct: (q.page / PAGES) * 100 }
+    ];
+    try {
+      await hadith.loadIndex();
+      const p = getStore().hadith?.pos, n = hadith.readCount(), t = hadith.total();
+      out.push({ go: "hadith", label: lt("cHadith"), value: p ? `${p.coll === "muslim" ? "Muslim" : "Bukhari"} ${p.n} · ${lt("hadithRead", { n, t })}` : lt("hadithNone"), pct: t ? (n / t) * 100 : 0 });
+    } catch { /* Hadithe noch nicht verfügbar */ }
+    try { const c = await duas.counts(); out.push({ go: "duas", label: lt("cDuas"), value: lt("duasLearned", { n: c.n, t: c.t }), pct: (c.n / c.t) * 100 }); } catch { /* offline */ }
+    const w = await wunder.counts();
+    if (w) out.push({ go: "wunder", label: lt("cWunder"), value: lt("wunderRead", { n: w.n, t: w.t }), pct: (w.n / w.t) * 100 });
+    return out;
+  }
+  async function goFromToday(go) {
+    const q = store();
+    player.prime();
+    if (go === "listen" || go === "learn") {
+      showSeg("quran");
+      if (go === "listen") {
+        const l = q.listen.done ? { s: 1, a: 1 } : q.listen;
+        if (q.listen.done) q.listen = { s: 1, a: 1 };
+        const p = player.listenFrom(l.s, l.a); await openReader(l.s, l.a); return p;
+      }
+      const p = player.learn(q.learn.s, q.learn.a); await openReader(q.learn.s, q.learn.a); return p;
+    }
+    if (go === "page") { showSeg("quran"); if (view.data) closeReader(); return; }
+    if (go === "hadith") { showSeg("hadith"); return hadith.resume(); }
+    showSeg(go);
+  }
+
+  // Sprache des Lernen-Tabs
+  function applyLearnLang() {
+    setLearnLang(getLang());
+    document.querySelectorAll("#viewLearn [data-lt]").forEach(el => { el.textContent = lt(el.dataset.lt); });
+    document.querySelectorAll("#viewLearn [data-ltph]").forEach(el => { el.placeholder = lt(el.dataset.ltph); });
+  }
+  applyLearnLang();
 
   $("viewLearn").addEventListener("click", async e => {
     const b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.seg) return showSeg(b.dataset.seg);
-    if (b.closest("#dView") || b.closest("#qLearnCard")) return;
+    if (b.closest("#dView") || b.closest("#qLearnCard") || b.closest("#hView") || b.closest("#wView") || b.closest("#tView")) return;
     const q = store();
     player.prime(); // iOS: Ton in der Tipp-Aktion freigeben
     if (b.dataset.open) return openReader(+b.dataset.open);
@@ -362,7 +440,8 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   $("qFilter").addEventListener("input", renderList);
   for (const ev of ["wheel", "touchmove"]) addEventListener(ev, () => { userScrollAt = Date.now(); }, { passive: true });
 
-  loadChapters().then(c => { chapters = c; renderHome(); }).catch(() => { $("qList").innerHTML = `<li class="empty">Suren konnten nicht geladen werden</li>`; });
+  showSeg(seg);
+  loadChapters().then(c => { chapters = c; renderHome(); if (seg === "today") today.render(); }).catch(() => { $("qList").innerHTML = `<li class="empty">Suren konnten nicht geladen werden</li>`; });
 
   return {
     isPlaying: () => !audio.paused,
@@ -370,6 +449,8 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     shown() {
       if (pendingFollow && view.data) { const n = pendingFollow; pendingFollow = 0; openReader(n); }
       else if (!view.data) renderHome();
-    }
+      if (seg !== "quran") showSeg(seg);
+    },
+    setLang() { applyLearnLang(); if (isShown()) showSeg(seg); }
   };
 }

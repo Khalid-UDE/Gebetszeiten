@@ -126,11 +126,78 @@
       <div class="brand"><img src="icons/icon.svg" alt="" width="44" height="44"><h1 data-t="tabLearn">Lernen</h1></div>
       <div class="hijri js-hijri"></div>
     </header>
-    <nav class="chips" aria-label="Bereich">
-      <button type="button" class="chip" data-seg="quran" aria-pressed="true">Koran</button>
-      <button type="button" class="chip" data-seg="duas" aria-pressed="false">Duas</button>
-      <button type="button" class="chip" disabled>Hadithe · bald</button>
+    <nav class="chips segnav" aria-label="Bereich">
+      <button type="button" class="chip" data-seg="today" aria-pressed="false" data-lt="segToday">Heute</button>
+      <button type="button" class="chip" data-seg="quran" aria-pressed="true" data-lt="segQuran">Koran</button>
+      <button type="button" class="chip" data-seg="hadith" aria-pressed="false" data-lt="segHadith">Hadithe</button>
+      <button type="button" class="chip" data-seg="duas" aria-pressed="false" data-lt="segDuas">Duas</button>
+      <button type="button" class="chip" data-seg="wunder" aria-pressed="false" data-lt="segWunder">Wunder</button>
     </nav>
+
+    <div id="tView" class="view" hidden>
+      <section class="qstatus tstreak">
+        <span class="lbl" data-lt="streak">Serie</span>
+        <strong id="tStreak">–</strong>
+        <div class="tweek" id="tWeek" aria-label="Diese Woche"></div>
+        <span class="small" id="tStreakHint"></span>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2 data-lt="todayGoals">Tagesziele</h2></div>
+        <ul class="tgoals" id="tGoals"></ul>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2 data-lt="continue">Weitermachen</h2></div>
+        <ul class="tcards" id="tCards"></ul>
+      </section>
+    </div>
+
+    <div id="hView" class="view" hidden>
+      <div id="hHome" class="view">
+        <div class="chips" role="group" aria-label="Sammlung">
+          <button type="button" class="chip" data-hcoll="bukhari" aria-pressed="true">Sahih al-Bukhari</button>
+          <button type="button" class="chip" data-hcoll="muslim" aria-pressed="false">Sahih Muslim</button>
+        </div>
+        <button type="button" class="qstatus hresume" id="hResume" hidden>
+          <span class="lbl" data-lt="hResume">Weiterlesen</span><strong id="hResumePos"></strong>
+        </button>
+        <div class="qfilter dsearch">
+          <label class="sr-only" for="hSearch" data-lt="hSearch">Hadith suchen</label>
+          <input id="hSearch" type="search" placeholder="Suchen, z. B. Absicht, Eltern, Gebet, 1907 …" data-ltph="hSearchPh" autocomplete="off">
+        </div>
+        <div class="dmeta"><span class="small muted" id="hHint"></span><span class="small ok" id="hCount"></span></div>
+        <ul class="dlist" id="hResults" hidden></ul>
+        <section class="panel" id="hBooksWrap">
+          <div class="panel-head"><h2 data-lt="hBooks">Bücher</h2></div>
+          <ul class="qlist" id="hBooks"></ul>
+        </section>
+        <p class="foot" id="hCredits"></p>
+      </div>
+      <div id="hBook" class="view" hidden>
+        <button type="button" class="btn link qback" id="hBack" data-lt="hBack">‹ Alle Bücher</button>
+        <div class="qhead">
+          <div><h2 id="hTitle"></h2><span class="small muted" id="hMeta"></span></div>
+          <span class="qhead-ar" id="hTitleAr" lang="ar"></span>
+        </div>
+        <div class="chips">
+          <button type="button" class="chip" id="hShowAr" aria-pressed="true" data-lt="hShowAr">Arabisch</button>
+          <button type="button" class="chip" id="hShowDe" aria-pressed="true" data-lt="hShowDe">Deutsch</button>
+          <button type="button" class="chip" id="hShowEn" aria-pressed="false" data-lt="hShowEn">Englisch</button>
+          <button type="button" class="chip" id="hAllBtn" aria-pressed="false" data-lt="hAll">Alle Überlieferungen</button>
+        </div>
+        <div class="hlist" id="hList"></div>
+        <button type="button" class="btn outline" id="hMore" hidden data-lt="hMore">Weitere laden</button>
+      </div>
+    </div>
+
+    <div id="wView" class="view" hidden>
+      <div id="wHome" class="view">
+        <p class="hint small" id="wIntro"></p>
+        <div class="chips" id="wKats" role="group" aria-label="Kategorie"></div>
+        <div class="dmeta"><span></span><span class="small ok" id="wCount"></span></div>
+        <ul class="dlist" id="wList"></ul>
+      </div>
+      <div id="wDetail" class="view" hidden></div>
+    </div>
 
     <div id="dView" class="view" hidden>
       <div id="dHome" class="view">

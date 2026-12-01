@@ -241,6 +241,7 @@ function showTestResult(text, ok) {
   el.hidden = !text;
 }
 
+let learnRef = null; // Lernen-Tab (wird erst unten erzeugt)
 function applyLanguage() {
   const lang = L();
   document.documentElement.lang = lang.locale.slice(0, 2);
@@ -248,6 +249,7 @@ function applyLanguage() {
   document.querySelectorAll("[data-t]").forEach(el => { el.textContent = T(el.dataset.t); });
   $("searchInput").placeholder = T("searchPlaceholder");
   document.title = T("appTitle");
+  learnRef?.setLang();
 }
 
 function renderChips() {
@@ -534,7 +536,9 @@ $("searchForm").addEventListener("submit", async e => {
 });
 
 // ---------- Lernen ----------
-const learn = initLearn({ getStore: () => state, save, showTab: t => showTab(t), isShown: () => tab === "learn" });
+const learn = initLearn({ getStore: () => state, save, showTab: t => showTab(t), isShown: () => tab === "learn",
+  getLang: () => state.lang, locale: () => L().locale });
+learnRef = learn;
 
 // ---------- Start ----------
 async function init() {

@@ -1,8 +1,8 @@
 // Service Worker: Offline-Betrieb und Push-Benachrichtigungen.
-const VERSION = "gz-v14";
+const VERSION = "gz-v15";
 const SHELL = [
   "./", "index.html", "styles.css", "manifest.webmanifest",
-  "js/app.js", "js/learn.js", "js/quran.js", "js/duas.js", "js/icons.js", "js/qibla.js", "js/geomag.js", "js/praytimes.js", "js/i18n.js", "js/diyanet.js", "js/location.js", "js/push.js", "js/config.js",
+  "js/app.js", "js/learn.js", "js/quran.js", "js/duas.js", "js/icons.js", "js/hadith.js", "js/wunder.js", "js/today.js", "js/activity.js", "js/learn-i18n.js", "js/qibla.js", "js/geomag.js", "js/praytimes.js", "js/i18n.js", "js/diyanet.js", "js/location.js", "js/push.js", "js/config.js",
   "data/diyanet-de.json", "data/quran/chapters.json",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png", "icons/badge-72.png"
 ];

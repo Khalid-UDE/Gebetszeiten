@@ -207,6 +207,9 @@ ul.times{list-style:none;margin:0;padding:2px 6px 4px 16px}
 .chip.mini{min-height:32px;padding:4px 10px;font-size:12.5px}
 body.has-qbar main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px + var(--qbar-h,90px))}
 [dir="rtl"] .qstat .lbl,[dir="rtl"] .qv .qar{letter-spacing:0}
+/* RTL: Wiedergabe-Tasten bleiben wie üblich links→rechts (zurück · Play · weiter), Titel bleibt rechtsbündig */
+[dir="rtl"] .qplayer-row,[dir="rtl"] .qlearn-ctrl{direction:ltr}
+[dir="rtl"] .qpinfo{direction:rtl}
 .qpplay span{display:grid}
 @media (max-width:360px){.qpbtn{width:32px}.qsleep span{display:none}.qpinfo strong{font-size:13.5px}}
 

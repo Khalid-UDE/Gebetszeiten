@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const GOAL_LABEL = { qh: "goalQh", ql: "goalQl", h: "goalH", d: "goalD" };
 
-export function initToday({ store, save, locale = () => "de-DE", cards = async () => [], onGo = () => {} }) {
+export function initToday({ store, save, locale = () => "de-DE", cards = async () => [], onGo = () => {}, hide = () => [] }) {
   async function render() {
     const a = activity(store());
     const today = a.log[dayKey()] || {};
@@ -22,7 +22,7 @@ export function initToday({ store, save, locale = () => "de-DE", cards = async (
       const k = dayKey(d), done = dayDone(a, k), isToday = k === dayKey(now), future = d > now;
       return `<span class="tday${done ? " done" : ""}${isToday ? " today" : ""}${future ? " future" : ""}" title="${k}"><i></i>${esc(fmt.format(d))}</span>`;
     }).join("");
-    $("tGoals").innerHTML = GOALS.map(g => {
+    $("tGoals").innerHTML = GOALS.filter(g => !hide().includes(g.k)).map(g => {
       const goal = a.goals[g.k], val = today[g.k] || 0;
       const pct = goal ? Math.min(100, (val / goal) * 100) : 0;
       return `<li class="tgoal${goal && val >= goal ? " reached" : ""}${goal ? "" : " off"}">

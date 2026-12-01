@@ -307,8 +307,12 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   audio.addEventListener("play", () => { const d = $("dAudio"); if (!d.paused) d.pause(); });
   const hadith = initHadith({ store: getStore, save, onActivity: refreshToday });
   const wunder = initWunder({ store: getStore, save });
-  const today = initToday({ store: getStore, save, locale, cards: todayCards, onGo: goFromToday });
-  const SEGS = ["today", "quran", "hadith", "duas", "wunder"];
+  const today = initToday({ store: getStore, save, locale, cards: todayCards, onGo: goFromToday, hide: () => (HADITH_LIVE ? [] : ["h"]) });
+  // Hadithe erst freischalten, wenn Daten und Doppelungen unabhängig geprüft sind
+  const HADITH_LIVE = false;
+  const hBtn = document.querySelector('[data-seg="hadith"]');
+  if (!HADITH_LIVE && hBtn) hBtn.hidden = true;
+  const SEGS = ["today", "quran", ...(HADITH_LIVE ? ["hadith"] : []), "duas", "wunder"];
   let seg = SEGS.includes(getStore().learnSeg) ? getStore().learnSeg : "today";
   function showSeg(sg) {
     seg = sg;
@@ -335,7 +339,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
       { go: "learn", label: lt("cLearn"), value: posText(q.learn.s, q.learn.a), pct: (Object.keys(q.learned).length / 114) * 100 },
       { go: "page", label: lt("cPage"), value: lt("pageOf", { p: q.page, t: PAGES }), pct: (q.page / PAGES) * 100 }
     ];
-    try {
+    if (HADITH_LIVE) try {
       await hadith.loadIndex();
       const p = getStore().hadith?.pos, n = hadith.readCount(), t = hadith.total();
       out.push({ go: "hadith", label: lt("cHadith"), value: p ? `${p.coll === "muslim" ? "Muslim" : "Bukhari"} ${p.n} · ${lt("hadithRead", { n, t })}` : lt("hadithNone"), pct: t ? (n / t) * 100 : 0 });

@@ -853,6 +853,19 @@ def apply_takhrij(bent, ment, units, by_n, report_list, stat, rejected, grenz):
             b.setdefault('agreed_more', []).append(m['id'])
         m['agreed_src'] = b['agreed_src'] = 'takhrij'
         report_list.append((m, b))
+    # Bukhari-Seite: „agreed“ nur, wenn der Muslim-Eintrag diesen Bukhari-Eintrag als Hauptpartner hat; sonst agreed_more
+    for b in bent:
+        lst = ([b['agreed']] if b.get('agreed') else []) + b.get('agreed_more', [])
+        if not lst:
+            continue
+        main = next((i for i in lst if mbyid[i].get('agreed') == b['id']), None)
+        b.pop('agreed', None)
+        b.pop('agreed_more', None)
+        if main:
+            b['agreed'] = main
+        rest = [i for i in lst if i != main]
+        if rest:
+            b['agreed_more'] = rest
     stat['takhrij_paare'] = len(seen) - stat['takhrij_partner_ist_wiederholung']
     return stat['takhrij_paare']
 
@@ -989,7 +1002,7 @@ _KB_AGREED = ('m373-b304 m1791-b4068 m673a-b117 m766-b2801 m2657a-b6243 m2658a-b
 _KB_REP += (' b6018-b3331 b6136-b3331 b6138-b3331 b6475-b3331 b1432-b481 b4143-b2593 b4691-b2593 b4751-b2593'
             ' b6987-b6983 b6366-b1044'
             # Viertprüfung (hadith_review4.md)
-            ' b38-b35 b4353-b1558 b2924-b2788 m793a-b5048')
+            ' b38-b35 b4353-b1558 b2924-b2788 m793a-b5048 b7071-b6874')
 KNOWN_BAD = {tuple(x.split('-')) for x in (_KB_REP + ' ' + _KB_AGREED).split()}
 # Muslim-Nebenketten mit Nummernverschiebung bei sunnah.com: nicht unter das Haupt der Grundnummer
 OF_REJECT = {'m715k', 'm715l', 'm1254b', 'm2658b', 'm2658c', 'm2658d', 'm2658e', 'm2658f', 'm2658g',

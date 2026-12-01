@@ -234,3 +234,4 @@ body.has-qbar main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px + 
 .dtoggle{display:flex;align-items:center;gap:8px;font-size:14px}
 .dtoggle input{width:20px;height:20px;accent-color:var(--accent)}
 .dnav{display:flex;justify-content:space-between}
+.daudio{display:flex;flex-direction:column;gap:8px}

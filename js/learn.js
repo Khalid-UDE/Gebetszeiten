@@ -233,7 +233,9 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   }
 
   // ---------- Bedienung ----------
-  const duas = initDuas({ store: getStore, save });
+  // Beim Vorlesen einer Dua den Koran-Player anhalten (und umgekehrt)
+  const duas = initDuas({ store: getStore, save, beforePlay: () => player.pause() });
+  audio.addEventListener("play", () => { const d = $("dAudio"); if (!d.paused) d.pause(); });
   let seg = "quran";
   function showSeg(sg) {
     seg = sg;

@@ -56,7 +56,38 @@ export function search(items, query) {
   return { items: scored.map(x => x[1]), topics };
 }
 
-export function initDuas({ store, save }) {
+// Vorlesen: Hisnul Muslim – Aufnahmen von hisnmuslim.com (gelesen von Hamad Ad-Duraihim);
+// Koran-Duas – die Verse vom gewählten Rezitator (Einzelverse von EveryAyah)
+const EVERYAYAH = { yasser: "Yasser_Ad-Dussary_128kbps", maher: "Maher_AlMuaiqly_64kbps", abdulbasit: "Abdul_Basit_Murattal_192kbps",
+  sudais: "Abdurrahmaan_As-Sudais_192kbps", shuraim: "Saood_ash-Shuraym_128kbps", alafasy: "Alafasy_128kbps" };
+const pad = n => String(n).padStart(3, "0");
+export function audioList(it, reciter) {
+  if (it.src === "hisn") return typeof it.n === "number" ? [`https://www.hisnmuslim.com/audio/ar/${it.n}.mp3`] : [];
+  const folder = EVERYAYAH[reciter] || EVERYAYAH.maher;
+  return (it.parts || []).filter(p => p.key).map(p => { const [s, a] = p.key.split(":"); return `https://everyayah.com/data/${folder}/${pad(s)}${pad(a)}.mp3`; });
+}
+
+export function initDuas({ store, save, beforePlay = () => {} }) {
+  const au = $("dAudio");
+  let queue = [], qi = 0, loops = 0, loopsWanted = 1, current = null;
+  function playList(list, times) {
+    beforePlay();
+    queue = list; qi = 0; loops = 0; loopsWanted = times;
+    if (!queue.length) return;
+    au.src = queue[0]; au.play().catch(() => {});
+    renderAudio();
+  }
+  au.addEventListener("ended", () => {
+    if (++qi < queue.length) { au.src = queue[qi]; au.play().catch(() => {}); return; }
+    if (++loops < loopsWanted || loopsWanted === 0) { qi = 0; au.src = queue[0]; au.play().catch(() => {}); return; }
+    renderAudio();
+  });
+  for (const ev of ["play", "pause"]) au.addEventListener(ev, () => renderAudio());
+  au.addEventListener("error", () => { const b = $("dPlay"); if (b) b.textContent = "Aufnahme nicht verfügbar"; });
+  function renderAudio() {
+    const b = $("dPlay");
+    if (b) b.textContent = au.paused ? "▶ Vorlesen" : "⏸ Pause";
+  }
   let data = null, all = [], view = { list: [], idx: -1 }, hide = false, topic = "";
   const q = () => { const st = store(); st.duas ||= { learned: {} }; return st.duas; };
 
@@ -127,6 +158,12 @@ export function initDuas({ store, save }) {
         ${p.key ? `<span class="small muted">Koran ${esc(p.key)}</span>` : ""}
       </section>`).join("")}
       <p class="small muted">Quelle: ${esc(it.ref || "–")}${it.src === "hisn" ? " · Deutsch: eigene Übersetzung aus dem Arabischen" : " · Deutsch: Bubenheim/Elyas"}</p>
+      ${audioList(it, store().quran?.reciter).length ? `<div class="daudio">
+        <button type="button" class="btn primary" id="dPlay">▶ Vorlesen</button>
+        <div class="chips" role="group" aria-label="Wiederholen">${[[1, "1×"], [3, "3×"], [0, "∞"]].map(([n, l]) =>
+          `<button type="button" class="chip mini" data-dloop="${n}" aria-pressed="${loopsWanted === n}">${l}</button>`).join("")}</div>
+        <span class="small muted">${it.src === "hisn" ? "Gelesen von Hamad Ad-Duraihim (hisnmuslim.com)" : "Rezitation: dein gewählter Rezitator"}</span>
+      </div>` : ""}
       <div class="dlearn">
         <label class="dtoggle"><input type="checkbox" id="dHide" ${hide ? "checked" : ""}> Üben: Arabisch und Umschrift verdecken</label>
         <button type="button" class="btn ${learned ? "outline" : "primary"}" data-dlearned="${esc(it.id)}">${learned ? "✓ Auswendig gelernt" : "Auswendig gelernt"}</button>
@@ -136,10 +173,12 @@ export function initDuas({ store, save }) {
         <button type="button" class="btn link" data-dnext ${view.idx >= view.list.length - 1 ? "disabled" : ""}>Nächste ›</button>
       </div>`;
     $("dHide").onchange = e => { hide = e.target.checked; showDetail(it); };
+    if (current !== it.id) { au.pause(); current = it.id; }
+    renderAudio();
     window.scrollTo(0, 0);
   }
 
-  function back() { $("dDetail").hidden = true; $("dHome").hidden = false; render(); }
+  function back() { au.pause(); $("dDetail").hidden = true; $("dHome").hidden = false; render(); }
 
   $("dView").addEventListener("click", e => {
     const b = e.target.closest("button");
@@ -149,6 +188,17 @@ export function initDuas({ store, save }) {
     if ("dback" in b.dataset) return back();
     if ("dprev" in b.dataset && view.idx > 0) { view.idx--; return showDetail(view.list[view.idx]); }
     if ("dnext" in b.dataset && view.idx < view.list.length - 1) { view.idx++; return showDetail(view.list[view.idx]); }
+    if (b.id === "dPlay") {
+      const it = view.list[view.idx] || all.find(x => x.id === current);
+      if (!au.paused) return au.pause();
+      if (au.src && queue.length && current === it.id && au.currentTime > 0 && !au.ended) return au.play().catch(() => {});
+      return playList(audioList(it, store().quran?.reciter), loopsWanted);
+    }
+    if (b.dataset.dloop !== undefined) {
+      loopsWanted = +b.dataset.dloop;
+      b.parentElement.querySelectorAll("[data-dloop]").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.dloop === loopsWanted)));
+      return;
+    }
     if (b.dataset.dlearned) {
       const id = b.dataset.dlearned, l = q().learned;
       if (l[id]) delete l[id]; else l[id] = Date.now();

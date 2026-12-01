@@ -677,7 +677,7 @@ def map_bugha(entries, units, minc=0.6):
     return emap, by_n
 
 
-def apply_atraf(entries, units, by_n, report_list, stat, rejected):
+def apply_atraf(entries, units, by_n, report_list, stat, rejected, grenz):
     """rep/reps aus den Atraf: Wiederholung → Haupt = Erstvorkommen (die Einheit mit der Stellenliste)."""
     byid = {e['id']: e for e in entries}
     pos = {e['id']: k for k, e in enumerate(entries)}
@@ -725,6 +725,8 @@ def apply_atraf(entries, units, by_n, report_list, stat, rejected):
         if m.get('of') or m.get('rep'):
             continue
         ok, why = plausible(e, m)
+        if ok and why == 'grenzfall':
+            grenz.append((e, m))
         if not ok:      # Pflichtprüfung nicht bestanden: nicht verstecken, nur Querverweis
             stat['atraf_verworfen_' + why] += 1
             e.setdefault('see', [])
@@ -762,7 +764,7 @@ def muslim_main_for(base, ment_by_base, in_multi_m):
     return in_multi_m.get(str(base))
 
 
-def apply_takhrij(bent, ment, units, by_n, report_list, stat, rejected):
+def apply_takhrij(bent, ment, units, by_n, report_list, stat, rejected, grenz):
     """agreed aus „أخرجه مسلم … رقم: N“ der Bugha-Ausgabe: Bukhari-Haupt ↔ Muslim-Haupt (Abdul-Baqi-Nummer N)."""
     byid = {e['id']: e for e in bent}
     ment_by_base = collections.defaultdict(list)
@@ -799,6 +801,8 @@ def apply_takhrij(bent, ment, units, by_n, report_list, stat, rejected):
             if m.get('of'):
                 m = mbyid[m['of']]
             b = next((c for c in cands if not c.get('rep') and plausible(m, c)[0]), None)
+            if b is not None and plausible(m, b)[1] == 'grenzfall':
+                grenz.append((m, b))
             if b is None:
                 stat['takhrij_verworfen_plausibilitaet'] += 1
                 rejected.append({'bukhari': cands[0]['n'], 'muslim': m['n'], 'grund': plausible(m, cands[0])[1]})
@@ -831,45 +835,105 @@ def apply_takhrij(bent, ment, units, by_n, report_list, stat, rejected):
 
 # ---------------------------------------------------------------- Beziehungen (Nebenketten, Wiederholungen, Muttafaq)
 # ---------------------------------------------------------------- Pflicht-Plausibilitätsprüfung für Verknüpfungen
+# Hartes Kriterium: gleicher Gefährte. Ein Widerspruch gilt nur als erkannt, wenn BEIDE Signale ihn zeigen: die Namen im
+# englischen Kopf („Narrated X:“) haben nichts gemeinsam UND die (eindeutigen) Gefährtennamen am Isnad-Ende bzw. am
+# Matn-Anfang sind verschieden. Matn-Überlappung ist nur schwaches Kriterium: keine gemeinsamen Inhaltswörter → „grenzfall“
+# (bleibt verknüpft, steht im Bericht); nur die Einleitungsformel gemeinsam → verworfen.
 FORMULA_WORDS = {'نحن', 'الاخرون', 'السابقون'}      # „نحن الآخرون السابقون يوم القيامة“ (Einleitung bei Hammām)
-NONNAME = {'قال', 'قالت', 'ان', 'انه', 'انها', 'سمعت', 'سمع', 'يقول', 'تقول', 'رضي', 'الله', 'عنه', 'عنها', 'عنهما',
-           'عنهم', 'عن', 'بن', 'ابن', 'ابو', 'ابي', 'ابا', 'ام', 'عبد', 'رسول', 'النبي', 'صلي', 'عليه', 'وسلم', 'حدثه',
-           'اخبره', 'كان', 'كانت', 'في', 'من', 'الي', 'علي', 'يحدث', 'يخبر', 'هو', 'وهو', 'يعني', 'حدثنا', 'حدثني',
-           'اخبرنا', 'اخبرني', 'انبانا', 'ح', 'قالا', 'قالوا', 'جميعا', 'كلاهما', 'واللفظ', 'لفظ', 'مثله', 'نحوه'}
+COMPANION = {
+    'هريره': 'Abu Huraira', 'عائشه': 'ʿAisha', 'انس': 'Anas', 'انسا': 'Anas', 'عمر': 'ʿUmar/Ibn ʿUmar',
+    'عباس': 'Ibn ʿAbbas', 'جابر': 'Jabir', 'جابرا': 'Jabir', 'الخدري': 'Abu Saʿid', 'البراء': 'al-Baraʾ',
+    'ذر': 'Abu Dharr', 'حذيفه': 'Hudhaifa', 'معاذ': 'Muʿadh', 'بكره': 'Abu Bakra', 'ميمونه': 'Maimuna',
+    'حفصه': 'Hafsa', 'اسماء': 'Asmaʾ', 'عطيه': 'Umm ʿAtiyya', 'عثمان': 'ʿUthman', 'عليا': 'ʿAli', 'ارقم': 'Zaid b. Arqam',
+    'جحيفه': 'Abu Juhaifa', 'جرير': 'Jarir', 'اوفي': 'Ibn Abi Awfa', 'بشير': 'an-Nuʿman', 'امامه': 'Abu Umama',
+    'وقاص': 'Saʿd', 'خباب': 'Khabbab', 'الدرداء': 'Abu d-Dardaʾ', 'خديج': 'Rafiʿ', 'هانئ': 'Umm Haniʾ',
+    'الاشعري': 'Abu Musa', 'موسي': 'Abu Musa', 'مسعود': 'Ibn Masʿud', 'سهل': 'Sahl', 'كعب': 'Kaʿb', 'حاتم': 'ʿAdi',
+    'ايوب': 'Abu Ayyub', 'عوف': 'ʿAbd ar-Rahman b. ʿAuf', 'سلمان': 'Salman', 'بلال': 'Bilal', 'زينب': 'Zainab',
+    'المسور': 'al-Miswar', 'مخرمه': 'al-Miswar', 'سمره': 'Samura', 'حصين': 'ʿImran', 'عمران': 'ʿImran',
+    'الزبير': 'az-Zubair', 'عقبه': 'ʿUqba', 'صفيه': 'Safiyya', 'سوده': 'Sauda', 'رافع': 'Abu Rafiʿ',
+    'الاكوع': 'Salama b. al-Akwaʿ', 'المغيره': 'al-Mughira', 'طلحه': 'Talha', 'حكيم': 'Hakim', 'حزام': 'Hakim',
+    'عمرو': 'ʿAbdullah b. ʿAmr'}
+# Namen, die meist Überlieferer (nicht Gefährten) bezeichnen, wenn „بن“ + anderer Vatername folgt
+_TRANSMITTER_FIRST = {'عثمان', 'سهل', 'جرير', 'بلال', 'عمر', 'عمرو', 'كعب', 'ايوب', 'طلحه', 'رافع', 'حكيم', 'عوف',
+                      'سلمان', 'المغيره', 'عقبه', 'زينب', 'حاتم'}
+_COMPANION_FATHER = {'الخطاب', 'عفان', 'سعد', 'عبد', 'مالك', 'عباده', 'عامر', 'شعبه', 'حزام', 'حنيف', 'العاص', 'عوف',
+                     'الحارث'}
+EN_STOP = {'bin', 'ibn', 'abu', 'abi', 'al', 'the', 'and', 'of', 'narrated', 'that', 'from', 'his', 'her', 'father',
+           'reported', 'it', 'is', 'on', 'authority', 'was', 'bint', 'mother', 'faithful', 'believers', 'wife', 'prophet',
+           'ra', 'ummul', 'as', 'said', 'heard', 'by', 'a', 'man', 'to', 'with', 'who', 'umm', 'abdullah', 'abdur',
+           'rahman', 'son', 'has', 'been', 'this', 'tradition', 'hadith', 'narrates', 'transmitted'}
+
+
+def _companions(e):
+    w = e['t'].split()
+    k = len(w) - len(e['_mw'])
+    out = set()
+    for i in range(max(0, k - 8), min(len(w), k + 12)):
+        x = w[i]
+        x2 = x[1:] if x.startswith('و') and x[1:] in COMPANION else x
+        if x2 not in COMPANION:
+            continue
+        prev = w[i - 1] if i else ''
+        nxt = w[i + 1] if i + 1 < len(w) else ''
+        if x2 == 'موسي' and prev not in ('ابي', 'ابا', 'ابو'):
+            continue
+        if (x2 in _TRANSMITTER_FIRST and nxt == 'بن' and i + 2 < len(w) and w[i + 2] not in _COMPANION_FATHER
+                and not (x2 == 'عمر' and prev in ('بن', 'ابن'))):
+            continue
+        out.add(COMPANION[x2])
+    return out
+
+
+def _en_names(e):
+    en = e.get('en') or ''
+    m = (re.match(r"\s*(?:And narrated|Narrated|Narrates)\s+([^:]{1,90}):", en)
+         or re.match(r"\s*([^:]{1,90}?)\s+(?:reported|narrated)", en))
+    head = m.group(1) if m else en[:60]
+    toks = {re.sub(r'[^a-z]', '', t.lower()) for t in re.split(r'[\s\-]+', head.replace('`', '').replace("'", ''))}
+    fix = {'hurayra': 'huraira', 'hurayrah': 'huraira', 'aishah': 'aisha'}
+    return {fix.get(t, t) for t in toks if len(t) > 2 and t not in EN_STOP}
 
 
 def content_info(colls):
-    """Inhaltswörter des Matn (ohne häufige Wörter) und Namen am Ende des Isnad (Gefährte)."""
     df = collections.Counter()
     allents = [e for c in colls for e in colls[c]]
     for e in allents:
         df.update(set(e['_mw']))
     stop = {w for w, k in df.items() if k > 0.03 * len(allents)}
     for e in allents:
-        e['_cw'] = {w for w in e['_mw'] if w not in stop and w not in FORMULA_WORDS and len(w) > 1}
-        words = e['t'].split()
-        isn = words[:len(words) - len(e['_mw'])]
-        tail = set()
-        for w in isn[-12:]:
-            w2 = w[1:] if w.startswith('و') and len(w) > 3 else w
-            if w2 not in NONNAME and w2 not in CHAIN and w2 not in GENERIC and len(w2) > 2:
-                tail.add(w2)
-        e['_tail'] = tail | e['_comp']
+        e['_cw'] = {w for w in e['_mw'] if w not in stop and w not in FORMULA_WORDS and len(w) > 2}
+        e['_formula'] = bool(FORMULA_WORDS & set(e['_mw'][:12]))
+        e['_cs'] = _companions(e)
+        e['_en'] = _en_names(e)
 
 
-def plausible(a, b, ov_min=0.3):
-    """Gleicher Gefährte (Namen am Isnad-Ende überschneiden sich) UND nennenswerte Matn-Überlappung
-    (≥ ov_min der Inhaltswörter des kürzeren Matn). Rückgabe (ok, grund)."""
-    ca, cb = a['_cw'], b['_cw']
-    small = min(len(ca), len(cb))
-    ov = len(ca & cb) / small if small else 1.0
-    if small >= 3 and ov < ov_min:
-        return False, 'matn'
-    if a['_tail'] and b['_tail']:
-        if not (a['_tail'] & b['_tail']):
-            return False, 'gefaehrte'
-    elif small < 3 or ov < 0.5:
-        return False, 'gefaehrte_unbekannt'
+# Befunde der Zweitprüfung (hadith_review2.md): falsche bzw. fragliche Verknüpfungen (anderer Gefährte/anderer Inhalt)
+_KB_REP = ('b1059-b1044 b1137-b462 b1161-b380 b1214-b684 b1365-b1269 b1483-b397 b1514-b484 b2128-b1889 b2402-b2127 '
+           'b2585-b2115 b2778-b2737 b2939-b46 b2998-b1481 b3256-b1897 b3342-b3206 b3794-b2371 b5073-b4615 b5140-b2458 '
+           'b5147-b2310 b5160-b3631 b5268-b2217 b5463-b673 b6158-b279 b6272-b3612 b6351-b5467 b6412-b780 b6820-b526 '
+           'b7131-b3338 b7308-b125 b7486-b53 b755-b378 b4125-b2910 b876-b238 b2956-b238 b6626-b238 b6887-b238 '
+           'b622-b617 b1180-b618 b1191-b589 b2345-b2327 b2505-b1557 b2733-b1694 b2984-b1784 b4182-b1694 b4226-b3155 '
+           'b4524-b3389 b7412-b4812 b6833-b2314 b3388-b2593')
+_KB_AGREED = ('m373-b304 m1791-b4068 m673a-b117 m766-b2801 m2657a-b6243 m2658a-b1358 m2769a-b1375 m694a-b1081 '
+              'm1254-b1022 m1691a-b5270 m912-b1044 m453-b378 m1559a-b2127 m2680a-b5467 m1402a-b4615 m1397a-b1188 '
+              'm79a-b304 m558-b671 m563-b856 m1957a-b5514 m2514a-b3514')
+KNOWN_BAD = {tuple(x.split('-')) for x in (_KB_REP + ' ' + _KB_AGREED).split()}
+# Muslim-Nebenketten mit Nummernverschiebung bei sunnah.com: nicht unter das Haupt der Grundnummer
+OF_REJECT = {'m715k', 'm715l', 'm1254b', 'm2658b', 'm2658c', 'm2658d', 'm2658e', 'm2658f', 'm2658g'}
+OF_NO_REGROUP = {'m715k', 'm715l', 'm1254b'}
+
+
+def plausible(a, b):
+    """(ok, grund). grund 'grenzfall' bei ok=True: gleicher/unklarer Gefährte, aber keine gemeinsamen Inhaltswörter."""
+    if (a['id'], b['id']) in KNOWN_BAD or (b['id'], a['id']) in KNOWN_BAD:
+        return False, 'pruefbericht'
+    if not (a['_en'] & b['_en']) and a['_cs'] and b['_cs'] and not (a['_cs'] & b['_cs']):
+        return False, 'anderer_gefaehrte'
+    common = len(a['_cw'] & b['_cw'])
+    if common == 0 and (a['_formula'] or b['_formula']):
+        return False, 'nur_einleitungsformel'
+    if common == 0 and min(len(a['_cw']), len(b['_cw'])) >= 5:
+        return True, 'grenzfall'
     return True, ''
 
 
@@ -898,13 +962,10 @@ def mark_side_chains(entries, report_list, rejected):
     n = 0
 
     def side_ok(e, m):
-        # Nebenkette mit eigenem Matn muss zum Haupt passen (sonst Nummernverschiebung, z. B. 715k/l, 1254b, 2658b–g)
-        if len(e['_cw']) < 8 or len(m['_cw']) < 8:
-            return True
-        ov = len(e['_cw'] & m['_cw']) / min(len(e['_cw']), len(m['_cw']))
-        if ov < 0.2:
+        # Nebenkette muss zum Haupt passen (Nummernverschiebungen bei sunnah.com, z. B. 715k/l, 1254b, 2658b–g)
+        if e['id'] in OF_REJECT:
             return False
-        if e['_tail'] and m['_tail'] and not (e['_tail'] & m['_tail']) and ov < 0.3:
+        if not (e['_en'] & m['_en']) and e['_cs'] and m['_cs'] and not (e['_cs'] & m['_cs']):
             return False
         return True
     for b, lst in groups.items():
@@ -927,7 +988,7 @@ def mark_side_chains(entries, report_list, rejected):
         if failed:
             m2 = failed[0]
             for e in failed[1:]:
-                if side_ok(e, m2) and len(e['_cw']) >= 8 and len(m2['_cw']) >= 8:
+                if e['id'] not in OF_NO_REGROUP and len(e['_cw'] & m2['_cw']) >= 2:
                     e['of'] = m2['id']
                     m2.setdefault('alt', []).append(e['n'])
                     n += 1
@@ -1431,6 +1492,7 @@ def main():
                 e[k] = BIDI.sub('', e[k])
     content_info(colls)
     rej = report.setdefault('verworfen_plausibilitaet', {'of': [], 'rep': [], 'agreed': []})
+    grenz = []
     n_of = {c: mark_side_chains(colls[c], samples['of'], rej['of']) for c in colls}
     bst = collections.Counter()
     n_atraf = n_agr = 0
@@ -1440,11 +1502,17 @@ def main():
         bst['bugha_einheiten'] = len(units)
         bst['bukhari_eintraege_zugeordnet'] = len(emap)
         report['bugha_nicht_zugeordnet'] = [e['n'] for e in colls['bukhari'] if e['id'] not in emap]
-        n_atraf = apply_atraf(colls['bukhari'], units, by_n, samples['rep'], bst, rej['rep'])
+        n_atraf = apply_atraf(colls['bukhari'], units, by_n, samples['rep'], bst, rej['rep'], grenz)
     n_rep, n_see = mark_repeats(colls['bukhari'], samples['rep_text'])
     if a.src3:
-        n_agr = apply_takhrij(colls['bukhari'], colls['muslim'], units, by_n, samples['agreed'], bst, rej['agreed'])
+        n_agr = apply_takhrij(colls['bukhari'], colls['muslim'], units, by_n, samples['agreed'], bst, rej['agreed'], grenz)
     report['atraf_takhrij'] = dict(bst)
+    report['grenzfall'] = [{'eintrag': a['id'], 'n': a['n'], 'ziel': b['id'], 'ziel_n': b['n'],
+                            'gefaehrte': sorted(a['_cs'] | b['_cs']),
+                            'ausschnitt_eintrag': ' '.join(a['_mw'][:20]), 'ausschnitt_ziel': ' '.join(b['_mw'][:20]),
+                            'en_eintrag': (a['en'] or '')[:120], 'en_ziel': (b['en'] or '')[:120]}
+                           for a, b in grenz if (a.get('rep') == b['id'] or a.get('agreed') == b['id']
+                                                 or b.get('agreed') == a['id'])]
     # Hinweise zum Englischen (falscher Überlieferer)
     notes = []
     for c in colls:

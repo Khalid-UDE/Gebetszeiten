@@ -145,7 +145,9 @@ export function initHadith({ store, save, onActivity = () => {} }) {
     if (h.alt?.length) notes.push(esc(lt("hAlt", { list: h.alt.join(", ") })));
     if (h.rep) notes.push(link(lt("hRep", { n: h.rep_n || num(h.rep) }), "bukhari", h.rep_b, h.rep));
     if (h.reps?.length) notes.push(esc(lt("hRepAlso", { list: h.reps.join(", ") })));
-    if (h.see?.length) notes.push(esc(lt("hSee", { list: h.see.map(num).join(", ") })));
+    // gleicher Inhalt, aber eigene Überlieferung (z. B. anderer Gefährte): sichtbar lassen, nur verweisen
+    if (h.see?.length) notes.push(`${esc(lt("hSee"))} ${h.see.map(id => { const c = id[0] === "m" ? "muslim" : "bukhari"; const n = id.slice(1).replace(/^0-/, "Muqaddima ");
+      return `<button type="button" class="btn link hjump" data-hfind="${c}:${esc(id)}">${esc(c === coll ? n : `${COLL[c]} ${n}`)}</button>`; }).join(", ")}`);
     const showEn = s.show.en || (s.show.de && (!h.de || h.de_part)); // Auszug: vollständiger Text auf Englisch dazu
     return `${chap ? `<h3 class="hchap">${esc(chap.en || "")}${chap.ar ? ` <span class="qar" lang="ar">${esc(chap.ar)}</span>` : ""}</h3>` : ""}
       <article class="panel hcard${h.of || h.rep || (coll === "muslim" && h.agreed) ? " hsub" : ""}" id="h-${esc(h.id)}" data-hid="${esc(h.id)}">
@@ -278,6 +280,19 @@ export function initHadith({ store, save, onActivity = () => {} }) {
     if (b.dataset.hcoll) { s.coll = b.dataset.hcoll; save(); return renderHome(); }
     if (b.dataset.hbook) return openBook(s.coll, +b.dataset.hbook);
     if (b.dataset.hopen) { const [c, bk, id] = b.dataset.hopen.split(":"); return openBook(c, +bk, id); }
+    if (b.dataset.hfind) {
+      // Verweis öffnen: Buch des Ziels über die geladenen Bücher finden
+      const [c, id] = b.dataset.hfind.split(":");
+      b.disabled = true;
+      await buildSearch(() => {});
+      for (const [k, p] of books) {
+        if (!k.startsWith(c + ":")) continue;
+        const d = await p;
+        if (d.h.some(h => h.id === id)) return openBook(c, d.b, id);
+      }
+      b.disabled = false;
+      return;
+    }
     if (b.dataset.hread) {
       const h = view.data.h.find(x => x.id === b.dataset.hread);
       const k = h._k || canon(view.coll, h);

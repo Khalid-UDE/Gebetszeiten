@@ -1038,7 +1038,8 @@ def mark_side_chains(entries, report_list, rejected):
         # (gleicher Inhalt von einem anderen Gefährten = eigener Hadith, nur „see“)
         if e['id'] in OF_REJECT:
             return False, 'Prüfbericht (Nummernverschiebung/anderer Gefährte)'
-        if companion_differs(e, m):
+        # Gefährte nur über die Namen im englischen Kopf (Nebenketten bestehen oft nur aus einer Kette)
+        if e['_eh'] and m['_eh'] and not (e['_eh'] & m['_eh']):
             return False, 'anderer Gefährte'
         return True, ''
     for b, lst in groups.items():
@@ -1066,8 +1067,7 @@ def mark_side_chains(entries, report_list, rejected):
         for e in failed:
             m2 = None
             if e['id'] not in OF_NO_REGROUP:
-                m2 = next((x for x in mains2 if len(e['_cw'] & x['_cw']) >= 2 and not companion_differs(e, x)
-                           and (e['_eh'] & x['_eh'] or (e['_cp'] and e['_cp'] == x['_cp']))), None)
+                m2 = next((x for x in mains2 if len(e['_cw'] & x['_cw']) >= 2 and e['_eh'] & x['_eh']), None)
             if m2 is None:
                 mains2.append(e)
                 continue

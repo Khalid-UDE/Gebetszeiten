@@ -356,14 +356,20 @@
  },
  "b1908": {
   "de": "Von Ibn ʿUmar (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert: Der Prophet (ﷺ) sagte: „Der Monat ist so und so“ – und beim dritten Mal knickte er den Daumen ein.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "b1913": {
   "de": "Von Ibn ʿUmar (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert, dass der Prophet (ﷺ) sagte: „Wir sind eine schriftunkundige Gemeinschaft (Umma): Wir schreiben nicht und rechnen nicht. Der Monat ist so und so“ – d. h. einmal neunundzwanzig und einmal dreißig (Tage).",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "b1993": {
   "de": "Von Abu Huraira (möge Allah mit ihm zufrieden sein) wird überliefert: Verboten sind zweierlei Fasten und zweierlei Verkäufe: (das Fasten am Tag) des Fastenbrechens und am Opfertag sowie die Mulamasa und die Munabadha (zwei Verkaufsarten durch bloßes Berühren bzw. Zuwerfen der Ware).",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  }
 }

@@ -28,3 +28,8 @@ data/hadith/de_fixes.json (tools/merge_hadith_de.py). Alte Rechtschreibung der Q
 3. Hadithe (Bukhari, Muslim) nach Büchern/Kapiteln, schlaue Suche, Lese-Tracker.
 4. Wunder des Korans (mit Vers, Erklärung, Kennzeichnung umstritten/verbreitet).
 Neuer Tab „Lernen“ (Bereiche Heute · Koran · Hadithe · Duas), Design wie die bestehende App.
+
+## Später (geplant, noch nicht umsetzen)
+- Koran-Übersetzung in weiteren Sprachen (z. B. Englisch Saheeh International, Türkisch, Bosnisch, Albanisch
+  über QuranEnc), angezeigt je nach App-Sprache.
+- Hadith/Dua des Tages (Idee: „Ziehen ohne Zurücklegen“).

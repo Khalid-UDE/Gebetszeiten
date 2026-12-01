@@ -851,8 +851,10 @@ def print_segment(units, e, nxt):
     seg = ' '.join(u['clean'][a:b].split())
     # Plausibilität: der bisherige Text muss fast vollständig im Abschnitt stehen
     sw = norm(seg).split()
-    cov = sum(m.size for m in difflib.SequenceMatcher(None, w, sw, autojunk=False).get_matching_blocks()) / max(1, len(w))
-    return seg if cov >= 0.85 and len(sw) >= len(w) * 0.9 else None
+    fw = [x for x in w if x not in ('صلي', 'الله', 'عليه', 'وسلم')]      # „ﷺ“ im Druck statt ausgeschriebener Formel
+    fs = [x for x in sw if x not in ('صلي', 'الله', 'عليه', 'وسلم')]
+    cov = sum(m.size for m in difflib.SequenceMatcher(None, fw, fs, autojunk=False).get_matching_blocks()) / max(1, len(fw))
+    return seg if cov >= 0.8 and len(fs) >= len(fw) * 0.9 else None
 
 
 def apply_print_fixes(colls, src3, report):

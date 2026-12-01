@@ -32,3 +32,11 @@ CREATE TABLE IF NOT EXISTS log (
   status  INTEGER,
   reason  TEXT
 );
+
+-- Einmalige Rundmeldungen (z. B. „Neu in der App“); subs.news_id = zuletzt erhaltene Meldung.
+-- Wird über den Workflow „Rundmeldung senden“ eingetragen, der Cron verschickt sie in kleinen Paketen.
+CREATE TABLE IF NOT EXISTS news (
+  id       INTEGER PRIMARY KEY,
+  created  INTEGER NOT NULL,
+  payload  TEXT NOT NULL
+);

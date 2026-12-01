@@ -1,0 +1,48 @@
+name: Rundmeldung senden
+
+on:
+  workflow_dispatch:
+    inputs:
+      datei:
+        description: "Meldung (JSON in worker/news)"
+        required: true
+        default: "worker/news/2026-12-lernen.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: push-server
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      DATEI: ${{ inputs.datei }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Meldung eintragen (jede ID nur einmal – erneuter Lauf sendet nichts doppelt)
+        working-directory: worker
+        run: |
+          npm install --no-audit --no-fund >/dev/null
+          ID=$(npx wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).find(d=>d.name==="gebetszeiten").uuid))')
+          sed -i "s/database_id = \"[^\"]*\"/database_id = \"$ID\"/" wrangler.toml
+          node scripts/news-sql.mjs "../$DATEI"
+          npx wrangler d1 execute gebetszeiten --remote --file=news.sql -y
+      - name: Versand beobachten (Cron sendet je Minute ein Paket)
+        working-directory: worker
+        run: |
+          for i in $(seq 1 15); do
+            npx wrangler d1 execute gebetszeiten --remote --json --command \
+              "SELECT (SELECT MAX(id) FROM news) AS meldung, SUM(bells LIKE '%true%') AS empfaenger, SUM(bells LIKE '%true%' AND COALESCE(news_id,0) >= (SELECT MAX(id) FROM news)) AS verschickt FROM subs" \
+              | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s)[0].results[0];console.log(new Date().toISOString().slice(11,19),JSON.stringify(r));if(r.verschickt>=r.empfaenger)process.exit(3)})' || break
+            sleep 60
+          done
+          echo "== Letzte Fehler der Push-Dienste"
+          npx wrangler d1 execute gebetszeiten --remote --json --command \
+            "SELECT datetime(t/1000,'unixepoch') AS zeit_utc, host, status, reason FROM log ORDER BY t DESC LIMIT 10" || true

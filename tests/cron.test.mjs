@@ -61,3 +61,77 @@ test("verpasste Termine (älter als 10 min) werden nicht nachgeschickt", async (
   assert.deepEqual(sent, []);
   assert.equal(env.DB.rows[0].next_key, "dhuhr");
 });
+
+// ---------- Rundmeldung ----------
+import { handleNews } from "../worker/src/cron.js";
+
+function newsDB(news, subs) {
+  const tick = () => new Promise(r => setTimeout(r, 1));
+  return {
+    subs,
+    prepare(sql) {
+      const q = {
+        async first() { await tick(); return news; },
+        bind(...a) {
+          return {
+            async all() {
+              await tick();
+              return { results: subs.filter(r => (r.news_id || 0) < a[0] && r.bells.includes("true")).slice(0, a[1]).map(r => ({ ...r })) };
+            },
+            async run() {
+              await tick();
+              if (sql.startsWith("UPDATE subs SET news_id")) {
+                const r = subs.find(x => x.endpoint === a[1] && (x.news_id || 0) < a[2]);
+                if (!r) return { meta: { changes: 0 } };
+                r.news_id = a[0];
+                return { meta: { changes: 1 } };
+              }
+              if (sql.startsWith("DELETE")) { subs.splice(subs.findIndex(x => x.endpoint === a[0]), 1); return { meta: { changes: 1 } }; }
+              return { meta: { changes: 0 } };
+            }
+          };
+        }
+      };
+      return q;
+    }
+  };
+}
+
+const NEWS = { id: 1, created: FAJR, payload: JSON.stringify({ tag: "gz-news-1", url: "./#learn", texts: { de: { title: "Neu", body: "B" }, en: { title: "New", body: "B" } } }) };
+const newsDeps = (sent, status = 201) => ({
+  newsMessage: (lang, p) => { const t = p.texts[lang === "std" ? "de" : lang] || p.texts.de; return { title: t.title, url: p.url }; },
+  logFailure: async () => {},
+  pushOptions: () => ({}),
+  send: async (s, msg) => { sent.push(`${s.endpoint}:${msg.title}`); return { status: typeof status === "function" ? status(s) : status }; }
+});
+const on = JSON.stringify({ fajr: true }), off = JSON.stringify({ fajr: false });
+
+test("Rundmeldung: jedes Gerät mit Benachrichtigung genau einmal, in seiner Sprache", async () => {
+  const subs = [
+    { endpoint: "a", lang: "std", bells: on },
+    { endpoint: "b", lang: "en", bells: on },
+    { endpoint: "c", lang: "tr", bells: on },   // keine türkische Fassung → Deutsch
+    { endpoint: "d", lang: "de", bells: off },  // alle Benachrichtigungen aus → nichts
+    { endpoint: "e", lang: "de", bells: on, news_id: 1 } // schon erhalten
+  ];
+  const env = { DB: newsDB(NEWS, subs) };
+  const sent = [];
+  await Promise.all([handleNews(env, newsDeps(sent), FAJR + 60e3), handleNews(env, newsDeps(sent), FAJR + 61e3)]);
+  await handleNews(env, newsDeps(sent), FAJR + 120e3);
+  assert.deepEqual(sent.sort(), ["a:Neu", "b:New", "c:Neu"]);
+});
+
+test("Rundmeldung: in Paketen, ungültige Abos werden gelöscht, alte Meldungen nicht mehr gesendet", async () => {
+  const subs = Array.from({ length: 5 }, (_, i) => ({ endpoint: `s${i}`, lang: "de", bells: on }));
+  const env = { DB: newsDB(NEWS, subs) };
+  const sent = [];
+  assert.equal(await handleNews(env, newsDeps(sent, s => (s.endpoint === "s1" ? 410 : 201)), FAJR + 60e3, 2), 1);
+  await handleNews(env, newsDeps(sent), FAJR + 120e3, 2);
+  await handleNews(env, newsDeps(sent), FAJR + 180e3, 2);
+  assert.equal(sent.length, 5);
+  assert.ok(!subs.some(s => s.endpoint === "s1"));
+  const late = [];
+  const env2 = { DB: newsDB(NEWS, [{ endpoint: "x", lang: "de", bells: on }]) };
+  assert.equal(await handleNews(env2, newsDeps(late), FAJR + 4 * 864e5), 0);
+  assert.equal(late.length, 0);
+});

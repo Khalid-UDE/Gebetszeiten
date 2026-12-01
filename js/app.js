@@ -555,6 +555,11 @@ async function init() {
     };
     navigator.serviceWorker.addEventListener("controllerchange", reloadWhenIdle);
   }
+  // Tipp auf eine Rundmeldung: App im passenden Tab öffnen (#learn) bzw. dorthin wechseln
+  const TABS = ["times", "qibla", "settings", "learn"];
+  const openTab = t => { if (state.onboarded && TABS.includes(t)) showTab(t); };
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => openTab(e.data?.tab));
+  if (location.hash) { openTab(location.hash.slice(1)); history.replaceState(null, "", location.pathname + location.search); }
   render();
   if (geoSupported() && !state.place?.manual) {
     const perm = await geoPermission();

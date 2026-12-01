@@ -293,7 +293,8 @@ NUM_FIX = {
 }
 # Englischer Kopf nennt einen anderen Überlieferer als der arabische Text (Quellfehler, auch bei sunnah.com).
 # Englisch bleibt unverändert, nur Hinweis.
-EN_EMPTY_OK = {('muslim', '2525a')}   # auch in der sunnah.com-Fassung ohne englische Übersetzung
+MUQ_EN_INCOMPLETE = {36, 76, 81, 84, 92}   # englischer Text in hadith-json verstümmelt/abgebrochen (Zweitprüfung)
+EN_EMPTY_OK = {('muslim', '2525a')} | {('muslim', f'Muqaddima {k}') for k in MUQ_EN_INCOMPLETE}
 EN_NOTES = {
     'bukhari': {
         '2170': 'Hinweis: Im arabischen Text ist der Überlieferer ʿUmar (Mālik ibn Aus hörte ʿUmar), nicht Ibn ʿUmar.',
@@ -357,6 +358,10 @@ def build_muqaddima(src2, maic, groups, report):
         en = ' '.join(((h['english'].get('narrator') or '') + ' ' + (h['english'].get('text') or '')).split())
         e = {'key': f'0-{n}', 'n': f'Muqaddima {n}', 'book': 0, 'bab': ('', ''), 'ar': h['arabic'].strip(), 'en': en,
              't': t, 'src': 'sunnah.com', 'en_src': 'sunnah.com-Einleitung (anderer Übersetzer)'}
+        if n in MUQ_EN_INCOMPLETE:
+            e['en'] = ''
+            e['en_note'] = ('Hinweis: Die englische Übersetzung ist in der Quelle unvollständig und wird deshalb '
+                            'nicht angezeigt.')
         if t in fw:      # Hauptquelle hat denselben Text
             e['ar'] = fw[t]['ar']
             e['src'] = 'fawaz'
@@ -1200,7 +1205,7 @@ def assign_german(he, colls, report):
                 log.append({'he_id': prev[1], 'sammlung': c, 'ergebnis': f'ersetzt durch HadeethEnc {hid} (bessere Abdeckung)'})
             chosen[e['id']] = (best_cov, hid, e, h, mw)
     for eid, (cov, hid, e, h, mw) in chosen.items():
-        e['de'] = (h.get('hadeeth') or '').strip()
+        e['de'] = BIDI.sub('', (h.get('hadeeth') or '')).strip()
         e['de_src'] = 'HadeethEnc'
         e['de_id'] = int(hid)
         # Gibt HadeethEnc nur einen Teil des Eintrags wieder? (Erzähltext/Matn außerhalb der Kette, der fehlt)
@@ -1419,7 +1424,14 @@ def main():
     samples = {'of': [], 'rep': [], 'rep_text': [], 'agreed': []}
     for coll in ('bukhari', 'muslim'):
         matn_info(colls[coll])
-    n_of = {c: mark_side_chains(colls[c], samples['of']) for c in colls}
+    # Steuerzeichen (U+200E/U+200F u. a.) aus allen Textfeldern entfernen
+    for c in colls:
+        for e in colls[c]:
+            for k in ('ar', 'en', 'n'):
+                e[k] = BIDI.sub('', e[k])
+    content_info(colls)
+    rej = report.setdefault('verworfen_plausibilitaet', {'of': [], 'rep': [], 'agreed': []})
+    n_of = {c: mark_side_chains(colls[c], samples['of'], rej['of']) for c in colls}
     bst = collections.Counter()
     n_atraf = n_agr = 0
     if a.src3:
@@ -1428,10 +1440,10 @@ def main():
         bst['bugha_einheiten'] = len(units)
         bst['bukhari_eintraege_zugeordnet'] = len(emap)
         report['bugha_nicht_zugeordnet'] = [e['n'] for e in colls['bukhari'] if e['id'] not in emap]
-        n_atraf = apply_atraf(colls['bukhari'], units, by_n, samples['rep'], bst)
+        n_atraf = apply_atraf(colls['bukhari'], units, by_n, samples['rep'], bst, rej['rep'])
     n_rep, n_see = mark_repeats(colls['bukhari'], samples['rep_text'])
     if a.src3:
-        n_agr = apply_takhrij(colls['bukhari'], colls['muslim'], units, by_n, samples['agreed'], bst)
+        n_agr = apply_takhrij(colls['bukhari'], colls['muslim'], units, by_n, samples['agreed'], bst, rej['agreed'])
     report['atraf_takhrij'] = dict(bst)
     # Hinweise zum Englischen (falscher Überlieferer)
     notes = []
@@ -1465,9 +1477,11 @@ def main():
                     errs.append(f'{c} {e.get("n")}: Feld {k} leer')
             if not e['en'].strip() and (c, e['n']) not in EN_EMPTY_OK:
                 errs.append(f'{c} {e["n"]}: Englisch leer')
-            for k in ('ar', 'en', 'de', 'n'):
+            for k in ('ar', 'en', 'de', 'n', 'en_note', 'n_note'):
                 if '\ufffd' in (e.get(k) or ''):
                     errs.append(f'{c} {e["n"]}: U+FFFD in {k}')
+                if BIDI.search(e.get(k) or ''):
+                    errs.append(f'{c} {e["n"]}: Richtungssteuerzeichen in {k}')
     for c in rowsd:
         for r in rowsd[c]:
             if '\ufffd' in r['book_en'] + r['book_ar'] + r['bab_ar'] + r['bab_en']:

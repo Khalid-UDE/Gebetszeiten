@@ -758,6 +758,8 @@ TAKHRIJ_FIX = {
     ('b5569', 1947): 1974,       # Ziffernvertauschung bei Bugha (Salama b. al-Akwaʿ, Opferfleisch)
 }
 TAKHRIJ_EXTRA = {'m1691a': ['b6829', 'b6830']}   # ʿUmars Rajm-Predigt
+# Hauptpartner (Viertprüfung): Muslim-ID -> Bukhari-ID
+AGREED_MAIN = {'m1625a': 'b2625', 'm157a': 'b4635', 'm884a': 'b979', 'm1946a': 'b5391', 'm2869': 'b1375'}
 
 
 def muslim_main_for(base, ment_by_base, in_multi_m):
@@ -823,8 +825,13 @@ def apply_takhrij(bent, ment, units, by_n, report_list, stat, rejected, grenz):
         if b is not None:
             pairs.append((m, b, 0))
             stat['takhrij_ergaenzt'] += 1
+    for mid, bid in AGREED_MAIN.items():      # geprüfte Hauptpartner (Viertprüfung) sicher aufnehmen
+        if mid in mbyid and bid in byid and not byid[bid].get('rep'):
+            pairs.append((mbyid[mid], byid[bid], 0))
     seen = set()
-    pairs.sort(key=lambda t: bool(t[1].get('rep')))       # sichtbare Bukhari-Partner zuerst
+    # sichtbare Bukhari-Partner zuerst, dann nach gemeinsamen Inhaltswörtern (Hauptpartner nach Inhalt)
+    pairs.sort(key=lambda t: (bool(t[1].get('rep')), AGREED_MAIN.get(t[0]['id']) != t[1]['id'],
+                              -len(t[0]['_cw'] & t[1]['_cw'])))
     for m, b, N in pairs:
         if (m['id'], b['id']) in seen:
             continue
@@ -980,15 +987,23 @@ _KB_AGREED = ('m373-b304 m1791-b4068 m673a-b117 m766-b2801 m2657a-b6243 m2658a-b
               # Drittprüfung (hadith_review3.md)
               'm47a-b3331 m586a-b1044 m1231-b1558 m1232a-b1558 m1257a-b1532 m1211a-b328 m1947-b5569 m2069a-b5828')
 _KB_REP += (' b6018-b3331 b6136-b3331 b6138-b3331 b6475-b3331 b1432-b481 b4143-b2593 b4691-b2593 b4751-b2593'
-            ' b6987-b6983 b6366-b1044')
+            ' b6987-b6983 b6366-b1044'
+            # Viertprüfung (hadith_review4.md)
+            ' b38-b35 b4353-b1558 b2924-b2788 m793a-b5048')
 KNOWN_BAD = {tuple(x.split('-')) for x in (_KB_REP + ' ' + _KB_AGREED).split()}
 # Muslim-Nebenketten mit Nummernverschiebung bei sunnah.com: nicht unter das Haupt der Grundnummer
 OF_REJECT = {'m715k', 'm715l', 'm1254b', 'm2658b', 'm2658c', 'm2658d', 'm2658e', 'm2658f', 'm2658g',
              # Drittprüfung: Nummernverschiebung / anderer Gefährte
              'm1691c', 'm1691d', 'm1691e', 'm1691f', 'm2558b', 'm2625b', 'm2625c', 'm1252c', 'm1255b',
              'm21c', 'm1092b', 'm1092d', 'm2061b', 'm2062b', 'm2286d', 'm1596b', 'm1596c', 'm2645c', 'm347b',
-             'm2468b', 'm927f', 'm927g', 'm1109b', 'm1109c', 'm1109d', 'm1109e', 'm380b', 'm688b', 'm2653b', 'm14b'}
-OF_NO_REGROUP = {'m715k', 'm715l', 'm1254b', 'm2558b', 'm1252c', 'm1255b'}
+             'm2468b', 'm927f', 'm927g', 'm1109b', 'm1109c', 'm1109d', 'm1109e', 'm380b', 'm688b', 'm2653b', 'm14b',
+             # Viertprüfung: Nummernverschiebung
+             'm1977c', 'm1977d', 'm1977e', 'm1977f', 'm1977g', 'm1977h', 'm1977i', 'm793d'}
+# feste Neugruppierung abgelehnter Nebenketten (Eintrag -> neues Haupt)
+OF_FORCE = {**{f'm1977{c}': 'm1977c' for c in 'defghi'},          # Umm Salama, Opfernder in den zehn Tagen
+            **{f'm2658{c}': 'm2658b' for c in 'cdefg'},           # Fiṭra
+            'm1691e': 'm1691d', 'm1691f': 'm1691d'}               # Jābir, Steinigung Māʿiz
+OF_NO_REGROUP = {'m715k', 'm715l', 'm1254b', 'm2558b', 'm1252c', 'm1255b', 'm793d'}
 
 
 def companion_differs(a, b):
@@ -1087,6 +1102,25 @@ def mark_side_chains(entries, report_list, rejected):
             m2.setdefault('alt', []).append(e['n'])
             n += 1
             report_list.append((e, m2))
+    # feste Neugruppierung
+    byid = {e['id']: e for e in entries}
+    for eid, tid in OF_FORCE.items():
+        e, t = byid.get(eid), byid.get(tid)
+        if not e or not t:
+            continue
+        if e.get('of') == tid:
+            e.pop('see', None)
+            continue
+        if e.get('of'):
+            old_m = byid[e['of']]
+            old_m['alt'] = [x for x in old_m.get('alt', []) if x != e['n']]
+            if not old_m['alt']:
+                old_m.pop('alt')
+        else:
+            n += 1
+        e['of'] = tid
+        e.pop('see', None)
+        t.setdefault('alt', []).append(e['n'])
     return n
 
 
@@ -1185,6 +1219,11 @@ def mark_repeats(entries, report_list):
     return nrep, nsee
 
 
+# Formeln, die bei der Ähnlichkeit nicht zählen („مَن … إيمانًا واحتسابًا غُفر له ما تقدَّم من ذنبه“, Segensformeln)
+PROMO_FORMULA = {'ايمانا', 'واحتسابا', 'غفر', 'له', 'ما', 'تقدم', 'من', 'ذنبه', 'صلي', 'الله', 'عليه', 'وسلم',
+                 'قال', 'رسول', 'النبي', 'نحن', 'الاخرون', 'السابقون'}
+
+
 def promote_see(entries, extra_pairs, report_list, stat):
     """Echte Doppelungen, die nur als „see“ verknüpft sind (oder per „وانظر“ bei al-Bugha): rep setzen, wenn gleicher
     Gefährte, gemeinsame Inhaltswörter und Matn-Ähnlichkeit auf Wortebene ≥ 0,6."""
@@ -1208,7 +1247,8 @@ def promote_see(entries, extra_pairs, report_list, stat):
         ok, why = plausible(e, m)
         if not ok or why:
             continue
-        sim = msim(e, m)
+        sim = difflib.SequenceMatcher(None, [w for w in e['_mw'] if w not in PROMO_FORMULA],
+                                      [w for w in m['_mw'] if w not in PROMO_FORMULA], autojunk=False).ratio()
         if sim >= 0.6:
             cand[e['id']].append((sim, m['id']))
     n = 0

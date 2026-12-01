@@ -45,10 +45,13 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: out
-      - name: Im Zweig timings speichern
+      - name: Im Zweig timings speichern (bestehende Rezitatoren bleiben erhalten)
         run: |
-          cd out
+          mkdir -p prev && cd prev
+          git init -q && git fetch -q --depth=1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" timings 2>/dev/null && git checkout -q FETCH_HEAD || true
+          rm -rf .git && cd ../out
           for d in timings-*; do mv "$d" "${d#timings-}"; done
+          for d in ../prev/*/; do n=$(basename "$d"); [ -e "$n" ] || cp -r "$d" "$n"; done
           git init -q -b timings
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

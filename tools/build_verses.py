@@ -133,8 +133,8 @@ def mms_word_spans(A, verses_words):
 def build(reciter, n, verses_words, outdir, use_mms):
     rid, folder, ea = RECITERS[reciter]
     url = f"https://cdn.mp3quran.net/audio/{folder}/{n:03d}.mp3"
-    prior = [(t["start_time"], t["end_time"]) for t in json.loads(fetch(f"https://mp3quran.net/api/v3/ayat_timing?surah={n}&read={rid}"))]
-    prior = [p for p in prior]  # ms
+    # Eintrag „ayah 0“ = Einleitung (Isti'adha/Basmala) vor Vers 1 – gehört zu keinem Vers
+    prior = [(t["start_time"], t["end_time"]) for t in json.loads(fetch(f"https://mp3quran.net/api/v3/ayat_timing?surah={n}&read={rid}")) if t["ayah"] >= 1]
     assert len(prior) == len(verses_words), (reciter, n, len(prior), len(verses_words))
     A = decode(fetch(url))
     dur = len(A) / SR * 1000

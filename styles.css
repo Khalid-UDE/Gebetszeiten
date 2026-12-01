@@ -247,7 +247,8 @@ body.has-qbar main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px + 
 .qlearn-top span{font-size:13px;opacity:.9}
 .qlearn-ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .qlbtn{width:44px;height:44px;border:1px solid rgba(255,255,255,.7);background:transparent;color:var(--oncard);border-radius:22px;font:inherit;font-size:22px;line-height:1;cursor:pointer}
-.qlplay{width:48px;height:48px;border-radius:24px;border:0;background:var(--oncard);color:var(--card);font-size:20px;cursor:pointer}
+.qlplay{width:48px;height:48px;border-radius:24px;border:0;background:var(--oncard);color:var(--card);font-size:20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#dPlay{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .qlearn-ctrl .chips{margin-inline-start:auto;gap:4px}
 .qlearn .chip{border-color:rgba(255,255,255,.6);color:var(--oncard)}
 .qlearn .chip[aria-pressed="true"]{background:var(--oncard);color:var(--card);border-color:var(--oncard)}

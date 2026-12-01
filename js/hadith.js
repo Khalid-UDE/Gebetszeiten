@@ -146,7 +146,7 @@ export function initHadith({ store, save, onActivity = () => {} }) {
     if (h.rep) notes.push(link(lt("hRep", { n: h.rep_n || num(h.rep) }), "bukhari", h.rep_b, h.rep));
     if (h.reps?.length) notes.push(esc(lt("hRepAlso", { list: h.reps.join(", ") })));
     // gemeinsamer Hadith, dessen Gegenstück dort eine Wiederholung ist: sichtbar lassen, verlinken
-    for (const id of h.agreed_see || []) {
+    for (const id of [...(h.agreed_more || []), ...(h.agreed_see || [])]) {
       const c = id[0] === "m" ? "muslim" : "bukhari";
       notes.push(`<button type="button" class="btn link hjump" data-hfind="${c}:${esc(id)}">${esc(lt("hAgreed", { c: COLL[c], n: id.slice(1) }))} ›</button>`);
     }

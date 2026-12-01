@@ -300,7 +300,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   const wunder = initWunder({ store: getStore, save });
   const today = initToday({ store: getStore, save, locale, cards: todayCards, onGo: goFromToday, hide: () => (HADITH_LIVE ? [] : ["h"]) });
   // Hadithe erst freischalten, wenn Daten und Doppelungen unabhängig geprüft sind
-  const HADITH_LIVE = false;
+  const HADITH_LIVE = true;
   const hBtn = document.querySelector('[data-seg="hadith"]');
   if (!HADITH_LIVE && hBtn) hBtn.hidden = true;
   const SEGS = ["today", "quran", ...(HADITH_LIVE ? ["hadith"] : []), "duas", "wunder"];

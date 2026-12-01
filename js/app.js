@@ -533,7 +533,7 @@ $("searchForm").addEventListener("submit", async e => {
 });
 
 // ---------- Lernen ----------
-const learn = initLearn({ getStore: () => state, save });
+const learn = initLearn({ getStore: () => state, save, showTab: t => showTab(t), isShown: () => tab === "learn" });
 
 // ---------- Start ----------
 async function init() {

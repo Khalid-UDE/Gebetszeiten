@@ -19,7 +19,7 @@ const ICON = {
   check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 };
 
-export function initLearn({ getStore, save }) {
+export function initLearn({ getStore, save, showTab = () => {}, isShown = () => true }) {
   const store = () => {
     const st = getStore();
     st.quran ||= {};
@@ -39,10 +39,27 @@ export function initLearn({ getStore, save }) {
   const audio = $("qAudio");
   let lastSesS = 0;
   let chapters = [], view = { s: 0, data: null }, paintState = { s: 0, v: -2, w: -2, after: false }, userScrollAt = 0, sleepOpen = false;
+  let errorText = "", errorTimer = 0, pendingFollow = 0;
 
-  const player = createPlayer(audio, { store, onUpdate, setMediaSession });
+  const player = createPlayer(audio, { store, onUpdate, setMediaSession, onError });
+  // Leiste einmal aufbauen; danach nur Texte/Zustände ändern (sonst gehen Tipps verloren)
   $("qbPrev").innerHTML = ICON.prev;
   $("qbNext").innerHTML = ICON.next;
+  $("qbPlay").innerHTML = `<span class="ico-play">${ICON.play}</span><span class="ico-pause" hidden>${ICON.pause}</span>`;
+  $("qbSleep").innerHTML = `${ICON.moon}<span id="qbSleepLeft"></span>`;
+  $("qbReps").innerHTML = REPS.map(([n, l]) => `<button type="button" class="chip mini" data-rep="${n}">${l}</button>`).join("") +
+    `<button type="button" class="chip mini" data-repsurah>Sure ↻</button>`;
+  $("qbSleepMenu").innerHTML = SLEEP.map(m => `<button type="button" class="chip mini" data-sleep="${m}">${m} min</button>`).join("") +
+    `<button type="button" class="chip mini" data-sleep="0">Aus</button>`;
+  // Platz unten so groß wie die Leiste, damit nichts verdeckt wird
+  if ("ResizeObserver" in window) new ResizeObserver(() => document.body.style.setProperty("--qbar-h", `${$("qBar").offsetHeight}px`)).observe($("qBar"));
+
+  function onError(msg) {
+    errorText = msg;
+    clearTimeout(errorTimer);
+    errorTimer = setTimeout(() => { errorText = ""; renderBar(player.snapshot()); }, 6000);
+    renderBar(player.snapshot());
+  }
   const chName = n => chapters[n - 1]?.name || `Sure ${n}`;
   const recName = id => RECITERS.find(r => r.id === id)?.name || id;
 
@@ -56,7 +73,7 @@ export function initLearn({ getStore, save }) {
         album: MODE[ses.mode],
         artwork: [{ src: "icons/icon-512.png", sizes: "512x512", type: "image/png" }]
       });
-      const h = { play: () => audio.play(), pause: () => audio.pause(), previoustrack: () => player.prev(), nexttrack: () => player.next() };
+      const h = { play: () => player.toggle(), pause: () => player.pause(), previoustrack: () => player.prev(), nexttrack: () => player.next() };
       for (const [k, f] of Object.entries(h)) try { navigator.mediaSession.setActionHandler(k, f); } catch { /* nicht unterstützt */ }
     } catch { /* ältere Browser */ }
   }
@@ -166,27 +183,26 @@ export function initLearn({ getStore, save }) {
   // ---------- Player-Leiste ----------
   function renderBar(snap) {
     const ses = snap.session;
-    $("qBar").hidden = !ses;
-    document.body.classList.toggle("has-qbar", Boolean(ses));
-    if (!ses) return;
-    $("qbPlay").innerHTML = snap.playing ? ICON.pause : ICON.play;
+    $("qBar").hidden = !ses && !errorText;
+    document.body.classList.toggle("has-qbar", !$("qBar").hidden);
+    if ("mediaSession" in navigator) try { navigator.mediaSession.playbackState = ses ? (snap.playing ? "playing" : "paused") : "none"; } catch { /* alt */ }
+    if (!ses) { $("qbTitle").textContent = errorText; $("qbSub").textContent = ""; return; }
+    $("qbPlay").querySelector(".ico-play").hidden = snap.playing;
+    $("qbPlay").querySelector(".ico-pause").hidden = !snap.playing;
     $("qbPlay").setAttribute("aria-label", snap.playing ? "Pause" : "Abspielen");
     $("qbTitle").textContent = `${chName(ses.s)} · Vers ${ses.a}`;
-    $("qbSub").textContent = `${MODE[ses.mode]} · ${recName(ses.reciter)}${snap.loading ? " · lädt …" : ""}${snap.pos.unsure ? " · Mitlesen hier ungenau" : ""}`;
+    const unsureLearn = snap.pos.unsure && ses.mode === "learn";
+    $("qbSub").textContent = errorText || `${MODE[ses.mode]} · ${recName(ses.reciter)}${snap.loading ? " · lädt …" : ""}${
+      unsureLearn ? " · hier ungenau, Wiederholen aus" : snap.pos.unsure ? " · Mitlesen hier ungenau" : ""}`;
     const left = snap.sleepLeft;
-    $("qbSleep").innerHTML = `${ICON.moon}<span>${left ? `${Math.ceil(left / 60000)} min` : ""}</span>`;
+    $("qbSleepLeft").textContent = left ? `${Math.ceil(left / 60000)} min` : "";
     $("qbSleep").setAttribute("aria-label", left ? `Sleep-Timer: noch ${Math.ceil(left / 60000)} Minuten` : "Sleep-Timer");
     $("qbSleep").setAttribute("aria-pressed", String(Boolean(left)));
-    const learn = ses.mode === "learn";
-    $("qbLearn").hidden = !learn;
-    if (learn) {
-      const q = store();
-      $("qbReps").innerHTML = REPS.map(([n, l]) => `<button type="button" class="chip mini" data-rep="${n}" aria-pressed="${q.rep === n}">${l}</button>`).join("") +
-        `<button type="button" class="chip mini" data-repsurah aria-pressed="${Boolean(q.repSurah)}">Sure ↻</button>`;
-    }
+    $("qbLearn").hidden = ses.mode !== "learn";
+    const q = store();
+    $("qbReps").querySelectorAll("[data-rep]").forEach(b => b.setAttribute("aria-pressed", String(q.rep === +b.dataset.rep)));
+    $("qbReps").querySelector("[data-repsurah]").setAttribute("aria-pressed", String(Boolean(q.repSurah)));
     $("qbSleepMenu").hidden = !sleepOpen;
-    $("qbSleepMenu").innerHTML = SLEEP.map(m => `<button type="button" class="chip mini" data-sleep="${m}">${m} min</button>`).join("") +
-      `<button type="button" class="chip mini" data-sleep="0">Aus</button>`;
   }
 
   function onUpdate(snap) {
@@ -194,7 +210,10 @@ export function initLearn({ getStore, save }) {
     paint(snap);
     // Hören läuft in die nächste Sure: Lese-Ansicht folgt, wenn sie die laufende Sure zeigte
     const ss = snap.session?.s || 0;
-    if (ss && lastSesS && ss !== lastSesS && view.data && view.s === lastSesS) openReader(ss);
+    if (ss && lastSesS && ss !== lastSesS && view.data && view.s === lastSesS) {
+      // nur sichtbar umblättern; sonst beim nächsten Öffnen des Tabs
+      if (isShown()) openReader(ss); else pendingFollow = ss;
+    }
     lastSesS = ss;
     if (!$("qHome").hidden) {
       const q = store();
@@ -208,6 +227,7 @@ export function initLearn({ getStore, save }) {
     const b = e.target.closest("button");
     if (!b) return;
     const q = store();
+    player.prime(); // iOS: Ton in der Tipp-Aktion freigeben
     if (b.dataset.open) return openReader(+b.dataset.open);
     if (b.dataset.reciter) { await player.setReciter(b.dataset.reciter); renderHome(); return; }
     if (b.dataset.verse) {
@@ -220,10 +240,11 @@ export function initLearn({ getStore, save }) {
       case "qResume": {
         const l = q.listen.done ? { s: 1, a: 1 } : q.listen;
         if (q.listen.done) q.listen = { s: 1, a: 1 };
+        const go = player.listenFrom(l.s, l.a);
         await openReader(l.s, l.a);
-        return player.listenFrom(l.s, l.a);
+        return go;
       }
-      case "qLearnGo": await openReader(q.learn.s, q.learn.a); return player.learn(q.learn.s, q.learn.a);
+      case "qLearnGo": { const go = player.learn(q.learn.s, q.learn.a); await openReader(q.learn.s, q.learn.a); return go; }
       case "qBack": return closeReader();
       case "qrFree": return player.free(view.s, 1);
       case "qrLearn": {
@@ -253,6 +274,7 @@ export function initLearn({ getStore, save }) {
   $("qText").addEventListener("click", e => {
     const w = e.target.closest(".w");
     if (!w) return;
+    player.prime();
     const a = +w.closest(".qv").dataset.a, i = +w.dataset.w;
     if (player.session?.s === view.s) player.seekWord(a, i);
     else player.free(view.s, a);
@@ -260,6 +282,7 @@ export function initLearn({ getStore, save }) {
   $("qBar").addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b) return;
+    player.prime();
     if (b.dataset.rep) player.setRepeat(+b.dataset.rep);
     else if ("repsurah" in b.dataset) player.setRepeatSurah(!store().repSurah);
     else if (b.dataset.sleep !== undefined) { sleepOpen = false; player.sleep(+b.dataset.sleep); }
@@ -267,7 +290,12 @@ export function initLearn({ getStore, save }) {
     else if (b.id === "qbPrev") player.prev();
     else if (b.id === "qbNext") player.next();
     else if (b.id === "qbSleep") { sleepOpen = !sleepOpen; renderBar(player.snapshot()); }
-    else if (b.id === "qbTitleBtn" && player.session && player.session.s !== view.s) openReader(player.session.s, player.session.a);
+    else if (b.id === "qbTitleBtn" && player.session) {
+      // zur laufenden Sure springen – auch aus anderen Tabs
+      if (!isShown()) showTab("learn");
+      if (player.session.s !== view.s) openReader(player.session.s, player.session.a);
+      else document.getElementById(`qv${player.session.a}`)?.scrollIntoView({ block: "center" });
+    }
   });
   $("qFilter").addEventListener("input", renderList);
   for (const ev of ["wheel", "touchmove"]) addEventListener(ev, () => { userScrollAt = Date.now(); }, { passive: true });
@@ -276,6 +304,9 @@ export function initLearn({ getStore, save }) {
 
   return {
     isPlaying: () => !audio.paused,
-    shown() { if (!view.data) renderHome(); }
+    shown() {
+      if (pendingFollow && view.data) { const n = pendingFollow; pendingFollow = 0; openReader(n); }
+      else if (!view.data) renderHome();
+    }
   };
 }

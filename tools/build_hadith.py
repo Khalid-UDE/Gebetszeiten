@@ -782,7 +782,6 @@ PRINT_APPEND = {
     'm899c': ('Schluss fehlt ab „أرى الناس“ (Freude über Wolken, Furcht vor Strafe, Sure 46:24)', True),
     'm984b': ('Schluss fehlt: „عبد أو حر صغير أو كبير“', True),
     'm1094a': ('Matn fehlt ganz: „لا يغرن أحدكم نداء بلال من السحور ولا هذا البياض حتى يستطير“', True),
-    'm977a': ('Kettenende fehlt: „عن النبي ﷺ كلهم بمعنى حديث أبي سنان“', False),
 }
 PRINT_MERGE = {
     'm865': ('„أنّحدثاه“: „عمر وأبا هريرة“ fehlt (Isnad)', False),
@@ -802,7 +801,7 @@ PRINT_MERGE = {
     'm1610b': ('„أنّحدثه“: Name fehlt (Isnad)', False), 'm1706e': ('„أنّوسلم“: Subjekt und Formel fehlen', True),
     'm1759b': ('„أنّصلى …“: Subjekt fehlt', True), 'm1766a': ('„أنّالله …“: Subjekt fehlt', True),
     'm1840a': ('„أنّعليه …“: Subjekt fehlt', True), 'm1932c': ('„أنّالله …“: Subjekt fehlt', True),
-    'm2032d': ('„أنّحدثاه“: Namen fehlen (Isnad)', False), 'm2040h': ('„أنّحدثه“: Name fehlt (Isnad)', False),
+'m2040h': ('„أنّحدثه“: Name fehlt (Isnad)', False),
     'm2092a': ('„أنّوسلم“: Subjekt und Formel fehlen', True),
     'm2122b': ('„غير أنّحديثهما“: Namen fehlen (Kettenhinweis)', False),
     'm2156b': ('„أنّأخبره“: Name fehlt (Isnad)', False), 'm2163b': ('„أنّعليه …“: Subjekt fehlt', True),
@@ -922,13 +921,18 @@ def patch_append(units, e, nxt):
         return None
     uw = u['w']
     e0 = -1
-    for L in (5, 4, 3):
-        j = 0
-        while True:
-            p = _find_seq(uw, w[-L:], j)
-            if p < 0:
+    for ww in (w, [x for x in w if x not in _FORMULA]):     # „ﷺ“ im Druck: Formel ignorieren
+        for L in (10, 8, 6, 5, 4, 3):
+            hits, j = [], 0
+            while True:
+                p = _find_seq(uw, ww[-L:], j)
+                if p < 0:
+                    break
+                hits.append(p + L)
+                j = p + 1
+            if hits:
+                e0 = hits[0] if len(hits) == 1 else hits[-1]
                 break
-            e0, j = p + L, p + 1
         if e0 >= 0:
             break
     if e0 < 0:
@@ -964,31 +968,44 @@ def patch_merge(units, e):
         if rest in _PRON or ('\u0651' not in head and '\u0652' not in head):
             continue
         # Kontext vor dem Token (normalisiert)
-        before = norm(ar[:m.start()]).split()[-4:]
-        p = _find_seq(uw, before)
-        if p < 0:
+        bw = norm(ar[:m.start()]).split()
+        while bw and bw[-1] in ('رضي', 'الله', 'عنه', 'عنها', 'عنهما', 'عنهم') and 'رضي' in bw[-4:]:
+            bw.pop()                                   # „رضي الله عنه“ steht im Druck als Zeichen
+        q = -1
+        for L in (4, 3, 2):
+            before = bw[-L:]
+            j = 0
+            while True:
+                p = _find_seq(uw, before, j)
+                if p < 0:
+                    break
+                if p + L < len(uw) and uw[p + L] == 'ان':
+                    q = p + L + 1
+                    break
+                j = p + 1
+            if q >= 0:
+                break
+        if q < 0:
             continue
-        q = p + len(before)
-        if q >= len(uw) or uw[q] != 'ان':
-            continue
-        q += 1
         # Ende der fehlenden Wörter: nächstes Wort unseres Textes nach dem Token (ohne Formel-Reste)
         after = norm(ar[m.end():]).split()
         frag_end = m.end()
         anchor = rest
         if rest in _FORMULA:
             # Formelreste („…الله عليه وسلم“) gehören zum verschmolzenen Teil
-            mm = re.match(r'(\s*(?:الله|عليه|وسلم))*', ar[m.end():])
+            mm = re.match(r'(\s*(?:صلى|الله|عليه|وسلم))*', ar[m.end():])
             frag_end = m.end() + (mm.end() if mm else 0)
             after = norm(ar[frag_end:]).split()
             anchor = after[0] if after else None
         if not anchor:
             continue
         r = q
-        while r < len(uw) and uw[r] != anchor and r - q < 12:
+        while r < len(uw) and uw[r] != anchor and r - q < 40:
             r += 1
         if r >= len(uw) or uw[r] != anchor:
             continue
+        if rest in _FORMULA and r - q >= 4 and uw[r - 1] == 'وسلم' and uw[r - 2] in ('عليه', 'علي'):
+            r -= 4                                     # im Druck ausgeschriebene Formel nicht doppelt übernehmen
         missing = _print_text(u, q, r)
         if rest in _FORMULA:
             new = head + ' ' + missing + ' صلى الله عليه وسلم'
@@ -1003,6 +1020,13 @@ def patch_merge(units, e):
     if not changed:
         return None
     return ''.join(out) + ar[last:]
+
+
+# Einzelkorrekturen nach Sichtprüfung (Druckfehler des Drucks nicht übernehmen bzw. Fall ohne passenden Druckabschnitt)
+MANUAL_PATCH = {
+    'm2163b': [('\u0623\u064e\u0635\u0652\u062d\u064e\u0627\u0628\u0650 \u0627\u0644\u0646',
+                '\u0623\u064e\u0635\u0652\u062d\u064e\u0627\u0628\u064e \u0627\u0644\u0646')],  # Druck: „أصحابِ“ → „أصحابَ“
+}
 
 
 def apply_print_fixes(colls, src3, report):
@@ -1041,6 +1065,15 @@ def apply_print_fixes(colls, src3, report):
             d = difflib.SequenceMatcher(None, old.split(), new.split(), autojunk=False)
             ch = [' '.join(new.split()[j1:j2]) for t, i1, i2, j1, j2 in d.get_opcodes() if t != 'equal']
             log['verschmolzen'].append({'id': eid, 'n': e['n'], 'befund': why, 'inhalt': inhalt, 'neu': ch})
+    for c in colls:
+        for e in colls[c]:
+            for old_s, new_s in MANUAL_PATCH.get(e['id'], []):
+                if old_s in e['ar']:
+                    e['ar'] = e['ar'].replace(old_s, new_s, 1)
+                    e['t'] = norm(e['ar'])
+                    e['fix'] = e.get('fix') or 'manuell'
+                    log.setdefault('manuell', []).append(
+                        {'id': e['id'], 'n': e['n'], 'befund': 'Einzelkorrektur', 'inhalt': False, 'neu': [new_s]})
     report['korrekturen_druckausgabe'] = log
 
 

@@ -46,11 +46,13 @@ def chapters():
 def surah(n, count, de_version):
     verses, page = [], 1
     while page:
-        j = get(f"https://api.quran.com/api/v4/verses/by_chapter/{n}?words=true&word_fields=text_uthmani"
+        j = get(f"https://api.quran.com/api/v4/verses/by_chapter/{n}?words=true&word_fields=text_uthmani,transliteration"
                 f"&fields=page_number,juz_number&per_page=50&page={page}")
         for v in j["verses"]:
             verses.append({"a": v["verse_number"], "page": v["page_number"], "juz": v["juz_number"],
-                           "w": [w["text_uthmani"] for w in v["words"] if w["char_type_name"] == "word"]})
+                           "w": [w["text_uthmani"] for w in v["words"] if w["char_type_name"] == "word"],
+                           # Umschrift Wort für Wort (Quran.com, englische Schreibweise)
+                           "tr": [(w.get("transliteration") or {}).get("text") or "" for w in v["words"] if w["char_type_name"] == "word"]})
         page = j["pagination"]["next_page"]
     de = get(f"https://quranenc.com/api/v1/translation/sura/german_bubenheim/{n}")["result"]
     assert len(verses) == count == len(de), (n, len(verses), count, len(de))
@@ -80,7 +82,8 @@ def timing(name, rid, n, verses):
 
 
 def main():
-    only = [int(x) for x in sys.argv[1:]] or None
+    text_only = "--text-only" in sys.argv
+    only = [int(x) for x in sys.argv[1:] if x.isdigit()] or None
     cs = chapters()
     de_version = next(t["version"] for t in get("https://quranenc.com/api/v1/translations/list/de")["translations"]
                       if t["key"] == "german_bubenheim")
@@ -88,8 +91,9 @@ def main():
         if only and c["n"] not in only:
             continue
         verses = surah(c["n"], c["verses"], de_version)
-        for name, rid in RECITERS.items():
-            timing(name, rid, c["n"], verses)
+        if not text_only:
+            for name, rid in RECITERS.items():
+                timing(name, rid, c["n"], verses)
         print(c["n"], c["name"], len(verses), flush=True)
 
 

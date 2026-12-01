@@ -7,7 +7,8 @@ Eingabe: data/hadith/de_own/<coll>/<b>.json  {"<id>": {"de": "…", "hinweis": "
 Ausgabe: data/hadith/<coll>/<b>.json – Feld de (+ de_src "eigene"); eine vorhandene Teilübersetzung
          (de_part, HadeethEnc) wird durch die vollständige eigene Übersetzung ersetzt.
 Nach jedem Neubau mit tools/build_hadith.py erneut ausführen.
-Nur Übersetzungen mit "geprueft": true werden übernommen (unabhängige Prüfung nach CLAUDE.md).
+Nur Übersetzungen mit "geprueft": true UND "nachgeprueft": true werden übernommen (unabhängige Prüfung,
+Korrekturen der Prüfung erneut unabhängig geprüft – CLAUDE.md).
 """
 import glob, json, os, sys
 
@@ -28,7 +29,8 @@ def main():
             h = ids.get(hid)
             if h is None:
                 raise SystemExit(f"{coll}/{b}: unbekannte ID {hid}")
-            if only_checked and not t.get("geprueft"):
+            # nur übernehmen, was geprüft UND nachgeprüft ist (Korrekturen der Prüfer erneut geprüft, CLAUDE.md)
+            if only_checked and not (t.get("geprueft") and t.get("nachgeprueft")):
                 skipped += 1
                 continue
             if not t.get("de", "").strip():

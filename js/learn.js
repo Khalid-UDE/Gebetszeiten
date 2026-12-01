@@ -280,6 +280,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("dView").hidden = sg !== "duas";
     document.querySelectorAll("[data-seg]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.seg === sg)));
     if (sg === "duas") duas.shown();
+    renderBar(player.snapshot());
     window.scrollTo(0, 0);
   }
 

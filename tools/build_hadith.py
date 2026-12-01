@@ -762,6 +762,337 @@ TAKHRIJ_EXTRA = {'m1691a': ['b6829', 'b6830']}   # ʿUmars Rajm-Predigt
 AGREED_MAIN = {'m1625a': 'b2625', 'm157a': 'b4635', 'm884a': 'b979', 'm1946a': 'b5391', 'm2869': 'b1375'}
 
 
+# ---------------------------------------------------------------- Korrektur aus Druckausgaben (Shamela)
+# Für Einträge, deren Arabisch in ALLEN sunnah.com-Kopien (ghazaliDev, meeAtif, hadith-json) und in der Hauptquelle
+# abgebrochen oder verderbt ist: Text aus der Druckausgabe (Muslim: Abdul-Baqi, Shamela-Buch 1481; Bukhari: al-Bugha,
+# Shamela-Buch 706). Nur für geprüfte Einträge (Liste), Abschnitt = vom Anfang des Eintrags bis zum Beginn des nächsten
+# Eintrags bzw. Ende der Druck-Einheit. Seitenmarken ⦗…⦘, Fußnotenzeichen und Atraf-Klammern werden entfernt.
+# Einzeln geprüfte Fälle (Abgleich mit der Druckausgabe). Der eigene Text bleibt erhalten; ergänzt wird nur, was fehlt:
+#  PRINT_APPEND: Text bricht ab → fehlender Schluss aus dem Druck angehängt (bis zur nächsten Kette/zum Einheitsende)
+#  PRINT_MERGE:  „أنّ“ mit dem folgenden Wort verschmolzen, dazwischen fehlen Wörter (meist ein Name, der bei sunnah.com
+#                als Link verloren ging) → fehlende Wörter aus dem Druck eingesetzt
+# Wert: (Befund, trägt Inhalt?)  – „Inhalt“ = fehlender Teil gehört zum Matn/zur Rahmenerzählung (Nachübersetzung)
+PRINT_APPEND = {
+    'b7112': ('zwei Sätze fehlen („وإن هؤلاء الذين بين أظهركم … وإن ذاك الذي بمكة …“)', True),
+    'm820a': ('Schluss fehlt ab „أن هوّن على أمتي“ (zweite/dritte Rückfrage, sieben Lesarten, Bittgebete)', True),
+    'm886a': ('Schluss fehlt ab „أخبرني جابر …“ („أن لا أذان للصلاة يوم الفطر …“)', True),
+    'm897c': ('Schluss fehlt ab „فجعلت“ („تمطر حواليها وما تمطر بالمدينة قطرة …“)', True),
+    'm899c': ('Schluss fehlt ab „أرى الناس“ (Freude über Wolken, Furcht vor Strafe, Sure 46:24)', True),
+    'm984b': ('Schluss fehlt: „عبد أو حر صغير أو كبير“', True),
+    'm1094a': ('Matn fehlt ganz: „لا يغرن أحدكم نداء بلال من السحور ولا هذا البياض حتى يستطير“', True),
+}
+PRINT_MERGE = {
+    'm865': ('„أنّحدثاه“: „عمر وأبا هريرة“ fehlt (Isnad)', False),
+    'm896': ('„أنّحدثهم“: „أنس بن مالك“ fehlt (Isnad)', False),
+    'm897a': ('„أنّجمعة“: „رجلا دخل المسجد يوم“ fehlt (Rahmenerzählung)', True),
+    'm142g': ('„أنّإني“: Rahmenerzählung (ʿUbaidullāh b. Ziyād bei Maʿqil) fehlt', True),
+    'm1161a': ('„أنّصلى …“: „رسول الله/النبي“ fehlt', True), 'm1161d': ('„أنّصلى …“: Subjekt fehlt', True),
+    'm1162e': ('„أنّرسول“: Leerzeichen fehlt', False),
+    'm1166': ('„أنّالله …“: „رسول“ fehlt', True),
+    'm1187e': ('„أنّأخبره“: Name fehlt (Isnad)', False), 'm1270a': ('„أنّحدثه“: Name fehlt (Isnad)', False),
+    'm1288a': ('„أنّأخبره“: „عبيد الله بن عبد الله بن عمر“ fehlt (Isnad)', False),
+    'm1409a': ('„أنّفقال أبان“: Rahmenerzählung (ʿUmar b. ʿUbaidillāh, Heirat) fehlt', True),
+    'm1449c': ('„أنّحدثه“: Name fehlt (Isnad)', False),
+    'm1460e': ('„أنّصلى …“: Subjekt fehlt', True), 'm1479e': ('„أنْأسأل“: Leerzeichen fehlt', False),
+    'm1485b': ('„غير أنّقال“: Name fehlt (Kettenhinweis)', False), 'm1500c': ('„أنّصلى …“: Subjekt fehlt', True),
+    'm1554c': ('„أنّوسلم“: Subjekt und Formel fehlen', True), 'm1606': ('„أنّسمعت“: „أبا هريرة قال“ fehlt (Isnad)', False),
+    'm1610b': ('„أنّحدثه“: Name fehlt (Isnad)', False), 'm1706e': ('„أنّوسلم“: Subjekt und Formel fehlen', True),
+    'm1759b': ('„أنّصلى …“: Subjekt fehlt', True), 'm1766a': ('„أنّالله …“: Subjekt fehlt', True),
+    'm1840a': ('„أنّعليه …“: Subjekt fehlt', True), 'm1932c': ('„أنّالله …“: Subjekt fehlt', True),
+'m2040h': ('„أنّحدثه“: Name fehlt (Isnad)', False),
+    'm2092a': ('„أنّوسلم“: Subjekt und Formel fehlen', True),
+    'm2122b': ('„غير أنّحديثهما“: Namen fehlen (Kettenhinweis)', False),
+    'm2156b': ('„أنّأخبره“: Name fehlt (Isnad)', False), 'm2163b': ('„أنّعليه …“: Subjekt fehlt', True),
+    'm2176a': ('„أنّالله …“: Subjekt fehlt', True), 'm2303a': ('„أنّحدثه“: Name fehlt (Isnad)', False),
+    'm2365a': ('„أنّأخبره“: Name fehlt (Isnad)', False), 'm2449a': ('„أنّحدثه“: Name fehlt (Isnad)', False),
+    'm2477': ('„أنّوسلم“: Subjekt und Formel fehlen', True), 'm2559d': ('„أنّوسلم“: Subjekt und Formel fehlen', True),
+    'm2605b': ('„غير أنّفي حديث“: Name fehlt (Kettenhinweis)', False),
+    'm2629': ('„أنّأخبره“: Name fehlt (Isnad)', False),
+    'm2673d': ('„بلغني أنّحمل“: „عبد الله بن عمرو مارّ بنا …“ fehlt (Rahmenerzählung)', True),
+    'm2688c': ('„أنّعليه …“: Subjekt fehlt', True), 'm2930b': ('„أنّالله …“: Subjekt fehlt', True),
+    'm930': ('„أنّحدثه“: Name fehlt (Isnad)', False),
+}
+
+
+def load_print_units(path, kind):
+    pages = [json.loads(l) for l in open(path, encoding='utf-8')]
+    pages.sort(key=lambda d: d['shamela_page_id'])
+    units, cur = [], None
+    pat = r'(?m)^\s*([٠-٩]+)\s*-\s*(?:\(([٠-٩]+)\))?' if kind == 'muslim' else r'(?m)^\s*([٠-٩]+)\s*-\s'
+    for d in pages:
+        body = (d['body'] or '').replace('\r', '\n')
+        starts = list(re.finditer(pat, body))
+        if cur is not None:
+            cur['text'] += '\n' + (body[:starts[0].start()] if starts else body)
+        for i, m in enumerate(starts):
+            end = starts[i + 1].start() if i + 1 < len(starts) else len(body)
+            head = re.sub(r'[\u064B-\u065F\u0670]', '', body[m.end():m.end() + 12]).strip()
+            if head.startswith(('باب', 'كتاب', '(باب', '[باب')):
+                cur = None
+                continue
+            cur = {'text': body[m.end():end]}
+            units.append(cur)
+    for x in units:
+        t = re.split(r'<span data-type=[\'"]title', x['text'])[0]
+        t = re.sub(r'⦗[^⦘]*⦘', '', t)
+        t = re.sub(r'<[^>]+>', ' ', t)
+        t = re.sub(r'\(¬[٠-٩]+\)', '', t)
+        t = re.sub(r'\[[^\]]*\]', ' ', t)
+        t = re.sub(r'\([٠-٩]+\)\s*-\s*', '', t)          # eingebettete Nummern „(٨٩٥) -“
+        x['clean'] = t
+        toks = []
+        for m in re.finditer(r'\S+', t):
+            for part in norm(m.group()).split():
+                toks.append((part, m.start(), m.end()))
+        x['toks'] = toks
+        x['w'] = [p for p, _, _ in toks]
+        x['sh'] = {x['w'][i] + ' ' + x['w'][i + 1] for i in range(len(x['w']) - 1)}
+    return units
+
+
+def _find_seq(w, seq, start=0):
+    k = len(seq)
+    for i in range(start, len(w) - k + 1):
+        if w[i:i + k] == seq:
+            return i
+    return -1
+
+
+def print_segment(units, e, nxt):
+    """Abschnitt der Druckausgabe für Eintrag e (bis zum Beginn von nxt)."""
+    w = e['t'].split()
+    sh = {w[i] + ' ' + w[i + 1] for i in range(len(w) - 1)}
+    if not sh:
+        return None
+    u = max(units, key=lambda x: len(sh & x['sh']))      # Druck-Einheit mit der größten Übereinstimmung
+    s0 = -1
+    for k0 in (0, 1, 2):
+        s0 = _find_seq(u['w'], w[k0:k0 + 5])
+        if s0 >= 0:
+            # vorangehende Wörter nur übernehmen, wenn sie zum Eintrag gehören (z. B. „و“ fehlt im Druck)
+            for j in range(k0):
+                if s0 > 0 and u['w'][s0 - 1] in (w[k0 - 1 - j], w[k0 - 1 - j].lstrip('و')):
+                    s0 -= 1
+            break
+    if s0 < 0:
+        return None
+    end = len(u['w'])
+    if nxt is not None:
+        nw = nxt['t'].split()
+        for k0 in (0, 1):
+            p2 = _find_seq(u['w'], nw[k0:k0 + 5], s0 + 3)
+            if p2 >= 0:
+                end = p2 - k0 if k0 and u['w'][p2 - 1:p2] else p2
+                break
+    a, b = u['toks'][s0][1], u['toks'][end - 1][2]
+    seg = ' '.join(u['clean'][a:b].split())
+    # Plausibilität: der bisherige Text muss fast vollständig im Abschnitt stehen
+    sw = norm(seg).split()
+    fw = [x for x in w if x not in ('صلي', 'الله', 'عليه', 'وسلم')]      # „ﷺ“ im Druck statt ausgeschriebener Formel
+    fs = [x for x in sw if x not in ('صلي', 'الله', 'عليه', 'وسلم')]
+    cov = sum(m.size for m in difflib.SequenceMatcher(None, fw, fs, autojunk=False).get_matching_blocks()) / max(1, len(fw))
+    return seg if cov >= 0.8 and len(fs) >= len(fw) * 0.9 else None
+
+
+_MERGE_RE = re.compile('(?<![\u0621-\u064A])(أَ?ن[\u064B-\u0652]*)([\u0621-\u064A][\u0621-\u0652]*)')
+_PRON = {'ه', 'ها', 'هم', 'هما', 'هن', 'ك', 'كم', 'كما', 'كن', 'ي', 'نا', 'ني', 'نه', 'نها', 'نهم', 'ما', 'ا'}
+_FORMULA = ['صلي', 'الله', 'عليه', 'وسلم']
+_CHAIN_START = {'حدثنا', 'وحدثنا', 'حدثني', 'وحدثني', 'حدثناه', 'وحدثناه', 'وحدثنيه', 'حدثنيه', 'اخبرنا', 'واخبرنا'}
+
+
+def _best_unit(units, w):
+    sh = {w[i] + ' ' + w[i + 1] for i in range(len(w) - 1)}
+    return max(units, key=lambda x: len(sh & x['sh'])) if sh else None
+
+
+def _print_text(u, i, j):
+    """Originaltext (mit Taschkil) der Druck-Wörter i..j-1."""
+    if j <= i:
+        return ''
+    t = u['clean'][u['toks'][i][1]:u['toks'][j - 1][2]]
+    # Zeichen des Drucks wie im übrigen Text ausschreiben
+    t = t.replace('ﷺ', ' صلى الله عليه وسلم ').replace('﵁', ' رضى الله عنه ').replace('﵂', ' رضى الله عنها ')
+    t = t.replace('﵄', ' رضى الله عنهما ').replace('﷿', ' عز وجل ')
+    return ' '.join(t.split())
+
+
+def patch_append(units, e, nxt):
+    w = e['t'].split()
+    u = _best_unit(units, w)
+    if u is None:
+        return None
+    uw = u['w']
+    e0 = -1
+    for ww in (w, [x for x in w if x not in _FORMULA]):     # „ﷺ“ im Druck: Formel ignorieren
+        for L in (10, 8, 6, 5, 4, 3):
+            hits, j = [], 0
+            while True:
+                p = _find_seq(uw, ww[-L:], j)
+                if p < 0:
+                    break
+                hits.append(p + L)
+                j = p + 1
+            if hits:
+                e0 = hits[0] if len(hits) == 1 else hits[-1]
+                break
+        if e0 >= 0:
+            break
+    if e0 < 0:
+        return None
+    end = len(uw)
+    if nxt is not None:
+        nw = nxt['t'].split()
+        p2 = _find_seq(uw, nw[:4], e0)
+        if p2 >= 0:
+            end = p2
+    k = e0
+    while k < end and uw[k] not in _CHAIN_START:
+        k += 1
+    if k == e0:
+        return None
+    # Originaltext: auch die Satzzeichen nach dem letzten gemeinsamen Wort mitnehmen
+    tail = _print_text(u, e0, k)
+    return tail or None
+
+
+def patch_merge(units, e):
+    """Liefert neuen arabischen Text oder None."""
+    ar = e['ar']
+    w = e['t'].split()
+    u = _best_unit(units, w)
+    if u is None:
+        return None
+    uw = u['w']
+    out, last, changed = [], 0, 0
+    for m in _MERGE_RE.finditer(ar):
+        rest = norm(m.group(2))
+        head = m.group(1)
+        if rest in _PRON or ('\u0651' not in head and '\u0652' not in head):
+            continue
+        # Kontext vor dem Token (normalisiert)
+        bw = norm(ar[:m.start()]).split()
+        while bw and bw[-1] in ('رضي', 'الله', 'عنه', 'عنها', 'عنهما', 'عنهم') and 'رضي' in bw[-4:]:
+            bw.pop()                                   # „رضي الله عنه“ steht im Druck als Zeichen
+        q = -1
+        for L in (4, 3, 2):
+            before = bw[-L:]
+            j = 0
+            while True:
+                p = _find_seq(uw, before, j)
+                if p < 0:
+                    break
+                if p + L < len(uw) and uw[p + L] == 'ان':
+                    q = p + L + 1
+                    break
+                j = p + 1
+            if q >= 0:
+                break
+        if q < 0:
+            continue
+        # Ende der fehlenden Wörter: nächstes Wort unseres Textes nach dem Token (ohne Formel-Reste)
+        after = norm(ar[m.end():]).split()
+        frag_end = m.end()
+        anchor = rest
+        if rest in _FORMULA:
+            # Formelreste („…الله عليه وسلم“) gehören zum verschmolzenen Teil
+            mm = re.match(r'(\s*(?:صلى|الله|عليه|وسلم))*', ar[m.end():])
+            frag_end = m.end() + (mm.end() if mm else 0)
+            after = norm(ar[frag_end:]).split()
+            anchor = after[0] if after else None
+        if not anchor:
+            continue
+        r = q
+        while r < len(uw) and uw[r] != anchor and r - q < 40:
+            r += 1
+        if r >= len(uw) or uw[r] != anchor:
+            continue
+        if rest in _FORMULA and r - q >= 4 and uw[r - 1] == 'وسلم' and uw[r - 2] in ('عليه', 'علي'):
+            r -= 4                                     # im Druck ausgeschriebene Formel nicht doppelt übernehmen
+        missing = _print_text(u, q, r)
+        if rest in _FORMULA:
+            new = head + ' ' + missing + ' صلى الله عليه وسلم'
+            frag_start = m.start()
+        else:
+            new = head + (' ' + missing if missing else '') + ' ' + m.group(2)
+            frag_start = m.start()
+            frag_end = m.end()
+        out.append(ar[last:frag_start] + new)
+        last = frag_end
+        changed += 1
+    if not changed:
+        return None
+    return ''.join(out) + ar[last:]
+
+
+# Einzelkorrekturen nach Sichtprüfung (Druckfehler des Drucks nicht übernehmen bzw. Fall ohne passenden Druckabschnitt)
+MANUAL_PATCH = {
+    # m820a: Abschreibfehler des Drucks (Shamela) nach ʿAbd al-Bāqī/islamweb berichtigt
+    'm820a': [('رددتها', 'رَدَدْتُكَهَا'), ('تسألينها', 'تَسْأَلُنِيهَا'),
+              # Druck-Schreibung mit Schadda vor Fatha (\u0651\u064e)
+              ('\u0641\u0642\u0644\u062a: \u0627\u0644\u0644\u0651\u064e\u0647\u064f\u0645\u0651\u064e! '
+               '\u0627\u063a\u0652\u0641\u0650\u0631\u0652 \u0644\u0650\u0623\u064f\u0645\u0651\u064e'
+               '\u062a\u0650\u064a.',
+               'فَقُلْتُ: اللَّهُمَّ اغْفِرْ لِأُمَّتِي، اللَّهُمَّ اغْفِرْ لِأُمَّتِي.'),
+              ('يَرْغَبُ إلى', 'يَرْغَبُ إِلَيَّ'), ('حتى إبراهيم', 'حَتَّى إِبْرَاهِيمُ صلى الله عليه وسلم')],
+    'm897c': [('الأكليل', 'الإِكْلِيلِ')],
+    'm142g': [('عَلَى مَعْقِلَ بْنَ يَسَارٍ', 'عَلَى مَعْقِلِ بْنِ يَسَارٍ')],
+    'm2040h': [('\u064a\u064e\u0639\u0652\u0642\u064f\u0648\u0628\u064e \u0627\u0628\u0646 ',
+                'يَعْقُوبَ بْنَ ')],
+    'm2163b': [('\u0623\u064e\u0635\u0652\u062d\u064e\u0627\u0628\u0650 \u0627\u0644\u0646',
+                '\u0623\u064e\u0635\u0652\u062d\u064e\u0627\u0628\u064e \u0627\u0644\u0646')],  # Druck: „أصحابِ“ → „أصحابَ“
+}
+
+
+def apply_print_fixes(colls, src3, report):
+    log = {'abgeschnitten': [], 'verschmolzen': [], 'nicht_ersetzt': []}
+    paths = {'muslim': os.path.join(src3, '1481_pages.jsonl'), 'bukhari': os.path.join(src3, '706_pages.jsonl')}
+    units = {c: load_print_units(p, c) for c, p in paths.items() if os.path.exists(p)}
+    for c in colls:
+        ents = colls[c]
+        pos = {e['id']: k for k, e in enumerate(ents)}
+        if c not in units:
+            continue
+        for eid, (why, inhalt) in PRINT_APPEND.items():
+            if eid not in pos:
+                continue
+            e = ents[pos[eid]]
+            nxt = ents[pos[eid] + 1] if pos[eid] + 1 < len(ents) else None
+            tail = patch_append(units[c], e, nxt)
+            if not tail:
+                log['nicht_ersetzt'].append({'id': eid, 'art': 'abgeschnitten'})
+                continue
+            e['ar'] = e['ar'].rstrip() + ' ' + tail
+            e['t'] = norm(e['ar'])
+            e['fix'] = 'druck-abdulbaqi' if c == 'muslim' else 'druck-bugha'
+            log['abgeschnitten'].append({'id': eid, 'n': e['n'], 'befund': why, 'inhalt': inhalt, 'ergaenzt': tail})
+        for eid, (why, inhalt) in PRINT_MERGE.items():
+            if eid not in pos:
+                continue
+            e = ents[pos[eid]]
+            new = patch_merge(units[c], e)
+            if not new:
+                log['nicht_ersetzt'].append({'id': eid, 'art': 'verschmolzen'})
+                continue
+            old = e['ar']
+            e['ar'], e['t'] = new, norm(new)
+            e['fix'] = 'druck-abdulbaqi' if c == 'muslim' else 'druck-bugha'
+            d = difflib.SequenceMatcher(None, old.split(), new.split(), autojunk=False)
+            ch = [' '.join(new.split()[j1:j2]) for t, i1, i2, j1, j2 in d.get_opcodes() if t != 'equal']
+            log['verschmolzen'].append({'id': eid, 'n': e['n'], 'befund': why, 'inhalt': inhalt, 'neu': ch})
+    for c in colls:
+        for e in colls[c]:
+            for old_s, new_s in MANUAL_PATCH.get(e['id'], []):
+                if old_s not in e['ar']:
+                    log['nicht_ersetzt'].append({'id': e['id'], 'art': 'manuell', 'alt': old_s})
+                if old_s in e['ar']:
+                    e['ar'] = e['ar'].replace(old_s, new_s, 1)
+                    e['t'] = norm(e['ar'])
+                    e['fix'] = e.get('fix') or 'manuell'
+                    log.setdefault('manuell', []).append(
+                        {'id': e['id'], 'n': e['n'], 'befund': 'Einzelkorrektur', 'inhalt': False, 'neu': [new_s]})
+    report['korrekturen_druckausgabe'] = log
+
+
 def muslim_main_for(base, ment_by_base, in_multi_m):
     lst = ment_by_base.get(str(base))
     if lst:
@@ -1012,6 +1343,8 @@ OF_REJECT = {'m715k', 'm715l', 'm1254b', 'm2658b', 'm2658c', 'm2658d', 'm2658e',
              'm2468b', 'm927f', 'm927g', 'm1109b', 'm1109c', 'm1109d', 'm1109e', 'm380b', 'm688b', 'm2653b', 'm14b',
              # Viertprüfung: Nummernverschiebung
              'm1977c', 'm1977d', 'm1977e', 'm1977f', 'm1977g', 'm1977h', 'm1977i', 'm793d'}
+# Haupt einer Grundnummer abweichend von „a“: 189a enthält nur Ketten, der Hadith steht in 189b
+OF_MAIN = {'189': 'm189b'}
 # feste Neugruppierung abgelehnter Nebenketten (Eintrag -> neues Haupt)
 OF_FORCE = {**{f'm1977{c}': 'm1977c' for c in 'defghi'},          # Umm Salama, Opfernder in den zehn Tagen
             **{f'm2658{c}': 'm2658b' for c in 'cdefg'},           # Fiṭra
@@ -1083,6 +1416,8 @@ def mark_side_chains(entries, report_list, rejected):
         if len(lst) < 2:
             continue
         main = next((e for s, e in lst if s.lower() == 'a'), None) or next((e for s, e in lst if s == ''), None) or lst[0][1]
+        if OF_MAIN.get(b):
+            main = next((e for s, e in lst if e['id'] == OF_MAIN[b]), main)
         failed = []
         for s, e in lst:
             if e is main:
@@ -1678,6 +2013,8 @@ def main():
         'bukhari_896': 'Der Satz „حق على كل مسلم أن يغتسل …“ steht im Eintrag „896, 897“ doppelt (nach einem '
                        'Tabulator). Die sunnah.com-Fassung hat ihn ebenfalls doppelt; 896 und 897 sind dort '
                        'zusammengefasst. Unverändert gelassen.',
+        'fix_druckausgabe': 'Abgebrochene/verderbte Texte, die in allen sunnah.com-Kopien gleich sind, kommen aus der '
+                            'Druckausgabe (fix: druck-abdulbaqi / druck-bugha), siehe korrekturen_druckausgabe.',
         'muqaddima_englisch': 'Bei Muqaddima 36, 76, 81, 84, 92 ist das Englisch in der Quelle unvollständig; leer '
                               'gelassen, en_note gesetzt.'}}
     maic = load_maic(os.path.join(a.src2, 'allhadith_bm.json'))
@@ -1685,6 +2022,8 @@ def main():
     for coll in ('bukhari', 'muslim'):
         ents, rows = build_collection(coll, a.src1, a.src2, maic, report)
         colls[coll], rowsd[coll] = ents, rows
+    if a.src3:
+        apply_print_fixes(colls, a.src3, report)
     # Beziehungen
     samples = {'of': [], 'rep': [], 'rep_text': [], 'agreed': []}
     for coll in ('bukhari', 'muslim'):

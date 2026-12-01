@@ -1,19 +1,27 @@
 {
  "m1630": {
   "de": "Von Abu Huraira (möge Allah mit ihm zufrieden sein) wird überliefert, dass ein Mann zum Propheten (ﷺ) sagte: „Mein Vater ist gestorben und hat Vermögen hinterlassen, aber kein Vermächtnis gemacht. Wird es ihm (seine Sünden) sühnen, wenn ich für ihn Sadaqa gebe?“ Er sagte: „Ja.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m1633": {
   "de": "Von Ibn ʿUmar (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert, dass ʿUmar (möge Allah mit ihm zufrieden sein) sagte: Ich bekam ein Stück Land vom Land Khaibars. Da ging ich zum Gesandten Allahs (ﷺ) und sagte: „Ich habe ein Stück Land bekommen; ich habe nie ein Vermögen bekommen, das mir lieber und wertvoller wäre als dieses.“ – Und er gab den Hadith wie in den anderen Überlieferungen wieder, erwähnte aber nicht (den Satz) „Ich berichtete es Muhammad“ und was danach folgt.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m1635a": {
   "de": "Von ʿAischa (möge Allah mit ihr zufrieden sein) wird überliefert, dass sie sagte: Der Gesandte Allahs (ﷺ) hinterließ weder einen Dinar noch einen Dirham, weder ein Schaf noch ein Kamel, und er machte über nichts ein Vermächtnis.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m1637a": {
-  "de": "Von Saʿid ibn Jubair wird überliefert, dass Ibn ʿAbbas (möge Allah mit ihm und seinem Vater zufrieden sein) sagte: „Der Donnerstag – und was für ein Donnerstag!“ Dann weinte er, bis seine Tränen die Kieselsteine benetzten. Ich sagte: „O Ibn ʿAbbas, was ist mit dem Donnerstag?“ Er sagte: „Der Schmerz des Gesandten Allahs (ﷺ) wurde heftig, und er sagte: ‚Bringt mir (etwas), damit ich euch ein Schreiben schreibe, (nach dem) ihr nach mir nicht in die Irre gehen werdet.‘ Da stritten sie sich – und beim Propheten ziemt sich kein Streit. Sie sagten: ‚Was ist mit ihm? Redet er etwa wirr (im Fieber)? Fragt ihn (doch)!‘ Er sagte: ‚Lasst mich, denn das, worin ich mich befinde, ist besser. Ich trage euch drei (Dinge) auf: Weist die Götzendiener von der Arabischen Halbinsel aus, und beschenkt die Abordnungen so, wie ich sie zu beschenken pflegte.‘“ Er (Saʿid) sagte: Und er (Ibn ʿAbbas) schwieg über das dritte – oder er sagte es, und ich habe es vergessen. Abu Ishaq Ibrahim (ein Überlieferer des Sahih) sagte: Dieser Hadith wurde uns auch über eine weitere Überliefererkette berichtet.",
-  "zweifel": "Zuordnung „Er (Saʿid) sagte … er (Ibn ʿAbbas) schwieg“ nach an-Nawawi (Bd. 11, S. 94): Der Schweigende ist Ibn ʿAbbas, der Vergessende Saʿid ibn Jubair. „أكتب لكم“ wörtlich „damit ich euch schreibe“; nach an-Nawawi (S. 94) im Sinne von „das Schreiben anordnen“.",
-  "hinweis": "Zu „Redet er etwa wirr?“ (أهجر): Nach al-Qadi ʿIyad, zitiert bei an-Nawawi (Scharh, Bd. 11, S. 92f.), ist dies in Muslims Fassung eine Frage der Zurückweisung gegen diejenigen, die vom Schreiben abrieten: Behandelt den Befehl des Gesandten Allahs (ﷺ) nicht wie die Rede eines Fiebernden, denn er (ﷺ) redet nicht wirr. „Das, worin ich mich befinde, ist besser“ bedeutet nach an-Nawawi (S. 93): besser als der Streit, in den ihr geraten seid – nämlich das Gedenken Allahs und die Vorbereitung auf die Begegnung mit Ihm. Zum dritten Punkt nennt an-Nawawi (S. 94) Vermutungen (die Ausrüstung des Heeres Usamas; oder „Macht mein Grab nicht zu einem Götzen, der angebetet wird“), ohne sich festzulegen."
+  "de": "Von Saʿid ibn Jubair wird überliefert, dass Ibn ʿAbbas (möge Allah mit ihm und seinem Vater zufrieden sein) sagte: „Der Donnerstag – und was für ein Donnerstag!“ Dann weinte er, bis seine Tränen die Kieselsteine benetzten. Ich sagte: „O Ibn ʿAbbas, was ist mit dem Donnerstag?“ Er sagte: „Der Schmerz des Gesandten Allahs (ﷺ) wurde heftig, und er sagte: ‚Bringt mir (etwas), damit ich euch ein Schreiben schreibe, (nach dem) ihr nach mir nicht in die Irre gehen werdet.‘ Da stritten sie sich – und bei einem Propheten ziemt sich kein Streit. Sie sagten: ‚Was ist mit ihm? Redet er etwa wirr (im Fieber)? Fragt ihn (doch)!‘ Er sagte: ‚Lasst mich, denn das, worin ich mich befinde, ist besser. Ich trage euch drei (Dinge) auf: Weist die Götzendiener von der Arabischen Halbinsel aus, und beschenkt die Abordnungen so, wie ich sie zu beschenken pflegte.‘“ Er (Saʿid) sagte: Und er (Ibn ʿAbbas) schwieg über das dritte – oder er sagte es, und ich habe es vergessen. Abu Ishaq Ibrahim (ein Überlieferer des Sahih) sagte: Dieser Hadith wurde uns auch über eine weitere Überliefererkette berichtet.",
+  "zweifel": "",
+  "hinweis": "Zu „Redet er etwa wirr?“ (أهجر): Nach al-Qadi ʿIyad, zitiert bei an-Nawawi (Scharh, Bd. 11, S. 92f.), ist dies in Muslims Fassung eine Frage der Zurückweisung gegen diejenigen, die vom Schreiben abrieten: Behandelt den Befehl des Gesandten Allahs (ﷺ) nicht wie die Rede eines Fiebernden, denn er (ﷺ) redet nicht wirr. „Das, worin ich mich befinde, ist besser“ bedeutet nach an-Nawawi (S. 93): besser als der Streit, in den ihr geraten seid – nämlich die Achtsamkeit auf Allah (Muraqaba) und die Vorbereitung auf die Begegnung mit Ihm. „Damit ich euch ein Schreiben schreibe“ bedeutet nach an-Nawawi (S. 94): das Schreiben anordnen. Über den dritten Punkt schwieg nach an-Nawawi (S. 94) Ibn ʿAbbas, und Saʿid ibn Jubair vergaß ihn; nach al-Muhallab war es die Ausrüstung des Heeres Usamas, nach al-Qadi ʿIyad möglicherweise „Macht mein Grab nicht zu einem Götzen, der angebetet wird“.",
+  "geprueft": true,
+  "nachgeprueft": true
  }
 }

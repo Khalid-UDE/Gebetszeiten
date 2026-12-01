@@ -1,328 +1,486 @@
 {
  "m520a": {
   "de": "Von Abu Dharr (möge Allah mit ihm zufrieden sein) wird überliefert: Ich sagte: „O Gesandter Allahs, welche Moschee wurde als erste auf der Erde errichtet?“ Er sagte: „Die heilige Moschee (al-Masdschid al-Haram).“ Ich sagte: „Und dann welche?“ Er sagte: „Die al-Aqsa-Moschee (al-Masdschid al-Aqsa).“ Ich sagte: „Wie viel (Zeit) lag zwischen ihnen?“ Er sagte: „Vierzig Jahre. Und wo immer dich das Gebet erreicht, da bete, denn das ist eine Gebetsstätte (Masdschid).“ In der Überlieferung von Abu Kamil (heißt es): „Dann, wo immer dich das Gebet erreicht, verrichte es, denn das ist eine Gebetsstätte.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m522a": {
   "de": "Von Hudhaifa (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) sagte: „Wir wurden vor den (übrigen) Menschen durch drei (Dinge) ausgezeichnet: Unsere Reihen wurden wie die Reihen der Engel gemacht; die ganze Erde wurde für uns zur Gebetsstätte gemacht, und ihr Erdboden wurde für uns zum Reinigungsmittel gemacht, wenn wir kein Wasser finden.“ Und er erwähnte noch eine weitere Eigenschaft.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m527": {
   "de": "Von Anas (ibn Malik, möge Allah mit ihm zufrieden sein) wird überliefert, dass der Gesandte Allahs (ﷺ) in Richtung Bait al-Maqdis (Jerusalem) zu beten pflegte. Da wurde herabgesandt: „Wir sehen ja dein Gesicht sich (suchend) zum Himmel wenden. Nun wollen Wir dir ganz gewiß eine Gebetsrichtung zuweisen, mit der du zufrieden bist. So wende dein Gesicht in Richtung der geschützten Gebetsstätte!“ (2:144) Da kam ein Mann von den Banu Salima an (Leuten) vorbei, die im Morgengebet (Fadschr) in der Verbeugung waren und bereits eine Rakʿa gebetet hatten. Er rief: „Hört! Die Gebetsrichtung ist geändert worden!“ Da wandten sie sich, so wie sie waren, zur (neuen) Gebetsrichtung.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m534a": {
   "de": "Von al-Aswad und ʿAlqama wird überliefert: Wir kamen zu ʿAbdullah ibn Masʿud (möge Allah mit ihm zufrieden sein) in sein Haus. Er sagte: „Haben diese (Leute) hinter euch (schon) gebetet?“ Wir sagten: „Nein.“ Er sagte: „Dann steht auf und betet.“ Er befahl uns weder einen Gebetsruf noch eine Iqama. Er sagte: Wir wollten uns hinter ihn stellen, da nahm er uns bei den Händen und stellte einen von uns zu seiner Rechten und den anderen zu seiner Linken. Er sagte: Als er sich verbeugte, legten wir unsere Hände auf unsere Knie. Da schlug er auf unsere Hände, legte seine Handflächen aneinander und schob sie dann zwischen seine Oberschenkel. Er sagte: Als er gebetet hatte, sagte er: „Es wird Befehlshaber über euch geben, die das Gebet von seiner (rechten) Zeit hinausschieben und seine Zeit bis zum ‚Röcheln der Sterbenden‘ (d. h. bis auf einen letzten Rest) einengen. Wenn ihr seht, dass sie das tun, dann betet das Gebet zu seiner Zeit und macht euer Gebet mit ihnen zu einem freiwilligen Gebet. Wenn ihr zu dritt seid, dann betet zusammen; und wenn ihr mehr seid, dann soll einer von euch euch vorbeten. Wenn sich einer von euch verbeugt, soll er seine Unterarme auf seine Oberschenkel legen, sich vorbeugen und seine Handflächen aneinanderlegen. Es ist, als sähe ich (noch) die ineinandergreifenden Finger des Gesandten Allahs (ﷺ).“ Und er zeigte es ihnen.",
   "hinweis": "Nach an-Nawawi (Scharh, Bd. 5, S. 15) ist es nach allen Gelehrten die Sunna, die Hände in der Verbeugung auf die Knie zu legen, und das Aneinanderlegen der Handflächen (Tatbiq) ist verpönt; nur Ibn Masʿud und seine beiden Gefährten ʿAlqama und al-Aswad hielten den Tatbiq für Sunna, weil sie das Aufhebende nicht erreicht hatte: den Hadith von Saʿd ibn Abi Waqqas (Nr. 535a: „Uns wurde dies verboten, und uns wurde befohlen, die Handflächen auf die Knie zu legen“).",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m534b": {
   "de": "Von ʿAlqama und al-Aswad wird überliefert, dass sie bei ʿAbdullah (ibn Masʿud, möge Allah mit ihm zufrieden sein) eintraten – sinngemäß wie der vorige Bericht. In der Überlieferung von Ibn Mushir und Jarir (heißt es): „Es ist, als sähe ich (noch) die ineinandergreifenden Finger des Gesandten Allahs (ﷺ), während er sich verbeugte.“",
   "hinweis": "Zum Aneinanderlegen der Handflächen (Tatbiq) und seiner Aufhebung siehe den Hinweis bei Nr. 534a und den Hadith Nr. 535a.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m536": {
-  "de": "Von Tawus wird überliefert: Wir sagten zu Ibn ʿAbbas (möge Allah mit ihm und seinem Vater zufrieden sein) über das Sitzen auf den Fersen (al-Iqʿaʾ ʿala l-qadamain): Er sagte: „Es ist die Sunna.“ Wir sagten zu ihm: „Wir halten es für eine Unschicklichkeit für einen Mann.“ Da sagte Ibn ʿAbbas: „Nein, es ist die Sunna deines Propheten (ﷺ).“",
+  "de": "Von Tawus wird überliefert: Wir sagten zu Ibn ʿAbbas (möge Allah mit ihm und seinem Vater zufrieden sein) über das Sitzen auf den Fersen (al-Iqʿaʾ ʿala l-qadamain). Er sagte: „Es ist die Sunna.“ Wir sagten zu ihm: „Wir halten es für eine Unschicklichkeit für einen Menschen (wörtl. Mann).“ Da sagte Ibn ʿAbbas: „Nein, es ist die Sunna deines Propheten (ﷺ).“",
   "hinweis": "Nach an-Nawawi (Scharh, Bd. 5, S. 19) gibt es zwei Arten des Iqʿaʾ: das verpönte Hocken wie ein Hund (Gesäß auf dem Boden, Unterschenkel aufgestellt, Hände auf dem Boden; vgl. Nr. 498) und das Sitzen mit dem Gesäß auf den Fersen zwischen den beiden Niederwerfungen – Letzteres meinte Ibn ʿAbbas.",
-  "zweifel": "„جفاء بالرجل“ ist im Text als „بِالرَّجُلِ“ (für den Mann) vokalisiert; das Englische versteht „بالرِّجْل“ (für den Fuß). Der Vokalisierung gefolgt."
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m537a": {
   "de": "Von Muʿawiya ibn al-Hakam as-Sulami (möge Allah mit ihm zufrieden sein) wird überliefert: Während ich mit dem Gesandten Allahs (ﷺ) betete, nieste ein Mann aus der Gemeinschaft. Da sagte ich: „Yarhamuka llah (Allah erbarme Sich deiner)!“ Da warfen mir die Leute Blicke zu. Ich sagte: „Weh mir (wörtl. o Verlust meiner Mutter)! Was ist mit euch, dass ihr mich (so) anseht?“ Da begannen sie, mit ihren Händen auf ihre Oberschenkel zu schlagen. Als ich sah, dass sie mich zum Schweigen bringen wollten, … schwieg ich jedoch. Als der Gesandte Allahs (ﷺ) gebetet hatte – mein Vater und meine Mutter seien (als Lösegeld) für ihn hingegeben, ich habe weder vor ihm noch nach ihm einen Lehrer gesehen, der besser lehrte als er; bei Allah, er hat mich weder angefahren noch geschlagen noch beschimpft –, sagte er: „In diesem Gebet ist nichts von der Rede der Menschen angebracht; es ist nur das Lobpreisen (Tasbih), das Verherrlichen (Takbir) und das Rezitieren des Korans“ – oder wie der Gesandte Allahs (ﷺ) es sagte. Ich sagte: „O Gesandter Allahs, ich komme erst vor kurzem aus der vorislamischen Zeit (Dschahiliyya), und Allah hat den Islam gebracht. Unter uns gibt es Männer, die zu den Wahrsagern gehen.“ Er sagte: „Geh nicht zu ihnen.“ Er sagte: (Ich sagte:) „Und unter uns gibt es Männer, die (aus Vorzeichen) Unheil ableiten.“ Er sagte: „Das ist etwas, das sie in ihrer Brust empfinden; es soll sie aber nicht (von ihrem Vorhaben) abhalten.“ – Ibn as-Sabbah (einer der Überlieferer) sagte: „Es soll euch nicht abhalten.“ – Er sagte: Ich sagte: „Und unter uns gibt es Männer, die (zum Wahrsagen) Linien ziehen.“ Er sagte: „Einer der Propheten pflegte Linien zu ziehen; wessen Linienziehen mit dem seinen übereinstimmt, dann ist es das.“ Er sagte: Ich hatte eine Sklavin, die meine Schafe in der Gegend von Uhud und al-Dschawwaniyya weidete. Eines Tages schaute ich nach, und siehe da, der Wolf hatte ein Schaf aus ihrer Herde fortgeschleppt. Ich bin ein Mensch von den Kindern Adams; ich ärgere mich, wie sie sich ärgern – doch ich gab ihr eine Ohrfeige. Da kam ich zum Gesandten Allahs (ﷺ), und er hielt mir das als schwerwiegend vor. Ich sagte: „O Gesandter Allahs, soll ich sie nicht freilassen?“ Er sagte: „Bring sie zu mir.“ Ich brachte sie zu ihm. Da sagte er zu ihr: „Wo ist Allah?“ Sie sagte: „Im Himmel.“ Er sagte: „Wer bin ich?“ Sie sagte: „Du bist der Gesandte Allahs.“ Er sagte: „Lass sie frei, denn sie ist eine Gläubige.“",
   "hinweis": "Zum Linienziehen: Nach an-Nawawi (Scharh, Bd. 5, S. 23) deuten die Gelehrten den Satz unterschiedlich; richtig sei: Wem die Übereinstimmung mit jenem Propheten sicher wäre, dem wäre es erlaubt; da es aber keinen Weg zu sicherem Wissen über diese Übereinstimmung gibt, ist es nicht erlaubt, d. h. es ist verboten. Die bedingte Formulierung wahrt die Würde jenes Propheten.",
-  "zweifel": "„فلما رأيتهم يصمتونني لكني سكت“: Der Satz ist im Arabischen elliptisch (das Englische ergänzt „wurde ich zornig“); unergänzt wiedergegeben."
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m542": {
   "de": "Von Abu d-Dardaʾ (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) stand (im Gebet), und wir hörten ihn sagen: „Ich suche Zuflucht bei Allah vor dir.“ Dann sagte er: „Ich verfluche dich mit dem Fluch Allahs“ – dreimal –, und er streckte seine Hand aus, als ob er etwas ergreifen wollte. Als er das Gebet beendet hatte, sagten wir: „O Gesandter Allahs, wir hörten dich im Gebet etwas sagen, das wir dich zuvor nicht sagen hörten, und wir sahen dich deine Hand ausstrecken.“ Er sagte: „Der Feind Allahs, Iblis, kam mit einer Feuerflamme, um sie mir ins Gesicht zu bringen. Da sagte ich dreimal: ‚Ich suche Zuflucht bei Allah vor dir.‘ Dann sagte ich: ‚Ich verfluche dich mit dem vollkommenen Fluch Allahs‘, doch er wich nicht zurück – dreimal. Dann wollte ich ihn packen. Bei Allah, wäre nicht das Bittgebet unseres Bruders Sulaiman gewesen, so wäre er am Morgen gefesselt gewesen, und die Kinder der Leute von Medina hätten mit ihm gespielt.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m550a": {
   "de": "Von Abu Huraira (möge Allah mit ihm zufrieden sein) wird überliefert, dass der Gesandte Allahs (ﷺ) Auswurf an der Gebetsrichtungsseite der Moschee sah. Da wandte er sich den Leuten zu und sagte: „Was ist mit einem von euch, dass er steht, seinem Herrn zugewandt, und dann vor Ihm Schleim ausspuckt? Möchte einer von euch etwa, dass man sich ihm zuwendet und ihm dann ins Gesicht spuckt? Wenn einer von euch also Schleim ausspucken muss, soll er es zu seiner Linken unter seinen Fuß tun. Findet er (keine Möglichkeit), soll er es so machen.“ Und al-Qasim (einer der Überlieferer) zeigte es: Er spuckte in sein Gewand und rieb es dann aneinander.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m553": {
   "de": "Von Abu Dharr (möge Allah mit ihm zufrieden sein) wird überliefert, dass der Prophet (ﷺ) sagte: „Mir wurden die Taten meiner Gemeinschaft vorgelegt, ihre guten und ihre schlechten. Unter ihren guten Taten fand ich das Schädliche, das vom Weg entfernt wird, und unter ihren schlechten Taten fand ich den Auswurf, der in der Moschee liegt und nicht vergraben wird.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m554a": {
   "de": "Von Yazid ibn ʿAbdullah ibn asch-Schikhkhir wird überliefert, dass sein Vater (möge Allah mit ihm zufrieden sein) sagte: Ich betete mit dem Gesandten Allahs (ﷺ) und sah ihn Schleim ausspucken; dann rieb er ihn mit seiner Sandale weg.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m558": {
   "de": "Von ʿAischa (möge Allah mit ihr zufrieden sein) wird vom Propheten (ﷺ) das Gleiche überliefert wie der Hadith von Anas (Nr. 557a: „Wenn das Abendessen aufgetragen und (zugleich) zum Gebet die Iqama gerufen wird, dann beginnt mit dem Abendessen.“).",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m560a": {
   "de": "Von Ibn Abi ʿAtiq wird überliefert: Ich und al-Qasim unterhielten uns bei ʿAischa (möge Allah mit ihr zufrieden sein) und erzählten einen Bericht. Al-Qasim war ein Mann, der viele sprachliche Fehler machte, und er war (der Sohn) einer Umm Walad (einer Sklavin, die ihrem Herrn ein Kind geboren hatte). ʿAischa sagte zu ihm: „Was ist mit dir, dass du nicht so sprichst wie dieser Sohn meines Bruders? Ich weiß wohl, woher das bei dir kommt: Diesen hat seine Mutter erzogen, und dich hat deine Mutter erzogen.“ Er sagte: Da wurde al-Qasim zornig und hegte Groll gegen sie. Als er sah, dass ʿAischas Speisetafel gebracht wurde, stand er auf. Sie sagte: „Wohin?“ Er sagte: „Ich will beten.“ Sie sagte: „Setz dich!“ Er sagte: „Ich will beten.“ Sie sagte: „Setz dich, du Treuloser! Ich hörte den Gesandten Allahs (ﷺ) sagen: ‚Es gibt kein Gebet in Gegenwart des Essens, und auch nicht, während einen die beiden übelsten Dinge (Urin und Stuhl) bedrängen.‘“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m562": {
   "de": "Von ʿAbd al-ʿAziz ibn Suhaib wird überliefert: Anas (ibn Malik, möge Allah mit ihm zufrieden sein) wurde nach dem Knoblauch gefragt. Er sagte: Der Gesandte Allahs (ﷺ) sagte: „Wer von dieser Pflanze isst, soll sich uns nicht nähern und nicht mit uns beten.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m563": {
   "de": "Von Abu Huraira (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) sagte: „Wer von dieser Pflanze isst, soll sich unserer Moschee keinesfalls nähern und uns nicht mit dem Geruch des Knoblauchs belästigen.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m565": {
   "de": "Von Abu Saʿid (al-Khudri, möge Allah mit ihm zufrieden sein) wird überliefert: Kaum war Khaibar erobert, machten wir, die Gefährten des Gesandten Allahs (ﷺ), uns über dieses Kraut, den Knoblauch, her – die Leute waren hungrig –, und wir aßen reichlich davon. Dann gingen wir zur Moschee, und der Gesandte Allahs (ﷺ) bemerkte den Geruch. Da sagte er: „Wer etwas von dieser übel riechenden (wörtl. schlechten) Pflanze gegessen hat, soll sich uns in der Moschee nicht nähern.“ Da sagten die Leute: „Er ist verboten worden, er ist verboten worden!“ Das erreichte den Propheten (ﷺ), und er sagte: „O ihr Menschen, es steht mir nicht zu, zu verbieten, was Allah mir erlaubt hat; aber es ist eine Pflanze, deren Geruch ich verabscheue.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m566": {
   "de": "Von Abu Saʿid al-Khudri (möge Allah mit ihm zufrieden sein) wird überliefert, dass der Gesandte Allahs (ﷺ) mit seinen Gefährten an einem Zwiebelfeld vorbeikam. Einige von ihnen stiegen ab und aßen davon, andere aßen nicht. Dann gingen wir zu ihm. Da rief er diejenigen (zu sich), die keine Zwiebeln gegessen hatten, und ließ die anderen warten, bis ihr Geruch verflogen war.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m567a": {
   "de": "Von Maʿdan ibn Abi Talha wird überliefert, dass ʿUmar ibn al-Khattab (möge Allah mit ihm zufrieden sein) am Freitag eine Predigt hielt. Er erwähnte den Propheten Allahs (ﷺ) und Abu Bakr und sagte: „Ich sah (im Traum), als ob ein Hahn mich dreimal pickte, und ich sehe darin nichts anderes als das Nahen meines Todes. Leute fordern mich auf, einen Nachfolger zu bestimmen. Allah aber wird Seine Religion nicht verloren gehen lassen, noch Sein Kalifat, noch das, womit Er Seinen Propheten (ﷺ) gesandt hat. Wenn mich (der Tod) rasch ereilt, so ist das Kalifat eine Beratung (Schura) unter diesen sechs, mit denen der Gesandte Allahs (ﷺ) zufrieden war, als er starb. Ich weiß, dass Leute diese Angelegenheit anfechten werden – (Leute,) die ich mit dieser meiner Hand für den Islam geschlagen habe. Wenn sie das tun, dann sind sie die Feinde Allahs, die Ungläubigen, die Irregehenden. Ferner hinterlasse ich nach mir nichts, was mir wichtiger wäre als (die Frage der) Kalala (Erbfall ohne Vater und Kind). Ich habe den Gesandten Allahs (ﷺ) in keiner Sache so oft befragt wie über die Kalala, und er war in keiner Sache so streng mit mir wie darin, bis er mit seinem Finger gegen meine Brust stieß und sagte: ‚O ʿUmar, genügt dir nicht der Sommervers am Ende der Sure an-Nisaʾ (4:176)?‘ Und wenn ich (weiter) lebe, werde ich darin ein Urteil fällen, nach dem (jeder) urteilen kann, ob er den Koran liest oder nicht.“ Dann sagte er: „O Allah, ich nehme Dich zum Zeugen gegen die Statthalter der Provinzen: Ich habe sie nur zu ihnen gesandt, damit sie gerecht mit ihnen verfahren, die Menschen ihre Religion und die Sunna ihres Propheten (ﷺ) lehren, ihre Einnahmen (Fayʾ) unter ihnen verteilen und mir vorlegen, was ihnen in ihren Angelegenheiten unklar ist. Ferner, o ihr Menschen, esst ihr zwei Pflanzen, die ich nur für übel halte: diese Zwiebel und den Knoblauch. Ich habe gesehen, dass der Gesandte Allahs (ﷺ), wenn er ihren Geruch an einem Mann in der Moschee bemerkte, befahl, ihn hinaus zum Baqiʿ zu bringen. Wer sie also isst, soll (ihren Geruch) durch Kochen abtöten.“",
   "hinweis": "Zu „die Ungläubigen, die Irregehenden“: Nach an-Nawawi (Scharh, Bd. 5, S. 53) bedeutet dies: Wenn sie dies für erlaubt halten, sind sie ungläubig und irregehend; halten sie es nicht für erlaubt, so ist ihr Tun das Tun von Ungläubigen. Mit dem „Sommervers“ ist nach an-Nawawi der Vers 4:176 gemeint, der im Sommer herabkam.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m568a": {
   "de": "Von Abu Huraira (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) sagte: „Wer einen Mann in der Moschee nach etwas Verlorenem (wörtl. einem entlaufenen Tier) suchen und ausrufen hört, soll sagen: ‚Möge Allah es dir nicht zurückgeben!‘ Denn die Moscheen wurden nicht dafür erbaut.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m569a": {
   "de": "Von Sulaiman ibn Buraida wird überliefert, dass sein Vater (Buraida, möge Allah mit ihm zufrieden sein) berichtete: Ein Mann rief in der Moschee (nach Verlorenem) aus und sagte: „Wer ruft (mich) zum roten Kamel?“ Da sagte der Prophet (ﷺ): „Mögest du es nicht finden! Die Moscheen wurden nur für das erbaut, wofür sie erbaut wurden.“",
-  "zweifel": "„من دعا إلى الجمل الأحمر“: wörtlich „Wer hat zum roten Kamel gerufen?“, gemeint ist wohl: Wer kann mich zu meinem (verlorenen) roten Kamel führen? Das Englische: „Who had called out for the red camel?“ An-Nawawi (Bd. 5, S. 54–55) erklärt den Ausdruck nicht; wörtlich wiedergegeben."
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m570a": {
   "de": "Von ʿAbdullah ibn Buhaina (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) betete mit uns zwei Rakʿa von einem der Gebete; dann stand er auf, ohne sich (zum Taschahhud) zu setzen, und die Leute standen mit ihm auf. Als er sein Gebet beendet hatte und wir auf seinen Friedensgruß warteten, sprach er den Takbir und warf sich im Sitzen zweimal nieder, vor dem Friedensgruß; dann sprach er den Friedensgruß.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m574a": {
   "de": "Von ʿImran ibn Husain (möge Allah mit ihm zufrieden sein) wird überliefert, dass der Gesandte Allahs (ﷺ) das Nachmittagsgebet (ʿAsr) betete und nach drei Rakʿa den Friedensgruß sprach. Dann ging er in sein Haus. Da stand ein Mann namens al-Khirbaq, der lange Arme hatte, zu ihm auf und sagte: „O Gesandter Allahs!“, und er erwähnte ihm gegenüber, was er getan hatte. Da kam er zornig heraus, sein Obergewand hinter sich herziehend, bis er zu den Leuten kam, und sagte: „Hat dieser die Wahrheit gesagt?“ Sie sagten: „Ja.“ Da betete er eine Rakʿa, sprach dann den Friedensgruß, warf sich dann zweimal nieder und sprach dann den Friedensgruß.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m579a": {
   "de": "Von ʿAmir ibn ʿAbdullah ibn az-Zubair wird überliefert, dass sein Vater (ʿAbdullah ibn az-Zubair, möge Allah mit ihm und seinem Vater zufrieden sein) sagte: Wenn der Gesandte Allahs (ﷺ) im Gebet saß, legte er seinen linken Fuß zwischen seinen Oberschenkel und seinen Unterschenkel, legte seinen rechten Fuß flach hin, legte seine linke Hand auf sein linkes Knie und seine rechte Hand auf seinen rechten Oberschenkel und deutete mit seinem Finger.",
   "hinweis": "Nach an-Nawawi (Scharh, Bd. 5, S. 80) ist es nach übereinstimmender Ansicht der Gelehrten Sunna, den rechten Fuß aufzustellen; „legte seinen rechten Fuß flach hin“ deutet er (mit al-Qadi ʿIyad) so, dass er ihn dieses Mal nicht auf die Zehenspitzen stellte, um zu zeigen, dass dies zulässig ist.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m580a": {
   "de": "Von Ibn ʿUmar (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert, dass der Prophet (ﷺ), wenn er im Gebet saß, seine Hände auf seine Knie legte und den Finger seiner rechten Hand, der neben dem Daumen ist, hob und damit Bittgebete sprach, während seine linke Hand auf seinem linken Knie lag, flach darauf ausgebreitet.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m581a": {
   "de": "Von Abu Maʿmar wird überliefert, dass ein Befehlshaber in Mekka (am Ende des Gebets) zweimal den Friedensgruß sprach. Da sagte ʿAbdullah (ibn Masʿud, möge Allah mit ihm zufrieden sein): „Woher hat er sie (diese Sunna) erlangt?“ In der Überlieferung von al-Hakam (einem der Überlieferer) heißt es (weiter): „Der Gesandte Allahs (ﷺ) pflegte es (so) zu tun.“",
-  "zweifel": "Das Englische versteht den letzten Satz als Aussage al-Hakams; nach an-Nawawi (Scharh, Bd. 5, S. 82–83) gehört „Der Gesandte Allahs (ﷺ) pflegte es zu tun“ zu ʿAbdullahs Worten (in al-Hakams Fassung), und „أنى علقها“ bedeutet „woher hat er diese Sunna erlangt“ (anerkennend)."
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m582": {
   "de": "Von ʿAmir ibn Saʿd wird überliefert, dass sein Vater (Saʿd ibn Abi Waqqas, möge Allah mit ihm zufrieden sein) sagte: Ich sah den Gesandten Allahs (ﷺ) zu seiner Rechten und zu seiner Linken den Friedensgruß sprechen, bis ich das Weiße seiner Wange sah.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m584": {
   "de": "Von ʿAischa (möge Allah mit ihr zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) trat bei mir ein, während eine jüdische Frau bei mir war, die sagte: „Weißt du, dass ihr in den Gräbern geprüft werdet?“ Sie sagte: Da erschrak der Gesandte Allahs (ﷺ) und sagte: „Nur die Juden werden geprüft.“ ʿAischa sagte: Wir verweilten einige Nächte, dann sagte der Gesandte Allahs (ﷺ): „Weißt du, dass mir offenbart wurde, dass ihr in den Gräbern geprüft werdet?“ ʿAischa sagte: Danach hörte ich den Gesandten Allahs (ﷺ) (bei Allah) Zuflucht vor der Strafe des Grabes suchen.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m585": {
   "de": "Von Abu Huraira (möge Allah mit ihm zufrieden sein) wird überliefert: Ich hörte den Gesandten Allahs (ﷺ) danach (bei Allah) Zuflucht vor der Strafe des Grabes suchen.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m590": {
   "de": "Von Ibn ʿAbbas (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert, dass der Gesandte Allahs (ﷺ) sie dieses Bittgebet lehrte, wie er sie eine Sure aus dem Koran lehrte. Er sagte: „Sagt: O Allah, wir suchen Zuflucht bei Dir vor der Strafe der Hölle; und ich suche Zuflucht bei Dir vor der Strafe des Grabes; und ich suche Zuflucht bei Dir vor der Versuchung des falschen Messias (al-Masih ad-Dajjal); und ich suche Zuflucht bei Dir vor der Versuchung des Lebens und des Todes.“ Muslim ibn al-Hajjaj sagte: Mich hat erreicht, dass Tawus zu seinem Sohn sagte: „Hast du es in deinem Gebet als Bittgebet gesprochen?“ Er sagte: „Nein.“ Er sagte: „Wiederhole dein Gebet.“ Denn Tawus hat es von drei oder vier (Überlieferern) überliefert – oder wie er es sagte.",
   "hinweis": "Nach an-Nawawi (Scharh, Bd. 5, S. 89) hält die Mehrheit der Gelehrten dieses Bittgebet für empfohlen, nicht für Pflicht; Tawus wollte mit der Anweisung, das Gebet zu wiederholen, vielleicht seinen Sohn erziehen und die Bedeutung des Bittgebets bekräftigen.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m591": {
   "de": "Von Thauban (möge Allah mit ihm zufrieden sein) wird überliefert: Wenn der Gesandte Allahs (ﷺ) sein Gebet beendete, bat er dreimal um Vergebung und sagte: „Allahumma anta s-salamu wa minka s-salam, tabarakta dha l-dschalali wa l-ikram (O Allah, Du bist der Friede, und von Dir kommt der Friede; segensreich bist Du, Besitzer der Erhabenheit und der Ehre).“ Al-Walid (einer der Überlieferer) sagte: Ich sagte zu al-Auzaʿi: „Wie (lautet) das Bitten um Vergebung?“ Er sagte: „Du sagst: Astaghfiru llah, astaghfiru llah (Ich bitte Allah um Vergebung, ich bitte Allah um Vergebung).“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m592a": {
   "de": "Von ʿAischa (möge Allah mit ihr zufrieden sein) wird überliefert: Wenn der Prophet (ﷺ) den Friedensgruß gesprochen hatte, blieb er nur so lange sitzen, wie man braucht, um zu sagen: „Allahumma anta s-salamu wa minka s-salam, tabarakta dha l-dschalali wa l-ikram (O Allah, Du bist der Friede, und von Dir kommt der Friede; segensreich bist Du, Besitzer der Erhabenheit und der Ehre).“ In der Überlieferung von Ibn Numair (heißt es): „… o Besitzer der Erhabenheit und der Ehre.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m599": {
   "de": "Von Abu Huraira (möge Allah mit ihm zufrieden sein) wird überliefert: Wenn sich der Gesandte Allahs (ﷺ) zur zweiten Rakʿa erhob, begann er die Rezitation mit „(Alles) Lob gehört Allah, dem Herrn der Welten“ (1:2) und schwieg nicht (vorher).",
-  "zweifel": "„إذا نهض من الركعة الثانية“: wörtlich „wenn er sich von der zweiten Rakʿa erhob“; das Englische und die Kapitelüberschrift (Was zwischen Eröffnungs-Takbir und Rezitation gesagt wird) verstehen es als Aufstehen zur zweiten Rakʿa. So übersetzt; bei an-Nawawi keine Erklärung gefunden."
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m600": {
   "de": "Von Anas (ibn Malik, möge Allah mit ihm zufrieden sein) wird überliefert: Ein Mann kam und trat in die Reihe ein, während er außer Atem war, und sagte: „Al-hamdu lillahi hamdan kathiran tayyiban mubarakan fih (Alles Lob gebührt Allah, ein reichliches, gutes und gesegnetes Lob).“ Als der Gesandte Allahs (ﷺ) sein Gebet beendet hatte, sagte er: „Wer von euch hat diese Worte gesprochen?“ Die Leute schwiegen. Da sagte er: „Wer von euch hat sie gesprochen? Er hat nichts Schlechtes gesagt.“ Da sagte ein Mann: „Ich kam, und ich war außer Atem, da sagte ich sie.“ Er sagte: „Ich habe zwölf Engel gesehen, die miteinander wetteiferten, wer von ihnen sie emporträgt.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m601": {
   "de": "Von Ibn ʿUmar (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert: Während wir mit dem Gesandten Allahs (ﷺ) beteten, sagte ein Mann aus der Gemeinschaft: „Allahu akbaru kabiran, wa l-hamdu lillahi kathiran, wa subhana llahi bukratan wa asila (Allah ist der Größte in aller Größe, Allah gebührt reichliches Lob, und gepriesen sei Allah morgens und abends).“ Da sagte der Gesandte Allahs (ﷺ): „Wer hat das und das gesagt?“ Ein Mann aus der Gemeinschaft sagte: „Ich, o Gesandter Allahs.“ Er sagte: „Ich habe mich darüber gewundert: Für sie wurden die Tore des Himmels geöffnet.“ Ibn ʿUmar sagte: Seit ich den Gesandten Allahs (ﷺ) das sagen hörte, habe ich sie nie mehr unterlassen.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m606": {
   "de": "Von Jabir ibn Samura (möge Allah mit ihm zufrieden sein) wird überliefert: Bilal pflegte den Gebetsruf zu rufen, wenn die Sonne (den Zenit) überschritten hatte; die Iqama aber rief er nicht, bevor der Prophet (ﷺ) herauskam. Wenn er herauskam, rief er die Iqama zum Gebet, sobald er ihn sah.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m609": {
   "de": "Von ʿAischa (möge Allah mit ihr zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) sagte: „Wer vom Nachmittagsgebet (ʿAsr) eine Niederwerfung erreicht, bevor die Sonne untergeht, oder vom Morgengebet (eine Niederwerfung), bevor sie aufgeht, der hat es erreicht.“ Und mit der Niederwerfung ist (hier) nur die Rakʿa gemeint.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m612a": {
   "de": "Von ʿAbdullah ibn ʿAmr (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert, dass der Prophet Allahs (ﷺ) sagte: „Wenn ihr das Morgengebet (Fadschr) betet, so ist (seine) Zeit, bis der erste Rand (wörtl. das erste Horn) der Sonne aufgeht. Wenn ihr dann das Mittagsgebet (Zuhr) betet, so ist (seine) Zeit, bis das Nachmittagsgebet (ʿAsr) kommt. Wenn ihr das Nachmittagsgebet betet, so ist (seine) Zeit, bis die Sonne gelb wird. Wenn ihr das Abendgebet (Maghrib) betet, so ist (seine) Zeit, bis die Abendröte verschwindet. Und wenn ihr das Nachtgebet (ʿIscha) betet, so ist (seine) Zeit bis zur Mitte der Nacht.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m613a": {
   "de": "Von Sulaiman ibn Buraida wird überliefert, dass sein Vater (Buraida, möge Allah mit ihm zufrieden sein) berichtete: Ein Mann fragte den Propheten (ﷺ) nach der Zeit des Gebets. Da sagte er zu ihm: „Bete mit uns diese beiden“ – gemeint sind die beiden (folgenden) Tage. Als die Sonne (den Zenit) überschritten hatte, gab er Bilal den Befehl, und er rief den Gebetsruf. Dann gab er ihm den Befehl, und er rief die Iqama zum Mittagsgebet (Zuhr). Dann gab er ihm den Befehl, und er rief die Iqama zum Nachmittagsgebet (ʿAsr), während die Sonne (noch) hoch, weiß und klar war. Dann gab er ihm den Befehl, und er rief die Iqama zum Abendgebet (Maghrib), als die Sonne untergegangen war. Dann gab er ihm den Befehl, und er rief die Iqama zum Nachtgebet (ʿIscha), als die Abendröte verschwunden war. Dann gab er ihm den Befehl, und er rief die Iqama zum Morgengebet (Fadschr), als die Morgendämmerung anbrach. Als es der zweite Tag war, befahl er ihm, mit dem Mittagsgebet bis zur Abkühlung zu warten; er wartete damit bis zur Abkühlung, und zwar reichlich lange. Er betete das Nachmittagsgebet, während die Sonne (noch) hoch stand, verschob es aber über die (Zeit) hinaus, in der es (am Vortag) gewesen war. Er betete das Abendgebet, bevor die Abendröte verschwand, das Nachtgebet, nachdem ein Drittel der Nacht vergangen war, und das Morgengebet, als es (schon) hell geworden war. Dann sagte er: „Wo ist der, der nach der Zeit des Gebets gefragt hat?“ Der Mann sagte: „Ich, o Gesandter Allahs.“ Er sagte: „Die Zeit eures Gebets liegt zwischen dem, was ihr gesehen habt.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m614a": {
   "de": "Von Abu Bakr ibn Abi Musa wird überliefert, dass sein Vater (Abu Musa al-Aschʿari, möge Allah mit ihm zufrieden sein) vom Gesandten Allahs (ﷺ) berichtete: Ein Fragender kam zu ihm und fragte ihn nach den Gebetszeiten, und er antwortete ihm nichts. Er sagte: Dann verrichtete er das Morgengebet (Fadschr), als die Morgendämmerung anbrach, während die Leute einander kaum erkennen konnten. Dann gab er ihm (Bilal) den Befehl, und er rief die Iqama zum Mittagsgebet (Zuhr), als die Sonne (den Zenit) überschritten hatte, während jemand sagte: „Der Tag ist (erst) zur Hälfte vergangen“ – und er wusste es besser als sie. Dann gab er ihm den Befehl, und er rief die Iqama zum Nachmittagsgebet (ʿAsr), während die Sonne (noch) hoch stand. Dann gab er ihm den Befehl, und er rief die Iqama zum Abendgebet (Maghrib), als die Sonne untergegangen war. Dann gab er ihm den Befehl, und er rief die Iqama zum Nachtgebet (ʿIscha), als die Abendröte verschwunden war. Am nächsten Tag verschob er dann das Morgengebet, sodass er es beendete, während jemand sagte: „Die Sonne ist aufgegangen“, oder: „beinahe“. Dann verschob er das Mittagsgebet, bis es nahe der Zeit des Nachmittagsgebets vom Vortag war. Dann verschob er das Nachmittagsgebet, sodass er es beendete, während jemand sagte: „Die Sonne ist rot geworden.“ Dann verschob er das Abendgebet, bis es beim Verschwinden der Abendröte war. Dann verschob er das Nachtgebet, bis das erste Drittel der Nacht (vergangen) war. Am Morgen rief er dann den Fragenden und sagte: „Die Zeit liegt zwischen diesen beiden.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m618": {
   "de": "Von Jabir ibn Samura (möge Allah mit ihm zufrieden sein) wird überliefert: Der Prophet (ﷺ) pflegte das Mittagsgebet (Zuhr) zu beten, wenn die Sonne (den Zenit) überschritten hatte.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m619a": {
   "de": "Von Khabbab (möge Allah mit ihm zufrieden sein) wird überliefert: Wir klagten beim Gesandten Allahs (ﷺ) über das Beten auf dem glühend heißen (Boden), doch er ging auf unsere Klage nicht ein.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m622": {
   "de": "Von al-ʿAlaʾ ibn ʿAbd ar-Rahman wird überliefert, dass er bei Anas ibn Malik (möge Allah mit ihm zufrieden sein) in seinem Haus in Basra eintrat, als er vom Mittagsgebet (Zuhr) kam – Anas’ Haus lag neben der Moschee. Als wir bei ihm eintraten, sagte er: „Habt ihr das Nachmittagsgebet (ʿAsr) gebetet?“ Wir sagten zu ihm: „Wir kommen doch gerade erst vom Mittagsgebet.“ Er sagte: „Dann betet das Nachmittagsgebet.“ Wir standen auf und beteten. Als wir fertig waren, sagte er: Ich hörte den Gesandten Allahs (ﷺ) sagen: „Das ist das Gebet des Heuchlers: Er sitzt da und beobachtet die Sonne, bis sie zwischen den beiden Hörnern des Satans steht; dann steht er auf und pickt es in vier (Rakʿa) herunter, wobei er Allahs darin nur wenig gedenkt.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m624": {
   "de": "Von Anas ibn Malik (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) betete mit uns das Nachmittagsgebet (ʿAsr). Als er fertig war, kam ein Mann von den Banu Salima zu ihm und sagte: „O Gesandter Allahs, wir wollen ein Kamel von uns schlachten, und wir möchten gern, dass du dabei bist.“ Er sagte: „Ja.“ Da ging er los, und wir gingen mit ihm. Wir fanden das Kamel noch ungeschlachtet; es wurde geschlachtet, dann zerlegt, dann wurde etwas davon gekocht, und dann aßen wir, bevor die Sonne unterging.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m628": {
   "de": "Von ʿAbdullah (ibn Masʿud, möge Allah mit ihm zufrieden sein) wird überliefert: Die Götzendiener hielten den Gesandten Allahs (ﷺ) vom Nachmittagsgebet (ʿAsr) ab, bis die Sonne rot oder gelb wurde. Da sagte der Gesandte Allahs (ﷺ): „Sie haben uns vom mittleren Gebet, dem Nachmittagsgebet, abgehalten. Möge Allah ihre Bäuche und ihre Gräber mit Feuer füllen“ – oder er sagte: „Möge Allah ihre Bäuche und ihre Gräber mit Feuer vollstopfen.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m629": {
   "de": "Von Abu Yunus, dem Schutzbefohlenen (Maula) ʿAischas, wird überliefert: ʿAischa (möge Allah mit ihr zufrieden sein) trug mir auf, für sie ein Koranexemplar (Mushaf) zu schreiben, und sagte: „Wenn du zu diesem Vers kommst, dann gib mir Bescheid: ‚Haltet die Gebete ein, und (besonders) das mittlere Gebet …‘ (2:238).“ Als ich ihn erreichte, gab ich ihr Bescheid, und sie diktierte mir: „Haltet die Gebete ein und das mittlere Gebet und das Nachmittagsgebet, und steht demütig ergeben vor Allah.“ ʿAischa sagte: „Ich habe es vom Gesandten Allahs (ﷺ) gehört.“",
   "hinweis": "Die Worte „und das Nachmittagsgebet“ gehören nicht zum Korantext. Nach an-Nawawi (Scharh, Bd. 5, S. 130–131) ist dies eine abweichende (schadhdh) Lesart; als Koran gilt nur, was durch vielfache Überlieferung (Tawatur) feststeht. Vgl. Nr. 630: Nach al-Baraʾ ibn ʿAzib wurde der Wortlaut mit „Nachmittagsgebet“ aufgehoben.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m630": {
   "de": "Von al-Baraʾ ibn ʿAzib (möge Allah mit ihm zufrieden sein) wird überliefert: Dieser Vers wurde (so) herabgesandt: „Haltet die Gebete ein und das Nachmittagsgebet.“ Wir rezitierten ihn (so), solange Allah wollte. Dann hob Allah ihn auf, und es wurde herabgesandt: „Haltet die Gebete ein, und (besonders) das mittlere Gebet“ (2:238). Da sagte ein Mann, der bei Schaqiq saß, zu ihm: „Dann ist es also das Nachmittagsgebet.“ Al-Baraʾ sagte: „Ich habe dir berichtet, wie er herabgesandt wurde und wie Allah ihn aufgehoben hat; und Allah weiß es am besten.“ Muslim sagte: Al-Aschjaʿi überlieferte es (mit anderer Kette) von al-Baraʾ ibn ʿAzib, der sagte: „Wir rezitierten ihn eine Zeit lang mit dem Propheten (ﷺ)“ – wie der Hadith von Fudail ibn Marzuq.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m634a": {
   "de": "Von Abu Bakr ibn ʿUmara ibn Ruwaiba wird überliefert, dass sein Vater (ʿUmara ibn Ruwaiba, möge Allah mit ihm zufrieden sein) sagte: Ich hörte den Gesandten Allahs (ﷺ) sagen: „Niemand, der vor Sonnenaufgang und vor Sonnenuntergang betet, wird das (Höllen)feuer betreten“ – gemeint sind das Morgengebet (Fadschr) und das Nachmittagsgebet (ʿAsr). Da sagte ein Mann aus Basra zu ihm: „Hast du das (selbst) vom Gesandten Allahs (ﷺ) gehört?“ Er sagte: „Ja.“ Der Mann sagte: „Und ich bezeuge, dass ich es vom Gesandten Allahs (ﷺ) gehört habe; meine Ohren haben es gehört, und mein Herz hat es bewahrt.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m635a": {
-  "de": "Von Abu Bakr (ibn Abi Musa) wird überliefert, dass sein Vater (Abu Musa al-Aschʿari, möge Allah mit ihm zufrieden sein) berichtete, dass der Gesandte Allahs (ﷺ) sagte: „Wer die beiden kühlen (Gebete) betet, tritt ins Paradies ein.“",
-  "zweifel": "Mit den „beiden kühlen (Gebeten)“ sind nach dem Kapitelzusammenhang (vgl. Nr. 634a) das Morgen- und das Nachmittagsgebet gemeint; bei an-Nawawi nicht nachgelesen, daher nicht in den Text eingefügt."
+  "de": "Von Abu Bakr (ibn Abi Musa) wird überliefert, dass sein Vater (Abu Musa al-Aschʿari, möge Allah mit ihm zufrieden sein) berichtete, dass der Gesandte Allahs (ﷺ) sagte: „Wer die beiden kühlen (Gebete, d. h. das Morgen- und das Nachmittagsgebet) betet, tritt ins Paradies ein.“",
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m636": {
   "de": "Von Salama ibn al-Akwaʿ (möge Allah mit ihm zufrieden sein) wird überliefert, dass der Gesandte Allahs (ﷺ) das Abendgebet (Maghrib) zu beten pflegte, wenn die Sonne untergegangen und hinter dem Vorhang (dem Horizont) verschwunden war.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m640a": {
   "de": "Von Thabit wird überliefert, dass man Anas (ibn Malik, möge Allah mit ihm zufrieden sein) nach dem Siegelring des Gesandten Allahs (ﷺ) fragte. Er sagte: Der Gesandte Allahs (ﷺ) verschob das Nachtgebet (ʿIscha) eines Nachts bis zur Hälfte der Nacht oder bis beinahe die Hälfte der Nacht vergangen war. Dann kam er und sagte: „Die (übrigen) Leute haben gebetet und sich schlafen gelegt; ihr aber seid fortwährend im Gebet, solange ihr auf das Gebet wartet.“ Anas sagte: Es ist, als sähe ich (noch) das Glänzen seines Ringes aus Silber – und er hob seinen linken kleinen Finger.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m643a": {
   "de": "Von Jabir ibn Samura (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) pflegte das letzte Abendgebet (das Nachtgebet, ʿIscha) zu verschieben.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m644a": {
   "de": "Von ʿAbdullah ibn ʿUmar (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert: Ich hörte den Gesandten Allahs (ﷺ) sagen: „Lasst euch von den Beduinen nicht den Namen eures Gebets aufdrängen! Wahrlich, es ist das ʿIscha; sie aber verschieben (das Melken) der Kamele bis in die Dunkelheit (ʿAtama).“",
   "hinweis": "Nach an-Nawawi (Scharh, Bd. 5, S. 143) nannten die Beduinen dieses Gebet „ʿAtama“, weil sie das Melken der Kamele bis in die tiefe Dunkelheit hinausschoben; sein Name im Buch Allahs ist „ʿIscha“ (24:58).",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m647a": {
   "de": "Von Sayyar ibn Salama wird überliefert: Ich hörte, wie mein Vater den Abu Barza (al-Aslami, möge Allah mit ihm zufrieden sein) nach dem Gebet des Gesandten Allahs (ﷺ) fragte. – (Schuʿba) sagte: Ich sagte: „Hast du es (selbst) gehört?“ Er sagte: „Als hörte ich dich jetzt.“ – Er sagte: Ich hörte, wie mein Vater ihn nach dem Gebet des Gesandten Allahs (ﷺ) fragte, und er sagte: „Er kümmerte sich nicht darum, es etwas zu verschieben“ – gemeint ist das Nachtgebet (ʿIscha) – „bis zur Mitte der Nacht; und er mochte weder das Schlafen vor ihm noch das Gespräch nach ihm.“ Schuʿba sagte: Später traf ich ihn (Sayyar) wieder und fragte ihn, und er sagte: „Er betete das Mittagsgebet (Zuhr), wenn die Sonne (den Zenit) überschritten hatte, und das Nachmittagsgebet (ʿAsr) (so, dass danach) ein Mann bis zum entferntesten Teil Medinas gehen konnte, während die Sonne noch lebendig (kräftig) war.“ Er sagte: „Und was er über das Abendgebet sagte, weiß ich nicht.“ Er sagte: Später traf ich ihn wieder und fragte ihn, und er sagte: „Er betete das Morgengebet, und (danach) ging ein Mann weg, schaute ins Gesicht seines Sitznachbarn, den er kannte, und erkannte ihn.“ Er sagte: „Und er pflegte darin sechzig bis hundert (Verse) zu rezitieren.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m648a": {
-  "de": "Von Abu Dharr (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) sagte zu mir: „Wie wird es dir ergehen, wenn Befehlshaber über dir sind, die das Gebet über seine Zeit hinaus verschieben oder das Gebet (um) seine Zeit töten?“ Er sagte: Ich sagte: „Was befiehlst du mir?“ Er sagte: „Bete das Gebet zu seiner Zeit. Wenn du es dann (noch) mit ihnen erreichst, so bete (mit); denn es ist für dich ein freiwilliges Gebet.“ (Khalaf, einer der Überlieferer, erwähnte „über seine Zeit hinaus“ nicht.)",
-  "zweifel": ""
+  "de": "Von Abu Dharr (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) sagte zu mir: „Wie wird es dir ergehen, wenn Befehlshaber über dir sind, die das Gebet über seine Zeit hinaus verschieben oder das Gebet über seine Zeit hinaus sterben lassen (d. h. es so weit verschieben, dass es wie ein Toter ist)?“ Er sagte: Ich sagte: „Was befiehlst du mir?“ Er sagte: „Bete das Gebet zu seiner Zeit. Wenn du es dann (noch) mit ihnen erreichst, so bete (mit); denn es ist für dich ein freiwilliges Gebet.“ (Khalaf, einer der Überlieferer, erwähnte „über seine Zeit hinaus“ nicht.)",
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m648e": {
   "de": "Von Abu l-ʿAliya al-Barraʾ wird überliefert: Ibn Ziyad verschob das Gebet. Da kam ʿAbdullah ibn as-Samit zu mir; ich stellte ihm einen Stuhl hin, und er setzte sich darauf. Ich erwähnte ihm gegenüber, was Ibn Ziyad getan hatte. Da biss er sich auf die Lippe, schlug mir auf den Oberschenkel und sagte: „Ich habe Abu Dharr (möge Allah mit ihm zufrieden sein) gefragt, wie du mich gefragt hast, und er schlug mir auf den Oberschenkel, wie ich dir auf den Oberschenkel geschlagen habe, und sagte: ‚Ich habe den Gesandten Allahs (ﷺ) gefragt, wie du mich gefragt hast, und er schlug mir auf den Oberschenkel, wie ich dir auf den Oberschenkel geschlagen habe, und sagte: »Bete das Gebet zu seiner Zeit. Wenn dich dann das Gebet mit ihnen erreicht, so bete, und sage nicht: Ich habe (schon) gebetet, also bete ich nicht.«‘“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m652": {
   "de": "Von ʿAbdullah (ibn Masʿud, möge Allah mit ihm zufrieden sein) wird überliefert, dass der Prophet (ﷺ) über Leute, die dem Freitagsgebet fernbleiben, sagte: „Ich hatte schon vor, einem Mann zu befehlen, die Leute im Gebet zu leiten, und dann Männern, die dem Freitagsgebet fernbleiben, ihre Häuser über ihnen zu verbrennen.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m654a": {
   "de": "Von ʿAbdullah (ibn Masʿud, möge Allah mit ihm zufrieden sein) wird überliefert: Ich habe uns (noch) erlebt, als niemand dem Gebet (in Gemeinschaft) fernblieb außer einem Heuchler, dessen Heuchelei bekannt war, oder einem Kranken; und selbst der Kranke ging (gestützt) zwischen zwei Männern, bis er zum Gebet kam. Und er sagte: Der Gesandte Allahs (ﷺ) hat uns die Wege der Rechtleitung gelehrt, und zu den Wegen der Rechtleitung gehört das Gebet in der Moschee, in der zum Gebet gerufen wird.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m655a": {
   "de": "Von Abu sch-Schaʿthaʾ wird überliefert: Wir saßen mit Abu Huraira (möge Allah mit ihm zufrieden sein) in der Moschee, da rief der Gebetsrufer den Gebetsruf. Ein Mann stand auf und ging aus der Moschee; Abu Huraira folgte ihm mit seinem Blick, bis er die Moschee verlassen hatte. Da sagte Abu Huraira: „Dieser hier hat Abu l-Qasim (ﷺ) nicht gehorcht.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m656a": {
   "de": "Von ʿAbd ar-Rahman ibn Abi ʿAmra wird überliefert: ʿUthman ibn ʿAffan (möge Allah mit ihm zufrieden sein) betrat nach dem Abendgebet (Maghrib) die Moschee und setzte sich allein hin. Da setzte ich mich zu ihm, und er sagte: „O Sohn meines Bruders, ich hörte den Gesandten Allahs (ﷺ) sagen: ‚Wer das Nachtgebet (ʿIscha) in Gemeinschaft betet, ist wie einer, der die halbe Nacht (im Gebet) gestanden hat; und wer das Morgengebet in Gemeinschaft betet, ist wie einer, der die ganze Nacht gebetet hat.‘“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m657a": {
   "de": "Von Jundab ibn ʿAbdullah (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) sagte: „Wer das Morgengebet betet, der steht unter dem Schutz Allahs. So soll Allah von euch nichts wegen (der Verletzung) Seines Schutzes einfordern; denn wen Er deswegen zur Rechenschaft zieht, den erreicht Er und stürzt ihn auf sein Gesicht in das Feuer der Hölle.“",
-  "zweifel": "Der Satz „فلا يطلبنكم الله من ذمته بشيء فيدركه فيكبه في نار جهنم“ ist im Arabischen knapp; an-Nawawi (Bd. 5, S. 158) erklärt nur „Dhimma“ (Schutz/Gewähr). Sinngemäß übersetzt (Englisch abweichend und unklar)."
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m659": {
-  "de": "Von Anas ibn Malik (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) hatte den besten Charakter unter den Menschen. Manchmal kam die Gebetszeit, während er in unserem Haus war; dann ließ er den Teppich, der unter ihm lag, ausfegen und dann mit Wasser besprengen. Dann trat der Gesandte Allahs (ﷺ) (als Imam) vor, wir stellten uns hinter ihn, und er betete mit uns. Und ihr Teppich war aus Palmblattrippen.",
-  "zweifel": ""
+  "de": "Von Anas ibn Malik (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) hatte den besten Charakter unter den Menschen. Manchmal kam die Gebetszeit, während er in unserem Haus war; dann ließ er die Matte, die unter ihm lag, ausfegen und dann mit Wasser besprengen. Dann trat der Gesandte Allahs (ﷺ) (als Imam) vor, wir stellten uns hinter ihn, und er betete mit uns. Und ihre Matte war aus Palmblattrippen.",
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m660a": {
   "de": "Von Thabit wird überliefert, dass Anas (ibn Malik, möge Allah mit ihm zufrieden sein) sagte: Der Prophet (ﷺ) trat bei uns ein, und es waren nur ich, meine Mutter und Umm Haram, meine Tante mütterlicherseits, (da). Er sagte: „Steht auf, ich will mit euch beten“ – außerhalb der Zeit eines (Pflicht)gebets –, und er betete mit uns. – Ein Mann fragte Thabit: „Wohin stellte er Anas (im Verhältnis) zu sich?“ Er sagte: „Er stellte ihn zu seiner Rechten.“ – Dann bat er für uns, die Leute des Hauses, um alles Gute des Diesseits und des Jenseits. Da sagte meine Mutter: „O Gesandter Allahs, (hier ist) dein kleiner Diener; bitte Allah für ihn.“ Er sagte: Da bat er für mich um alles Gute, und das Letzte, worum er für mich bat, war, dass er sagte: „O Allah, vermehre seinen Besitz und seine Kinder und segne ihn darin.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m661": {
   "de": "Von Jabir (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert: Abu Saʿid al-Khudri (möge Allah mit ihm zufrieden sein) berichtete uns, dass er beim Gesandten Allahs (ﷺ) eintrat und ihn auf einer Matte beten fand, auf der er sich niederwarf.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m663a": {
   "de": "Von Ubayy ibn Kaʿb (möge Allah mit ihm zufrieden sein) wird überliefert: Es gab einen Mann – ich kenne keinen, (dessen Wohnung) weiter von der Moschee entfernt war als seine –, und ihm entging kein Gebet. Da wurde zu ihm gesagt – oder ich sagte zu ihm –: „Würdest du doch einen Esel kaufen, auf dem du in der Dunkelheit und in der glühenden Hitze reiten kannst!“ Er sagte: „Es würde mich nicht freuen, wenn meine Wohnung neben der Moschee läge; ich möchte, dass mir mein Gang zur Moschee und meine Rückkehr, wenn ich zu meiner Familie zurückkehre, aufgeschrieben werden.“ Da sagte der Gesandte Allahs (ﷺ): „Allah hat dir dies alles zusammen gewährt.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m664": {
   "de": "Von Jabir ibn ʿAbdullah (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert: Unsere Wohnstätten lagen fern von der Moschee. Da wollten wir unsere Häuser verkaufen, um näher an die Moschee zu ziehen. Doch der Gesandte Allahs (ﷺ) verbot es uns und sagte: „Für euch gibt es für jeden Schritt eine Stufe (im Rang).“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m665a": {
   "de": "Von Jabir ibn ʿAbdullah (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert: Die Grundstücke rund um die Moschee wurden frei. Da wollten die Banu Salima in die Nähe der Moschee umziehen. Das erreichte den Gesandten Allahs (ﷺ), und er sagte zu ihnen: „Mich hat erreicht, dass ihr in die Nähe der Moschee umziehen wollt.“ Sie sagten: „Ja, o Gesandter Allahs, das wollten wir.“ Da sagte er: „O Banu Salima, (bleibt in) euren Wohnstätten, eure Schritte werden aufgeschrieben! (Bleibt in) euren Wohnstätten, eure Schritte werden aufgeschrieben!“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m666": {
   "de": "Von Abu Huraira (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) sagte: „Wer sich in seinem Haus reinigt und dann zu einem der Häuser Allahs geht, um eine der Pflichten Allahs zu erfüllen, bei dem tilgt von seinen (jeweils) zwei Schritten der eine eine Verfehlung, und der andere erhöht (ihn um) eine Stufe.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m668": {
   "de": "Von Jabir ibn ʿAbdullah (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) sagte: „Das Gleichnis der fünf Gebete ist wie das Gleichnis eines fließenden, reichlich Wasser führenden Flusses vor der Tür eines von euch, in dem er sich jeden Tag fünfmal wäscht.“ Er sagte: Al-Hasan (einer der Überlieferer) sagte: „Und was lässt das an Schmutz (noch) übrig?“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m670a": {
   "de": "Von Simak ibn Harb wird überliefert: Ich sagte zu Jabir ibn Samura (möge Allah mit ihm zufrieden sein): „Hast du mit dem Gesandten Allahs (ﷺ) zusammengesessen?“ Er sagte: „Ja, oft. Er pflegte von seinem Gebetsplatz, an dem er das Morgengebet – oder (er sagte:) das Frühgebet (al-Ghadat) – betete, nicht aufzustehen, bis die Sonne aufging. Wenn die Sonne aufgegangen war, stand er auf. Sie (die Gefährten) unterhielten sich dann, kamen auf Dinge aus der vorislamischen Zeit (Dschahiliyya) zu sprechen und lachten, und er lächelte.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m671": {
   "de": "Von Abu Huraira (möge Allah mit ihm zufrieden sein) wird überliefert, dass der Gesandte Allahs (ﷺ) sagte: „Die Allah liebsten Orte der Ortschaften sind ihre Moscheen, und die Allah verhasstesten Orte der Ortschaften sind ihre Märkte.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m672a": {
   "de": "Von Abu Saʿid al-Khudri (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) sagte: „Wenn sie zu dritt sind, soll einer von ihnen sie im Gebet leiten; und am meisten Anrecht auf die Leitung des Gebets hat derjenige von ihnen, der am besten (den Koran) rezitiert.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m673a": {
-  "de": "Von Abu Masʿud al-Ansari (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) sagte: „Die Leute soll derjenige im Gebet leiten, der das Buch Allahs am besten rezitiert. Sind sie in der Rezitation gleich, dann der, der die Sunna am besten kennt. Sind sie in der Sunna gleich, dann der, der als Erster ausgewandert ist (Hidschra). Sind sie in der Auswanderung gleich, dann der, der als Erster den Islam angenommen hat. Und kein Mann soll einen (anderen) Mann in dessen Machtbereich im Gebet leiten, und er soll sich in dessen Haus nicht auf dessen Ehrenplatz setzen, außer mit seiner Erlaubnis.“ Al-Aschadsch (einer der Überlieferer) sagte in seiner Überlieferung statt „Islam“ (silman) „Alter“ (sinnan).",
-  "zweifel": ""
+  "de": "Von Abu Masʿud al-Ansari (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) sagte: „Die Leute soll derjenige im Gebet leiten, der das Buch Allahs am besten rezitiert. Sind sie in der Rezitation gleich, dann der, der die Sunna am besten kennt. Sind sie in der Sunna gleich, dann der, der als Erster ausgewandert ist (Hidschra). Sind sie in der Auswanderung gleich, dann der, der als Erster den Islam angenommen hat. Und kein Mann soll einen (anderen) Mann in dessen Machtbereich im Gebet leiten, und er soll sich in dessen Haus nicht auf dessen Ehrenplatz setzen, außer mit seiner Erlaubnis.“ Al-Aschajj (einer der Überlieferer) sagte in seiner Überlieferung statt „Islam“ (silman) „Alter“ (sinnan).",
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m675a": {
   "de": "Von Abu Huraira (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) pflegte, wenn er im Morgengebet (Fadschr) mit der Rezitation fertig war, den Takbir sprach und (aus der Verbeugung) seinen Kopf hob, zu sagen: „Samiʿa llahu liman hamidah, rabbana wa laka l-hamd (Allah hört den, der Ihn lobt; unser Herr, und Dir gebührt das Lob).“ Dann sagte er im Stehen: „O Allah, rette al-Walid ibn al-Walid, Salama ibn Hischam, ʿAyyasch ibn Abi Rabiʿa und die Unterdrückten unter den Gläubigen. O Allah, lass Deine Härte schwer auf (dem Stamm) Mudar lasten und mache sie (die Jahre) für sie wie die (Dürre-)Jahre Yusufs. O Allah, verfluche Lihyan, Riʿl, Dhakwan und ʿUsayya, die sich Allah und Seinem Gesandten widersetzt haben.“ Dann erreichte uns, dass er dies unterließ, als herabgesandt wurde: „Es ist gar nicht deine Angelegenheit, ob Er ihre Reue annimmt oder sie straft, denn sie sind ja Ungerechte“ (3:128).",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m676": {
   "de": "Von Abu Salama ibn ʿAbd ar-Rahman wird überliefert, dass er Abu Huraira (möge Allah mit ihm zufrieden sein) sagen hörte: „Bei Allah, ich werde euch (mit meinem Gebet) dem Gebet des Gesandten Allahs (ﷺ) ganz nahebringen.“ So pflegte Abu Huraira im Mittagsgebet (Zuhr), im letzten Abendgebet (dem Nachtgebet, ʿIscha) und im Morgengebet das Qunut zu sprechen, für die Gläubigen zu bitten und die Ungläubigen zu verfluchen.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m678a": {
   "de": "Von al-Baraʾ ibn ʿAzib (möge Allah mit ihm zufrieden sein) wird überliefert, dass der Gesandte Allahs (ﷺ) im Morgengebet und im Abendgebet (Maghrib) das Qunut zu sprechen pflegte.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m679a": {
   "de": "Von Khufaf ibn Imaʾ al-Ghifari (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) sagte in einem Gebet: „O Allah, verfluche die Banu Lihyan, Riʿl, Dhakwan und ʿUsayya, die sich Allah und Seinem Gesandten widersetzt haben. (Dem Stamm) Ghifar – Allah vergebe ihm; und (dem Stamm) Aslam – Allah gewähre ihm Frieden.“",
-  "zweifel": "„غفار غفر الله لها وأسلم سالمها الله“ (Wortspiel mit den Stammesnamen) kann als Bitte („Allah vergebe …“) oder als Aussage („Allah hat … vergeben“) verstanden werden; als Bitte übersetzt."
+  "zweifel": "„غفار غفر الله لها وأسلم سالمها الله“ (Wortspiel mit den Stammesnamen) kann als Bitte („Allah vergebe …“) oder als Aussage („Allah hat … vergeben“) verstanden werden; als Bitte übersetzt. An-Nawawi erklärt die Stelle hier nicht (Scharh, Bd. 5, S. 180); offen, ob ein Hinweis auf die zweite Lesart nötig ist.",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m680a": {
   "de": "Von Abu Huraira (möge Allah mit ihm zufrieden sein) wird überliefert, dass der Gesandte Allahs (ﷺ), als er vom Feldzug nach Khaibar zurückkehrte, die Nacht hindurch reiste. Als ihn die Schläfrigkeit überkam, machte er (zur Nachtruhe) Rast und sagte zu Bilal: „Wache für uns über die Nacht.“ Da betete Bilal, so viel ihm bestimmt war, und der Gesandte Allahs (ﷺ) und seine Gefährten schliefen. Als die Morgendämmerung nahte, lehnte sich Bilal an sein Reitkamel, der Morgendämmerung zugewandt; da übermannte Bilal der Schlaf (wörtl. seine Augen), während er an sein Reitkamel gelehnt war. Weder der Gesandte Allahs (ﷺ) noch Bilal noch einer seiner Gefährten wachte auf, bis die Sonne sie traf. Der Gesandte Allahs (ﷺ) war der Erste von ihnen, der aufwachte. Der Gesandte Allahs (ﷺ) schreckte auf und sagte: „O Bilal!“ Bilal sagte: „Mich hat dasselbe ergriffen, was – mein Vater und meine Mutter seien für dich hingegeben, o Gesandter Allahs – dich ergriffen hat.“ Er sagte: „Führt (die Tiere) weiter!“ Da führten sie ihre Reittiere ein Stück weiter. Dann vollzog der Gesandte Allahs (ﷺ) die Gebetswaschung (Wudu) und gab Bilal den Befehl, und er rief die Iqama zum Gebet; und er betete mit ihnen das Morgengebet. Als er das Gebet beendet hatte, sagte er: „Wer das Gebet vergisst, soll es beten, wenn er sich daran erinnert; denn Allah hat gesagt: ‚… und verrichte das Gebet zu Meinem Gedenken‘ (20:14).“ Yunus sagte: Ibn Schihab pflegte es „li-dh-dhikra“ (zur Erinnerung) zu lesen.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m681": {
   "de": "Von Abu Qatada (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) hielt uns eine Ansprache und sagte: „Ihr werdet heute Abend und heute Nacht reisen und, so Allah will, morgen zum Wasser kommen.“ Da zogen die Leute los, ohne dass sich einer um den anderen kümmerte. Abu Qatada sagte: Während der Gesandte Allahs (ﷺ) so reiste, bis die Nacht zur Hälfte vergangen war, und ich an seiner Seite war, nickte der Gesandte Allahs (ﷺ) ein und neigte sich (seitlich) von seinem Reitkamel. Da trat ich zu ihm und stützte ihn, ohne ihn zu wecken, bis er sich auf seinem Reitkamel wieder aufgerichtet hatte. Er sagte: Dann reiste er weiter, bis der größte Teil der Nacht vergangen war, und neigte sich (wieder) von seinem Reitkamel. Er sagte: Da stützte ich ihn, ohne ihn zu wecken, bis er sich auf seinem Reitkamel wieder aufgerichtet hatte. Er sagte: Dann reiste er weiter, bis er gegen Ende der Zeit vor der Morgendämmerung (Sahar) sich stärker neigte als die beiden ersten Male, sodass er beinahe herunterfiel. Da trat ich zu ihm und stützte ihn. Er hob seinen Kopf und sagte: „Wer ist das?“ Ich sagte: „Abu Qatada.“ Er sagte: „Seit wann reitest du so neben mir?“ Ich sagte: „Ich reite schon die ganze Nacht so (neben dir).“ Er sagte: „Möge Allah dich behüten, so wie du Seinen Propheten behütet hast.“ Dann sagte er: „Meinst du, wir sind den Leuten verborgen?“ Dann sagte er: „Siehst du jemanden?“ Ich sagte: „Da ist ein Reiter.“ Dann sagte ich: „Da ist noch ein Reiter“, bis wir zusammenkamen und sieben Reiter waren. Er sagte: Da bog der Gesandte Allahs (ﷺ) vom Weg ab, legte seinen Kopf nieder und sagte: „Wacht für uns über unser Gebet!“ Der Erste, der aufwachte, war der Gesandte Allahs (ﷺ), als die Sonne (schon) auf seinen Rücken schien. Er sagte: Da standen wir erschrocken auf. Dann sagte er: „Reitet los!“ Wir ritten los und reisten, bis die Sonne höher gestiegen war. Dann stieg er ab und ließ eine Waschkanne bringen, die ich bei mir hatte und in der etwas Wasser war. Er sagte: Er vollzog daraus eine leichte Gebetswaschung (wörtl. eine Waschung unterhalb einer Waschung). Er sagte: Und es blieb etwas Wasser darin übrig. Dann sagte er zu Abu Qatada: „Bewahre uns deine Waschkanne auf, denn mit ihr wird es eine (bedeutsame) Kunde geben.“ Dann rief Bilal den Gebetsruf zum Gebet; der Gesandte Allahs (ﷺ) betete zwei Rakʿa, dann betete er das Frühgebet (al-Ghadat) und machte es, wie er es jeden Tag zu machen pflegte. Er sagte: Dann ritt der Gesandte Allahs (ﷺ) weiter, und wir ritten mit ihm. Er sagte: Da begann einer von uns dem anderen zuzuflüstern: „Was ist die Sühne für das, was wir mit unserer Nachlässigkeit bei unserem Gebet getan haben?“ Da sagte er: „Habt ihr in mir kein Vorbild?“ Dann sagte er: „Wahrlich, im Schlaf liegt keine Nachlässigkeit. Nachlässigkeit begeht nur, wer das Gebet nicht betet, bis die Zeit des nächsten Gebets kommt. Wem das widerfährt, der soll es beten, sobald er darauf aufmerksam wird; und wenn der nächste Tag kommt, soll er es zu seiner (gewohnten) Zeit beten.“ Dann sagte er: „Was meint ihr, was die Leute getan haben?“ Er sagte: Dann sagte er: „Die Leute haben am Morgen ihren Propheten vermisst. Da sagten Abu Bakr und ʿUmar: ‚Der Gesandte Allahs (ﷺ) ist hinter euch; er würde euch nicht zurücklassen.‘ Die (anderen) Leute aber sagten: ‚Der Gesandte Allahs (ﷺ) ist vor euch.‘ Wenn sie Abu Bakr und ʿUmar gehorchen, sind sie recht geleitet.“ Er sagte: So erreichten wir die Leute, als der Tag fortgeschritten und alles heiß geworden war, während sie sagten: „O Gesandter Allahs, wir kommen um, wir verdursten!“ Er sagte: „Ihr kommt nicht um.“ Dann sagte er: „Bringt mir meinen kleinen Becher.“ Er sagte: Und er ließ die Waschkanne bringen. Der Gesandte Allahs (ﷺ) begann (Wasser) auszugießen, und Abu Qatada gab ihnen zu trinken. Kaum hatten die Leute das Wasser in der Waschkanne gesehen, drängten sie sich darum. Da sagte der Gesandte Allahs (ﷺ): „Benehmt euch gut! Ihr alle werdet euren Durst stillen.“ Er sagte: Da taten sie es, und der Gesandte Allahs (ﷺ) goss aus, und ich gab ihnen zu trinken, bis niemand mehr übrig war außer mir und dem Gesandten Allahs (ﷺ). Er sagte: Dann goss der Gesandte Allahs (ﷺ) ein und sagte zu mir: „Trink!“ Ich sagte: „Ich trinke nicht, bevor du getrunken hast, o Gesandter Allahs.“ Er sagte: „Der, der den Leuten zu trinken gibt, trinkt als Letzter von ihnen.“ Er sagte: Da trank ich, und der Gesandte Allahs (ﷺ) trank. Er sagte: Und die Leute kamen zum Wasser, ausgeruht und gesättigt (getränkt). Er sagte: ʿAbdullah ibn Rabah sagte: Ich erzählte diesen Hadith in der großen Moschee, als ʿImran ibn Husain sagte: „Pass auf, junger Mann, wie du erzählst; denn ich war einer der Reiter in jener Nacht.“ Ich sagte: „Dann kennst du den Hadith besser.“ Er sagte: „Von wem bist du?“ Ich sagte: „Von den Ansar.“ Er sagte: „Erzähle, denn ihr kennt eure Berichte besser.“ So erzählte ich den Leuten, und ʿImran sagte: „Ich war in jener Nacht dabei, und ich hätte nicht gedacht, dass jemand ihn so (genau) bewahrt hat, wie ich ihn bewahrt habe.“",
   "hinweis": "Zu „und wenn der nächste Tag kommt, soll er es zu seiner Zeit beten“: Nach an-Nawawi (Scharh, Bd. 5, S. 187) bedeutet dies, dass sich die Zeit des Gebets durch das Nachholen nicht verschiebt; am nächsten Tag betet man es zur gewohnten Zeit. Es bedeutet nicht, dass man das versäumte Gebet zweimal nachholt.",
-  "zweifel": "„جامين رواء“ mit „ausgeruht und getränkt“ wiedergegeben (Englisch: „quite happy and satiated“); bei an-Nawawi auf den gelesenen Seiten (Bd. 5, S. 184–188) nicht erklärt."
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m683": {
   "de": "Von Abu Qatada (möge Allah mit ihm zufrieden sein) wird überliefert: Wenn der Gesandte Allahs (ﷺ) auf einer Reise war und in der Nacht zur Rast anhielt, legte er sich auf seine rechte Seite. Und wenn er kurz vor dem Morgen Rast machte, stellte er seinen Unterarm auf und legte seinen Kopf auf seine Handfläche.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  }
 }

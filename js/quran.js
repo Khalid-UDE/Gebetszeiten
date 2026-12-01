@@ -15,9 +15,7 @@ export const RECITERS = [
   { id: "yasser", name: "Yasser Al-Dosari" },
   { id: "maher", name: "Maher Al-Muaiqly" },
   { id: "abdulbasit", name: "Abdul Basit" },
-  { id: "sudais", name: "As-Sudais" },
-  { id: "shuraim", name: "Ash-Shuraim" },
-  { id: "alafasy", name: "Alafasy" }
+  { id: "shuraim", name: "Ash-Shuraim" }
 ];
 export const SURAHS = 114;
 export const PAGES = 604;

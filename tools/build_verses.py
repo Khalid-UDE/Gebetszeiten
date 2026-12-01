@@ -161,7 +161,8 @@ def build(reciter, n, verses_words, outdir, use_mms):
     nv = len(verses_words)
     with ThreadPoolExecutor(8) as ex:
         ayahs = list(ex.map(lambda a: decode(fetch(f"https://everyayah.com/data/{ea}/{n:03d}{a:03d}.mp3")), range(1, nv + 1)))
-    if len(prior) != nv:
+    synthetic = len(prior) != nv
+    if synthetic:
         # Ausgangszeiten der Quelle passen nicht zur Verszahl (Fehler bei mp3quran): grobe Schätzung aus den
         # Einzelvers-Längen (nur als Suchfenster); verlässlich wird es nur über den EveryAyah-Abgleich
         tot = sum(len(x) for x in ayahs); scale = dur / max(1, tot / SR * 1000); t = 0.0; prior = []
@@ -172,7 +173,8 @@ def build(reciter, n, verses_words, outdir, use_mms):
     matched = sum(1 for x in al if x) / len(al)
     rep = {"surah": n, "matched": round(matched, 3), "method": "", "flagged": [], "max_prior_diff": 0.0}
     v = []
-    if matched >= 0.9:
+    # ohne passende Quellzeiten nur der EveryAyah-Abgleich verlässlich: nicht gefundene Verse werden markiert
+    if matched >= 0.9 or (synthetic and matched >= 0.5):
         rep["method"] = "everyayah"
         spans = [(x[0] / SR * 1000, x[1] / SR * 1000) if x else None for x in al]
         for k in range(len(spans)):

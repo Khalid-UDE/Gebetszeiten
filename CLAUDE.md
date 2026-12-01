@@ -22,8 +22,8 @@ data/hadith/de_fixes.json (tools/merge_hadith_de.py). Alte Rechtschreibung der Q
 - Umstrittene Deutungen (z. B. „Wunder des Korans“) als umstritten kennzeichnen.
 
 ## Geplante Arbeit (Reihenfolge)
-1. Koran hören + mitlesen (6 Rezitatoren: Yasser Al-Dosari, Maher Al-Muaiqly, Abdul Basit, As-Sudais,
-   Ash-Shuraim, Alafasy), Lesefortschritt (604 Seiten, auch fürs gedruckte Buch), Suren-Tracker.
+1. Koran hören + mitlesen (4 Rezitatoren: Yasser Al-Dosari, Maher Al-Muaiqly, Abdul Basit, Ash-Shuraim –
+   Alafasy und As-Sudais auf Wunsch des Projektinhabers entfernt), Lesefortschritt (604 Seiten, auch fürs gedruckte Buch), Suren-Tracker.
 2. Duas & Alltagssätze mit schlauer Suche und Lern-Tracker.
 3. Hadithe (Bukhari, Muslim) nach Büchern/Kapiteln, schlaue Suche, Lese-Tracker.
 4. Wunder des Korans (mit Vers, Erklärung, Kennzeichnung umstritten/verbreitet).

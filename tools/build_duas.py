@@ -69,8 +69,9 @@ def main():
     for p in sorted(glob.glob(os.path.join(ROOT, "data", "duas", "parts", "hisn_*.json"))):
         for it in json.load(open(p, encoding="utf-8")):
             n = it["n"]
-            title = it.get("title_de", "")
-            ch = chapters.setdefault(title, {"c": len(chapters) + 1, "de": title})
+            # Kapitel nach der Quelle (englischer Titel) zusammenfassen, deutscher Titel vom ersten Eintrag
+            key = src.get(n, {}).get("en_title") or it.get("title_de", "")
+            ch = chapters.setdefault(key, {"c": len(chapters) + 1, "de": it.get("title_de", "")})
             clean = lambda ps: [{k: v for k, v in p.items() if k in ("ar", "tr", "de", "rep", "hinweis")} for p in ps]
             if it.get("vorspann"):  # Zeile 75a der Quelle: Kapitel-Einleitung vor Nr. 75
                 vs = it["vorspann"]

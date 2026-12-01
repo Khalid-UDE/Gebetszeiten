@@ -78,10 +78,10 @@ def main():
                 vs = it["vorspann"]
                 items.append({"id": "h75a", "src": "hisn", "n": "75a", "sort": 74.5, "c": ch["c"],
                               "parts": clean([{"ar": vs.get("ar", ""), "tr": vs.get("tr", ""), "de": vs.get("de", ""), "rep": 1}]),
-                              "note": vs.get("note", ""), "kind": "dua", "tags": it.get("tags", []), "ref": src.get("75a", {}).get("ref", "")})
+                              "note": vs.get("note", ""), "kind": "dua", "tags": it.get("tags", []), "ref": vs.get("ref_fix") or src.get("75a", {}).get("ref", "")})
             items.append({"id": f"h{n}", "src": "hisn", "n": n, "sort": n, "c": ch["c"], "parts": clean(it.get("parts", [])),
                           "note": it.get("note", ""), "kind": it.get("kind", "dua"), "tags": it.get("tags", []),
-                          "ref": src.get(n, {}).get("ref", "")})
+                          "ref": it.get("ref_fix") or src.get(n, {}).get("ref", "")})
     items.sort(key=lambda x: x["sort"])
     for x in items: x.pop("sort")
     qd = []

@@ -4,7 +4,7 @@ import { LANGS, notificationText } from "../../js/i18n.js";
 import { fetchSchedule } from "../../js/diyanet.js";
 import { sendPush } from "./webpush.js";
 import { nextEvent, formatTime } from "./schedule.js";
-import { handleCron } from "./cron.js";
+import { handleCron, handleNews } from "./cron.js";
 
 function cors(env, req) {
   const origin = req.headers.get("Origin") || "";
@@ -93,6 +93,13 @@ function message(sub, key, atMs) {
   return { title, body, tag: `gz-${key}`, lang: L.locale };
 }
 
+// Rundmeldung in der Sprache des Geräts (Standard → Deutsch)
+function newsMessage(lang, p) {
+  const key = lang === "std" ? "de" : lang;
+  const own = p.texts?.[key], t = own || p.texts.de;
+  return { title: t.title, body: t.body, tag: p.tag || "gz-news", url: p.url || "./", lang: own ? (LANGS[lang] || LANGS.std).locale : "de-DE" };
+}
+
 async function upsert(env, sub) {
   // Ein schon verschickter Termin wird nicht erneut geplant – z. B. wenn die App
   // durch Tippen auf genau diese Benachrichtigung geöffnet wird, kurz bevor es so weit ist.
@@ -102,8 +109,8 @@ async function upsert(env, sub) {
   if (sub.previousEndpoint && sub.previousEndpoint !== sub.endpoint) {
     await env.DB.prepare("DELETE FROM subs WHERE endpoint = ?").bind(sub.previousEndpoint).run();
   }
-  await env.DB.prepare(`INSERT INTO subs (endpoint, p256dh, auth, lat, lng, tz, method, diyanet_id, lang, bells, next_at, next_key, updated_at, fails)
-    VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, 0)
+  await env.DB.prepare(`INSERT INTO subs (endpoint, p256dh, auth, lat, lng, tz, method, diyanet_id, lang, bells, next_at, next_key, updated_at, fails, news_id)
+    VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, 0, (SELECT MAX(id) FROM news))
     ON CONFLICT(endpoint) DO UPDATE SET p256dh=?2, auth=?3, lat=?4, lng=?5, tz=?6, method=?7, diyanet_id=?8, lang=?9, bells=?10, next_at=?11, next_key=?12, updated_at=?13, fails=0`)
     .bind(sub.endpoint, sub.p256dh, sub.auth, sub.lat, sub.lng, sub.tz, sub.method, sub.diyanetId, sub.lang, JSON.stringify(sub.bells),
       next ? next.at : null, next ? next.key : null, Date.now())
@@ -153,6 +160,7 @@ export default {
   },
 
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(handleCron(env, { planNext, message, logFailure, pushOptions, send: sendPush, rowToSub }));
+    ctx.waitUntil(handleCron(env, { planNext, message, logFailure, pushOptions, send: sendPush, rowToSub })
+      .then(() => handleNews(env, { newsMessage, logFailure, pushOptions, send: sendPush })));
   }
 };

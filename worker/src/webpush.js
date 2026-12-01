@@ -78,7 +78,7 @@ export async function encryptPayload(payload, p256dh, auth) {
 }
 
 // Sendet eine Nachricht. Rückgabe: {status, reason} des Push-Dienstes (201 = angenommen, 404/410 = Abo ungültig).
-export async function sendPush(subscription, payload, { publicKey, privateKey, subject, ttl = 900 }) {
+export async function sendPush(subscription, payload, { publicKey, privateKey, subject, ttl = 900, urgency = "high" }) {
   const body = await encryptPayload(JSON.stringify(payload), subscription.keys.p256dh, subscription.keys.auth);
   const res = await fetch(subscription.endpoint, {
     method: "POST",
@@ -87,7 +87,7 @@ export async function sendPush(subscription, payload, { publicKey, privateKey, s
       "Content-Encoding": "aes128gcm",
       "Content-Type": "application/octet-stream",
       TTL: String(ttl),
-      Urgency: "high"
+      Urgency: urgency
     },
     body
   });

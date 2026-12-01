@@ -1,5 +1,5 @@
 // Service Worker: Offline-Betrieb und Push-Benachrichtigungen.
-const VERSION = "gz-v30";
+const VERSION = "gz-v31";
 const SHELL = [
   "./", "index.html", "styles.css", "manifest.webmanifest",
   "js/app.js", "js/learn.js", "js/quran.js", "js/duas.js", "js/icons.js", "js/hadith.js", "js/wunder.js", "js/today.js", "js/activity.js", "js/learn-i18n.js", "js/qibla.js", "js/geomag.js", "js/praytimes.js", "js/i18n.js", "js/diyanet.js", "js/location.js", "js/push.js", "js/config.js",
@@ -48,14 +48,16 @@ self.addEventListener("push", e => {
     badge: "icons/badge-72.png",
     tag: data.tag || "gz",
     lang: data.lang,
-    data: { url: "./" }
+    data: { url: data.url || "./" }
   }));
 });
 
 self.addEventListener("notificationclick", e => {
   e.notification.close();
+  const url = e.notification.data?.url || "./";
+  const tab = (url.match(/#(\w+)$/) || [])[1];
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
-    for (const c of list) if ("focus" in c) return c.focus();
-    return self.clients.openWindow("./");
+    for (const c of list) if ("focus" in c) { if (tab) c.postMessage({ tab }); return c.focus(); }
+    return self.clients.openWindow(url);
   }));
 });

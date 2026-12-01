@@ -211,7 +211,8 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     paint(snap);
     // Hören läuft in die nächste Sure: Lese-Ansicht folgt, wenn sie die laufende Sure zeigte
     const ss = snap.session?.s || 0;
-    if (ss && lastSesS && ss !== lastSesS && view.data && (view.s === lastSesS || pendingFollow === lastSesS)) {
+    // nur folgen, wenn die Wiedergabe von selbst in die nächste Sure läuft (nicht bei Wiederherstellung)
+    if (ss && lastSesS && ss === lastSesS + 1 && view.data && (view.s === lastSesS || pendingFollow === lastSesS)) {
       // nur sichtbar umblättern; sonst beim nächsten Öffnen des Tabs (auch über mehrere Suren hinweg)
       if (isShown()) { pendingFollow = 0; openReader(ss); } else pendingFollow = ss;
     }

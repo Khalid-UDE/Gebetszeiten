@@ -197,6 +197,8 @@ def main():
         n = c["n"]
         if only and n not in only:
             continue
+        if os.environ.get("RESUME") and os.path.exists(os.path.join(outdir, reciter, f"{n:03d}.json")):
+            continue  # schon berechnet (Fortsetzen nach Abbruch)
         words = [v["w"] for v in json.load(open(os.path.join(ROOT, "data", "quran", "s", f"{n:03d}.json")))["v"]]
         try:
             r = build(reciter, n, words, outdir, use_mms)

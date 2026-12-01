@@ -35,6 +35,7 @@ Ausgabe je Hadith (data/hadith/<sammlung>/<buch>.json, Feld "h"):
   see           ähnlicher, aber abweichender Wortlaut (Querverweis, max. 3)
   agreed / agreed_b / agreed_n / agreed_src   Muttafaq ʿalaih nach der Takhrij der Ausgabe al-Bugha
                     („أخرجه مسلم … رقم“): Haupt-Hadith der anderen Sammlung (agreed_more: weitere)
+  agreed_see    Takhrij-Partner, der selbst eine versteckte Wiederholung ist: nur Querverweis, Eintrag bleibt sichtbar
 
 Regeln: Texte werden unverändert übernommen (nur äußere Leerzeichen entfernt). Abweichungen zwischen den Quellen
 werden nicht „repariert“, sondern im Bericht aufgelistet. Deutsche Übersetzungen nur von HadeethEnc und nur bei
@@ -823,10 +824,18 @@ def apply_takhrij(bent, ment, units, by_n, report_list, stat, rejected, grenz):
             pairs.append((m, b, 0))
             stat['takhrij_ergaenzt'] += 1
     seen = set()
+    pairs.sort(key=lambda t: bool(t[1].get('rep')))       # sichtbare Bukhari-Partner zuerst
     for m, b, N in pairs:
         if (m['id'], b['id']) in seen:
             continue
         seen.add((m['id'], b['id']))
+        if 'agreed' not in m and b.get('rep'):
+            # Partner ist selbst eine (versteckte) Wiederholung: nicht auf das rep-Ziel umhängen; Muslim-Eintrag bleibt
+            # sichtbar, Verknüpfung nur als agreed_see (beidseitig)
+            m.setdefault('agreed_see', []).append(b['id'])
+            b.setdefault('agreed_see', []).append(m['id'])
+            stat['takhrij_partner_ist_wiederholung'] += 1
+            continue
         if 'agreed' not in m:
             m['agreed'] = b['id']
         else:
@@ -837,8 +846,8 @@ def apply_takhrij(bent, ment, units, by_n, report_list, stat, rejected, grenz):
             b.setdefault('agreed_more', []).append(m['id'])
         m['agreed_src'] = b['agreed_src'] = 'takhrij'
         report_list.append((m, b))
-    stat['takhrij_paare'] = len(seen)
-    return len(seen)
+    stat['takhrij_paare'] = len(seen) - stat['takhrij_partner_ist_wiederholung']
+    return stat['takhrij_paare']
 
 
 # ---------------------------------------------------------------- Beziehungen (Nebenketten, Wiederholungen, Muttafaq)
@@ -1561,6 +1570,7 @@ def write_collection(coll, entries, rows, outdir, meta1):
                 h['de_id'] = e['de_id']
             for k in ('de_part', 'fix', 'en_fix', 'en_src', 'en_note', 'n_note', 'of', 'of_b', 'alt', 'rep', 'rep_b',
                       'rep_n', 'rep_src', 'reps', 'see', 'agreed', 'agreed_b', 'agreed_n', 'agreed_src', 'agreed_more',
+                      'agreed_see',
                       'src'):
                 if e.get(k):
                     h[k] = e[k]

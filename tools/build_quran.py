@@ -27,6 +27,21 @@ WORD_FIXES = {
 }
 MARKS = {chr(c) for c in range(0x06D6, 0x06EE)}
 
+# Zeitstempel, die nachweislich nicht zur ausgelieferten Aufnahme passen (Prüfung gegen die
+# Audiodateien: Länge, Pausen an den Versgrenzen, Vergleich mit den EveryAyah-Einzelversen).
+# Dort zeigt die App kein Mitlesen und wiederholt im Lernmodus nicht – der Ton selbst ist korrekt.
+UNSURE_SURAHS = {
+    "abdulbasit": {2, 4, 6, 7, 25, 37},   # Sure 2 ab Vers 26 bis 17 min versetzt; sonst bis ~1,4 s Drift
+    "yasser": {23, 40, 50, 92},            # einzelne Versgrenzen 3–20 s daneben, Datei kürzer als Zeitstempel
+    "sudais": {3, 4, 5, 28, 29},           # Dateilänge weicht 8–99 s ab
+    "alafasy": {37, 78, 82},               # wachsender Versatz bzw. Datei 18 s länger
+    "shuraim": set(),
+}
+UNSURE_VERSES = {
+    "yasser": {(18, 47), (82, 19), (99, 5)},  # einzelne Verse 1–7 s daneben
+    "alafasy": {(60, 11), (60, 12)},          # 60:12 beginnt mitten in 60:11
+}
+
 
 def get(url, tries=5):
     for i in range(tries):
@@ -118,7 +133,15 @@ def timing(name, rid, n, verses):
     out = []
     for i, t in enumerate(vt):
         assert t["verse_key"] == f"{n}:{i + 1}", (name, n, t["verse_key"])
-        out.append(clean_verse(t, len(verses[i]["w"])))
+        v = clean_verse(t, len(verses[i]["w"]))
+        if n in UNSURE_SURAHS.get(name, ()) or (n, i + 1) in UNSURE_VERSES.get(name, ()):
+            v = [v[0], v[1], None, 1]
+        out.append(v)
+    # Versfenster, die in den Vorgänger hineinreichen (> 0,3 s), sind ebenfalls unzuverlässig
+    for i in range(1, len(out)):
+        if out[i][0] < out[i - 1][1] - 300:
+            out[i - 1] = [out[i - 1][0], out[i - 1][1], None, 1]
+            out[i] = [out[i][0], out[i][1], None, 1]
     write(os.path.join(ROOT, "t", name, f"{n:03d}.json"), {"audio": f["audio_url"], "v": out})
     return sum(1 for v in out if len(v) > 3), sum(1 for v in out if v[2] is None)
 

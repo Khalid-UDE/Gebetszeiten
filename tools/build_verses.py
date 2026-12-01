@@ -142,7 +142,8 @@ def mms_word_spans(A, verses_words, bounds=None, seg=30, ov=3):
     k = 0
     while k < n:
         k1 = min(n, k + seg)
-        a = max(0.0, bounds[k][0] - 0.6); b = min(len(A) / SR, bounds[k1 - 1][1] + 0.6)
+        a = 0.0 if k == 0 else max(0.0, bounds[k][0] - 0.6)
+        b = len(A) / SR if k1 == n else min(len(A) / SR, bounds[k1 - 1][1] + 0.6)  # letzter Abschnitt bis Dateiende
         lo = k if k == 0 else k + ov
         hi = k1 if k1 == n else k1 - ov
         run(k, k1, int(a / ratio), min(em.shape[0], int(b / ratio) + 1), lambda vi, lo=lo, hi=hi: lo <= vi < hi)

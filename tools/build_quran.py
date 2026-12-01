@@ -31,14 +31,16 @@ MARKS = {chr(c) for c in range(0x06D6, 0x06EE)}
 # Audiodateien: Länge, Pausen an den Versgrenzen, Vergleich mit den EveryAyah-Einzelversen).
 # Dort zeigt die App kein Mitlesen und wiederholt im Lernmodus nicht – der Ton selbst ist korrekt.
 UNSURE_SURAHS = {
-    "abdulbasit": {2, 4, 6, 7, 25, 37},   # Sure 2 ab Vers 26 bis 17 min versetzt; sonst bis ~1,4 s Drift
-    "yasser": {23, 40, 50, 92},            # einzelne Versgrenzen 3–20 s daneben, Datei kürzer als Zeitstempel
+    "abdulbasit": {2, 4, 6, 7, 25, 26, 37},  # Sure 2 ab Vers 26 bis 17 min versetzt; sonst bis ~1,4 s Drift
+    # Yasser: in fast allen längeren Suren Versgrenzen 0,7–15 s daneben (Abgleich mit den
+    # EveryAyah-Einzelversen derselben Aufnahme). Nur diese Suren wurden als sauber bestätigt:
+    "yasser": set(range(1, 115)) - {81, 86, 87, 89, 93, 94, 95, 96, 97, 98, 100, 101, *range(103, 114)},
     "sudais": {3, 4, 5, 28, 29},           # Dateilänge weicht 8–99 s ab
     "alafasy": {37, 78, 82},               # wachsender Versatz bzw. Datei 18 s länger
     "shuraim": set(),
 }
 UNSURE_VERSES = {
-    "yasser": {(18, 47), (82, 19), (99, 5)},  # einzelne Verse 1–7 s daneben
+    "abdulbasit": {(3, 188), (3, 189), (3, 196), (3, 197), (5, 93), (5, 94)},  # einzelne Grenzen 0,8–0,9 s daneben
     "alafasy": {(60, 11), (60, 12)},          # 60:12 beginnt mitten in 60:11
 }
 

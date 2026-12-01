@@ -163,14 +163,19 @@ def build(reciter, n, verses_words, outdir, use_mms):
                 v[k][1] = v[k + 1][0] if k + 1 < len(v) else round(min(spans[k][1] + 300, dur))
     else:
         rep["method"] = "mp3quran+mms" if use_mms else "mp3quran"
-        mm = mms_word_spans(A, verses_words) if use_mms else None
+        # Basmala (vor jeder Sure außer 1 und 9) mit anlegen, damit Vers 1 nicht auf sie rutscht
+        BASM = ["بِسْمِ", "ٱللَّهِ", "ٱلرَّحْمَـٰنِ", "ٱلرَّحِيمِ"]
+        pre = [BASM] if n not in (1, 9) else []
+        mm = mms_word_spans(A, pre + verses_words)[len(pre):] if use_mms else None
         for k, (a, b) in enumerate(prior):
             ok = a < b <= dur + 500
             if ok and mm:
                 s, e = mm[k]
                 # Grenze muss zwischen Ende des Vorgängers und Beginn dieses Verses liegen (±0,7 s Toleranz)
                 pe = mm[k - 1][1] if k > 0 else 0
-                ok = s is not None and (k == 0 or pe - 0.7 <= a / 1000 <= s + 0.7) and abs(a / 1000 - s) < 2.5
+                # Vers 1: davor kann ein „A'udhu billah“ stehen, das nicht im Text ist – nur grob prüfen;
+                # sein Ende wird ohnehin beim Beginn von Vers 2 geprüft
+                ok = s is not None and (0 <= a / 1000 <= mm[k][1] - 1.0 if k == 0 else (pe - 0.7 <= a / 1000 <= s + 0.7 and abs(a / 1000 - s) < 2.5))
             v.append([round(a), round(min(b, dur))] + ([None] if ok else [None, 1]))
             if not ok: rep["flagged"].append(k + 1)
     os.makedirs(os.path.join(outdir, reciter), exist_ok=True)

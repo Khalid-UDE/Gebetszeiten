@@ -69,9 +69,12 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
   const q = () => store();
 
   const emit = () => onUpdate(snapshot());
+  // Browser runden currentTime auf Mikrosekunden (16.319 → 16.318999): auf ganze ms runden,
+  // sonst landet ein exakter Versanfang im vorigen Vers
+  const nowMs = () => Math.round(audio.currentTime * 1000);
   function snapshot() {
     const ses = s.session;
-    const pos = ses && s.timing ? locate(s.timing, audio.currentTime * 1000) : { v: -1, w: -1, after: false, unsure: false };
+    const pos = ses && s.timing ? locate(s.timing, nowMs()) : { v: -1, w: -1, after: false, unsure: false };
     const total = repeatCount();
     return { session: ses ? { ...ses } : null, playing: !audio.paused, pos, sleepLeft: s.sleepAt ? Math.max(0, s.sleepAt - Date.now()) : 0, loading: s.loading,
       verses: s.timing ? s.timing.v.length : 0, rep: { total, round: total === 0 ? 0 : total - s.repLeft } };
@@ -155,7 +158,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
   function tick() {
     const ses = s.session;
     if (!ses || !s.timing || s.loading) return;
-    const ms = audio.currentTime * 1000;
+    const ms = nowMs();
     const pos = locate(s.timing, ms);
     let vIdx = Math.max(0, pos.v);
     if (s.guard && Date.now() < s.guard.until && vIdx + 1 < s.guard.a) vIdx = s.guard.a - 1;
@@ -167,6 +170,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
         if (repeatCount() !== 0) s.repLeft--;
         seekTo(verseStart(s.timing, ses.a), ses.a);
         scheduleEdge();
+        s.last = { v: -2, w: -2 }; // nach dem Sprung sicher neu zeichnen
         return emit();
       }
     }

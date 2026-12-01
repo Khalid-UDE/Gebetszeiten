@@ -69,10 +69,10 @@ export function audioList(it, reciter) {
 
 export function initDuas({ store, save, beforePlay = () => {} }) {
   const au = $("dAudio");
-  let queue = [], qi = 0, loops = 0, loopsWanted = 1, current = null;
+  let queue = [], qi = 0, loops = 0, loopsWanted = 1, current = null, queueId = null;
   function playList(list, times) {
     beforePlay();
-    queue = list; qi = 0; loops = 0; loopsWanted = times;
+    queue = list; qi = 0; loops = 0; loopsWanted = times; queueId = current;
     if (!queue.length) return;
     au.src = queue[0]; au.play().catch(() => {});
     renderAudio();
@@ -192,7 +192,9 @@ export function initDuas({ store, save, beforePlay = () => {} }) {
     if (b.id === "dPlay") {
       const it = view.list[view.idx] || all.find(x => x.id === current);
       if (!au.paused) return au.pause();
-      if (au.src && queue.length && current === it.id && au.currentTime > 0 && !au.ended) return au.play().catch(() => {});
+      // nur fortsetzen, wenn die geladene Aufnahme wirklich zu dieser Dua gehört
+      if (queue.length && queueId === it.id && au.currentTime > 0 && !au.ended) return au.play().catch(() => {});
+      current = it.id;
       return playList(audioList(it, store().quran?.reciter), loopsWanted);
     }
     if (b.dataset.dloop !== undefined) {

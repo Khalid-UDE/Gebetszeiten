@@ -226,7 +226,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   function renderBar(snap) {
     const ses = snap.session;
     // Beim Lernen in der geöffneten Sure übernimmt die Lern-Karte die Bedienung – Leiste ausblenden
-    const learnCardShown = ses && ses.mode === "learn" && view.data && ses.s === view.s && isShown() && !$("qReader").hidden;
+    const learnCardShown = ses && ses.mode === "learn" && view.data && ses.s === view.s && isShown() && !$("qView").hidden && !$("qReader").hidden;
     $("qBar").hidden = (!ses && !errorText) || learnCardShown;
     document.body.classList.toggle("has-qbar", !$("qBar").hidden);
     if ("mediaSession" in navigator) try { navigator.mediaSession.playbackState = ses ? (snap.playing ? "playing" : "paused") : "none"; } catch { /* alt */ }
@@ -253,6 +253,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     renderBar(snap);
     paint(snap);
     renderMode(snap);
+    if (view.data) markToggles(); // z. B. nach automatischem „gehört“
     // Hören läuft in die nächste Sure: Lese-Ansicht folgt, wenn sie die laufende Sure zeigte
     const ss = snap.session?.s || 0;
     // nur folgen, wenn die Wiedergabe von selbst in die nächste Sure läuft (nicht bei Wiederherstellung)

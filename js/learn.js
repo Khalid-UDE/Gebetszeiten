@@ -6,19 +6,21 @@ import { initHadith } from "./hadith.js";
 import { initWunder } from "./wunder.js";
 import { initToday } from "./today.js";
 import { logActivity, logOnce } from "./activity.js";
-import { lt, setLearnLang } from "./learn-i18n.js";
+import { lt, setLearnLang, learnLang } from "./learn-i18n.js";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const AR = "٠١٢٣٤٥٦٧٨٩";
 const arNum = n => String(n).replace(/\d/g, d => AR[d]);
 const BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
-const MODE = { listen: "Weiterhören", free: "Nur anhören", learn: "Lernen" };
+const MODE = { listen: "qModeListen", free: "qModeFree", learn: "qModeLearn" };
+const modeName = m => (MODE[m] ? lt(MODE[m]) : "");
 const REPS = [[1, "1×"], [3, "3×"], [5, "5×"], [0, "∞"]];
 const SLEEP = [15, 30, 45, 60];
 
 
 export function initLearn({ getStore, save, showTab = () => {}, isShown = () => true, getLang = () => "std", locale = () => "de-DE" }) {
+  setLearnLang(getLang()); // vor dem ersten Text der Leiste
   const store = () => {
     const st = getStore();
     st.quran ||= {};
@@ -48,9 +50,13 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   $("qbPlay").innerHTML = `<span class="ico-play">${ICON.play}</span><span class="ico-pause" hidden>${ICON.pause}</span>`;
   $("qbSleep").innerHTML = `${ICON.moon}<span id="qbSleepLeft"></span>`;
   $("qbReps").innerHTML = REPS.map(([n, l]) => `<button type="button" class="chip mini" data-rep="${n}">${l}</button>`).join("") +
-    `<button type="button" class="chip mini" data-repsurah>Sure ↻</button>`;
-  $("qbSleepMenu").innerHTML = SLEEP.map(m => `<button type="button" class="chip mini" data-sleep="${m}">${m} min</button>`).join("") +
-    `<button type="button" class="chip mini" data-sleep="0">Aus</button>`;
+    `<button type="button" class="chip mini" data-repsurah data-lt="qRepSurah">${lt("qRepSurah")}</button>`;
+  // Texte der Leiste (auch bei Sprachwechsel)
+  function barTexts() {
+    $("qbSleepMenu").innerHTML = SLEEP.map(m => `<button type="button" class="chip mini" data-sleep="${m}">${lt("qMin", { n: m })}</button>`).join("") +
+      `<button type="button" class="chip mini" data-sleep="0">${lt("qSleepOff")}</button>`;
+  }
+  barTexts();
   $("qlReps").innerHTML = REPS.map(([n, l]) => `<button type="button" class="chip mini" data-rep="${n}">${l}</button>`).join("");
   $("qLearnCard").addEventListener("click", e => {
     const b = e.target.closest("button");
@@ -71,7 +77,8 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     errorTimer = setTimeout(() => { errorText = ""; renderBar(player.snapshot()); }, 6000);
     renderBar(player.snapshot());
   }
-  const chName = n => chapters[n - 1]?.name || `Sure ${n}`;
+  const chName = n => chapters[n - 1]?.name || lt("qSurahN", { n });
+  const posText = (s, a) => lt("qPos", { s: chName(s), a });
   const recName = id => RECITERS.find(r => r.id === id)?.name || id;
 
   // ---------- Mediensteuerung (Sperrbildschirm) ----------
@@ -79,9 +86,9 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     if (!("mediaSession" in navigator) || !ses) return;
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: `${chName(ses.s)} · Vers ${ses.a}`,
+        title: posText(ses.s, ses.a),
         artist: recName(ses.reciter),
-        album: MODE[ses.mode],
+        album: modeName(ses.mode),
         artwork: [{ src: "icons/icon-512.png", sizes: "512x512", type: "image/png" }]
       });
       const h = { play: () => player.toggle(), pause: () => player.pause(), previoustrack: () => player.prev(), nexttrack: () => player.next() };
@@ -93,14 +100,14 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   function renderHome() {
     const q = store();
     const L = q.listen, R = q.learn;
-    $("qListenPos").textContent = L.done ? "Koran komplett gehört – von vorn" : `${chName(L.s)} · Vers ${L.a}`;
-    $("qLearnPos").textContent = `${chName(R.s)} · Vers ${R.a}`;
+    $("qListenPos").textContent = L.done ? lt("qAllHeard") : posText(L.s, L.a);
+    $("qLearnPos").textContent = posText(R.s, R.a);
     $("qReciters").innerHTML = RECITERS.map(r =>
       `<button type="button" class="chip" data-reciter="${r.id}" aria-pressed="${r.id === q.reciter}">${esc(r.name)}</button>`).join("");
-    $("qRecNote").textContent = "Text läuft Vers für Vers mit";
-    $("qPage").textContent = `Seite ${q.page} von ${PAGES}`;
+    $("qRecNote").textContent = lt("qRecNote");
+    $("qPage").textContent = lt("pageOf", { p: q.page, t: PAGES });
     $("qPageBar").style.width = `${(q.page / PAGES) * 100}%`;
-    $("qLearnedCount").textContent = `${Object.keys(q.heard).length} gehört · ${Object.keys(q.learned).length} gelernt`;
+    $("qLearnedCount").textContent = lt("qHeardLearned", { h: Object.keys(q.heard).length, l: Object.keys(q.learned).length });
     renderList();
   }
 
@@ -111,9 +118,9 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qList").innerHTML = chapters.filter(c => !f || String(c.n) === f || norm(c.name).includes(norm(f)) || c.ar.includes(f)).map(c =>
       `<li><button type="button" class="qrow" data-open="${c.n}">
         <span class="qn">${c.n}</span>
-        <span class="qname">${esc(c.name)}<small>${c.verses} Verse${q.heard[c.n] ? ` · <span class="ok">✓ gehört</span>` : ""}${q.learned[c.n] ? ` · <span class="ok">✓ gelernt</span>` : ""}</small></span>
+        <span class="qname">${esc(c.name)}<small>${lt("qVerses", { n: c.verses })}${q.heard[c.n] ? ` · <span class="ok">✓ ${lt("qIsHeard")}</span>` : ""}${q.learned[c.n] ? ` · <span class="ok">✓ ${lt("qIsLearned")}</span>` : ""}</small></span>
         <span class="qar" lang="ar">${esc(c.ar)}</span>
-      </button></li>`).join("") || `<li class="empty">Keine Sure gefunden</li>`;
+      </button></li>`).join("") || `<li class="empty">${lt("qNoSurah")}</li>`;
   }
 
   // ---------- Lese-Ansicht ----------
@@ -127,31 +134,38 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qReader").hidden = false;
     $("qrTitle").textContent = c.name;
     $("qrAr").textContent = c.ar;
-    $("qrMeta").textContent = `${c.verses} Verse · Seite ${c.pages[0]}${c.pages[1] !== c.pages[0] ? "–" + c.pages[1] : ""} · ${c.place === "makkah" ? "mekkanisch" : "medinensisch"}`;
-    markToggles();
+    readerTexts();
     $("qShowDe").setAttribute("aria-pressed", String(q.showDe));
     $("qShowTr").setAttribute("aria-pressed", String(q.showTr));
     const showBasmala = c.bismillah && n !== 1;
     $("qText").innerHTML = (showBasmala ? `<p class="qbasmala" id="qBasmala" lang="ar" dir="rtl">${BASMALA}</p>` : "") +
       data.v.map(v => `<div class="qv" id="qv${v.a}" data-a="${v.a}">
         <p class="qar" lang="ar" dir="rtl">${v.w.map((w, i) => i === v.w.length - 1
-          ? `<span class="qtail"><span class="w" data-w="${i}">${esc(w)}</span>&nbsp;<button type="button" class="qnum" data-verse="${v.a}" aria-label="Vers ${v.a} abspielen">﴿${arNum(v.a)}﴾</button></span>`
+          ? `<span class="qtail"><span class="w" data-w="${i}">${esc(w)}</span>&nbsp;<button type="button" class="qnum" data-verse="${v.a}" aria-label="${esc(lt("qPlayVerse", { n: v.a }))}">﴿${arNum(v.a)}﴾</button></span>`
           : `<span class="w" data-w="${i}">${esc(w)}</span> `).join("")}</p>
         <p class="qtr" ${q.showTr ? "" : "hidden"}>${esc((v.tr || []).join(" "))}</p>
         <p class="qde" ${q.showDe ? "" : "hidden"}><span class="qdn">${v.a}</span> ${esc(v.de)}</p>
       </div>`).join("") +
-      `<p class="foot">${esc(data.de)} · Text: Quran.com (Uthmani)</p>`;
+      `<p class="foot">${esc(data.de)} · <span id="qTextSrc">${esc(lt("qTextSrc"))}</span></p>`;
     window.scrollTo(0, 0);
     paint(player.snapshot());
     renderMode(player.snapshot());
     if (focusAyah > 1) document.getElementById(`qv${focusAyah}`)?.scrollIntoView({ block: "center" });
   }
 
+  // Texte der Lese-Ansicht, die von der Sprache abhängen (auch bei Sprachwechsel)
+  function readerTexts() {
+    const c = chapters[view.s - 1];
+    if (!c) return;
+    $("qrMeta").textContent = `${lt("qVerses", { n: c.verses })} · ${lt("qPageN", { p: `${c.pages[0]}${c.pages[1] !== c.pages[0] ? "–" + c.pages[1] : ""}` })} · ${lt(c.place === "makkah" ? "qMakki" : "qMadani")}`;
+    markToggles();
+  }
+
   function markToggles() {
     const q = store();
-    for (const [id, m, label] of [["qrHeard", q.heard, "Gehört"], ["qrLearned", q.learned, "Gelernt"]]) {
+    for (const [id, m, label, tick] of [["qrHeard", q.heard, "qHeard", "qHeardTick"], ["qrLearned", q.learned, "qLearned", "qLearnedTick"]]) {
       $(id).setAttribute("aria-pressed", String(Boolean(m[view.s])));
-      $(id).innerHTML = m[view.s] ? `${ICON.check} ${label}` : `${label} abhaken`;
+      $(id).innerHTML = m[view.s] ? `${ICON.check} ${lt(label)}` : lt(tick);
     }
   }
 
@@ -212,12 +226,12 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qText").classList.toggle("learning", learning);
     $("qLearnCard").hidden = !learning;
     if (!learning) return;
-    $("qlVerse").textContent = `Lernen · Vers ${ses.a} von ${snap.verses}`;
+    $("qlVerse").textContent = lt("qlVerseOf", { a: ses.a, t: snap.verses });
     const r = snap.rep;
-    $("qlRound").textContent = r.total === 0 ? "Wiederholung ∞" : r.total > 1 ? `Durchgang ${Math.min(r.round, r.total)} von ${r.total}` : "";
+    $("qlRound").textContent = r.total === 0 ? lt("qRepInf") : r.total > 1 ? lt("qRound", { n: Math.min(r.round, r.total), t: r.total }) : "";
     const qp = $("qlPlay");
     if (qp.dataset.st !== String(snap.playing)) { qp.dataset.st = String(snap.playing); qp.innerHTML = snap.playing ? ICON.pause : ICON.play; }
-    $("qlPlay").setAttribute("aria-label", snap.playing ? "Pause" : "Abspielen");
+    $("qlPlay").setAttribute("aria-label", lt(snap.playing ? "qPause" : "qPlay"));
     const q = store();
     $("qlReps").querySelectorAll("[data-rep]").forEach(b => b.setAttribute("aria-pressed", String(q.rep === +b.dataset.rep)));
   }
@@ -232,14 +246,14 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     if (!ses) { $("qbTitle").textContent = errorText; $("qbSub").textContent = ""; return; }
     $("qbPlay").querySelector(".ico-play").hidden = snap.playing;
     $("qbPlay").querySelector(".ico-pause").hidden = !snap.playing;
-    $("qbPlay").setAttribute("aria-label", snap.playing ? "Pause" : "Abspielen");
-    $("qbTitle").innerHTML = `<span class="qbn">${esc(chName(ses.s))}</span><span class="qbv">&nbsp;· Vers ${ses.a}</span>`;
+    $("qbPlay").setAttribute("aria-label", lt(snap.playing ? "qPause" : "qPlay"));
+    $("qbTitle").innerHTML = `<span class="qbn">${esc(chName(ses.s))}</span><span class="qbv">&nbsp;· ${esc(lt("qVerseN", { n: ses.a }))}</span>`;
     const unsureLearn = snap.pos.unsure && ses.mode === "learn";
-    $("qbSub").textContent = errorText || `${MODE[ses.mode]} · ${recName(ses.reciter)}${snap.loading ? " · lädt …" : ""}${
-      unsureLearn ? " · hier ungenau, Wiederholen aus" : snap.pos.unsure ? " · Mitlesen hier ungenau" : ""}`;
+    $("qbSub").textContent = errorText || `${modeName(ses.mode)} · ${recName(ses.reciter)}${snap.loading ? ` · ${lt("qLoadingSub")}` : ""}${
+      unsureLearn ? ` · ${lt("qUnsureLearn")}` : snap.pos.unsure ? ` · ${lt("qUnsure")}` : ""}`;
     const left = snap.sleepLeft;
-    $("qbSleepLeft").textContent = left ? `${Math.ceil(left / 60000)} min` : "";
-    $("qbSleep").setAttribute("aria-label", left ? `Sleep-Timer: noch ${Math.ceil(left / 60000)} Minuten` : "Sleep-Timer");
+    $("qbSleepLeft").textContent = left ? lt("qMin", { n: Math.ceil(left / 60000) }) : "";
+    $("qbSleep").setAttribute("aria-label", left ? lt("qSleepLeft", { n: Math.ceil(left / 60000) }) : lt("qSleep"));
     $("qbSleep").setAttribute("aria-pressed", String(Boolean(left)));
     $("qbLearn").hidden = ses.mode !== "learn";
     const q = store();
@@ -281,8 +295,8 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     lastSesS = ss;
     if (!$("qHome").hidden) {
       const q = store();
-      $("qListenPos").textContent = q.listen.done ? "Koran komplett gehört – von vorn" : `${chName(q.listen.s)} · Vers ${q.listen.a}`;
-      $("qLearnPos").textContent = `${chName(q.learn.s)} · Vers ${q.learn.a}`;
+      $("qListenPos").textContent = q.listen.done ? lt("qAllHeard") : posText(q.listen.s, q.listen.a);
+      $("qLearnPos").textContent = posText(q.learn.s, q.learn.a);
     }
   }
 
@@ -317,8 +331,8 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   async function todayCards() {
     const q = store();
     const out = [
-      { go: "listen", label: lt("cListen"), value: q.listen.done ? "–" : `${chName(q.listen.s)} · Vers ${q.listen.a}`, pct: (Object.keys(q.heard).length / 114) * 100 },
-      { go: "learn", label: lt("cLearn"), value: `${chName(q.learn.s)} · Vers ${q.learn.a}`, pct: (Object.keys(q.learned).length / 114) * 100 },
+      { go: "listen", label: lt("cListen"), value: q.listen.done ? "–" : posText(q.listen.s, q.listen.a), pct: (Object.keys(q.heard).length / 114) * 100 },
+      { go: "learn", label: lt("cLearn"), value: posText(q.learn.s, q.learn.a), pct: (Object.keys(q.learned).length / 114) * 100 },
       { go: "page", label: lt("cPage"), value: lt("pageOf", { p: q.page, t: PAGES }), pct: (q.page / PAGES) * 100 }
     ];
     try {
@@ -349,10 +363,15 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   }
 
   // Sprache des Lernen-Tabs
+  // (gilt für den Tab und die Player-Leiste #qBar; data-lta = aria-label)
   function applyLearnLang() {
     setLearnLang(getLang());
-    document.querySelectorAll("#viewLearn [data-lt]").forEach(el => { el.textContent = lt(el.dataset.lt); });
-    document.querySelectorAll("#viewLearn [data-ltph]").forEach(el => { el.placeholder = lt(el.dataset.ltph); });
+    const all = sel => document.querySelectorAll(`#viewLearn ${sel}, #qBar ${sel}`);
+    all("[data-lt]").forEach(el => { el.textContent = lt(el.dataset.lt); });
+    all("[data-ltph]").forEach(el => { el.placeholder = lt(el.dataset.ltph); });
+    all("[data-lta]").forEach(el => { el.setAttribute("aria-label", lt(el.dataset.lta)); });
+    // Hinweis: Inhalte (Übersetzungen) gibt es derzeit nur auf Deutsch
+    all(".lt-de-note").forEach(el => { el.hidden = learnLang() === "de"; });
   }
   applyLearnLang();
 
@@ -441,7 +460,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   for (const ev of ["wheel", "touchmove"]) addEventListener(ev, () => { userScrollAt = Date.now(); }, { passive: true });
 
   showSeg(seg);
-  loadChapters().then(c => { chapters = c; renderHome(); if (seg === "today") today.render(); }).catch(() => { $("qList").innerHTML = `<li class="empty">Suren konnten nicht geladen werden</li>`; });
+  loadChapters().then(c => { chapters = c; renderHome(); if (seg === "today") today.render(); }).catch(() => { $("qList").innerHTML = `<li class="empty">${lt("qLoadErr")}</li>`; });
 
   return {
     isPlaying: () => !audio.paused,
@@ -451,6 +470,21 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
       else if (!view.data) renderHome();
       if (seg !== "quran") showSeg(seg);
     },
-    setLang() { applyLearnLang(); if (isShown()) showSeg(seg); }
+    setLang() {
+      // alle Bereiche in der neuen Sprache neu zeichnen, ohne Ansicht oder Scroll-Position zu verlieren
+      applyLearnLang();
+      barTexts();
+      if (chapters.length) {
+        if (view.data) {
+          readerTexts();
+          $("qText").querySelectorAll(".qnum").forEach(b => b.setAttribute("aria-label", lt("qPlayVerse", { n: b.dataset.verse })));
+          const src = $("qTextSrc"); if (src) src.textContent = lt("qTextSrc");
+        } else renderHome();
+      }
+      const snap = player.snapshot();
+      renderBar(snap); renderMode(snap); setMediaSession(snap.session);
+      duas.relang(); hadith.relang(); wunder.relang();
+      if (seg === "today" && isShown()) today.render();
+    }
   };
 }

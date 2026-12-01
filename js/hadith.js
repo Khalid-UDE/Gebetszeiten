@@ -1,6 +1,6 @@
 // Tab „Lernen“ – Bereich Hadithe: Sahih al-Bukhari und Sahih Muslim nach Büchern/Kapiteln,
 // schlaue Suche, Lese-Tracker. Doppelungen (Nebenketten, Wiederholungen, in beiden Sammlungen) nur einmal.
-import { lt } from "./learn-i18n.js";
+import { lt, learnLang } from "./learn-i18n.js";
 import { logOnce } from "./activity.js";
 
 const $ = id => document.getElementById(id);
@@ -99,6 +99,8 @@ export function initHadith({ store, save, onActivity = () => {} }) {
   }
 
   const bookTitle = (coll, b) => index[coll].books.find(x => x.b === b);
+  // Buchtitel: Deutsch (falls vorhanden) nur in deutscher Oberfläche, sonst der englische Titel der Quelle
+  const bookName = bk => (learnLang() === "de" ? bk.de || bk.en : bk.en || bk.de) || "";
   const isMain = h => !h.of && !h.rep;
   const isRead = (coll, h) => Boolean(S().read[h._k || canon(coll, h)]);
 
@@ -113,13 +115,13 @@ export function initHadith({ store, save, onActivity = () => {} }) {
     $("hResume").hidden = !p;
     if (p) {
       const bt = bookTitle(p.coll, p.b);
-      $("hResumePos").textContent = `${COLL[p.coll]} ${p.n} · ${bt ? bt.de || bt.en : ""}`;
+      $("hResumePos").textContent = `${COLL[p.coll]} ${p.n} · ${bt ? bookName(bt) : ""}`;
     }
     const perBook = {};
     for (const v of Object.values(s.read)) if (typeof v === "string") perBook[v] = (perBook[v] || 0) + 1;
     $("hBooks").innerHTML = index[s.coll].books.map(bk => `<li><button type="button" class="qrow" data-hbook="${bk.b}">
         <span class="qn">${bk.b}</span>
-        <span class="qname">${esc(bk.de || bk.en)}<small>${esc(bk.en)} · ${bk.first}–${bk.last}${perBook[`${s.coll}:${bk.b}`] ? ` · <span class="ok">✓ ${perBook[`${s.coll}:${bk.b}`]}</span>` : ""}</small></span>
+        <span class="qname">${esc(bookName(bk))}<small>${learnLang() === "de" ? `${esc(bk.en)} · ` : ""}${bk.first}–${bk.last}${perBook[`${s.coll}:${bk.b}`] ? ` · <span class="ok">✓ ${perBook[`${s.coll}:${bk.b}`]}</span>` : ""}</small></span>
         <span class="qar" lang="ar">${esc(bk.ar || "")}</span>
       </button></li>`).join("");
     $("hCredits").textContent = lt("hCredits");
@@ -173,7 +175,7 @@ export function initHadith({ store, save, onActivity = () => {} }) {
     const data = await loadBook(coll, b);
     view = { coll, b, data, shown: 0, list: [] };
     const bt = bookTitle(coll, b);
-    $("hTitle").textContent = bt ? (bt.de || bt.en) : `${COLL[coll]} ${b}`;
+    $("hTitle").textContent = bt ? bookName(bt) : `${COLL[coll]} ${b}`;
     $("hMeta").textContent = `${index[coll].title} · ${bt ? bt.en : ""} · ${lt("hCount", { n: data.h.filter(isMain).length })}`;
     $("hTitleAr").textContent = bt?.ar || "";
     const s = S();
@@ -254,9 +256,9 @@ export function initHadith({ store, save, onActivity = () => {} }) {
     $("hResults").innerHTML = hits.slice(0, 60).map(({ coll, b, h }) => {
       const txt = h.de || h.en || "";
       return `<li><button type="button" class="dcard" data-hopen="${coll}:${b}:${esc(h.id)}">
-        <span class="dtitle">${COLL[coll]} ${esc(h.n)}${h.agreed ? " · Muttafaqun ʿalaih" : ""}${isRead(coll, h) ? ` <span class="dbadge">✓</span>` : ""}</span>
+        <span class="dtitle">${COLL[coll]} ${esc(h.n)}${h.agreed ? ` · ${lt("hAgreedShort")}` : ""}${isRead(coll, h) ? ` <span class="dbadge">✓</span>` : ""}</span>
         <span class="dsub">${esc(txt.slice(0, 180))}${txt.length > 180 ? " …" : ""}</span>
-        <span class="dref">${esc((bookTitle(coll, b) || {}).de || "")}</span>
+        <span class="dref">${esc(bookName(bookTitle(coll, b) || {}))}</span>
       </button></li>`;
     }).join("") || `<li class="empty">${lt("hNoHits")}</li>`;
   }
@@ -296,7 +298,22 @@ export function initHadith({ store, save, onActivity = () => {} }) {
   let st = 0;
   $("hSearch").addEventListener("input", () => { clearTimeout(st); st = setTimeout(runSearch, 250); });
 
+  // Sprache gewechselt: offene Ansicht neu zeichnen
+  function relang() {
+    if (!index) return;
+    if (!$("hBook").hidden && view.data) {
+      const bt = bookTitle(view.coll, view.b);
+      $("hTitle").textContent = bt ? bookName(bt) : `${COLL[view.coll]} ${view.b}`;
+      $("hMeta").textContent = `${index[view.coll].title} · ${bt ? bt.en : ""} · ${lt("hCount", { n: view.data.h.filter(isMain).length })}`;
+      renderBookList();
+    } else if ($("hBook").hidden) {
+      renderHome();
+      if ($("hSearch").value.trim()) runSearch();
+    }
+  }
+
   return {
+    relang,
     async shown() {
       try {
         await loadIndex();

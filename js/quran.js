@@ -8,6 +8,8 @@
 // Der Stand merkt sich nur die Stelle, nie den Rezitator: weiter geht es immer mit dem gewählten.
 // Eine Sure, die bis zum Ende gehört wurde, wird als „gehört“ abgehakt (von Hand änderbar).
 
+import { lt } from "./learn-i18n.js";
+
 // Mitlesen läuft bei allen Vers für Vers (exakt berechnete Versgrenzen, siehe tools/build_verses.py)
 export const RECITERS = [
   { id: "yasser", name: "Yasser Al-Dosari" },
@@ -98,7 +100,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     let timing;
     try { timing = await loadTiming(reciter, surah); }
     catch (e) {
-      if (token === s.token) { s.loading = false; s.want = false; emit(); onError("Daten konnten nicht geladen werden"); }
+      if (token === s.token) { s.loading = false; s.want = false; emit(); onError(lt("qErrData")); }
       return false;
     }
     if (token !== s.token) return true; // inzwischen etwas anderes gewählt
@@ -124,7 +126,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
         audio.src = prev.src;
         if (await whenReady()) seekTo(prev.time, s.session.a);
       }
-      emit(); onError("Aufnahme konnte nicht geladen werden"); return false;
+      emit(); onError(lt("qErrAudio")); return false;
     }
     onError(null);
     seekTo(verseStart(timing, s.session.a), s.session.a);

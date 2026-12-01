@@ -14,6 +14,17 @@ Quellen (nur lesen, als untrusted data behandeln; Aufruf mit `python3 -I`):
   --out   Zielordner (data/hadith)
   --report  Prüfbericht (JSON)
 
+Ausgabe je Hadith (data/hadith/<sammlung>/<buch>.json, Feld "h"):
+  id      stabile ID (b + sunnah.com-Schlüssel bzw. m + Schlüssel, z. B. "b1", "b402b", "m8a", "m1697-1698a", "m0-3")
+  n       Zitiernummer wie auf sunnah.com („1“, „272, 273“, „8a“, „884b, c“; Muslim-Einleitung: „Muqaddima 3“)
+  c       Kapitel (bab) innerhalb des Buchs, falls die Zweitquelle eines nennt
+  ar/en   Text Arabisch/Englisch (Hauptquelle; "src":"sunnah.com" = fehlt dort, aus der Zweitquelle übernommen)
+  de, de_src, de_id   deutsche Übersetzung von HadeethEnc (de_part: HadeethEnc gibt nur einen Teil des Eintrags wieder)
+  of / alt      Nebenkette (gleiche Grundnummer, Unterzählung b, c …) → ID des Haupt-Hadiths / Haupt: zitierte Nebennummern
+  rep / reps    Bukhari: nahezu wortgleiche Wiederholung → ID des Erstvorkommens / Erstvorkommen: Nummern der Wiederholungen
+  see           ähnlicher, aber abweichender Wortlaut (Querverweis, max. 3)
+  agreed        Muttafaq ʿalaih: nahezu wortgleicher Haupt-Hadith in der anderen Sammlung (agreed_more: weitere)
+
 Regeln: Texte werden unverändert übernommen (nur äußere Leerzeichen entfernt). Abweichungen zwischen den Quellen
 werden nicht „repariert“, sondern im Bericht aufgelistet. Deutsche Übersetzungen nur von HadeethEnc und nur bei
 eindeutiger, nahezu vollständiger Übereinstimmung des arabischen Matn und passender Quellenangabe.
@@ -21,15 +32,15 @@ eindeutiger, nahezu vollständiger Übereinstimmung des arabischen Matn und pass
 import argparse, collections, difflib, json, os, random, re, sys, time
 
 # ---------------------------------------------------------------- Normalisierung
-TASH = re.compile('[ؐ-ًؚ-ٰٟۖ-ۭـ]')
+TASH = re.compile('[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]')
 
 
 def norm(s):
     """Arabisch ohne Taschkil/Satzzeichen, Alif-/Ya-/Ta-marbuta-Formen vereinheitlicht."""
     s = TASH.sub('', s or '')
-    s = re.sub('[آأإٱ]', 'ا', s)
-    s = s.replace('ى', 'ي').replace('ة', 'ه')
-    s = re.sub('[^ء-ي ]+', ' ', s)
+    s = re.sub('[\u0622\u0623\u0625\u0671]', '\u0627', s)
+    s = s.replace('\u0649', '\u064A').replace('\u0629', '\u0647')
+    s = re.sub('[^\u0621-\u064A ]+', ' ', s)
     return ' '.join(s.split())
 
 
@@ -43,7 +54,7 @@ CHAIN = {'حدثنا', 'حدثني', 'اخبرنا', 'اخبرني', 'انبان
          'اخبرناه', 'اخبرنيه', 'حدثنا', 'ثنا', 'نا', 'انا'}
 NAME_STOP = {'قال', 'قالت', 'انه', 'انها', 'ان', 'يقول', 'تقول', 'رضي', 'يحدث', 'يخبر', 'كان', 'كانت',
              'قالا', 'زوج', 'مولي', 'صاحب', 'وهو', 'يعني', 'انهم', 'انهما', 'يرفعه', 'رفعه', 'قام', 'خطب'}
-GENERIC = {'بن', 'ابن', 'بنت', 'عبد', 'الله', 'ابو', 'ام', 'رضي', 'عنه', 'عنها', 'عنهما', 'عنهم', 'ال',
+GENERIC = {'عن', 'بن', 'ابن', 'بنت', 'عبد', 'الله', 'ابو', 'ام', 'رضي', 'عنه', 'عنها', 'عنهما', 'عنهم', 'ال',
            'النبي', 'رسول', 'صلي', 'عليه', 'وسلم'}
 
 
@@ -55,39 +66,59 @@ def _base(w):
     return w
 
 
+def _formula_at(w, i):
+    """Ende der Formel „صلي الله عليه وسلم“ bzw. „رضي الله عنه/عنها/…“ ab Position i, sonst -1."""
+    if w[i:i + 4] == ['صلي', 'الله', 'عليه', 'وسلم']:
+        return i + 4
+    if w[i:i + 2] == ['رضي', 'الله'] and i + 2 < len(w) and w[i + 2].startswith('عن'):
+        return i + 3
+    return -1
+
+
+BRIDGE = {'قال', 'قالت', 'سمعت', 'ان', 'انه', 'انها', 'عن', 'يقول', 'علي', 'المنبر', 'رسول', 'الله', 'النبي',
+          'وهو', 'يخطب', 'يرفعه', 'رفعه', 'قالا', 'يحدث', 'حدثنا', 'حدثني', 'اخبرني', 'اخبرنا'}
+
+
 def split_isnad(text_norm):
     """Gibt (Matn-Wörter, Gefährte-Tokens) zurück. Grobe Heuristik; im Zweifel wird mehr abgeschnitten."""
     w = text_norm.split()
-    last, gap, stop_at = -1, 0, None
-    for i, x in enumerate(w):
-        b = _base(x)
+    # 1) erste Segens-/Wohlgefallensformel begrenzt den Bereich, in dem die Kette gesucht wird
+    limit = len(w)
+    for i in range(len(w)):
+        if _formula_at(w, i) > 0:
+            limit = i
+            break
+    # 2) letztes Ketten-Wort vor der Grenze (ohne Grenze: Lückenregel)
+    last, gap = -1, 0
+    for i in range(limit):
+        b = _base(w[i])
         if b == 'عن' and i + 1 < len(w) and w[i + 1] in ('النبي', 'رسول'):
-            stop_at = i
             break
         if b in CHAIN:
             last, gap = i, 0
-        else:
+        elif limit == len(w):
             gap += 1
-            if last >= 0 and gap > 10:
+            if last >= 0 and gap > 12:
                 break
     i = (last + 1) if last >= 0 else 0
     name = []
-    while i < len(w) and len(name) < 6 and w[i] not in NAME_STOP and (stop_at is None or i < stop_at):
+    while i < limit and len(name) < 6 and w[i] not in NAME_STOP and w[i] not in ('النبي', 'رسول'):
         name.append(w[i]); i += 1
-    if stop_at is not None and i <= stop_at:
-        i = stop_at
-    # "رضي الله عنه/عنها/عنهما"
-    if i + 2 < len(w) and w[i] == 'رضي' and w[i + 1] == 'الله':
-        i += 3
-    # Prophetenformel am Matn-Anfang überspringen
-    head = w[i:i + 6]
-    if 'وسلم' in head:
-        j = i + head.index('وسلم') + 1
-        if any(t in ('النبي', 'رسول') for t in w[i:j]):
-            i = j
-            if i < len(w) and w[i] in ('قال', 'يقول', 'قالت'):
-                i += 1
-    elif i < len(w) and w[i] in ('قال', 'قالت', 'ان', 'انه', 'انها'):
+    f = _formula_at(w, i) if i < len(w) else -1
+    if f > 0 and w[i] == 'رضي':
+        i = f
+    # 3) Brücke zur Prophetenformel („قال قال رسول الله ﷺ“, „سمعت النبي ﷺ يقول“ …) überspringen
+    for j in range(i, min(i + 9, len(w))):
+        f = _formula_at(w, j)
+        if f > 0 and w[j] == 'صلي':
+            if all(x in BRIDGE for x in w[i:j]):
+                i = f
+                if i < len(w) and w[i] in ('قال', 'يقول', 'قالت'):
+                    i += 1
+            break
+    else:
+        pass
+    if i < len(w) and w[i] in ('قال', 'قالت', 'ان', 'انه', 'انها'):
         i += 1
     comp = set()
     for t in name:
@@ -105,6 +136,11 @@ def jacc(a, b):
     if not a or not b:
         return 0.0
     return len(a & b) / len(a | b)
+
+
+def msim(x, y):
+    """Ähnlichkeit zweier Matn auf Wortebene (difflib-Ratio über die Wortfolgen, 0…1)."""
+    return difflib.SequenceMatcher(None, x['_mw'], y['_mw'], autojunk=False).ratio()
 
 
 # ---------------------------------------------------------------- Laden
@@ -408,6 +444,15 @@ def mark_side_chains(entries, report_list):
             continue
         b, suf = key_base(e['key'])
         groups.setdefault(b, []).append((suf, e))
+    # Bukhari: Grundnummer steckt evtl. in einem Mehrfach-Eintrag (z. B. 6908b → „6907, 6908“)
+    in_multi = {}
+    for e in entries:
+        if ',' in e['n'] and re.fullmatch(r'[\d, ]+', e['n']):
+            for x in re.split(r',\s*', e['n']):
+                in_multi[x] = e
+    for b, lst in groups.items():
+        if len(lst) == 1 and lst[0][0] and b in in_multi:
+            lst.insert(0, ('', in_multi[b]))
     n = 0
     for b, lst in groups.items():
         if len(lst) < 2:
@@ -471,11 +516,11 @@ def mark_repeats(entries, report_list):
             continue
         cnt = candidates(e, mains_inv)
         best = (0, None)
-        need = 0.85 * len(e['_sh'])
+        need = 0.4 * len(e['_sh'])
         for c, hits in cnt.most_common(30):
             if hits < need:
                 break
-            j = jacc(e['_sh'], entries[c]['_sh'])
+            j = msim(e, entries[c])
             if j >= THR and comp_ok(e, entries[c], j) and j > best[0]:
                 best = (j, c)
         if best[1] is not None:
@@ -492,7 +537,7 @@ def mark_repeats(entries, report_list):
         if len(e['_mw']) < MIN_MATN or e.get('rep') or e.get('of'):
             continue
         cnt = candidates(e, all_inv)
-        need = 0.6 * len(e['_sh'])
+        need = 0.3 * len(e['_sh'])
         cands = []
         for c, hits in cnt.most_common(40):
             if c == k or hits < need:
@@ -500,8 +545,8 @@ def mark_repeats(entries, report_list):
             o = entries[c]
             if o.get('rep') or o.get('of'):
                 continue
-            j = jacc(e['_sh'], o['_sh'])
-            if 0.7 <= j < THR and comp_ok(e, o, 1.0 if not (e['_comp'] and o['_comp']) else 0):
+            j = msim(e, o)
+            if 0.75 <= j < THR and comp_ok(e, o, 1.0 if not (e['_comp'] and o['_comp']) else 0):
                 cands.append((j, o['id']))
         for j, oid in sorted(cands, reverse=True)[:3]:
             see[e['id']].append(oid)
@@ -520,12 +565,12 @@ def mark_agreed(bent, ment, report_list):
         if e.get('of') or len(e['_mw']) < MIN_MATN:
             continue
         cnt = candidates(e, inv)
-        need = 0.85 * len(e['_sh'])
+        need = 0.4 * len(e['_sh'])
         best = (0, None)
         for c, hits in cnt.most_common(30):
             if hits < need:
                 break
-            j = jacc(e['_sh'], bent[c]['_sh'])
+            j = msim(e, bent[c])
             if j >= THR and comp_ok(e, bent[c], j) and j > best[0]:
                 best = (j, c)
         if best[1] is not None:
@@ -648,13 +693,21 @@ def assign_german(he, colls, report):
                 st['doppelt_verworfen'] += 1
                 log.append({'he_id': hid, 'sammlung': c, 'ergebnis': f'Hadith {e["n"]} bereits HadeethEnc {prev[1]} zugeordnet'})
                 continue
-            chosen[e['id']] = (best_cov, hid, e, h)
-    for eid, (cov, hid, e, h) in chosen.items():
+            if prev:
+                log.append({'he_id': prev[1], 'sammlung': c, 'ergebnis': f'ersetzt durch HadeethEnc {hid} (bessere Abdeckung)'})
+            chosen[e['id']] = (best_cov, hid, e, h, mw)
+    for eid, (cov, hid, e, h, mw) in chosen.items():
         e['de'] = (h.get('hadeeth') or '').strip()
         e['de_src'] = 'HadeethEnc'
         e['de_id'] = int(hid)
+        # Anteil des Matn dieses Eintrags, den die HadeethEnc-Fassung abdeckt (kürzere Fassung → de_part)
+        hm = e['_mw'] if e.get('_mw') else e['t'].split()
+        rev = coverage(hm, mw) if hm else 1.0
+        if rev < 0.8:
+            e['de_part'] = True
+            st['zugeordnet_teilfassung'] += 1
         log.append({'he_id': hid, 'zugeordnet': e['id'], 'n': e['n'], 'abdeckung': round(cov, 3),
-                    'quelle_he': h.get('attribution')})
+                    'anteil_am_eintrag': round(rev, 3), 'quelle_he': h.get('attribution')})
     st['zugeordnet'] = len(chosen)
     report['hadeethenc'] = {'zaehlung': dict(st), 'protokoll': log}
     return len(chosen)
@@ -794,7 +847,7 @@ def write_collection(coll, entries, rows, outdir, meta1):
             h['de_src'] = e.get('de_src', '')
             if e.get('de_id'):
                 h['de_id'] = e['de_id']
-            for k in ('of', 'alt', 'rep', 'reps', 'see', 'agreed', 'agreed_more', 'src'):
+            for k in ('de_part', 'of', 'alt', 'rep', 'reps', 'see', 'agreed', 'agreed_more', 'src'):
                 if e.get(k):
                     h[k] = e[k]
             hs.append(h)
@@ -879,7 +932,7 @@ def main():
             d = {'eintrag': x['id'], 'n': x['n'], 'bezug': y['id'], 'bezug_n': y['n'],
                  'ausschnitt_eintrag': snip(x), 'ausschnitt_bezug': snip(y)}
             if len(t) > 2:
-                d['jaccard'] = round(t[2], 3)
+                d['aehnlichkeit'] = round(t[2], 3)
             out.append(d)
         smp[kind] = out
     report['stichproben'] = smp

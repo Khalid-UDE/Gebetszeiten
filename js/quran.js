@@ -1,7 +1,9 @@
 // Koran: Daten laden und Wiedergabe steuern (ohne Oberfläche, damit es testbar bleibt).
 //
-// Zwei Arten:
-//  - "listen": Hören (läuft von Sure zu Sure). Der Hör-Stand ist immer die zuletzt gehörte Stelle.
+// Arten:
+//  - "listen": Weiterhören – läuft Vers für Vers und von Sure zu Sure.
+//  - "free":   Nur anhören – diese eine Sure, hält an ihrem Ende an.
+//  Bei beiden ist der Hör-Stand immer die zuletzt gehörte Stelle.
 //  - "learn":  Lernen mit eigenem Stand und Vers-Wiederholung.
 // Der Stand merkt sich nur die Stelle, nie den Rezitator: weiter geht es immer mit dem gewählten.
 // Eine Sure, die bis zum Ende gehört wurde, wird als „gehört“ abgehakt (von Hand änderbar).
@@ -173,7 +175,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
       setMediaSession(ses);
     }
     // Nächste Sure schon vorladen, damit es bei gesperrtem Bildschirm ohne Pause weitergeht
-    if (ses.mode !== "learn" && ses.s < SURAHS && audio.duration - audio.currentTime < 60) loadTiming(q().reciter, ses.s + 1).catch(() => {});
+    if (ses.mode === "listen" && ses.s < SURAHS && audio.duration - audio.currentTime < 60) loadTiming(q().reciter, ses.s + 1).catch(() => {});
     if (pos.v !== s.last.v || pos.w !== s.last.w) { s.last = { v: pos.v, w: pos.w }; emit(); }
     checkSleep();
   }
@@ -207,9 +209,10 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
       emit();
       return;
     }
-    // Hören: Sure abhaken, weiter mit der nächsten Sure
+    // Hören: Sure abhaken; beim Weiterhören geht es mit der nächsten Sure weiter
     (q().heard ||= {})[ses.s] = Date.now();
     store.save();
+    if (ses.mode === "free") { s.want = false; emit(); return; }
     if (ses.s < SURAHS) await open(ses.mode, ses.s + 1, 1);
     else { if (ses.mode === "listen") { q().listen = { s: 1, a: 1, done: true }; store.save(); } emit(); }
   }

@@ -59,13 +59,18 @@ test("Hör-Stand ist immer die zuletzt gehörte Stelle – Lern-Stand bleibt", a
   assert.deepEqual(data.learn, { s: 112, a: 1 });
 });
 
-test("Ende einer Sure hakt sie als gehört ab", async () => {
+test("Ende einer Sure hakt sie als gehört ab; Nur anhören hält an", async () => {
   const { audio, data, player } = setup();
   await player.free(112, 4);
   audio.fire("ended");
   await new Promise(r => setTimeout(r, 0));
   assert.ok(data.heard[112]);
-  assert.equal(player.session.s, 113);
+  assert.equal(player.session.s, 112, "Nur anhören: keine nächste Sure");
+  await player.listenFrom(113, 5);
+  audio.fire("ended");
+  await new Promise(r => setTimeout(r, 0));
+  assert.ok(data.heard[113]);
+  assert.equal(player.session.s, 114, "Weiterhören: nächste Sure");
 });
 
 test("Weiterhören startet am Stand – mit dem aktuell gewählten Rezitator", async () => {

@@ -7,7 +7,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const AR = "٠١٢٣٤٥٦٧٨٩";
 const arNum = n => String(n).replace(/\d/g, d => AR[d]);
 const BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
-const MODE = { listen: "Hören", free: "Hören", learn: "Lernen" };
+const MODE = { listen: "Weiterhören", free: "Nur anhören", learn: "Lernen" };
 const REPS = [[1, "1×"], [3, "3×"], [5, "5×"], [0, "∞"]];
 const SLEEP = [15, 30, 45, 60];
 
@@ -273,6 +273,11 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
       case "qrLearn": {
         const a = q.learn.s === view.s ? q.learn.a : 1;
         return player.learn(view.s, a);
+      }
+      case "qrListenHere": {
+        // in dieser Sure: am Hör-Stand weiter, falls er hier liegt, sonst ab Vers 1
+        const a = q.listen.s === view.s && !q.listen.done ? q.listen.a : 1;
+        return player.listenFrom(view.s, a);
       }
       case "qrLearned": case "qrHeard": {
         // abhaken / enthaken

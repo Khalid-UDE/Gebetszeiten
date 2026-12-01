@@ -1,5 +1,6 @@
 // Tab „Lernen“ – Bereich Koran: Suren-Liste, Lese-Ansicht mit Mitlesen, Player, Stände.
 import { RECITERS, SURAHS, PAGES, createPlayer, loadChapters, loadSurah } from "./quran.js";
+import { initDuas } from "./duas.js";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -225,9 +226,22 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   }
 
   // ---------- Bedienung ----------
+  const duas = initDuas({ store: getStore, save });
+  let seg = "quran";
+  function showSeg(sg) {
+    seg = sg;
+    $("qView").hidden = sg !== "quran";
+    $("dView").hidden = sg !== "duas";
+    document.querySelectorAll("[data-seg]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.seg === sg)));
+    if (sg === "duas") duas.shown();
+    window.scrollTo(0, 0);
+  }
+
   $("viewLearn").addEventListener("click", async e => {
     const b = e.target.closest("button");
     if (!b) return;
+    if (b.dataset.seg) return showSeg(b.dataset.seg);
+    if (b.closest("#dView")) return;
     const q = store();
     player.prime(); // iOS: Ton in der Tipp-Aktion freigeben
     if (b.dataset.open) return openReader(+b.dataset.open);

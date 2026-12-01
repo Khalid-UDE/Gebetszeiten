@@ -1,0 +1,162 @@
+// Tab „Lernen“ – Bereich Duas: schlaue Suche, Themen, Lernansicht, „auswendig gelernt“.
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Häufige Themen oben als Chips
+export const TOPICS = ["Morgen & Abend", "Schlaf", "Gesundheit", "Sorgen & Angst", "Familie", "Vergebung", "Schutz",
+  "Dankbarkeit", "Gebet", "Reise", "Essen", "Tod & Trauer", "Schwierigkeiten", "Alltag"];
+
+// Schlaue Suche: Suchwort → passende Themen (auch verwandte Wörter)
+const SYNONYMS = {
+  "Gesundheit": ["gesund", "krank", "krankheit", "heil", "heilung", "schmerz", "arzt", "genes", "leid", "wohlergehen", "kranken"],
+  "Sorgen & Angst": ["sorge", "angst", "kummer", "traurig", "trauer", "not", "bedräng", "stress", "depress", "furcht", "unruhe", "beistand", "hilfe"],
+  "Schwierigkeiten": ["schwer", "problem", "schulden", "geduld", "standhaft", "beistand", "hilfe", "erleichter", "stärke", "kraft"],
+  "Familie": ["eltern", "mutter", "vater", "familie", "verwandt", "geschwister", "bruder", "schwester", "kinder"],
+  "Ehe": ["ehe", "heirat", "hochzeit", "frau", "mann", "partner", "ehefrau", "ehemann"],
+  "Kinder": ["kind", "kinder", "sohn", "tochter", "baby", "geburt", "nachkommen", "schwanger"],
+  "Vergebung": ["vergeb", "verzeih", "reue", "sünde", "fehler", "istighfar", "bereuen"],
+  "Schutz": ["schutz", "schütz", "satan", "teufel", "böse", "neid", "böser blick", "zauber", "gefahr", "angriff"],
+  "Dankbarkeit": ["dank", "dankbar", "segen", "lob", "alhamdulillah"],
+  "Schlaf": ["schlaf", "nacht", "traum", "albtraum", "bett", "einschlafen"],
+  "Aufwachen": ["aufwach", "aufsteh", "morgen"],
+  "Morgen & Abend": ["morgen", "abend", "adhkar", "tag"],
+  "Reise": ["reise", "fahrt", "unterwegs", "auto", "flug", "verkehrsmittel", "stadt", "ankunft"],
+  "Essen": ["essen", "trinken", "mahlzeit", "speise", "fasten", "iftar", "gastgeber"],
+  "Gebet": ["gebet", "salah", "beten", "niederwerfung", "sujud", "ruku", "tashahhud", "witr"],
+  "Waschung": ["waschung", "wudu", "wudhu", "reinigung"],
+  "Moschee": ["moschee"],
+  "Gebetsruf": ["adhan", "gebetsruf", "muezzin", "iqama"],
+  "Tod & Trauer": ["tod", "sterben", "verstorben", "beerdigung", "grab", "trauer", "beileid"],
+  "Freude": ["freude", "gute nachricht", "glück", "froh"],
+  "Wetter": ["regen", "wind", "donner", "sturm", "wetter", "wolke"],
+  "Haus": ["haus", "zuhause", "wohnung", "eintreten", "verlassen"],
+  "Kleidung": ["kleid", "anziehen", "ausziehen", "neue kleidung"],
+  "Toilette": ["toilette", "wc", "bad"],
+  "Gäste & Begegnung": ["gast", "besuch", "treffen", "gruß", "salam", "begegnung", "versammlung", "niesen"],
+  "Hadsch & Umra": ["hadsch", "hajj", "umra", "umrah", "kaaba", "arafa", "talbiya"],
+  "Gedenken (Dhikr)": ["dhikr", "gedenken", "tasbih", "subhanallah", "allahu akbar"],
+  "Alltag": ["alltag", "markt", "arbeit", "wissen", "lernen", "entscheidung", "istikhara"]
+};
+const norm = s => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss");
+
+// Treffer bewerten: Thema (über Synonyme) zählt stark, Text zählt schwächer
+export function search(items, query) {
+  const q = norm(query).trim();
+  if (!q) return { items, topics: [] };
+  const words = q.split(/\s+/);
+  const topics = Object.entries(SYNONYMS).filter(([t, ws]) => norm(t).includes(q) || words.some(w => w.length > 2 && ws.some(x => norm(x).startsWith(w) || w.startsWith(norm(x))))).map(([t]) => t);
+  const scored = items.map(it => {
+    let sc = 0;
+    if (it.tags.some(t => topics.includes(t))) sc += 10;
+    const text = norm([it.title || "", it.note, ...(it.parts || []).map(p => `${p.de} ${p.tr}`)].join(" "));
+    for (const w of words) if (w.length > 1 && text.includes(w)) sc += 3;
+    if (it.ref && norm(it.ref).includes(q)) sc += 2;
+    return [sc, it];
+  }).filter(([sc]) => sc > 0).sort((a, b) => b[0] - a[0]);
+  return { items: scored.map(x => x[1]), topics };
+}
+
+export function initDuas({ store, save }) {
+  let data = null, all = [], view = { list: [], idx: -1 }, hide = false, topic = "";
+  const q = () => { const st = store(); st.duas ||= { learned: {} }; return st.duas; };
+
+  async function load() {
+    if (data) return;
+    data = await fetch("data/duas/duas.json").then(r => r.json());
+    const chap = Object.fromEntries(data.hisn.chapters.map(c => [c.c, c.de]));
+    all = [
+      ...data.hisn.items.map(it => ({ ...it, title: chap[it.c] || "", group: chap[it.c] || "" })),
+      ...data.quran.map(it => ({ ...it, group: "Aus dem Koran" }))
+    ];
+    $("dCredits").textContent = data.credits;
+    render();
+  }
+
+  function card(it) {
+    const learned = q().learned[it.id];
+    const p = it.parts?.[0];
+    return `<li><button type="button" class="dcard" data-dua="${esc(it.id)}">
+      <span class="dtitle">${esc(it.title)}${learned ? ' <span class="dbadge">auswendig</span>' : ""}</span>
+      ${p ? `<span class="dar" lang="ar" dir="rtl">${esc(p.ar.length > 90 ? p.ar.slice(0, 90) + " …" : p.ar)}</span>` : ""}
+      <span class="dsub">${esc(p ? p.de.slice(0, 110) + (p.de.length > 110 ? " …" : "") : it.note.slice(0, 110))}</span>
+      <span class="dref">${esc(it.src === "quran" ? it.ref : `Hisnul Muslim ${it.n}`)}</span>
+    </button></li>`;
+  }
+
+  function render() {
+    if (!data) return;
+    const query = $("dSearch").value;
+    $("dTopics").innerHTML = TOPICS.map(t => `<button type="button" class="chip mini" data-topic="${esc(t)}" aria-pressed="${t === topic}">${esc(t)}</button>`).join("");
+    let list = all.filter(it => it.kind !== "info" || query || topic);
+    if (topic) list = list.filter(it => it.tags.includes(topic));
+    const res = search(list, query);
+    view.list = res.items;
+    const learnedCount = Object.keys(q().learned).length;
+    $("dCount").textContent = `${learnedCount} von ${all.filter(i => i.kind !== "info").length} auswendig`;
+    $("dHint").textContent = query ? `${res.items.length} Treffer${res.topics.length ? ` · Themen: ${res.topics.join(", ")}` : ""}` : topic ? `${res.items.length} Duas zum Thema „${topic}“` : "";
+    if (query || topic) {
+      $("dList").innerHTML = res.items.slice(0, 80).map(card).join("") || `<li class="empty">Nichts gefunden – anderes Wort oder Thema versuchen</li>`;
+    } else {
+      // ohne Suche: nach Kapiteln gruppiert
+      const groups = [];
+      for (const it of res.items) { const g = groups.at(-1); if (g && g.name === it.group) g.items.push(it); else groups.push({ name: it.group, items: [it] }); }
+      $("dList").innerHTML = groups.map(g => `<li class="dgroup"><details><summary>${esc(g.name)} <span class="muted small">${g.items.length}</span></summary><ul class="dsublist">${g.items.map(card).join("")}</ul></details></li>`).join("");
+    }
+  }
+
+  function open(id) {
+    const i = view.list.findIndex(x => x.id === id);
+    view.idx = i >= 0 ? i : 0;
+    if (i < 0) view.list = all;
+    showDetail(i >= 0 ? view.list[i] : all.find(x => x.id === id));
+  }
+
+  function showDetail(it) {
+    if (!it) return;
+    $("dHome").hidden = true; $("dDetail").hidden = false;
+    const learned = Boolean(q().learned[it.id]);
+    $("dDetail").innerHTML = `
+      <button type="button" class="btn link qback" data-dback>‹ Alle Duas</button>
+      <div><h2 class="dhead">${esc(it.title)}</h2><span class="small muted">${esc(it.src === "quran" ? "Aus dem Koran" : `Hisnul Muslim · Nr. ${it.n}`)}</span></div>
+      ${it.note ? `<p class="hint small">${esc(it.note)}</p>` : ""}
+      ${(it.parts || []).map(p => `<section class="panel dpart${hide ? " dhide" : ""}">
+        <p class="dar big" lang="ar" dir="rtl">${esc(p.ar)}</p>
+        ${p.rep > 1 ? `<span class="dbadge">${p.rep}× sprechen</span>` : ""}
+        <div class="dfield dtr"><span class="t">Umschrift</span><p>${esc(p.tr || "–")}</p></div>
+        <div class="dfield"><span class="t">Bedeutung</span><p>${esc(p.de)}</p></div>
+        ${p.key ? `<span class="small muted">Koran ${esc(p.key)}</span>` : ""}
+      </section>`).join("")}
+      <p class="small muted">Quelle: ${esc(it.ref || "–")}${it.src === "hisn" ? " · Deutsch: eigene Übersetzung aus dem Arabischen" : " · Deutsch: Bubenheim/Elyas"}</p>
+      <div class="dlearn">
+        <label class="dtoggle"><input type="checkbox" id="dHide" ${hide ? "checked" : ""}> Üben: Arabisch und Umschrift verdecken</label>
+        <button type="button" class="btn ${learned ? "outline" : "primary"}" data-dlearned="${esc(it.id)}">${learned ? "✓ Auswendig gelernt" : "Auswendig gelernt"}</button>
+      </div>
+      <div class="dnav">
+        <button type="button" class="btn link" data-dprev ${view.idx <= 0 ? "disabled" : ""}>‹ Vorherige</button>
+        <button type="button" class="btn link" data-dnext ${view.idx >= view.list.length - 1 ? "disabled" : ""}>Nächste ›</button>
+      </div>`;
+    $("dHide").onchange = e => { hide = e.target.checked; showDetail(it); };
+    window.scrollTo(0, 0);
+  }
+
+  function back() { $("dDetail").hidden = true; $("dHome").hidden = false; render(); }
+
+  $("dView").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.dua) return open(b.dataset.dua);
+    if (b.dataset.topic) { topic = topic === b.dataset.topic ? "" : b.dataset.topic; $("dSearch").value = ""; return render(); }
+    if ("dback" in b.dataset) return back();
+    if ("dprev" in b.dataset && view.idx > 0) { view.idx--; return showDetail(view.list[view.idx]); }
+    if ("dnext" in b.dataset && view.idx < view.list.length - 1) { view.idx++; return showDetail(view.list[view.idx]); }
+    if (b.dataset.dlearned) {
+      const id = b.dataset.dlearned, l = q().learned;
+      if (l[id]) delete l[id]; else l[id] = Date.now();
+      save();
+      return showDetail(view.list[view.idx] || all.find(x => x.id === id));
+    }
+  });
+  $("dSearch").addEventListener("input", () => { topic = ""; render(); });
+
+  return { shown: () => load().catch(() => { $("dList").innerHTML = `<li class="empty">Duas konnten nicht geladen werden</li>`; }) };
+}

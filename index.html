@@ -127,11 +127,26 @@
       <div class="hijri js-hijri"></div>
     </header>
     <nav class="chips" aria-label="Bereich">
-      <button type="button" class="chip" aria-pressed="true">Koran</button>
+      <button type="button" class="chip" data-seg="quran" aria-pressed="true">Koran</button>
+      <button type="button" class="chip" data-seg="duas" aria-pressed="false">Duas</button>
       <button type="button" class="chip" disabled>Hadithe · bald</button>
-      <button type="button" class="chip" disabled>Duas · bald</button>
     </nav>
 
+    <div id="dView" class="view" hidden>
+      <div id="dHome" class="view">
+        <div class="qfilter dsearch">
+          <label class="sr-only" for="dSearch">Dua suchen</label>
+          <input id="dSearch" type="search" placeholder="Suchen, z. B. Gesundheit, Reise, Eltern …" autocomplete="off">
+        </div>
+        <div class="chips" id="dTopics" role="group" aria-label="Themen"></div>
+        <div class="dmeta"><span class="small muted" id="dHint"></span><span class="small ok" id="dCount"></span></div>
+        <ul class="dlist" id="dList"></ul>
+        <p class="foot" id="dCredits"></p>
+      </div>
+      <div id="dDetail" class="view" hidden></div>
+    </div>
+
+    <div id="qView" class="view">
     <div id="qHome" class="view">
       <section class="qstatus">
         <div class="qstat">
@@ -196,6 +211,7 @@
         <button type="button" class="chip" id="qrLearned" aria-pressed="false">Als gelernt markieren</button>
       </div>
       <section class="panel qtext" id="qText"></section>
+    </div>
     </div>
    </div>
 

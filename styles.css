@@ -209,3 +209,28 @@ body.has-qbar main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px + 
 [dir="rtl"] .qstat .lbl,[dir="rtl"] .qv .qar{letter-spacing:0}
 .qpplay span{display:grid}
 @media (max-width:360px){.qpbtn{width:32px}.qsleep span{display:none}.qpinfo strong{font-size:13.5px}}
+
+/* Lernen · Duas */
+.dsearch{padding:0}
+.dmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dlist,.dsublist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dgroup details{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.dgroup summary{padding:12px 14px;font-weight:600;cursor:pointer;list-style-position:inside}
+.dgroup .dsublist{padding:0 10px 10px}
+.dcard{width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.dtitle{font-weight:600}
+.dar{font-family:var(--quran);font-size:19px;line-height:1.9;text-align:right}
+.dar.big{font-size:clamp(22px,6vw,26px);line-height:2.1;margin:0}
+.dsub{color:var(--muted);font-size:13.5px}
+.dref{font-size:12px;color:var(--faint)}
+.dbadge{align-self:flex-start;font-size:12px;font-weight:600;color:var(--accent);background:var(--soft);border-radius:999px;padding:2px 9px}
+.dhead{margin:0;font-family:var(--display);font-size:24px;line-height:1.2}
+.dpart{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.dfield{border-top:1px solid var(--line);padding-top:8px}
+.dfield p{margin:2px 0 0}
+.dfield .t{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dhide .dar,.dhide .dtr p{filter:blur(7px);user-select:none}
+.dlearn{display:flex;flex-direction:column;gap:10px}
+.dtoggle{display:flex;align-items:center;gap:8px;font-size:14px}
+.dtoggle input{width:20px;height:20px;accent-color:var(--accent)}
+.dnav{display:flex;justify-content:space-between}

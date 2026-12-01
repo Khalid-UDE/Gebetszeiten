@@ -198,6 +198,8 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     const jumpBack = target.v < prev.v || (target.v === prev.v && target.w < prev.w) || !active;
     if (jumpBack || prev.v < -1) box.querySelectorAll(".w.done,.w.now,.qv.now").forEach(el => el.classList.remove("done", "now"));
     $("qBasmala")?.classList.toggle("now", Boolean(active && target.v === -1 && snap.playing));
+    // Basmala (eigene Zeile vor Vers 1, außer bei al-Fatiha): nach dem Rezitieren grün wie gehörte Verse
+    $("qBasmala")?.classList.toggle("done", Boolean(active && target.v >= 0));
     if (active && target.v >= 0) {
       const from = jumpBack || prev.v < 0 ? 0 : prev.v;
       for (let v = from; v < target.v; v++) document.getElementById(`qv${v + 1}`)?.querySelectorAll(".w").forEach(el => { el.classList.add("done"); el.classList.remove("now"); });

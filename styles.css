@@ -178,6 +178,7 @@ ul.times{list-style:none;margin:0;padding:2px 6px 4px 16px}
 .qtext{padding:6px 16px 12px}
 .qbasmala{margin:10px 0 4px;text-align:center;font-family:var(--quran);font-size:26px;line-height:2}
 .qbasmala.now{color:var(--gold)}
+.qbasmala.done{color:var(--accent)}
 .qv{padding:10px 0;border-top:1px solid var(--line)}
 .qbasmala+.qv,.qtext>.qv:first-child{border-top:0}
 .qv .qar{margin:0;font-family:var(--quran);font-size:clamp(24px,6.6vw,29px);line-height:2.2;text-align:right}

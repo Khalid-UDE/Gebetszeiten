@@ -125,7 +125,7 @@ export function initDuas({ store, save, beforePlay = () => {}, onActivity = () =
     const learned = q().learned[it.id];
     const p = it.parts?.find(x => !x.hinweis);
     return `<li><button type="button" class="dcard" data-dua="${esc(it.id)}">
-      <span class="dtitle">${esc(it.title)}${learned ? ' <span class="dbadge">${lt("dBadge")}</span>' : ""}</span>
+      <span class="dtitle">${esc(it.title)}${learned ? ` <span class="dbadge">${esc(lt("dBadge"))}</span>` : ""}</span>
       ${p ? `<span class="dar" lang="ar" dir="rtl">${esc(p.ar.length > 90 ? p.ar.slice(0, 90) + " …" : p.ar)}</span>` : ""}
       <span class="dsub">${esc(p ? p.de.slice(0, 110) + (p.de.length > 110 ? " …" : "") : it.note.slice(0, 110))}</span>
       <span class="dref">${esc(it.src === "quran" ? it.ref : `Hisnul Muslim ${[it.n, ...(it.also || []).map(a => a.n)].join(" · ")}`)}</span>
@@ -152,10 +152,10 @@ export function initDuas({ store, save, beforePlay = () => {}, onActivity = () =
       // ohne Suche: nach Kapiteln gruppiert
       // gleicher Text an mehreren Stellen (it.also): ein Eintrag, aber unter jedem Anlass aufgeführt
       const groups = [], byC = new Map();
-      const add = (key, name, it) => { let g = byC.get(key); if (!g) { g = { name, items: [] }; byC.set(key, g); groups.push(g); } g.items.push(it); };
+      const add = (key, name, it) => { let g = byC.get(key); if (!g) { g = { name, items: [], c: key === "q" ? Infinity : key }; byC.set(key, g); groups.push(g); } g.items.push(it); };
       for (const it of res.items) add(it.src === "hisn" ? it.c : "q", it.src === "hisn" ? it.group : lt("dFromQuran"), it);
       for (const it of res.items) for (const a of it.also || []) add(a.c, chapName[a.c] || "", it);
-      groups.sort((a, b) => (a === byC.get("q")) - (b === byC.get("q")) || a.items[0].c - b.items[0].c);
+      groups.sort((a, b) => (a.c === b.c ? 0 : a.c < b.c ? -1 : 1)); // nach Kapitel-Nr. (nicht nach dem Kapitel des ersten Eintrags), Koran zuletzt
       $("dList").innerHTML = groups.map(g => `<li class="dgroup"><details><summary>${esc(g.name)} <span class="muted small">${g.items.length}</span></summary><ul class="dsublist">${g.items.map(card).join("")}</ul></details></li>`).join("");
     }
   }
@@ -223,7 +223,7 @@ export function initDuas({ store, save, beforePlay = () => {}, onActivity = () =
       // nur fortsetzen, wenn die geladene Aufnahme wirklich zu dieser Dua gehört
       if (queue.length && queueId === it.id && au.currentTime > 0 && !au.ended) return au.play().catch(() => {});
       current = it.id;
-      logOnce(store(), "d", it.id); onActivity(); // Vorlesen/Üben zählt als „Dua geübt“
+      logOnce(store(), "d", it.id); save(); onActivity(); // Vorlesen/Üben zählt als „Dua geübt“
       return playList(audioList(it, store().quran?.reciter), loopsWanted);
     }
     if (b.dataset.dloop !== undefined) {

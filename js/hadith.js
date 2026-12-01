@@ -102,8 +102,10 @@ export function initHadith({ store, save, onActivity = () => {} }) {
   // Buchtitel: Deutsch (falls vorhanden) nur in deutscher Oberfläche, sonst der englische Titel der Quelle
   const bookName = bk => (learnLang() === "de" ? bk.de || bk.en : bk.en || bk.de) || "";
   // englischer Titel zusätzlich nur, wenn oben der deutsche steht
-  const bookMeta = (coll, bt, data) => `${index[coll].title}${learnLang() === "de" ? ` · ${bt ? bt.en : ""}` : ""} · ${lt("hCount", { n: data.h.filter(isMain).length })}`;
-  const isMain = h => !h.of && !h.rep;
+  const bookMeta = (coll, bt, data) => `${index[coll].title}${learnLang() === "de" ? ` · ${bt ? bt.en : ""}` : ""} · ${lt("hCount", { n: data.h.filter(h => isMain(h, coll)).length })}`;
+  // Hauptansicht ohne Doppelungen: keine Nebenketten, keine Wiederholungen,
+  // bei Muslim keine Hadithe, die auch Bukhari hat (Muttafaqun ʿalaih – dort einmal gezeigt)
+  const isMain = (h, coll) => !h.of && !h.rep && !(coll === "muslim" && h.agreed);
   const isRead = (coll, h) => Boolean(S().read[h._k || canon(coll, h)]);
 
   // ---------- Übersicht ----------
@@ -136,16 +138,19 @@ export function initHadith({ store, save, onActivity = () => {} }) {
     const other = coll === "bukhari" ? "muslim" : "bukhari";
     const num = id => String(id).replace(/^[a-z]/, "");
     const notes = [];
-    if (h.agreed) notes.push(lt("hAgreed", { c: COLL[other], n: h.agreed_n || num(h.agreed) }));
-    if (h.alt?.length) notes.push(lt("hAlt", { list: h.alt.join(", ") }));
-    if (h.rep) notes.push(lt("hRep", { n: h.rep_n || num(h.rep) }));
-    if (h.reps?.length) notes.push(lt("hRepAlso", { list: h.reps.join(", ") }));
-    if (h.see?.length) notes.push(lt("hSee", { list: h.see.map(num).join(", ") }));
+    // Verweise als Sprung zum anderen Eintrag (auch in anderem Buch/anderer Sammlung)
+    const link = (txt, c, b, id) => b != null ? `<button type="button" class="btn link hjump" data-hopen="${c}:${b}:${esc(id)}">${esc(txt)} ›</button>` : esc(txt);
+    if (h.agreed) notes.push(link(lt("hAgreed", { c: COLL[other], n: h.agreed_n || num(h.agreed) }), other, h.agreed_b, h.agreed));
+    if (h.of) notes.push(link(lt("hOf", { n: num(h.of) }), coll, h.of_b, h.of));
+    if (h.alt?.length) notes.push(esc(lt("hAlt", { list: h.alt.join(", ") })));
+    if (h.rep) notes.push(link(lt("hRep", { n: h.rep_n || num(h.rep) }), "bukhari", h.rep_b, h.rep));
+    if (h.reps?.length) notes.push(esc(lt("hRepAlso", { list: h.reps.join(", ") })));
+    if (h.see?.length) notes.push(esc(lt("hSee", { list: h.see.map(num).join(", ") })));
     const showEn = s.show.en || (s.show.de && (!h.de || h.de_part)); // Auszug: vollständiger Text auf Englisch dazu
     return `${chap ? `<h3 class="hchap">${esc(chap.en || "")}${chap.ar ? ` <span class="qar" lang="ar">${esc(chap.ar)}</span>` : ""}</h3>` : ""}
-      <article class="panel hcard${h.of || h.rep ? " hsub" : ""}" id="h-${esc(h.id)}" data-hid="${esc(h.id)}">
+      <article class="panel hcard${h.of || h.rep || (coll === "muslim" && h.agreed) ? " hsub" : ""}" id="h-${esc(h.id)}" data-hid="${esc(h.id)}">
         <div class="hhead"><strong>${COLL[coll]} ${esc(h.n)}</strong>${read ? `<span class="ok small">✓ ${lt("hRead")}</span>` : ""}</div>
-        ${notes.map(n => `<p class="small muted hnote">${esc(n)}</p>`).join("")}
+        ${notes.map(n => `<p class="small muted hnote">${n}</p>`).join("")}
         ${s.show.ar ? `<p class="har" lang="ar" dir="rtl">${esc(h.ar)}</p>` : ""}
         ${s.show.de && h.de ? `<div class="dfield"><p>${esc(h.de)}</p><span class="small muted">${lt(h.de_src === "HadeethEnc" ? "hDeSrcHe" : "hDeSrcOwn")}</span></div>` : ""}
         ${showEn ? `<div class="dfield">${s.show.de && !h.de ? `<span class="small muted">${lt("hDeMissing")}</span>` : s.show.de && h.de_part && !s.show.en ? `<span class="small muted">${lt("hDePart")}</span>` : ""}<p lang="en">${esc(h.en)}</p>${h.en_note ? `<p class="small hint">${esc(h.en_note)}</p>` : ""}</div>` : ""}
@@ -156,7 +161,7 @@ export function initHadith({ store, save, onActivity = () => {} }) {
   function renderBookList(upto = 0) {
     const { coll, data } = view;
     const s = S();
-    view.list = data.h.filter(h => s.all || isMain(h));
+    view.list = data.h.filter(h => s.all || isMain(h, coll));
     view.shown = Math.min(view.list.length, Math.max(view.shown || PAGE, upto));
     const chaps = new Map((data.chapters || []).map(c => [c.c, c]));
     let lastC = null, html = "";
@@ -186,8 +191,8 @@ export function initHadith({ store, save, onActivity = () => {} }) {
     let upto = 0;
     if (focusId) {
       let f = data.h.find(h => h.id === focusId);
-      if (f && !s.all && !isMain(f)) { s.all = true; $("hAllBtn").setAttribute("aria-pressed", "true"); } // Nebenkette gezielt geöffnet
-      upto = (s.all ? data.h : data.h.filter(isMain)).findIndex(h => h.id === focusId) + 1;
+      if (f && !s.all && !isMain(f, coll)) { s.all = true; $("hAllBtn").setAttribute("aria-pressed", "true"); } // Nebenkette gezielt geöffnet
+      upto = (s.all ? data.h : data.h.filter(h => isMain(h, coll))).findIndex(h => h.id === focusId) + 1;
     }
     renderBookList(upto);
     if (focusId) document.getElementById(`h-${focusId}`)?.scrollIntoView({ block: "start" });
@@ -223,7 +228,7 @@ export function initHadith({ store, save, onActivity = () => {} }) {
       await Promise.all(jobs.slice(i, i + 8).map(async ([coll, b]) => {
         const d = await loadBook(coll, b);
         for (const h of d.h) {
-          if (!isMain(h) || (coll === "muslim" && h.agreed)) continue; // gemeinsame Hadithe nur einmal (bei Bukhari)
+          if (!isMain(h, coll)) continue; // gemeinsame Hadithe nur einmal (bei Bukhari)
           out.push({ coll, b, h, de: normLat(h.de || ""), en: normLat(h.en || ""), ar: normAr(h.ar || "") });
         }
         progress(++done, jobs.length);

@@ -22,7 +22,7 @@ export const LT = {
     hRead: "Gelesen", hMarkRead: "Als gelesen abhaken", hMore: "Weitere laden", hHits: "{n} Treffer", hNoHits: "Nichts gefunden – anderes Wort versuchen",
     hLoading: "Lädt …", hLoadErr: "Hadithe konnten nicht geladen werden", hAgreed: "Muttafaqun ʿalaih – auch bei {c} {n}",
     hAlt: "Weitere Überlieferungsketten: {list}", hRep: "Wiederholung von Nr. {n}", hRepAlso: "Wiederholt bei Nr. {list}", hSee: "Ähnliche Fassung: {list}",
-    hDePart: "Auszug – die deutsche Übersetzung (HadeethEnc.com) gibt nur einen Teil dieses Hadiths wieder. Vollständig auf Englisch:", hDeSrcHe: "Deutsch: HadeethEnc.com", hDeSrcOwn: "Deutsch: eigene Übersetzung aus dem Arabischen, mit dem Englischen abgeglichen",
+    hDePart: "Auszug – die deutsche Übersetzung (HadeethEnc.com) gibt nur einen Teil dieses Hadiths wieder. Vollständig auf Englisch:", hOf: "Weitere Überlieferungskette zu Nr. {n}", hDeSrcHe: "Deutsch: HadeethEnc.com", hDeSrcOwn: "Deutsch: eigene Übersetzung aus dem Arabischen, mit dem Englischen abgeglichen",
     hDeMissing: "Deutsche Übersetzung folgt – englische Fassung:", hCount: "{n} Hadithe", hChapter: "Kapitel",
     hSearchAll: "in beiden Sammlungen", hSearchLoading: "Suche wird vorbereitet …", hCredits: "Arabisch und Englisch nach sunnah.com (über fawazahmed0/hadith-api, abgeglichen). Deutsch: HadeethEnc.com, sonst eigene Übersetzung (gekennzeichnet).",
     hColl: "Sammlung", hAgreedShort: "Muttafaqun ʿalaih",
@@ -76,7 +76,7 @@ export const LT = {
     hRead: "Read", hMarkRead: "Mark as read", hMore: "Load more", hHits: "Results: {n}", hNoHits: "Nothing found – try another word",
     hLoading: "Loading …", hLoadErr: "Hadith could not be loaded", hAgreed: "Muttafaqun ʿalaih – also in {c} {n}",
     hAlt: "Further chains of narration: {list}", hRep: "Repetition of no. {n}", hRepAlso: "Repeated at no. {list}", hSee: "Similar version: {list}",
-    hDePart: "Excerpt – the German translation (HadeethEnc.com) covers only part of this hadith. Full text in English:", hDeSrcHe: "German: HadeethEnc.com", hDeSrcOwn: "German: own translation from the Arabic, checked against the English",
+    hDePart: "Excerpt – the German translation (HadeethEnc.com) covers only part of this hadith. Full text in English:", hOf: "Further chain of narration for no. {n}", hDeSrcHe: "German: HadeethEnc.com", hDeSrcOwn: "German: own translation from the Arabic, checked against the English",
     hDeMissing: "German translation to follow – English version:", hCount: "{n} hadith", hChapter: "Chapter",
     hSearchAll: "in both collections", hSearchLoading: "Preparing search …", hCredits: "Arabic and English from sunnah.com (via fawazahmed0/hadith-api, cross-checked). German: HadeethEnc.com, otherwise own translation (marked).",
     hColl: "Collection", hAgreedShort: "Muttafaqun ʿalaih",
@@ -126,7 +126,7 @@ export const LT = {
     hRead: "Okundu", hMarkRead: "Okundu olarak işaretle", hMore: "Daha fazla yükle", hHits: "{n} sonuç", hNoHits: "Sonuç yok – başka bir kelime dene",
     hLoading: "Yükleniyor …", hLoadErr: "Hadisler yüklenemedi", hAgreed: "Muttefekun aleyh – {c} {n} numarada da",
     hAlt: "Diğer rivayet zincirleri: {list}", hRep: "{n} numaranın tekrarı", hRepAlso: "Şu numaralarda tekrar edilir: {list}", hSee: "Benzer rivayet: {list}",
-    hDePart: "Kısmi – Almanca çeviri (HadeethEnc.com) bu hadisin yalnızca bir kısmını kapsar. Tam metin İngilizce:", hDeSrcHe: "Almanca: HadeethEnc.com", hDeSrcOwn: "Almanca: Arapçadan kendi çevirimiz, İngilizce ile karşılaştırıldı",
+    hDePart: "Kısmi – Almanca çeviri (HadeethEnc.com) bu hadisin yalnızca bir kısmını kapsar. Tam metin İngilizce:", hOf: "{n} numaralı hadisin başka bir rivayet zinciri", hDeSrcHe: "Almanca: HadeethEnc.com", hDeSrcOwn: "Almanca: Arapçadan kendi çevirimiz, İngilizce ile karşılaştırıldı",
     hDeMissing: "Almanca çeviri gelecek – İngilizce metin:", hCount: "{n} hadis", hChapter: "Bölüm",
     hSearchAll: "her iki derlemede", hSearchLoading: "Arama hazırlanıyor …", hCredits: "Arapça ve İngilizce sunnah.com'dan (fawazahmed0/hadith-api üzerinden, karşılaştırıldı). Almanca: HadeethEnc.com, yoksa kendi çevirimiz (işaretli).",
     hColl: "Derleme", hAgreedShort: "Muttefekun aleyh",
@@ -176,7 +176,7 @@ export const LT = {
     hRead: "Lexuar", hMarkRead: "Shëno si të lexuar", hMore: "Ngarko më shumë", hHits: "{n} rezultate", hNoHits: "Asgjë e gjetur – provo një fjalë tjetër",
     hLoading: "Po ngarkohet …", hLoadErr: "Hadithet nuk u ngarkuan", hAgreed: "Muttefekun alejhi – edhe te {c} {n}",
     hAlt: "Zinxhirë të tjerë transmetimi: {list}", hRep: "Përsëritje e nr. {n}", hRepAlso: "Përsëritet te nr. {list}", hSee: "Version i ngjashëm: {list}",
-    hDePart: "Pjesë – përkthimi gjermanisht (HadeethEnc.com) përfshin vetëm një pjesë të këtij hadithi. Teksti i plotë në anglisht:", hDeSrcHe: "Gjermanisht: HadeethEnc.com", hDeSrcOwn: "Gjermanisht: përkthim ynë nga arabishtja, krahasuar me anglishten",
+    hDePart: "Pjesë – përkthimi gjermanisht (HadeethEnc.com) përfshin vetëm një pjesë të këtij hadithi. Teksti i plotë në anglisht:", hOf: "Zinxhir tjetër transmetimi për nr. {n}", hDeSrcHe: "Gjermanisht: HadeethEnc.com", hDeSrcOwn: "Gjermanisht: përkthim ynë nga arabishtja, krahasuar me anglishten",
     hDeMissing: "Përkthimi gjermanisht vjen më vonë – versioni anglisht:", hCount: "{n} hadithe", hChapter: "Kapitulli",
     hSearchAll: "në të dy përmbledhjet", hSearchLoading: "Kërkimi po përgatitet …", hCredits: "Arabisht dhe anglisht sipas sunnah.com (përmes fawazahmed0/hadith-api, krahasuar). Gjermanisht: HadeethEnc.com, përndryshe përkthim ynë (i shënuar).",
     hColl: "Përmbledhja", hAgreedShort: "Muttefekun alejhi",
@@ -226,7 +226,7 @@ export const LT = {
     hRead: "Pročitano", hMarkRead: "Označi kao pročitano", hMore: "Učitaj još", hHits: "Rezultata: {n}", hNoHits: "Ništa nije pronađeno – pokušaj drugu riječ",
     hLoading: "Učitava se …", hLoadErr: "Hadisi se nisu mogli učitati", hAgreed: "Muttefekun alejhi – i kod {c} {n}",
     hAlt: "Drugi lanci prenosilaca: {list}", hRep: "Ponavljanje br. {n}", hRepAlso: "Ponavlja se kod br. {list}", hSee: "Slična verzija: {list}",
-    hDePart: "Izvod – njemački prijevod (HadeethEnc.com) obuhvata samo dio ovog hadisa. Cijeli tekst na engleskom:", hDeSrcHe: "Njemački: HadeethEnc.com", hDeSrcOwn: "Njemački: vlastiti prijevod s arapskog, usklađen s engleskim",
+    hDePart: "Izvod – njemački prijevod (HadeethEnc.com) obuhvata samo dio ovog hadisa. Cijeli tekst na engleskom:", hOf: "Drugi lanac prenosilaca za br. {n}", hDeSrcHe: "Njemački: HadeethEnc.com", hDeSrcOwn: "Njemački: vlastiti prijevod s arapskog, usklađen s engleskim",
     hDeMissing: "Njemački prijevod slijedi – engleska verzija:", hCount: "Hadisa: {n}", hChapter: "Poglavlje",
     hSearchAll: "u obje zbirke", hSearchLoading: "Pretraga se priprema …", hCredits: "Arapski i engleski prema sunnah.com (preko fawazahmed0/hadith-api, usklađeno). Njemački: HadeethEnc.com, inače vlastiti prijevod (označen).",
     hColl: "Zbirka", hAgreedShort: "Muttefekun alejhi",
@@ -276,7 +276,7 @@ export const LT = {
     hRead: "مقروء", hMarkRead: "علِّم كمقروء", hMore: "تحميل المزيد", hHits: "النتائج: {n}", hNoHits: "لا نتائج – جرّب كلمة أخرى",
     hLoading: "جارٍ التحميل …", hLoadErr: "تعذّر تحميل الأحاديث", hAgreed: "متفق عليه – وعند {c} أيضًا برقم {n}",
     hAlt: "أسانيد أخرى: {list}", hRep: "تكرار للحديث رقم {n}", hRepAlso: "مكرر في الأرقام: {list}", hSee: "رواية مشابهة: {list}",
-    hDePart: "مقتطف – الترجمة الألمانية (HadeethEnc.com) تغطي جزءًا من هذا الحديث فقط. النص كاملًا بالإنجليزية:", hDeSrcHe: "الألمانية: HadeethEnc.com", hDeSrcOwn: "الألمانية: ترجمتنا من العربية، مقابَلة بالإنجليزية",
+    hDePart: "مقتطف – الترجمة الألمانية (HadeethEnc.com) تغطي جزءًا من هذا الحديث فقط. النص كاملًا بالإنجليزية:", hOf: "سند آخر للحديث رقم {n}", hDeSrcHe: "الألمانية: HadeethEnc.com", hDeSrcOwn: "الألمانية: ترجمتنا من العربية، مقابَلة بالإنجليزية",
     hDeMissing: "الترجمة الألمانية لاحقًا – النص الإنجليزي:", hCount: "الأحاديث: {n}", hChapter: "باب",
     hSearchAll: "في الصحيحين", hSearchLoading: "جارٍ تجهيز البحث …", hCredits: "العربية والإنجليزية من sunnah.com (عبر fawazahmed0/hadith-api، بعد المقابلة). الألمانية: HadeethEnc.com، وإلا فترجمتنا (مع الإشارة إليها).",
     hColl: "المجموعة", hAgreedShort: "متفق عليه",
@@ -314,7 +314,9 @@ export const LT = {
 
 export function lt(key, vars = {}) {
   const s = LT[lang]?.[key] ?? LT.de[key] ?? key;
-  return s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ""));
+  // Arabisch (RTL): Werte isolieren, sonst werden Bereiche wie „30:2–6“ oder „404–410“ verdreht angezeigt
+  const iso = lang === "ar" ? v => `\u2068${v}\u2069` : v => v;
+  return s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] == null ? "" : iso(vars[k])));
 }
 
 // ---------- Dua-Themen ----------

@@ -43,7 +43,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   let chapters = [], view = { s: 0, data: null }, paintState = { s: 0, v: -2, w: -2, after: false }, userScrollAt = 0, sleepOpen = false;
   let errorText = "", errorTimer = 0, pendingFollow = 0;
 
-  const player = createPlayer(audio, { store, onUpdate, setMediaSession, onError });
+  const player = createPlayer(audio, { store, onUpdate, setMediaSession, onError, onVerseDone: countActivity });
   // Leiste einmal aufbauen; danach nur Texte/Zustände ändern (sonst gehen Tipps verloren)
   $("qbPrev").innerHTML = ICON.prev;
   $("qbNext").innerHTML = ICON.next;
@@ -262,25 +262,16 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qbSleepMenu").hidden = !sleepOpen;
   }
 
-  // Tagesziele: gehörte Verse zählen, beim Lernen jeden fertig gelernten Vers (einmal pro Tag)
-  let actLast = null;
-  function countActivity(snap) {
-    const ses = snap.session;
-    const cur = ses ? { s: ses.s, a: ses.a, mode: ses.mode } : null;
-    const p = actLast;
-    actLast = cur;
-    if (!p || !cur || !snap.playing || p.mode !== cur.mode) return;
-    if (p.s === cur.s && p.a === cur.a) return;
-    const forward = cur.s > p.s || (cur.s === p.s && cur.a === p.a + 1);
-    if (!forward) return; // Springen/Zurück zählt nicht
-    if (cur.mode === "learn") logOnce(getStore(), "ql", `${p.s}:${p.a}`);
+  // Tagesziele: Verse zählen, die bis zum Ende gehört wurden – beim Lernen erst nach allen Wiederholungen
+  // (einmal pro Vers und Tag). Springen mit ‹ › zählt nicht.
+  function countActivity(mode, s, a) {
+    if (mode === "learn") logOnce(getStore(), "ql", `${s}:${a}`);
     else logActivity(getStore(), "qh");
     save();
     if (seg === "today" && isShown()) today.render();
   }
 
   function onUpdate(snap) {
-    countActivity(snap);
     renderBar(snap);
     paint(snap);
     renderMode(snap);

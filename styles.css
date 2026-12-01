@@ -210,6 +210,8 @@ body.has-qbar main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px + 
 /* RTL: Wiedergabe-Tasten bleiben wie üblich links→rechts (zurück · Play · weiter), Titel bleibt rechtsbündig */
 [dir="rtl"] .qplayer-row,[dir="rtl"] .qlearn-ctrl{direction:ltr}
 [dir="rtl"] .qpinfo{direction:rtl}
+/* RTL: deutsche/lateinische Inhalte (Übersetzung, Umschrift, Titel) in eigener Leserichtung – Satzzeichen am richtigen Ende */
+[dir="rtl"] :is(.qde,.qtr,.wde,.dfield p,.dtitle,.dsub,.dhead,.wsrc li,#wDetail > p,#wIntro){unicode-bidi:plaintext}
 .qpplay span{display:grid}
 @media (max-width:360px){.qpbtn{width:32px}.qsleep span{display:none}.qpinfo strong{font-size:13.5px}}
 
@@ -316,3 +318,4 @@ body.has-qbar main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px + 
 .wwhy.w-verbreitet{border-color:var(--gold)}
 .wwhy.w-umstritten{border-color:#B5534A}
 .wsrc{margin:4px 0 0;padding-inline-start:18px}
+.hjump{padding:0;min-height:32px;font-size:12.5px;text-align:start}

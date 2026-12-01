@@ -1,105 +1,131 @@
 {
  "m849": {
   "de": "Von Abu Huraira (möge Allah mit ihm zufrieden sein) wird überliefert, dass der Prophet (ﷺ) sagte: „Es ist ein Recht Allahs gegenüber jedem Muslim, dass er sich in je sieben Tagen (einmal) ganz wäscht, wobei er seinen Kopf und seinen Körper wäscht.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m853": {
   "de": "Von Abu Burda ibn Abi Musa al-Aschʿari wird überliefert: ʿAbdullah ibn ʿUmar (möge Allah mit ihm und seinem Vater zufrieden sein) sagte zu mir: „Hast du deinen Vater vom Gesandten Allahs (ﷺ) über die (besondere) Stunde des Freitags berichten hören?“ Ich sagte: „Ja, ich hörte ihn sagen: Ich hörte den Gesandten Allahs (ﷺ) sagen: ‚Sie ist (in der Zeit) zwischen dem Hinsetzen des Imams und dem Ende des Gebets.‘“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m854a": {
   "de": "Von Abu Huraira (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) sagte: „Der beste Tag, an dem die Sonne aufgeht, ist der Freitag: An ihm wurde Adam erschaffen, an ihm wurde er ins Paradies eingelassen, und an ihm wurde er aus ihm hinausgebracht.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m856a": {
   "de": "Von Abu Huraira und Hudhaifa (möge Allah mit ihnen beiden zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) sagte: „Allah ließ diejenigen, die vor uns waren, den Freitag verfehlen. So hatten die Juden den Samstag und die Christen den Sonntag. Dann brachte Allah uns und leitete uns zum Freitag. So machte Er (die Reihenfolge) Freitag, Samstag und Sonntag; ebenso werden sie uns am Tag der Auferstehung nachfolgen. Wir sind die Letzten unter den Leuten des Diesseits und die Ersten am Tag der Auferstehung, über die vor (allen anderen) Geschöpfen entschieden wird.“ In der Überlieferung von Wasil (heißt es): „zwischen denen entschieden wird“.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m857a": {
   "de": "Von Abu Huraira (möge Allah mit ihm zufrieden sein) wird überliefert, dass der Prophet (ﷺ) sagte: „Wer die Ganzkörperwaschung vollzieht, dann zum Freitagsgebet kommt, betet, was ihm bestimmt ist, dann still zuhört, bis er (der Imam) seine Predigt beendet hat, und dann mit ihm betet, dem wird vergeben, was zwischen diesem und dem nächsten Freitag ist, und (noch) drei Tage darüber hinaus.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m858a": {
   "de": "Von Jabir ibn ʿAbdullah (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert: Wir pflegten mit dem Gesandten Allahs (ﷺ) (das Freitagsgebet) zu beten; dann kehrten wir zurück und ließen unsere Wasserkamele ruhen. Hasan (einer der Überlieferer) sagte: Ich fragte Jaʿfar: „Zu welcher Stunde war das?“ Er sagte: „(Wenn) die Sonne (den Zenit) überschritten (hatte).“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m860a": {
   "de": "Von Iyas ibn Salama ibn al-Akwaʿ wird überliefert, dass sein Vater (Salama ibn al-Akwaʿ, möge Allah mit ihm zufrieden sein) sagte: Wir pflegten mit dem Gesandten Allahs (ﷺ) das Freitagsgebet zu verrichten, wenn die Sonne (den Zenit) überschritten hatte; dann kehrten wir zurück und suchten (unterwegs) den Schatten.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m862a": {
   "de": "Von Jabir ibn Samura (möge Allah mit ihm zufrieden sein) wird überliefert: Der Prophet (ﷺ) hielt zwei Predigten, zwischen denen er saß; er rezitierte (darin) den Koran und ermahnte die Menschen.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m864": {
   "de": "Von Kaʿb ibn ʿUjra (möge Allah mit ihm zufrieden sein) wird überliefert, dass er die Moschee betrat, während ʿAbd ar-Rahman ibn Umm al-Hakam im Sitzen predigte. Da sagte er: „Schaut euch diesen Üblen an: Er predigt im Sitzen, wo doch Allah, der Erhabene, gesagt hat: ‚Und wenn sie einen Handel oder eine Zerstreuung sehen, laufen sie dorthin auseinander und lassen dich stehen‘ (62:11).“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m865": {
   "de": "Von ʿAbdullah ibn ʿUmar und Abu Huraira (möge Allah mit ihnen beiden zufrieden sein) wird überliefert, dass sie den Gesandten Allahs (ﷺ) auf den Hölzern seiner Kanzel sagen hörten: „Leute sollen ganz gewiss damit aufhören, die Freitagsgebete zu unterlassen, oder Allah wird ganz gewiss ihre Herzen versiegeln, und dann werden sie ganz gewiss zu den Unachtsamen gehören.“",
-  "zweifel": "Im arabischen Text der Quelldatei ist die Stelle verderbt („أنحدثاه أنهما“, die Namen fehlen); die beiden Gefährten (Ibn ʿUmar und Abu Huraira) sind nach dem Englischen ergänzt."
+  "zweifel": "Arabischer Text in data/hadith/muslim/7.json verderbt („أنحدثاه أنهما“); richtig nach Muslim 865 (Ausgabe ʿAbd al-Baqi, islamweb): „أن عبد الله بن عمر وأبا هريرة حدثاه أنهما“; siehe hinweis.",
+  "hinweis": "Im arabischen Text der Datenquelle ist die Überliefererangabe verderbt (die Namen der beiden Gefährten fehlen); ergänzt nach dem vollständigen Wortlaut bei Muslim, Nr. 865 (Ausgabe ʿAbd al-Baqi): „dass ʿAbdullah ibn ʿUmar und Abu Huraira ihm berichteten“.",
+  "geprueft": true
  },
  "m866a": {
   "de": "Von Jabir ibn Samura (möge Allah mit ihm zufrieden sein) wird überliefert: Ich pflegte mit dem Gesandten Allahs (ﷺ) zu beten; sein Gebet war maßvoll, und seine Predigt war maßvoll.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m867a": {
   "de": "Von Jabir ibn ʿAbdullah (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert: Wenn der Gesandte Allahs (ﷺ) predigte, röteten sich seine Augen, seine Stimme wurde laut und sein Zorn heftig, als wäre er einer, der vor einem (anrückenden) Heer warnt und sagt: „Es überfällt euch am Morgen! Es überfällt euch am Abend!“ Und er sagte: „Ich und die Stunde wurden gesandt wie diese beiden“ – und er legte seinen Zeigefinger und seinen Mittelfinger aneinander. Und er sagte: „Nun dann: Die beste Rede ist das Buch Allahs, und die beste Rechtleitung ist die Rechtleitung Muhammads; die schlimmsten Dinge sind die neu eingeführten, und jede Neuerung (Bidʿa) ist Irreleitung.“ Dann sagte er: „Ich stehe jedem Gläubigen näher als er sich selbst. Wer Besitz hinterlässt, (dieser gehört) seiner Familie; und wer Schulden oder hilflose (Angehörige) hinterlässt, (das fällt) an mich und (obliegt) mir.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m868": {
   "de": "Von Ibn ʿAbbas (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert, dass Dimad nach Mekka kam – er war von (den) Azd Schanuʾa und pflegte (Menschen) gegen diesen „Wind“ (d. h. Wahnsinn bzw. Berührung durch die Jinn) mit Ruqya zu behandeln. Er hörte Törichte unter den Leuten Mekkas sagen: „Muhammad ist besessen.“ Da sagte er: „Wenn ich diesen Mann sehen würde – vielleicht heilt ihn Allah durch meine Hand.“ Er sagte: Er traf ihn und sagte: „O Muhammad, ich behandle (Menschen) gegen diesen Wind, und Allah heilt durch meine Hand, wen Er will. Möchtest du?“ Da sagte der Gesandte Allahs (ﷺ): „Alles Lob gebührt Allah; wir loben Ihn und bitten Ihn um Hilfe. Wen Allah rechtleitet, den kann niemand irreführen, und wen Er irreführt, den kann niemand rechtleiten. Und ich bezeuge, dass es keinen Gott gibt außer Allah, allein, ohne Teilhaber, und dass Muhammad Sein Diener und Sein Gesandter ist. Nun dann: …“ Er sagte: Da sagte er: „Wiederhole mir diese deine Worte.“ Da wiederholte sie ihm der Gesandte Allahs (ﷺ) dreimal. Er sagte: Da sagte er: „Ich habe die Rede der Wahrsager, die Rede der Zauberer und die Rede der Dichter gehört, doch nie habe ich Worte wie diese deine Worte gehört; sie haben die Tiefe des Meeres erreicht.“ Er sagte: Dann sagte er: „Gib mir deine Hand, ich will dir auf den Islam den Treueid leisten.“ Er sagte: Da leistete er ihm den Treueid. Der Gesandte Allahs (ﷺ) sagte: „Und (auch) für dein Volk.“ Er sagte: „Und (auch) für mein Volk.“ Er sagte: (Später) schickte der Gesandte Allahs (ﷺ) einen Trupp aus, und sie kamen an seinem Volk vorbei. Da sagte der Anführer des Trupps zu der Truppe: „Habt ihr von diesen etwas erbeutet?“ Ein Mann aus der Gruppe sagte: „Ich habe von ihnen ein Waschgefäß erbeutet.“ Da sagte er: „Gebt es zurück, denn diese sind das Volk Dimads.“",
   "hinweis": "Nach an-Nawawi (Scharh, Bd. 6, S. 157) ist mit dem „Wind“ hier Wahnsinn und die Berührung durch die Jinn gemeint. Für „ناعوس البحر“ nennt er verschiedene Lesarten (u. a. „قاموس البحر“), die die Mitte bzw. die Tiefe des Meeres bedeuten.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m869": {
   "de": "Von Abu Waʾil wird überliefert: ʿAmmar (ibn Yasir, möge Allah mit ihm zufrieden sein) hielt uns eine Predigt; er fasste sich kurz und sprach eindringlich. Als er (von der Kanzel) herabstieg, sagten wir: „O Abu l-Yaqzan, du hast eindringlich gesprochen und dich kurz gefasst. Hättest du doch etwas länger gesprochen!“ Er sagte: Ich hörte den Gesandten Allahs (ﷺ) sagen: „Ein langes Gebet und eine kurze Predigt eines Mannes sind ein Zeichen seines Verständnisses (der Religion). So verlängert das Gebet und verkürzt die Predigt; und wahrlich, manche Beredsamkeit ist Zauber.“",
   "hinweis": "Nach an-Nawawi (Scharh, Bd. 6, S. 159) ist das Gebet hier im Verhältnis zur Predigt lang gemeint, nicht so lang, dass es den Betenden schwerfällt (vgl. Nr. 866a: „sein Gebet war maßvoll, und seine Predigt war maßvoll“). „Manche Beredsamkeit ist Zauber“ versteht er als Lob: Beredsamkeit neigt die Herzen zu dem, wozu sie aufruft.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m870": {
   "de": "Von ʿAdi ibn Hatim (möge Allah mit ihm zufrieden sein) wird überliefert, dass ein Mann in Gegenwart des Propheten (ﷺ) eine Ansprache hielt und sagte: „Wer Allah und Seinem Gesandten gehorcht, der ist recht geleitet, und wer sich den beiden widersetzt, der ist irregegangen.“ Da sagte der Gesandte Allahs (ﷺ): „Was für ein schlechter Redner bist du! Sag: ‚Und wer sich Allah und Seinem Gesandten widersetzt …‘“ Ibn Numair (einer der Überlieferer) sagte: „… der ist irregegangen.“",
   "hinweis": "Nach an-Nawawi (Scharh, Bd. 6, S. 159) deuteten al-Qadi ʿIyad und andere den Tadel als Einwand dagegen, Allah und Seinen Gesandten in einem Pronomen („den beiden“) zusammenzufassen; richtiger sei, dass eine Predigt ausführlich und deutlich sein und Andeutungen meiden soll.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m872a": {
   "de": "Von ʿAmra bint ʿAbd ar-Rahman wird überliefert, dass eine Schwester ʿAmras (möge Allah mit ihr zufrieden sein) sagte: Ich habe „Qaf. Bei dem ruhmvollen Qur’an!“ (Sure 50) am Freitag aus dem Mund des Gesandten Allahs (ﷺ) gelernt; er rezitierte sie jeden Freitag auf der Kanzel.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m873a": {
   "de": "Von einer Tochter des Haritha ibn an-Nuʿman (möge Allah mit ihr zufrieden sein) wird überliefert: Ich habe (die Sure) „Qaf“ nur aus dem Mund des Gesandten Allahs (ﷺ) gelernt, der jeden Freitag mit ihr predigte. Sie sagte: Und unser Ofen und der Ofen des Gesandten Allahs (ﷺ) waren ein und derselbe.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m874": {
   "de": "Von Husain ibn ʿAbd ar-Rahman wird überliefert: Ich sah Bischr ibn Marwan an einem Freitag (auf der Kanzel) seine Hände heben. Da sagte ʿUmara ibn Ruwaiba (möge Allah mit ihm zufrieden sein) … – und er erwähnte Ähnliches (wie im vorigen Bericht: „Allah verunstalte diese beiden Hände! Ich habe gesehen, dass der Gesandte Allahs (ﷺ) mit seiner Hand nicht mehr tat als so“ – und er deutete mit seinem Zeigefinger).",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m876": {
   "de": "Von Abu Rifaʿa (möge Allah mit ihm zufrieden sein) wird überliefert: Ich kam zum Propheten (ﷺ), während er predigte. Er sagte: Ich sagte: „O Gesandter Allahs, ein fremder Mann ist gekommen, der nach seiner Religion fragt; er weiß nicht, was seine Religion ist.“ Er sagte: Da wandte sich der Gesandte Allahs (ﷺ) mir zu und ließ seine Predigt, bis er bei mir ankam. Da wurde ein Stuhl gebracht – ich meine, seine Beine waren aus Eisen. Er sagte: Der Gesandte Allahs (ﷺ) setzte sich darauf und begann mich zu lehren von dem, was Allah ihn gelehrt hatte. Dann ging er zu seiner Predigt und vollendete sie bis zum Ende.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m877a": {
   "de": "Von Ibn Abi Rafiʿ wird überliefert: Marwan setzte Abu Huraira (möge Allah mit ihm zufrieden sein) als seinen Stellvertreter über Medina ein und zog nach Mekka. Da betete Abu Huraira mit uns das Freitagsgebet und rezitierte nach der Sure al-Dschumuʿa in der zweiten Rakʿa „Wenn die Heuchler zu dir kommen …“ (Sure 63). Er sagte: Da holte ich Abu Huraira ein, als er (vom Gebet) wegging, und sagte zu ihm: „Du hast zwei Suren rezitiert, die ʿAli ibn Abi Talib in Kufa zu rezitieren pflegte.“ Da sagte Abu Huraira: „Ich hörte den Gesandten Allahs (ﷺ) sie am Freitag rezitieren.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m878a": {
   "de": "Von an-Nuʿman ibn Baschir (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) pflegte an den beiden Festen und beim Freitagsgebet „Preise den Namen deines höchsten Herrn“ (Sure 87) und „Ist zu dir die Geschichte der Überdeckenden gekommen?“ (Sure 88) zu rezitieren. Er sagte: Und wenn das Fest und der Freitag auf einen Tag zusammenfielen, rezitierte er sie ebenfalls in beiden Gebeten.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m879a": {
   "de": "Von Ibn ʿAbbas (möge Allah mit ihm und seinem Vater zufrieden sein) wird überliefert, dass der Prophet (ﷺ) im Morgengebet (Fadschr) am Freitag „Alif-Lam-Mim. Die Offenbarung …“ (as-Sadschda, Sure 32) und „Ist (nicht) über den Menschen eine Spanne der endlosen Zeit gekommen …“ (Sure 76) zu rezitieren pflegte, und dass der Prophet (ﷺ) im Freitagsgebet die Sure al-Dschumuʿa und (die Sure) al-Munafiqun zu rezitieren pflegte.",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m881a": {
   "de": "Von Abu Huraira (möge Allah mit ihm zufrieden sein) wird überliefert: Der Gesandte Allahs (ﷺ) sagte: „Wenn einer von euch das Freitagsgebet gebetet hat, soll er danach vier (Rakʿa) beten.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m882a": {
   "de": "Von Nafiʿ wird überliefert, dass ʿAbdullah (ibn ʿUmar, möge Allah mit ihm und seinem Vater zufrieden sein), wenn er das Freitagsgebet gebetet hatte, wegging und in seinem Haus zwei Rakʿa (wörtl. zwei Niederwerfungen) betete. Dann sagte er: „Der Gesandte Allahs (ﷺ) pflegte das zu tun.“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  },
  "m883a": {
   "de": "Von ʿUmar ibn ʿAtaʾ ibn Abi l-Khuwar wird überliefert, dass Nafiʿ ibn Jubair ihn zu as-Saʾib, dem Sohn der Schwester Namirs, schickte, um ihn nach etwas zu fragen, das Muʿawiya bei ihm im Gebet gesehen hatte. Er sagte: „Ja. Ich betete mit ihm das Freitagsgebet in der Maqsura (dem abgetrennten Raum). Als der Imam den Friedensgruß gesprochen hatte, stand ich an meinem Platz auf und betete. Als er (in sein Haus) eintrat, ließ er nach mir schicken und sagte: ‚Wiederhole nicht, was du getan hast. Wenn du das Freitagsgebet gebetet hast, dann verbinde es nicht mit einem (weiteren) Gebet, bis du gesprochen hast oder hinausgegangen bist; denn der Gesandte Allahs (ﷺ) hat uns dies befohlen: dass kein Gebet (mit einem anderen) verbunden wird, bis wir gesprochen haben oder hinausgegangen sind.‘“",
-  "zweifel": ""
+  "zweifel": "",
+  "geprueft": true
  }
 }

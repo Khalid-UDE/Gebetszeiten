@@ -96,6 +96,8 @@ def surah(n, count, de_version):
         v["de"] = t["translation"]
         if t.get("footnotes"):
             v["fn"] = t["footnotes"]
+    import apply_de_fixes  # offensichtliche Tippfehler der Quelle (dokumentiert in data/quran/de_fixes.json)
+    apply_de_fixes.apply(n, verses)
     write(os.path.join(ROOT, "s", f"{n:03d}.json"), {"n": n, "de": "Bubenheim/Elyas · QuranEnc.com " + de_version, "v": verses})
     return verses
 

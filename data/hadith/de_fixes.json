@@ -1,0 +1,10 @@
+[
+ {"id": "m987a", "alt": "ihre Hälser", "neu": "ihre Hälse", "grund": "überzähliger Buchstabe (Plural von „Hals“ ist „Hälse“)"},
+ {"id": "m987a", "alt": "werden hm in", "neu": "werden ihm in", "grund": "fehlender Buchstabe (ihm)"},
+ {"id": "m1846a", "alt": "auf auf euch", "neu": "auf euch", "grund": "doppelt geschriebenes Wort"},
+ {"id": "b5017", "alt": "seinen gesamtem Körper", "neu": "seinen gesamten Körper", "grund": "falscher Buchstabe (Akkusativ: gesamten)"},
+ {"id": "m1709e", "alt": "bevorzugt würden..", "neu": "bevorzugt würden.", "grund": "doppelter Punkt"},
+ {"id": "b5361", "alt": "sein . Als", "neu": "sein. Als", "grund": "überzähliges Leerzeichen vor Satzzeichen"},
+ {"id": "b12", "alt": "fragte :", "neu": "fragte:", "grund": "überzähliges Leerzeichen vor Satzzeichen"},
+ {"id": "m39", "alt": "fragte :", "neu": "fragte:", "grund": "überzähliges Leerzeichen vor Satzzeichen"}
+]

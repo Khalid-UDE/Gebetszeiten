@@ -22,6 +22,13 @@ export function initWunder({ store, save }) {
   let data = null, kat = "", openId = null;
   const S = () => { const st = store(); st.wunder ||= { read: {} }; return st.wunder; };
 
+  // Suren im Speicher halten (mehrere Einträge zitieren dieselben Suren)
+  const cache = new Map();
+  const surah = s => {
+    if (!cache.has(s)) cache.set(s, loadSurah(s).then(d => new Map(d.v.map(v => [v.a, v]))).catch(e => { cache.delete(s); throw e; }));
+    return cache.get(s);
+  };
+
   async function load() {
     if (!data) data = await fetch("data/wunder/wunder.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     return data;
@@ -53,17 +60,13 @@ export function initWunder({ store, save }) {
     openId = id;
     $("wHome").hidden = true; $("wDetail").hidden = false;
     const read = Boolean(S().read[id]);
-    const surahs = await Promise.all([...new Set(it.verses.map(v => v[0]))].map(async s => [s, await loadSurah(s)]));
-    if (openId !== id) return;
-    const byS = new Map(surahs.map(([s, d]) => [s, new Map(d.v.map(v => [v.a, v]))]));
+    // Text sofort zeigen, Verse nachladen (Suren-Dateien sind teils groß)
     $("wDetail").innerHTML = `
       <button type="button" class="btn link qback" data-wback>${lt("wBack")}</button>
       <div><h2 class="dhead">${esc(it.title)}</h2><span class="wrow">${badge(it.status)}<span class="small muted">${esc(katName(it.kat))}</span></span></div>
       <section class="panel dpart">
         <span class="t small muted">${lt("wVerses")} · ${esc(lt("quranRef", { k: verseLabel(it.verses) }))}</span>
-        ${it.verses.map(([s, a]) => { const v = byS.get(s)?.get(a); return v ? `
-          <p class="dar big" lang="ar" dir="rtl">${esc(v.w.join(" "))} ﴿${arNum(a)}﴾</p>
-          <p class="wde"><span class="qdn">${s}:${a}</span> ${esc(v.de)}</p>` : ""; }).join("")}
+        <div id="wVerses"><p class="small muted">…</p></div>
         <span class="small muted">${lt("deBub")}</span>
       </section>
       <p>${esc(it.text)}</p>
@@ -71,6 +74,14 @@ export function initWunder({ store, save }) {
       ${it.quellen?.length ? `<div class="small muted"><strong>${lt("wSources")}:</strong><ul class="wsrc">${it.quellen.map(q => `<li>${esc(q)}</li>`).join("")}</ul></div>` : ""}
       <button type="button" class="btn ${read ? "outline" : "primary"}" data-wread="${esc(id)}">${read ? `✓ ${lt("wRead")}` : lt("wMarkRead")}</button>`;
     if (scroll) window.scrollTo(0, 0);
+    try {
+      const surahs = await Promise.all([...new Set(it.verses.map(v => v[0]))].map(async s => [s, await surah(s)]));
+      if (openId !== id || !$("wVerses")) return;
+      const byS = new Map(surahs);
+      $("wVerses").innerHTML = it.verses.map(([s, a]) => { const v = byS.get(s)?.get(a); return v ? `
+          <p class="dar big" lang="ar" dir="rtl">${esc(v.w.join(" "))} ﴿${arNum(a)}﴾</p>
+          <p class="wde"><span class="qdn">${s}:${a}</span> ${esc(v.de)}</p>` : ""; }).join("");
+    } catch { if ($("wVerses")) $("wVerses").innerHTML = `<p class="small muted">${lt("wLoadErr")}</p>`; }
   }
 
   $("wView").addEventListener("click", e => {

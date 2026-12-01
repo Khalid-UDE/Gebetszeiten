@@ -359,6 +359,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
 
   // Sprache des Lernen-Tabs
   // (gilt für den Tab und die Player-Leiste #qBar; data-lta = aria-label)
+  let drawnLang = getLang();
   function applyLearnLang() {
     setLearnLang(getLang());
     const all = sel => document.querySelectorAll(`#viewLearn ${sel}, #qBar ${sel}`);
@@ -466,6 +467,10 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
       if (seg !== "quran") showSeg(seg);
     },
     setLang() {
+      // nur bei echtem Sprachwechsel neu zeichnen – die App ruft das regelmäßig auf (alle 15 s);
+      // ein Neuzeichnen würde aufgeklappte Kapitel schließen und Eingaben stören
+      if (getLang() === drawnLang) return;
+      drawnLang = getLang();
       // alle Bereiche in der neuen Sprache neu zeichnen, ohne Ansicht oder Scroll-Position zu verlieren
       applyLearnLang();
       barTexts();

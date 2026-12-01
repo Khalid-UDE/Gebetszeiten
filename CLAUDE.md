@@ -6,6 +6,9 @@ Gebetszeiten und Qibla werden nach jeder Änderung von **mindestens einem unabh�
 zweite Quelle geprüft, bevor etwas veröffentlicht wird. Gefundene Fehler werden behoben und erneut geprüft.
 
 ## Quellen (nur diese, Texte unverändert übernehmen)
+Ausnahme (Entscheidung des Projektinhabers): offensichtliche Tippfehler werden korrigiert und dokumentiert –
+Koran Deutsch in data/quran/de_fixes.json (tools/apply_de_fixes.py), Hadith-Übersetzungen in
+data/hadith/de_fixes.json (tools/merge_hadith_de.py). Alte Rechtschreibung der Quelle (gewiß, daß) bleibt.
 - Koran Arabisch: Uthmani-Text (Tanzil / Quran.com, King-Fahd-Komplex). Zweitquelle zum Abgleich jeweils die andere.
 - Koran Deutsch: Bubenheim/Elyas über QuranEnc (Quelle nennen, nicht verändern, neueste Fassung).
 - Rezitation: mp3quran.net (Audio + Ausgangszeiten), EveryAyah.com (Einzelverse); Versgrenzen werden mit

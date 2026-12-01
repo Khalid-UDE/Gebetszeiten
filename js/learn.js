@@ -1,0 +1,281 @@
+// Tab „Lernen“ – Bereich Koran: Suren-Liste, Lese-Ansicht mit Mitlesen, Player, Stände.
+import { RECITERS, SURAHS, PAGES, createPlayer, loadChapters, loadSurah } from "./quran.js";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const AR = "٠١٢٣٤٥٦٧٨٩";
+const arNum = n => String(n).replace(/\d/g, d => AR[d]);
+const BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
+const MODE = { listen: "Hören", free: "Freies Hören", learn: "Lernen" };
+const REPS = [[1, "1×"], [3, "3×"], [5, "5×"], [0, "∞"]];
+const SLEEP = [15, 30, 45, 60];
+
+const ICON = {
+  play: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  pause: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
+  prev: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14M18 6l-9 6 9 6z"/></svg>',
+  next: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14M6 6l9 6-9 6z"/></svg>',
+  moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
+  check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+
+export function initLearn({ getStore, save }) {
+  const store = () => {
+    const st = getStore();
+    st.quran ||= {};
+    const q = st.quran;
+    q.reciter ||= "yasser";
+    q.listen ||= { s: 1, a: 1 };
+    q.learn ||= { s: 1, a: 1 };
+    q.learned ||= {};
+    q.page ||= 0;
+    q.showDe ??= true;
+    q.showTr ??= false;
+    q.rep ??= 1;
+    return q;
+  };
+  store.save = save;
+
+  const audio = $("qAudio");
+  let lastSesS = 0;
+  let chapters = [], view = { s: 0, data: null }, paintState = { s: 0, v: -2, w: -2, after: false }, userScrollAt = 0, sleepOpen = false;
+
+  const player = createPlayer(audio, { store, onUpdate, setMediaSession });
+  $("qbPrev").innerHTML = ICON.prev;
+  $("qbNext").innerHTML = ICON.next;
+  const chName = n => chapters[n - 1]?.name || `Sure ${n}`;
+  const recName = id => RECITERS.find(r => r.id === id)?.name || id;
+
+  // ---------- Mediensteuerung (Sperrbildschirm) ----------
+  function setMediaSession(ses) {
+    if (!("mediaSession" in navigator) || !ses) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: `${chName(ses.s)} · Vers ${ses.a}`,
+        artist: recName(ses.reciter),
+        album: MODE[ses.mode],
+        artwork: [{ src: "icons/icon-512.png", sizes: "512x512", type: "image/png" }]
+      });
+      const h = { play: () => audio.play(), pause: () => audio.pause(), previoustrack: () => player.prev(), nexttrack: () => player.next() };
+      for (const [k, f] of Object.entries(h)) try { navigator.mediaSession.setActionHandler(k, f); } catch { /* nicht unterstützt */ }
+    } catch { /* ältere Browser */ }
+  }
+
+  // ---------- Übersicht ----------
+  function renderHome() {
+    const q = store();
+    const L = q.listen, R = q.learn;
+    $("qListenPos").textContent = L.done ? "Koran komplett gehört – von vorn" : `${chName(L.s)} · Vers ${L.a}`;
+    $("qLearnPos").textContent = `${chName(R.s)} · Vers ${R.a}`;
+    $("qReciters").innerHTML = RECITERS.map(r =>
+      `<button type="button" class="chip" data-reciter="${r.id}" aria-pressed="${r.id === q.reciter}">${esc(r.name)}</button>`).join("");
+    $("qRecNote").textContent = RECITERS.find(r => r.id === q.reciter)?.words ? "Text läuft Wort für Wort mit" : "Text läuft Vers für Vers mit";
+    $("qPage").textContent = `Seite ${q.page} von ${PAGES}`;
+    $("qPageBar").style.width = `${(q.page / PAGES) * 100}%`;
+    const learnedCount = Object.keys(q.learned).length;
+    $("qLearnedCount").textContent = `${learnedCount} von ${SURAHS} gelernt`;
+    renderList();
+  }
+
+  function renderList() {
+    const q = store();
+    const f = $("qFilter").value.trim().toLowerCase();
+    const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+    $("qList").innerHTML = chapters.filter(c => !f || String(c.n) === f || norm(c.name).includes(norm(f)) || c.ar.includes(f)).map(c =>
+      `<li><button type="button" class="qrow" data-open="${c.n}">
+        <span class="qn">${c.n}</span>
+        <span class="qname">${esc(c.name)}<small>${c.verses} Verse${q.learned[c.n] ? ` · <span class="ok">gelernt</span>` : ""}</small></span>
+        <span class="qar" lang="ar">${esc(c.ar)}</span>
+      </button></li>`).join("") || `<li class="empty">Keine Sure gefunden</li>`;
+  }
+
+  // ---------- Lese-Ansicht ----------
+  async function openReader(n, focusAyah) {
+    const data = await loadSurah(n);
+    view = { s: n, data };
+    paintState = { s: n, v: -2, w: -2, after: false };
+    const q = store();
+    const c = chapters[n - 1];
+    $("qHome").hidden = true;
+    $("qReader").hidden = false;
+    $("qrTitle").textContent = c.name;
+    $("qrAr").textContent = c.ar;
+    $("qrMeta").textContent = `${c.verses} Verse · Seite ${c.pages[0]}${c.pages[1] !== c.pages[0] ? "–" + c.pages[1] : ""} · ${c.place === "makkah" ? "mekkanisch" : "medinensisch"}`;
+    $("qrLearned").setAttribute("aria-pressed", String(Boolean(q.learned[n])));
+    $("qrLearned").innerHTML = q.learned[n] ? `${ICON.check} Gelernt` : "Als gelernt markieren";
+    $("qShowDe").setAttribute("aria-pressed", String(q.showDe));
+    $("qShowTr").setAttribute("aria-pressed", String(q.showTr));
+    const showBasmala = c.bismillah && n !== 1;
+    $("qText").innerHTML = (showBasmala ? `<p class="qbasmala" id="qBasmala" lang="ar" dir="rtl">${BASMALA}</p>` : "") +
+      data.v.map(v => `<div class="qv" id="qv${v.a}" data-a="${v.a}">
+        <p class="qar" lang="ar" dir="rtl">${v.w.map((w, i) => i === v.w.length - 1
+          ? `<span class="qtail"><span class="w" data-w="${i}">${esc(w)}</span>&nbsp;<button type="button" class="qnum" data-verse="${v.a}" aria-label="Vers ${v.a} abspielen">﴿${arNum(v.a)}﴾</button></span>`
+          : `<span class="w" data-w="${i}">${esc(w)}</span> `).join("")}</p>
+        <p class="qtr" ${q.showTr ? "" : "hidden"}>${esc((v.tr || []).join(" "))}</p>
+        <p class="qde" ${q.showDe ? "" : "hidden"}><span class="qdn">${v.a}</span> ${esc(v.de)}</p>
+      </div>`).join("") +
+      `<p class="foot">${esc(data.de)} · Text: Quran.com (Uthmani)</p>`;
+    window.scrollTo(0, 0);
+    paint(player.snapshot());
+    if (focusAyah > 1) document.getElementById(`qv${focusAyah}`)?.scrollIntoView({ block: "center" });
+  }
+
+  function closeReader() {
+    $("qReader").hidden = true;
+    $("qHome").hidden = false;
+    view = { s: 0, data: null };
+    renderHome();
+    window.scrollTo(0, 0);
+  }
+
+  // Mitlesen: nur geänderte Wörter neu einfärben
+  function paint(snap) {
+    if (!view.data) return;
+    const ses = snap.session;
+    const active = ses && ses.s === view.s && player.timing;
+    const box = $("qText");
+    const target = active ? snap.pos : { v: -2, w: -1, after: false };
+    const unsure = active && target.unsure;
+    const byWords = active && RECITERS.find(r => r.id === ses.reciter)?.words;
+    const prev = paintState;
+    const jumpBack = target.v < prev.v || (target.v === prev.v && target.w < prev.w) || !active;
+    if (jumpBack || prev.v < -1) box.querySelectorAll(".w.done,.w.now,.qv.now").forEach(el => el.classList.remove("done", "now"));
+    $("qBasmala")?.classList.toggle("now", Boolean(active && target.v === -1 && snap.playing));
+    if (active && target.v >= 0) {
+      const from = jumpBack || prev.v < 0 ? 0 : prev.v;
+      for (let v = from; v < target.v; v++) document.getElementById(`qv${v + 1}`)?.querySelectorAll(".w").forEach(el => { el.classList.add("done"); el.classList.remove("now"); });
+      const cur = document.getElementById(`qv${target.v + 1}`);
+      if (cur && unsure) {
+        // Zeitstempel der Quelle hier unzuverlässig: lieber nichts markieren
+        cur.querySelectorAll(".w").forEach(el => el.classList.remove("now", "done"));
+      } else if (cur) {
+        document.getElementById(`qv${prev.v + 1}`)?.classList.remove("now");
+        cur.classList.add("now");
+        const ws = cur.querySelectorAll(".w");
+        if (byWords) ws.forEach((el, i) => {
+          el.classList.toggle("done", i < target.w || (target.after && i === target.w));
+          el.classList.toggle("now", i === target.w && !target.after);
+        });
+        else ws.forEach(el => { el.classList.remove("done"); el.classList.add("now"); }); // Vers für Vers
+        if (target.v !== prev.v && snap.playing && Date.now() - userScrollAt > 5000) cur.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    }
+    paintState = { s: view.s, v: target.v, w: target.w, after: target.after };
+  }
+
+  // ---------- Player-Leiste ----------
+  function renderBar(snap) {
+    const ses = snap.session;
+    $("qBar").hidden = !ses;
+    document.body.classList.toggle("has-qbar", Boolean(ses));
+    if (!ses) return;
+    $("qbPlay").innerHTML = snap.playing ? ICON.pause : ICON.play;
+    $("qbPlay").setAttribute("aria-label", snap.playing ? "Pause" : "Abspielen");
+    $("qbTitle").textContent = `${chName(ses.s)} · Vers ${ses.a}`;
+    $("qbSub").textContent = `${MODE[ses.mode]} · ${recName(ses.reciter)}${snap.loading ? " · lädt …" : ""}${snap.pos.unsure ? " · Mitlesen hier ungenau" : ""}`;
+    const left = snap.sleepLeft;
+    $("qbSleep").innerHTML = `${ICON.moon}<span>${left ? `${Math.ceil(left / 60000)} min` : ""}</span>`;
+    $("qbSleep").setAttribute("aria-label", left ? `Sleep-Timer: noch ${Math.ceil(left / 60000)} Minuten` : "Sleep-Timer");
+    $("qbSleep").setAttribute("aria-pressed", String(Boolean(left)));
+    const learn = ses.mode === "learn";
+    $("qbLearn").hidden = !learn;
+    if (learn) {
+      const q = store();
+      $("qbReps").innerHTML = REPS.map(([n, l]) => `<button type="button" class="chip mini" data-rep="${n}" aria-pressed="${q.rep === n}">${l}</button>`).join("") +
+        `<button type="button" class="chip mini" data-repsurah aria-pressed="${Boolean(q.repSurah)}">Sure ↻</button>`;
+    }
+    $("qbSleepMenu").hidden = !sleepOpen;
+    $("qbSleepMenu").innerHTML = SLEEP.map(m => `<button type="button" class="chip mini" data-sleep="${m}">${m} min</button>`).join("") +
+      `<button type="button" class="chip mini" data-sleep="0">Aus</button>`;
+  }
+
+  function onUpdate(snap) {
+    renderBar(snap);
+    paint(snap);
+    // Hören läuft in die nächste Sure: Lese-Ansicht folgt, wenn sie die laufende Sure zeigte
+    const ss = snap.session?.s || 0;
+    if (ss && lastSesS && ss !== lastSesS && view.data && view.s === lastSesS) openReader(ss);
+    lastSesS = ss;
+    if (!$("qHome").hidden) {
+      const q = store();
+      $("qListenPos").textContent = q.listen.done ? "Koran komplett gehört – von vorn" : `${chName(q.listen.s)} · Vers ${q.listen.a}`;
+      $("qLearnPos").textContent = `${chName(q.learn.s)} · Vers ${q.learn.a}`;
+    }
+  }
+
+  // ---------- Bedienung ----------
+  $("viewLearn").addEventListener("click", async e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const q = store();
+    if (b.dataset.open) return openReader(+b.dataset.open);
+    if (b.dataset.reciter) { await player.setReciter(b.dataset.reciter); renderHome(); return; }
+    if (b.dataset.verse) {
+      const a = +b.dataset.verse;
+      if (player.session?.s === view.s) player.seekVerse(a);
+      else await player.free(view.s, a);
+      return;
+    }
+    switch (b.id) {
+      case "qResume": {
+        const l = q.listen.done ? { s: 1, a: 1 } : q.listen;
+        if (q.listen.done) q.listen = { s: 1, a: 1 };
+        await openReader(l.s, l.a);
+        return player.listenFrom(l.s, l.a);
+      }
+      case "qLearnGo": await openReader(q.learn.s, q.learn.a); return player.learn(q.learn.s, q.learn.a);
+      case "qBack": return closeReader();
+      case "qrFree": return player.free(view.s, 1);
+      case "qrLearn": {
+        const a = q.learn.s === view.s ? q.learn.a : 1;
+        return player.learn(view.s, a);
+      }
+      case "qrListenHere": return player.listenFrom(view.s, 1);
+      case "qrLearned": {
+        if (q.learned[view.s]) delete q.learned[view.s]; else q.learned[view.s] = Date.now();
+        save();
+        b.setAttribute("aria-pressed", String(Boolean(q.learned[view.s])));
+        b.innerHTML = q.learned[view.s] ? `${ICON.check} Gelernt` : "Als gelernt markieren";
+        return;
+      }
+      case "qShowDe": case "qShowTr": {
+        const key = b.id === "qShowDe" ? "showDe" : "showTr";
+        q[key] = !q[key]; save();
+        b.setAttribute("aria-pressed", String(q[key]));
+        $("qText").querySelectorAll(key === "showDe" ? ".qde" : ".qtr").forEach(p => { p.hidden = !q[key]; });
+        return;
+      }
+      case "qPageMinus": q.page = Math.max(0, q.page - 1); save(); return renderHome();
+      case "qPagePlus": q.page = Math.min(PAGES, q.page + 1); save(); return renderHome();
+      case "qPagePlus10": q.page = Math.min(PAGES, q.page + 10); save(); return renderHome();
+    }
+  });
+  $("qText").addEventListener("click", e => {
+    const w = e.target.closest(".w");
+    if (!w) return;
+    const a = +w.closest(".qv").dataset.a, i = +w.dataset.w;
+    if (player.session?.s === view.s) player.seekWord(a, i);
+    else player.free(view.s, a);
+  });
+  $("qBar").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.rep) player.setRepeat(+b.dataset.rep);
+    else if ("repsurah" in b.dataset) player.setRepeatSurah(!store().repSurah);
+    else if (b.dataset.sleep !== undefined) { sleepOpen = false; player.sleep(+b.dataset.sleep); }
+    else if (b.id === "qbPlay") player.toggle();
+    else if (b.id === "qbPrev") player.prev();
+    else if (b.id === "qbNext") player.next();
+    else if (b.id === "qbSleep") { sleepOpen = !sleepOpen; renderBar(player.snapshot()); }
+    else if (b.id === "qbTitleBtn" && player.session && player.session.s !== view.s) openReader(player.session.s, player.session.a);
+  });
+  $("qFilter").addEventListener("input", renderList);
+  for (const ev of ["wheel", "touchmove"]) addEventListener(ev, () => { userScrollAt = Date.now(); }, { passive: true });
+
+  loadChapters().then(c => { chapters = c; renderHome(); }).catch(() => { $("qList").innerHTML = `<li class="empty">Suren konnten nicht geladen werden</li>`; });
+
+  return {
+    isPlaying: () => !audio.paused,
+    shown() { if (!view.data) renderHome(); }
+  };
+}

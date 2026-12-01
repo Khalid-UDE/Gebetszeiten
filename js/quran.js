@@ -6,13 +6,14 @@
 //  - "learn":  Lernen mit eigenem Stand und Vers-Wiederholung.
 // Der Stand merkt sich nur die Stelle, nie den Rezitator: weiter geht es immer mit dem gewählten.
 
+// Mitlesen läuft bei allen Vers für Vers (exakt berechnete Versgrenzen, siehe tools/build_verses.py)
 export const RECITERS = [
-  { id: "yasser", name: "Yasser Al-Dosari", words: true },
-  { id: "maher", name: "Maher Al-Muaiqly", words: false },
-  { id: "abdulbasit", name: "Abdul Basit", words: true },
-  { id: "sudais", name: "As-Sudais", words: true },
-  { id: "shuraim", name: "Ash-Shuraim", words: true },
-  { id: "alafasy", name: "Alafasy", words: true }
+  { id: "yasser", name: "Yasser Al-Dosari" },
+  { id: "maher", name: "Maher Al-Muaiqly" },
+  { id: "abdulbasit", name: "Abdul Basit" },
+  { id: "sudais", name: "As-Sudais" },
+  { id: "shuraim", name: "Ash-Shuraim" },
+  { id: "alafasy", name: "Alafasy" }
 ];
 export const SURAHS = 114;
 export const PAGES = 604;

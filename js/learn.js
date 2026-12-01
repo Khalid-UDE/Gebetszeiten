@@ -88,7 +88,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qLearnPos").textContent = `${chName(R.s)} · Vers ${R.a}`;
     $("qReciters").innerHTML = RECITERS.map(r =>
       `<button type="button" class="chip" data-reciter="${r.id}" aria-pressed="${r.id === q.reciter}">${esc(r.name)}</button>`).join("");
-    $("qRecNote").textContent = RECITERS.find(r => r.id === q.reciter)?.words ? "Text läuft Wort für Wort mit" : "Text läuft Vers für Vers mit";
+    $("qRecNote").textContent = "Text läuft Vers für Vers mit";
     $("qPage").textContent = `Seite ${q.page} von ${PAGES}`;
     $("qPageBar").style.width = `${(q.page / PAGES) * 100}%`;
     const learnedCount = Object.keys(q.learned).length;
@@ -155,7 +155,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     const box = $("qText");
     const target = active ? snap.pos : { v: -2, w: -1, after: false };
     const unsure = active && target.unsure;
-    const byWords = active && RECITERS.find(r => r.id === ses.reciter)?.words;
+    const byWords = false; // einheitlich Vers für Vers
     const prev = paintState;
     const jumpBack = target.v < prev.v || (target.v === prev.v && target.w < prev.w) || !active;
     if (jumpBack || prev.v < -1) box.querySelectorAll(".w.done,.w.now,.qv.now").forEach(el => el.classList.remove("done", "now"));

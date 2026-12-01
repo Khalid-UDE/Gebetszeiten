@@ -178,6 +178,9 @@ def build(reciter, n, verses_words, outdir, use_mms):
                 ok = s is not None and (0 <= a / 1000 <= mm[k][1] - 1.0 if k == 0 else (pe - 0.7 <= a / 1000 <= s + 0.7 and abs(a / 1000 - s) < 2.5))
             v.append([round(a), round(min(b, dur))] + ([None] if ok else [None, 1]))
             if not ok: rep["flagged"].append(k + 1)
+    # lückenlos: jeder Vers endet, wo der nächste beginnt
+    for k in range(len(v) - 1):
+        v[k][1] = v[k + 1][0]
     os.makedirs(os.path.join(outdir, reciter), exist_ok=True)
     with open(os.path.join(outdir, reciter, f"{n:03d}.json"), "w", encoding="utf-8") as f:
         json.dump({"audio": url, "v": v, "method": rep["method"]}, f, separators=(",", ":"))

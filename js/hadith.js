@@ -57,18 +57,23 @@ export function canon(coll, h, main) {
 
 // Treffer bewerten (rein, testbar): Wörter (mit Synonymen) in Deutsch/Englisch/Arabisch
 export function scoreHadith(entry, query) {
+  // Arabische Eingabe: alle Wörter müssen im Arabischen (ohne Vokalzeichen) vorkommen
+  if (/[\u0621-\u064A]/.test(query)) {
+    const ws = normAr(query).split(/\s+/).filter(w => w.length > 1);
+    if (!ws.length || !ws.every(w => entry.ar.includes(w))) return 0;
+    return 5 * ws.length;
+  }
   const q = normLat(query).trim();
-  if (!q) return 0;
   const words = q.split(/\s+/).filter(w => w.length > 1);
-  const qa = normAr(query).trim();
+  if (!words.length) return 0;
   let sc = 0;
   for (const w of words) {
-    const alts = [w, ...(SYN[w] || []), ...Object.entries(SYN).filter(([k]) => k.length > 3 && w.length > 3 && (k.startsWith(w) || w.startsWith(k))).flatMap(([, v]) => v)];
+    const alts = [w, ...(SYN[w] || []), ...Object.entries(SYN).filter(([k]) => k.length > 3 && w.length > 3 && (k.startsWith(w) || w.startsWith(k))).flatMap(([, v]) => v)]
+      .map(a => a.replace(/[^a-z0-9]/g, "")).filter(Boolean);
     const hitDe = entry.de && entry.de.includes(w);
-    const hitEn = alts.some(a => new RegExp(`\\b${a.replace(/[^a-z']/g, "")}`).test(entry.en));
+    const hitEn = alts.some(a => new RegExp(`\\b${a}`).test(entry.en));
     if (hitDe) sc += 4; else if (hitEn) sc += 3; else return 0; // jedes Wort muss vorkommen
   }
-  if (qa.length > 2 && entry.ar.includes(qa)) sc += 5;
   return sc;
 }
 

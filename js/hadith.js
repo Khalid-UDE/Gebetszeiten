@@ -155,6 +155,7 @@ export function initHadith({ store, save, onActivity = () => {} }) {
         ${notes.map(n => `<p class="small muted hnote">${n}</p>`).join("")}
         ${s.show.ar ? `<p class="har" lang="ar" dir="rtl">${esc(h.ar)}</p>` : ""}
         ${s.show.de && h.de ? `<div class="dfield"><p>${esc(h.de)}</p><span class="small muted">${lt(h.de_src === "HadeethEnc" ? "hDeSrcHe" : "hDeSrcOwn")}</span></div>` : ""}
+        ${s.show.de && h.de_note ? `<p class="small hint"><strong>${lt("hNote")}:</strong> ${esc(h.de_note)}</p>` : ""}
         ${showEn ? `<div class="dfield">${s.show.de && !h.de ? `<span class="small muted">${lt("hDeMissing")}</span>` : s.show.de && h.de_part && !s.show.en ? `<span class="small muted">${lt("hDePart")}</span>` : ""}<p lang="en">${esc(h.en)}</p>${h.en_note ? `<p class="small hint">${esc(h.en_note)}</p>` : ""}</div>` : ""}
         <button type="button" class="btn ${read ? "outline" : "primary"} hreadbtn" data-hread="${esc(h.id)}">${read ? `✓ ${lt("hRead")}` : lt("hMarkRead")}</button>
       </article>`;

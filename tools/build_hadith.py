@@ -963,11 +963,7 @@ def mark_side_chains(entries, report_list, rejected):
 
     def side_ok(e, m):
         # Nebenkette muss zum Haupt passen (Nummernverschiebungen bei sunnah.com, z. B. 715k/l, 1254b, 2658b–g)
-        if e['id'] in OF_REJECT:
-            return False
-        if not (e['_en'] & m['_en']) and e['_cs'] and m['_cs'] and not (e['_cs'] & m['_cs']):
-            return False
-        return True
+        return e['id'] not in OF_REJECT
     for b, lst in groups.items():
         if len(lst) < 2:
             continue

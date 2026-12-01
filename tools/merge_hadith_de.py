@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Fügt die eigenen deutschen Hadith-Übersetzungen in die Buchdateien ein.
 
-Eingabe: data/hadith/de_own/<coll>/<b>.json  {"<id>": {"de": "…", "zweifel": "…", "geprueft": true}}
+Eingabe: data/hadith/de_own/<coll>/<b>.json  {"<id>": {"de": "…", "hinweis": "…", "zweifel": "…", "geprueft": true}}
+         hinweis = erläuternde Anmerkung, die nicht im Arabischen steht (z. B. „später aufgehoben“) – wird getrennt
+         und gekennzeichnet angezeigt, nie in de vermischt
 Ausgabe: data/hadith/<coll>/<b>.json – Feld de (+ de_src "eigene"); eine vorhandene Teilübersetzung
          (de_part, HadeethEnc) wird durch die vollständige eigene Übersetzung ersetzt.
 Nach jedem Neubau mit tools/build_hadith.py erneut ausführen.
@@ -35,6 +37,8 @@ def main():
                 continue  # vollständige HadeethEnc-Übersetzung hat Vorrang
             h["de"] = t["de"].strip()
             h["de_src"] = "eigene"
+            if t.get("hinweis", "").strip():  # Anmerkung, die nicht im Arabischen steht – getrennt angezeigt
+                h["de_note"] = t["hinweis"].strip()
             for k in ("de_part", "de_id"):
                 h.pop(k, None)
             total += 1

@@ -832,7 +832,10 @@ def print_segment(units, e, nxt):
     for k0 in (0, 1, 2):
         s0 = _find_seq(u['w'], w[k0:k0 + 5])
         if s0 >= 0:
-            s0 = max(0, s0 - k0)
+            # vorangehende Wörter nur übernehmen, wenn sie zum Eintrag gehören (z. B. „و“ fehlt im Druck)
+            for j in range(k0):
+                if s0 > 0 and u['w'][s0 - 1] in (w[k0 - 1 - j], w[k0 - 1 - j].lstrip('و')):
+                    s0 -= 1
             break
     if s0 < 0:
         return None
@@ -849,7 +852,7 @@ def print_segment(units, e, nxt):
     # Plausibilität: der bisherige Text muss fast vollständig im Abschnitt stehen
     sw = norm(seg).split()
     cov = sum(m.size for m in difflib.SequenceMatcher(None, w, sw, autojunk=False).get_matching_blocks()) / max(1, len(w))
-    return seg if cov >= 0.85 and len(sw) >= len(w) * 0.98 else None
+    return seg if cov >= 0.85 and len(sw) >= len(w) * 0.9 else None
 
 
 def apply_print_fixes(colls, src3, report):

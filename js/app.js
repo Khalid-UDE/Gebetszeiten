@@ -3,6 +3,7 @@ import { LANGS, LANG_ORDER, METHOD_LABELS, ARABIC_NAMES, getLang, fmt, detectLan
 import { fetchSchedule, nearestFromList, matchByAddress } from "./diyanet.js";
 import { geoSupported, geoPermission, getPosition, watchPosition, distanceKm, reverseGeocode, searchPlaces } from "./location.js";
 import { declination } from "./geomag.js";
+import { initLearn } from "./learn.js";
 import { qiblaBearing, kaabaDistanceKm, angleDiff, needsPermission, requestPermission, watchHeading } from "./qibla.js";
 import { pushSupported, isIOS, isStandalone, permission, serverConfigured, currentSubscription, enablePush, syncSubscription, sendTest, prefetchKey } from "./push.js";
 
@@ -356,6 +357,8 @@ function showTab(t) {
   $("viewTimes").hidden = t !== "times";
   $("viewQibla").hidden = t !== "qibla";
   $("viewSettings").hidden = t !== "settings";
+  $("viewLearn").hidden = t !== "learn";
+  if (t === "learn") learn.shown();
   document.querySelectorAll("[data-tab]").forEach(b => {
     if (b.dataset.tab === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
@@ -529,6 +532,9 @@ $("searchForm").addEventListener("submit", async e => {
   } catch { ul.innerHTML = `<li class="empty">${esc(T("noResults"))}</li>`; }
 });
 
+// ---------- Lernen ----------
+const learn = initLearn({ getStore: () => state, save, showTab: t => showTab(t), isShown: () => tab === "learn" });
+
 // ---------- Start ----------
 async function init() {
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(e => console.warn("SW", e));
@@ -536,7 +542,13 @@ async function init() {
   // Neue App-Version übernommen → einmal neu laden, damit alle Dateien zusammenpassen
   if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
     let reloaded = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloaded) { reloaded = true; location.reload(); } });
+    // … aber nie mitten in einer laufenden Rezitation: dann erst, wenn pausiert
+    const reloadWhenIdle = () => {
+      if (reloaded) return;
+      if (learn.isPlaying()) { document.getElementById("qAudio").addEventListener("pause", reloadWhenIdle, { once: true }); return; }
+      reloaded = true; location.reload();
+    };
+    navigator.serviceWorker.addEventListener("controllerchange", reloadWhenIdle);
   }
   render();
   if (geoSupported() && !state.place?.manual) {

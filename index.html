@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600&family=Amiri+Quran&display=swap">
 <link rel="stylesheet" href="styles.css">
 <script>try{var t=JSON.parse(localStorage.getItem("gz-state-v2")||"{}").theme;if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="module" src="js/app.js"></script>
@@ -118,6 +118,87 @@
     <p class="foot"><span id="qDecl"></span><br><span data-t="qiblaHint"></span></p>
    </div>
 
+
+   <!-- Lernen -->
+   <div class="view" id="viewLearn" hidden>
+    <header class="page-head">
+      <div class="eyebrow js-today"></div>
+      <div class="brand"><img src="icons/icon.svg" alt="" width="44" height="44"><h1 data-t="tabLearn">Lernen</h1></div>
+      <div class="hijri js-hijri"></div>
+    </header>
+    <nav class="chips" aria-label="Bereich">
+      <button type="button" class="chip" aria-pressed="true">Koran</button>
+      <button type="button" class="chip" disabled>Hadithe · bald</button>
+      <button type="button" class="chip" disabled>Duas · bald</button>
+    </nav>
+
+    <div id="qHome" class="view">
+      <section class="qstatus">
+        <div class="qstat">
+          <span class="lbl">Hören</span>
+          <strong id="qListenPos">–</strong>
+          <button type="button" class="qgo" id="qResume">Weiterhören</button>
+        </div>
+        <div class="qstat">
+          <span class="lbl">Lernen</span>
+          <strong id="qLearnPos">–</strong>
+          <button type="button" class="qgo" id="qLearnGo">Weiterlernen</button>
+        </div>
+      </section>
+
+      <section class="panel settings">
+        <div class="set">
+          <span class="t">Rezitator</span>
+          <div class="chips" id="qReciters" role="group" aria-label="Rezitator"></div>
+          <span class="small muted" id="qRecNote"></span>
+        </div>
+        <div class="set">
+          <span class="t">Lesen (auch im gedruckten Koran)</span>
+          <div class="qpage">
+            <strong id="qPage">Seite 0 von 604</strong>
+            <div class="chips">
+              <button type="button" class="chip" id="qPageMinus" aria-label="Eine Seite zurück">−1</button>
+              <button type="button" class="chip" id="qPagePlus">+1</button>
+              <button type="button" class="chip" id="qPagePlus10">+10</button>
+            </div>
+          </div>
+          <div class="qbar-track" aria-hidden="true"><div id="qPageBar"></div></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Suren</h2>
+          <span class="src" id="qLearnedCount"></span>
+        </div>
+        <div class="qfilter">
+          <label class="sr-only" for="qFilter">Sure suchen</label>
+          <input id="qFilter" type="search" placeholder="Sure suchen (Name oder Nummer)" autocomplete="off">
+        </div>
+        <ul class="qlist" id="qList"></ul>
+      </section>
+    </div>
+
+    <div id="qReader" class="view" hidden>
+      <button type="button" class="btn link qback" id="qBack">‹ Alle Suren</button>
+      <div class="qhead">
+        <div><h2 id="qrTitle"></h2><span class="small muted" id="qrMeta"></span></div>
+        <span class="qhead-ar" id="qrAr" lang="ar"></span>
+      </div>
+      <div class="chips">
+        <button type="button" class="chip" id="qrFree">▶ Anhören</button>
+        <button type="button" class="chip" id="qrLearn">Lernen</button>
+        <button type="button" class="chip" id="qrListenHere">Ab hier fortlaufend hören</button>
+      </div>
+      <div class="chips">
+        <button type="button" class="chip" id="qShowDe" aria-pressed="true">Deutsch</button>
+        <button type="button" class="chip" id="qShowTr" aria-pressed="false">Umschrift</button>
+        <button type="button" class="chip" id="qrLearned" aria-pressed="false">Als gelernt markieren</button>
+      </div>
+      <section class="panel qtext" id="qText"></section>
+    </div>
+   </div>
+
    <!-- Einstellungen -->
    <div class="view" id="viewSettings" hidden>
     <header class="page-head">
@@ -174,9 +255,23 @@
     </section>
    </div>
 
+   <div class="qplayer" id="qBar" hidden>
+    <div class="qplayer-row">
+      <button type="button" class="qpbtn" id="qbPrev" aria-label="Vorheriger Vers"></button>
+      <button type="button" class="qpplay" id="qbPlay" aria-label="Abspielen"></button>
+      <button type="button" class="qpbtn" id="qbNext" aria-label="Nächster Vers"></button>
+      <button type="button" class="qpinfo" id="qbTitleBtn"><strong id="qbTitle"></strong><span id="qbSub"></span></button>
+      <button type="button" class="qpbtn qsleep" id="qbSleep" aria-label="Sleep-Timer" aria-pressed="false"></button>
+    </div>
+    <div class="chips qpopts" id="qbSleepMenu" hidden></div>
+    <div class="qpopts" id="qbLearn" hidden><span class="small">Vers wiederholen</span><div class="chips" id="qbReps"></div></div>
+   </div>
+   <audio id="qAudio" preload="auto"></audio>
+
    <nav class="tabbar" id="tabbar">
     <button type="button" data-tab="times" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="tabTimes">Gebetszeiten</span></button>
     <button type="button" data-tab="qibla"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-t="tabQibla">Qibla</span></button>
+    <button type="button" data-tab="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5z"/><path d="M12 6.5v13"/></svg><span data-t="tabLearn">Lernen</span></button>
     <button type="button" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-t="settings">Einstellungen</span></button>
    </nav>
   </main>

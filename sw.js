@@ -1,9 +1,9 @@
 // Service Worker: Offline-Betrieb und Push-Benachrichtigungen.
-const VERSION = "gz-v12";
+const VERSION = "gz-v13";
 const SHELL = [
   "./", "index.html", "styles.css", "manifest.webmanifest",
-  "js/app.js", "js/qibla.js", "js/geomag.js", "js/praytimes.js", "js/i18n.js", "js/diyanet.js", "js/location.js", "js/push.js", "js/config.js",
-  "data/diyanet-de.json",
+  "js/app.js", "js/learn.js", "js/quran.js", "js/qibla.js", "js/geomag.js", "js/praytimes.js", "js/i18n.js", "js/diyanet.js", "js/location.js", "js/push.js", "js/config.js",
+  "data/diyanet-de.json", "data/quran/chapters.json",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png", "icons/badge-72.png"
 ];
 
@@ -23,7 +23,8 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const sameOrigin = url.origin === self.location.origin;
   const fonts = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
-  if (!sameOrigin && !fonts) return; // APIs (Diyanet, Karten) immer live
+  if (!sameOrigin && !fonts) return; // APIs (Diyanet, Karten) und Rezitationen immer live
+  if (sameOrigin && url.pathname.includes("/audio/")) return; // Audio direkt laden (große Dateien, Teilanfragen)
   // Erst Netz, dann Cache – so kommen Updates sofort an und offline geht es trotzdem.
   e.respondWith(
     // eigene Dateien immer beim Server nachprüfen, damit alle zur selben Version gehören

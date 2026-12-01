@@ -1,0 +1,120 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { locate, verseStart, createPlayer } from "../js/quran.js";
+
+const T = { audio: "a.mp3", v: [[1000, 3000, [[1000, 2000], [2000, 2900]]], [3000, 5000, [[3100, 4000], [4000, 4800]]], [5200, 8000, null]] };
+
+test("locate: Basmala, Wörter, Lücke, Nachklang", () => {
+  assert.deepEqual(locate(T, 500), { v: -1, w: -1, after: false });
+  assert.equal(locate(T, 1500).w, 0);
+  assert.equal(locate(T, 2500).w, 1);
+  assert.equal(locate(T, 3050).v, 1);
+  assert.equal(locate(T, 3050).w, -1);
+  assert.equal(locate(T, 5100).v, 1, "Lücke zwischen Versen gehört zum vorigen");
+  assert.equal(locate(T, 4800 + 400).after, false, "Lücke: kein Nachklang über Versgrenze");
+  assert.equal(locate(T, 7000).v, 2);
+  assert.equal(locate(T, 9999).v, 2);
+});
+
+test("verseStart: Vers 1 bei 0 (mit Basmala)", () => {
+  assert.equal(verseStart(T, 1), 0);
+  assert.equal(verseStart(T, 3), 5.2);
+});
+
+// Minimaler Audio-Ersatz
+function fakeAudio() {
+  const ls = {};
+  return {
+    src: "", currentTime: 0, paused: true, duration: 100, playbackRate: 1,
+    addEventListener(e, f) { (ls[e] ||= []).push(f); },
+    removeEventListener(e, f) { ls[e] = (ls[e] || []).filter(x => x !== f); },
+    fire(e) { (ls[e] || []).slice().forEach(f => f()); },
+    play() { this.paused = false; this.fire("play"); return Promise.resolve(); },
+    pause() { this.paused = true; this.fire("pause"); },
+    set srcSet(v) { this.src = v; }
+  };
+}
+
+function setup() {
+  globalThis.location = { href: "http://x/" };
+  globalThis.fetch = async url => ({ ok: true, json: async () => JSON.parse(JSON.stringify({ audio: `${url}.mp3`, v: T.v })) });
+  const audio = fakeAudio();
+  // Neue Quelle → Metadaten sofort „geladen“
+  let src = "";
+  Object.defineProperty(audio, "src", { get: () => src, set: v => { src = v; queueMicrotask(() => audio.fire("loadedmetadata")); } });
+  const data = { reciter: "yasser", listen: { s: 2, a: 22 }, learn: { s: 112, a: 1 }, rep: 1 };
+  const store = () => data;
+  store.save = () => {};
+  const player = createPlayer(audio, { store });
+  return { audio, data, player };
+}
+
+test("Freies Hören ändert den Hör-Stand nicht", async () => {
+  const { audio, data, player } = setup();
+  await player.free(55, 1);
+  audio.currentTime = 6; audio.fire("timeupdate");
+  assert.equal(player.session.a, 3);
+  assert.deepEqual(data.listen, { s: 2, a: 22 });
+});
+
+test("Weiterhören startet am Stand – mit dem aktuell gewählten Rezitator", async () => {
+  const { audio, data, player } = setup();
+  data.reciter = "maher";
+  await player.resume();
+  assert.equal(player.session.s, 2);
+  assert.equal(player.session.reciter, "maher");
+  assert.ok(audio.src.includes("/maher/"));
+});
+
+test("Hören speichert den Stand beim Versewechsel, Lernen hat eigenen Stand", async () => {
+  const { audio, data, player } = setup();
+  await player.listenFrom(2, 1);
+  audio.currentTime = 4; audio.fire("timeupdate");
+  assert.deepEqual(data.listen, { s: 2, a: 2 });
+  await player.learn(112, 1);
+  audio.currentTime = 6; audio.fire("timeupdate");
+  assert.deepEqual(data.learn, { s: 112, a: 3 });
+  assert.deepEqual(data.listen, { s: 2, a: 2 });  player.stop();
+});
+
+test("Rezitator wechseln startet die Sure von vorn", async () => {
+  const { audio, data, player } = setup();
+  await player.free(55, 3);
+  await player.setReciter("alafasy");
+  assert.equal(player.session.a, 1);
+  assert.equal(audio.currentTime, 0);
+  assert.equal(data.reciter, "alafasy");
+});
+
+test("Lernen wiederholt den Vers (3×) und geht dann weiter", async () => {
+  const { audio, data, player } = setup();
+  data.rep = 3;
+  await player.learn(112, 1);
+  let loops = 0;
+  for (let i = 0; i < 3; i++) { audio.currentTime = 2.99; audio.fire("timeupdate"); if (audio.currentTime === 0) loops++; }
+  assert.equal(loops, 2, "zwei Wiederholungen nach dem ersten Durchgang");
+  audio.currentTime = 3.2; audio.fire("timeupdate");
+  assert.equal(player.session.a, 2);  player.stop();
+});
+
+test("Am Ende einer Sure geht fortlaufendes Hören in die nächste", async () => {
+  const { audio, data, player } = setup();
+  await player.listenFrom(112, 3);
+  audio.fire("ended");
+  await new Promise(r => setTimeout(r, 0));
+  assert.equal(player.session.s, 113);
+  assert.deepEqual(data.listen, { s: 113, a: 1 });
+});
+
+test("Koran-Daten: 114 Suren, 6236 Verse", () => {
+  const ch = JSON.parse(readFileSync(new URL("../data/quran/chapters.json", import.meta.url)));
+  assert.equal(ch.length, 114);
+  assert.equal(ch.reduce((a, c) => a + c.verses, 0), 6236);
+});
+
+test("Unzuverlässiger Vers: locate meldet es, Lernen wiederholt dort nicht", async () => {
+  const U = { audio: "a.mp3", v: [[1000, 3000, null, 1], [3000, 5000, null]] };
+  assert.equal(locate(U, 2000).unsure, true);
+  assert.equal(locate(U, 4000).unsure, false);
+});

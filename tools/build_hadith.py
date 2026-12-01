@@ -734,6 +734,21 @@ def apply_atraf(entries, units, by_n, report_list, stat, rejected):
     return sum(1 for e in entries if e.get('rep_src') == 'atraf')
 
 
+# Bekannte Fehler in den Takhrij-Fußnoten der Bugha-Ausgabe bzw. Nummernverschiebungen bei sunnah.com
+# (Zweitprüfung): (Bukhari-ID der Einheit, Muslim-Nummer in der Fußnote) -> richtige Nummer / Muslim-ID / None
+TAKHRIJ_FIX = {
+    ('b117', 673): 763,          # Druckfehler 673 statt 763
+    ('b2801', 766): 677,         # Druckfehler 766 statt 677
+    ('b1375', 2769): 2869,       # Druckfehler 2769 statt 2869 (Kapitel „ʿArḍ maqʿad al-mayyit“)
+    ('b1081', 694): 693,         # gemeint ist 693 (Anas, Reise nach Mekka)
+    ('b1022', 1254): 'm1254b',   # Abdul-Baqi 1254 = Zaid ibn Arqam, bei sunnah.com 1254b
+    ('b6243', 2657): 'm2658a',   # sunnah.com zählt verschoben: Abdul-Baqi 2657 (Anteil an Zinā) = „2658a“
+    ('b1358', 2658): 'm2658b',   # Abdul-Baqi 2658 (Fiṭra) = sunnah.com „2658b–g“
+    ('b5270', 1691): None,       # Māʿiz-Fassungen; Zuordnung zum Haupt 1691a (ʿUmars Predigt) falsch
+}
+TAKHRIJ_EXTRA = {'m1691a': ['b6829', 'b6830']}   # ʿUmars Rajm-Predigt
+
+
 def muslim_main_for(base, ment_by_base, in_multi_m):
     lst = ment_by_base.get(str(base))
     if lst:
@@ -742,7 +757,7 @@ def muslim_main_for(base, ment_by_base, in_multi_m):
     return in_multi_m.get(str(base))
 
 
-def apply_takhrij(bent, ment, units, by_n, report_list, stat):
+def apply_takhrij(bent, ment, units, by_n, report_list, stat, rejected):
     """agreed aus „أخرجه مسلم … رقم: N“ der Bugha-Ausgabe: Bukhari-Haupt ↔ Muslim-Haupt (Abdul-Baqi-Nummer N)."""
     byid = {e['id']: e for e in bent}
     ment_by_base = collections.defaultdict(list)
@@ -757,20 +772,39 @@ def apply_takhrij(bent, ment, units, by_n, report_list, stat):
             if m and m.group(1) not in in_multi_m:
                 in_multi_m[m.group(1)] = e
     pairs = []
+    mbyid = {e['id']: e for e in ment}
     for x in units:
         if not x['mus'] or not by_n.get(x['n']):
             continue
-        b = byid[by_n[x['n']][0]]
-        if b.get('rep'):
-            b = byid[b['rep']]
+        cands = [byid[i] for i in by_n[x['n']]]
+        cands += [byid[c['rep']] for c in cands if c.get('rep')]
+        cids = {c['id'] for c in cands}
         for N in x['mus']:
-            m = muslim_main_for(N, ment_by_base, in_multi_m)
+            fx = next((v for (bid, n0), v in TAKHRIJ_FIX.items() if n0 == N and bid in cids), N)
+            if fx is None:
+                stat['takhrij_entfernt_bekannter_fehler'] += 1
+                rejected.append({'bukhari': cands[0]['n'], 'muslim_nr': N, 'grund': 'bekannter Fehler, entfernt'})
+                continue
+            if fx != N:
+                stat['takhrij_nummer_korrigiert'] += 1
+            m = mbyid[fx] if isinstance(fx, str) else muslim_main_for(fx, ment_by_base, in_multi_m)
             if m is None:
                 stat['takhrij_muslim_nummer_nicht_gefunden'] += 1
                 continue
             if m.get('of'):
-                m = next(e for e in ment if e['id'] == m['of'])
+                m = mbyid[m['of']]
+            b = next((c for c in cands if not c.get('rep') and plausible(m, c)[0]), None)
+            if b is None:
+                stat['takhrij_verworfen_plausibilitaet'] += 1
+                rejected.append({'bukhari': cands[0]['n'], 'muslim': m['n'], 'grund': plausible(m, cands[0])[1]})
+                continue
             pairs.append((m, b, N))
+    for mid, bids in TAKHRIJ_EXTRA.items():
+        m = mbyid[mid]
+        b = next((byid[i] for i in bids if plausible(m, byid[i])[0]), None)
+        if b is not None:
+            pairs.append((m, b, 0))
+            stat['takhrij_ergaenzt'] += 1
     seen = set()
     for m, b, N in pairs:
         if (m['id'], b['id']) in seen:
@@ -791,12 +825,55 @@ def apply_takhrij(bent, ment, units, by_n, report_list, stat):
 
 
 # ---------------------------------------------------------------- Beziehungen (Nebenketten, Wiederholungen, Muttafaq)
+# ---------------------------------------------------------------- Pflicht-Plausibilitätsprüfung für Verknüpfungen
+FORMULA_WORDS = {'نحن', 'الاخرون', 'السابقون'}      # „نحن الآخرون السابقون يوم القيامة“ (Einleitung bei Hammām)
+NONNAME = {'قال', 'قالت', 'ان', 'انه', 'انها', 'سمعت', 'سمع', 'يقول', 'تقول', 'رضي', 'الله', 'عنه', 'عنها', 'عنهما',
+           'عنهم', 'عن', 'بن', 'ابن', 'ابو', 'ابي', 'ابا', 'ام', 'عبد', 'رسول', 'النبي', 'صلي', 'عليه', 'وسلم', 'حدثه',
+           'اخبره', 'كان', 'كانت', 'في', 'من', 'الي', 'علي', 'يحدث', 'يخبر', 'هو', 'وهو', 'يعني', 'حدثنا', 'حدثني',
+           'اخبرنا', 'اخبرني', 'انبانا', 'ح', 'قالا', 'قالوا', 'جميعا', 'كلاهما', 'واللفظ', 'لفظ', 'مثله', 'نحوه'}
+
+
+def content_info(colls):
+    """Inhaltswörter des Matn (ohne häufige Wörter) und Namen am Ende des Isnad (Gefährte)."""
+    df = collections.Counter()
+    allents = [e for c in colls for e in colls[c]]
+    for e in allents:
+        df.update(set(e['_mw']))
+    stop = {w for w, k in df.items() if k > 0.03 * len(allents)}
+    for e in allents:
+        e['_cw'] = {w for w in e['_mw'] if w not in stop and w not in FORMULA_WORDS and len(w) > 1}
+        words = e['t'].split()
+        isn = words[:len(words) - len(e['_mw'])]
+        tail = set()
+        for w in isn[-12:]:
+            w2 = w[1:] if w.startswith('و') and len(w) > 3 else w
+            if w2 not in NONNAME and w2 not in CHAIN and w2 not in GENERIC and len(w2) > 2:
+                tail.add(w2)
+        e['_tail'] = tail | e['_comp']
+
+
+def plausible(a, b, ov_min=0.3):
+    """Gleicher Gefährte (Namen am Isnad-Ende überschneiden sich) UND nennenswerte Matn-Überlappung
+    (≥ ov_min der Inhaltswörter des kürzeren Matn). Rückgabe (ok, grund)."""
+    ca, cb = a['_cw'], b['_cw']
+    small = min(len(ca), len(cb))
+    ov = len(ca & cb) / small if small else 1.0
+    if small >= 3 and ov < ov_min:
+        return False, 'matn'
+    if a['_tail'] and b['_tail']:
+        if not (a['_tail'] & b['_tail']):
+            return False, 'gefaehrte'
+    elif small < 3 or ov < 0.5:
+        return False, 'gefaehrte_unbekannt'
+    return True, ''
+
+
 def key_base(key):
     m = re.match(r'^(\d+(?:/\d+)?)([A-Za-z]*)', key)
     return (m.group(1), m.group(2)) if m else (key, '')
 
 
-def mark_side_chains(entries, report_list):
+def mark_side_chains(entries, report_list, rejected):
     """Gleiche Abdul-Baqi- bzw. Bukhari-Grundnummer mit Unterzählung (b, c …) → "of" = Haupt (erste Unterzählung)."""
     groups = collections.OrderedDict()
     for e in entries:
@@ -814,17 +891,42 @@ def mark_side_chains(entries, report_list):
         if len(lst) == 1 and lst[0][0] and b in in_multi:
             lst.insert(0, ('', in_multi[b]))
     n = 0
+
+    def side_ok(e, m):
+        # Nebenkette mit eigenem Matn muss zum Haupt passen (sonst Nummernverschiebung, z. B. 715k/l, 1254b, 2658b–g)
+        if len(e['_cw']) < 8 or len(m['_cw']) < 8:
+            return True
+        ov = len(e['_cw'] & m['_cw']) / min(len(e['_cw']), len(m['_cw']))
+        if ov < 0.2:
+            return False
+        if e['_tail'] and m['_tail'] and not (e['_tail'] & m['_tail']) and ov < 0.3:
+            return False
+        return True
     for b, lst in groups.items():
         if len(lst) < 2:
             continue
         main = next((e for s, e in lst if s.lower() == 'a'), None) or next((e for s, e in lst if s == ''), None) or lst[0][1]
+        failed = []
         for s, e in lst:
             if e is main:
+                continue
+            if not side_ok(e, main):
+                failed.append(e)
+                rejected.append({'eintrag': e['n'], 'haupt': main['n'], 'grund': 'Matn/Gefährte passt nicht zum Haupt'})
                 continue
             e['of'] = main['id']
             main.setdefault('alt', []).append(e['n'])
             n += 1
             report_list.append((e, main))
+        # abgelehnte untereinander neu gruppieren (erster = Haupt)
+        if failed:
+            m2 = failed[0]
+            for e in failed[1:]:
+                if side_ok(e, m2) and len(e['_cw']) >= 8 and len(m2['_cw']) >= 8:
+                    e['of'] = m2['id']
+                    m2.setdefault('alt', []).append(e['n'])
+                    n += 1
+                    report_list.append((e, m2))
     return n
 
 

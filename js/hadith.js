@@ -123,7 +123,7 @@ export function initHadith({ store, save, onActivity = () => {} }) {
     for (const v of Object.values(s.read)) if (typeof v === "string") perBook[v] = (perBook[v] || 0) + 1;
     $("hBooks").innerHTML = index[s.coll].books.map(bk => `<li><button type="button" class="qrow" data-hbook="${bk.b}">
         <span class="qn">${bk.b}</span>
-        <span class="qname">${esc(bookName(bk))}<small>${learnLang() === "de" ? `${esc(bk.en)} · ` : ""}${bk.first}–${bk.last}${perBook[`${s.coll}:${bk.b}`] ? ` · <span class="ok">✓ ${perBook[`${s.coll}:${bk.b}`]}</span>` : ""}</small></span>
+        <span class="qname">${esc(bookName(bk))}<small>${learnLang() === "de" ? `${esc(bk.en)} · ` : ""}${esc(bk.range || (bk.first != null ? `${bk.first}–${bk.last}` : ""))}${perBook[`${s.coll}:${bk.b}`] ? ` · <span class="ok">✓ ${perBook[`${s.coll}:${bk.b}`]}</span>` : ""}</small></span>
         <span class="qar" lang="ar">${esc(bk.ar || "")}</span>
       </button></li>`).join("");
     $("hCredits").textContent = lt("hCredits");
@@ -148,7 +148,7 @@ export function initHadith({ store, save, onActivity = () => {} }) {
         ${notes.map(n => `<p class="small muted hnote">${esc(n)}</p>`).join("")}
         ${s.show.ar ? `<p class="har" lang="ar" dir="rtl">${esc(h.ar)}</p>` : ""}
         ${s.show.de && h.de ? `<div class="dfield"><p>${esc(h.de)}</p><span class="small muted">${lt(h.de_src === "HadeethEnc" ? "hDeSrcHe" : "hDeSrcOwn")}</span></div>` : ""}
-        ${showEn ? `<div class="dfield">${s.show.de && !h.de ? `<span class="small muted">${lt("hDeMissing")}</span>` : s.show.de && h.de_part && !s.show.en ? `<span class="small muted">${lt("hDePart")}</span>` : ""}<p lang="en">${esc(h.en)}</p></div>` : ""}
+        ${showEn ? `<div class="dfield">${s.show.de && !h.de ? `<span class="small muted">${lt("hDeMissing")}</span>` : s.show.de && h.de_part && !s.show.en ? `<span class="small muted">${lt("hDePart")}</span>` : ""}<p lang="en">${esc(h.en)}</p>${h.en_note ? `<p class="small hint">${esc(h.en_note)}</p>` : ""}</div>` : ""}
         <button type="button" class="btn ${read ? "outline" : "primary"} hreadbtn" data-hread="${esc(h.id)}">${read ? `✓ ${lt("hRead")}` : lt("hMarkRead")}</button>
       </article>`;
   }

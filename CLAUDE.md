@@ -8,7 +8,10 @@ zweite Quelle geprüft, bevor etwas veröffentlicht wird. Gefundene Fehler werde
 ## Quellen (nur diese, Texte unverändert übernehmen)
 - Koran Arabisch: Uthmani-Text (Tanzil / Quran.com, King-Fahd-Komplex). Zweitquelle zum Abgleich jeweils die andere.
 - Koran Deutsch: Bubenheim/Elyas über QuranEnc (Quelle nennen, nicht verändern, neueste Fassung).
-- Rezitation: EveryAyah.com (Vers für Vers), QuranicAudio/Quran.com (Wort-Zeitstempel).
+- Rezitation: mp3quran.net (Audio + Ausgangszeiten), EveryAyah.com (Einzelverse); Versgrenzen werden mit
+  tools/build_verses.py exakt berechnet (Abgleich mit EveryAyah bzw. MMS-Gegenprobe). Maher: tools/build_maher.py.
+  Mitlesen einheitlich Vers für Vers. Quran.com-Wortzeitstempel sind unzuverlässig und werden nicht mehr genutzt.
+- Dua-Aufnahmen: hisnmuslim.com (gelesen von Hamad Ad-Duraihim); Koran-Duas: Verse des gewählten Rezitators.
 - Hadith: Sahih al-Bukhari, Sahih Muslim (Arabisch + Englisch); deutsche Übersetzung von HadeethEnc, wo vorhanden,
   sonst eigene Übersetzung aus dem Arabischen, gegen das Englische geprüft und als solche gekennzeichnet.
   Zitiert wird mit Hadith-Nummer, nicht mit Seitenzahl.

@@ -1,0 +1,46 @@
+name: Maher-Audio bauen
+
+# Baut die durchgehenden Maher-Dateien je Sure und legt sie im Zweig "audio" ab.
+# Die App-Veröffentlichung (pages.yml) nimmt sie von dort mit.
+on:
+  workflow_dispatch:
+    inputs:
+      surahs:
+        description: "Nur diese Suren (leer = alle 114), z. B. 1 2 112"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-maher
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Werkzeuge
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy
+      - name: Bestehenden Stand aus dem Zweig audio holen
+        run: |
+          git fetch origin audio:audio 2>/dev/null || true
+          mkdir -p out
+          if git show-ref --quiet refs/heads/audio; then git --work-tree=out checkout audio -- . ; git reset -q; fi
+      - name: Suren bauen
+        run: python3 tools/build_maher.py out/maher out/t/maher ${{ github.event.inputs.surahs }}
+      - name: Im Zweig audio speichern
+        run: |
+          cd out
+          git init -q -b audio
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Maher-Audio $(date -u +%F)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" audio:audio
+          du -sh maher t

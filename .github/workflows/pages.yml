@@ -31,6 +31,14 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html styles.css sw.js manifest.webmanifest js data icons _site/
+      - name: Maher-Audio aus dem Zweig audio dazunehmen
+        run: |
+          if git ls-remote --exit-code --heads origin audio >/dev/null; then
+            git fetch -q --depth=1 origin audio
+            mkdir -p _site/audio
+            git --work-tree=_site/audio checkout FETCH_HEAD -- maher
+            git reset -q
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

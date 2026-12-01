@@ -7,7 +7,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const AR = "٠١٢٣٤٥٦٧٨٩";
 const arNum = n => String(n).replace(/\d/g, d => AR[d]);
 const BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
-const MODE = { listen: "Hören", free: "Freies Hören", learn: "Lernen" };
+const MODE = { listen: "Hören", free: "Hören", learn: "Lernen" };
 const REPS = [[1, "1×"], [3, "3×"], [5, "5×"], [0, "∞"]];
 const SLEEP = [15, 30, 45, 60];
 
@@ -29,6 +29,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     q.listen ||= { s: 1, a: 1 };
     q.learn ||= { s: 1, a: 1 };
     q.learned ||= {};
+    q.heard ||= {};
     q.page ||= 0;
     q.showDe ??= true;
     q.showTr ??= false;
@@ -91,8 +92,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qRecNote").textContent = "Text läuft Vers für Vers mit";
     $("qPage").textContent = `Seite ${q.page} von ${PAGES}`;
     $("qPageBar").style.width = `${(q.page / PAGES) * 100}%`;
-    const learnedCount = Object.keys(q.learned).length;
-    $("qLearnedCount").textContent = `${learnedCount} von ${SURAHS} gelernt`;
+    $("qLearnedCount").textContent = `${Object.keys(q.heard).length} gehört · ${Object.keys(q.learned).length} gelernt`;
     renderList();
   }
 
@@ -103,7 +103,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qList").innerHTML = chapters.filter(c => !f || String(c.n) === f || norm(c.name).includes(norm(f)) || c.ar.includes(f)).map(c =>
       `<li><button type="button" class="qrow" data-open="${c.n}">
         <span class="qn">${c.n}</span>
-        <span class="qname">${esc(c.name)}<small>${c.verses} Verse${q.learned[c.n] ? ` · <span class="ok">gelernt</span>` : ""}</small></span>
+        <span class="qname">${esc(c.name)}<small>${c.verses} Verse${q.heard[c.n] ? ` · <span class="ok">✓ gehört</span>` : ""}${q.learned[c.n] ? ` · <span class="ok">✓ gelernt</span>` : ""}</small></span>
         <span class="qar" lang="ar">${esc(c.ar)}</span>
       </button></li>`).join("") || `<li class="empty">Keine Sure gefunden</li>`;
   }
@@ -120,8 +120,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qrTitle").textContent = c.name;
     $("qrAr").textContent = c.ar;
     $("qrMeta").textContent = `${c.verses} Verse · Seite ${c.pages[0]}${c.pages[1] !== c.pages[0] ? "–" + c.pages[1] : ""} · ${c.place === "makkah" ? "mekkanisch" : "medinensisch"}`;
-    $("qrLearned").setAttribute("aria-pressed", String(Boolean(q.learned[n])));
-    $("qrLearned").innerHTML = q.learned[n] ? `${ICON.check} Gelernt` : "Als gelernt markieren";
+    markToggles();
     $("qShowDe").setAttribute("aria-pressed", String(q.showDe));
     $("qShowTr").setAttribute("aria-pressed", String(q.showTr));
     const showBasmala = c.bismillah && n !== 1;
@@ -137,6 +136,14 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     window.scrollTo(0, 0);
     paint(player.snapshot());
     if (focusAyah > 1) document.getElementById(`qv${focusAyah}`)?.scrollIntoView({ block: "center" });
+  }
+
+  function markToggles() {
+    const q = store();
+    for (const [id, m, label] of [["qrHeard", q.heard, "Gehört"], ["qrLearned", q.learned, "Gelernt"]]) {
+      $(id).setAttribute("aria-pressed", String(Boolean(m[view.s])));
+      $(id).innerHTML = m[view.s] ? `${ICON.check} ${label}` : `${label} abhaken`;
+    }
   }
 
   function closeReader() {
@@ -267,12 +274,11 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
         const a = q.learn.s === view.s ? q.learn.a : 1;
         return player.learn(view.s, a);
       }
-      case "qrListenHere": return player.listenFrom(view.s, 1);
-      case "qrLearned": {
-        if (q.learned[view.s]) delete q.learned[view.s]; else q.learned[view.s] = Date.now();
-        save();
-        b.setAttribute("aria-pressed", String(Boolean(q.learned[view.s])));
-        b.innerHTML = q.learned[view.s] ? `${ICON.check} Gelernt` : "Als gelernt markieren";
+      case "qrLearned": case "qrHeard": {
+        // abhaken / enthaken
+        const m = b.id === "qrLearned" ? q.learned : q.heard;
+        if (m[view.s]) delete m[view.s]; else m[view.s] = Date.now();
+        save(); markToggles();
         return;
       }
       case "qShowDe": case "qShowTr": {

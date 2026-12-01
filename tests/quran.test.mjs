@@ -50,12 +50,22 @@ function setup() {
   return { audio, data, player };
 }
 
-test("Freies Hören ändert den Hör-Stand nicht", async () => {
+test("Hör-Stand ist immer die zuletzt gehörte Stelle – Lern-Stand bleibt", async () => {
   const { audio, data, player } = setup();
   await player.free(55, 1);
   audio.currentTime = 6; audio.fire("timeupdate");
   assert.equal(player.session.a, 3);
-  assert.deepEqual(data.listen, { s: 2, a: 22 });
+  assert.deepEqual(data.listen, { s: 55, a: 3 });
+  assert.deepEqual(data.learn, { s: 112, a: 1 });
+});
+
+test("Ende einer Sure hakt sie als gehört ab", async () => {
+  const { audio, data, player } = setup();
+  await player.free(112, 4);
+  audio.fire("ended");
+  await new Promise(r => setTimeout(r, 0));
+  assert.ok(data.heard[112]);
+  assert.equal(player.session.s, 113);
 });
 
 test("Weiterhören startet am Stand – mit dem aktuell gewählten Rezitator", async () => {

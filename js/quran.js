@@ -1,10 +1,10 @@
 // Koran: Daten laden und Wiedergabe steuern (ohne Oberfläche, damit es testbar bleibt).
 //
-// Drei Arten zu hören:
-//  - "listen": fortlaufendes Hören. Nur hier wird der Hör-Stand (Sure/Vers) gespeichert.
-//  - "free":   eine beliebige Sure frei hören. Ändert keinen Stand.
+// Zwei Arten:
+//  - "listen": Hören (läuft von Sure zu Sure). Der Hör-Stand ist immer die zuletzt gehörte Stelle.
 //  - "learn":  Lernen mit eigenem Stand und Vers-Wiederholung.
 // Der Stand merkt sich nur die Stelle, nie den Rezitator: weiter geht es immer mit dem gewählten.
+// Eine Sure, die bis zum Ende gehört wurde, wird als „gehört“ abgehakt (von Hand änderbar).
 
 // Mitlesen läuft bei allen Vers für Vers (exakt berechnete Versgrenzen, siehe tools/build_verses.py)
 export const RECITERS = [
@@ -143,7 +143,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     if (!ses) return;
     if (s.hold && ses.s === s.hold.s && ses.a < s.hold.a) return;
     s.hold = null;
-    if (ses.mode === "listen") q().listen = { s: ses.s, a: ses.a };
+    if (ses.mode === "listen" || ses.mode === "free") q().listen = { s: ses.s, a: ses.a };
     else if (ses.mode === "learn") q().learn = { s: ses.s, a: ses.a };
     store.save();
   }
@@ -207,7 +207,9 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
       emit();
       return;
     }
-    // Hören und freies Hören: weiter mit der nächsten Sure
+    // Hören: Sure abhaken, weiter mit der nächsten Sure
+    (q().heard ||= {})[ses.s] = Date.now();
+    store.save();
     if (ses.s < SURAHS) await open(ses.mode, ses.s + 1, 1);
     else { if (ses.mode === "listen") { q().listen = { s: 1, a: 1, done: true }; store.save(); } emit(); }
   }
@@ -295,7 +297,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
       const ses = s.session, keepPlaying = s.want || !audio.paused, before = q().reciter;
       q().reciter = id; store.save();
       if (!ses) return emit();
-      const stored = ses.mode === "listen" ? q().listen : ses.mode === "learn" ? q().learn : null;
+      const stored = ses.mode === "learn" ? q().learn : q().listen;
       const hold = stored && stored.s === ses.s ? { s: stored.s, a: stored.a } : null;
       if (!(await open(ses.mode, ses.s, 1, keepPlaying, hold)) && q().reciter === id) {
         q().reciter = before; store.save(); emit(); // Wechsel fehlgeschlagen: alter Rezitator bleibt

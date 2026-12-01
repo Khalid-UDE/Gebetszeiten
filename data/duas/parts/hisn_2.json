@@ -5,7 +5,7 @@
    {
     "ar": "لا إلهَ إلاّ اللّه وحدَهُ لا شريكَ لهُ لهُ الملكُ ولهُ الحَمد وهوَ على كلّ شيءٍ قدير لا حَوْلَ وَلا قوَّةَ إِلاّ بِاللهِ لا إلهَ إلاّ اللّه وَلا نَعْبُدُ إِلاّ إيّاه لَهُ النِّعْمَةُ وَلَهُ الفَضْل وَلَهُ الثَّناءُ الحَسَن لا إلهَ إلاّ اللّهُ مخْلِصينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الكافِرون",
     "tr": "Lā 'ilāha 'illallāh, waḥdahu lā sharīka lah, lahul-mulku, wa lahul-ḥamd, wa huwa `alā kulli shay'in qadīr. Lā ḥawla wa lā quwwata 'illā billāh, lā 'ilāha 'illallāh, wa lā na`budu 'illā 'iyyāh, lahun-ni`matu wa lahul-faḍl, wa lahuth-thanā'ul-ḥasan, lā 'ilāha 'illallāh, mukhliṣīna lahud-dīn, wa law karihal-kāfirūn.",
-    "de": "Es gibt keinen Gott außer Allah, Er allein, Er hat keinen Teilhaber. Sein ist die Herrschaft und Sein ist das Lob, und Er hat zu allem die Macht. Es gibt keine Macht und keine Kraft außer durch Allah. Es gibt keinen Gott außer Allah, und wir dienen niemandem außer Ihm. Sein ist die Gunst, Sein ist die Huld, und Ihm gebührt das schöne Lob. Es gibt keinen Gott außer Allah; (wir sind) Ihm gegenüber aufrichtig in der Religion, auch wenn es den Ungläubigen zuwider ist.",
+    "de": "Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber. Ihm gehört die Herrschaft und Ihm gehört das Lob, und Er hat zu allem die Macht. Es gibt keine Macht und keine Kraft außer bei Allah. Es gibt keinen Gott außer Allah, und wir dienen niemandem außer Ihm. Ihm gehört die Gunst, Ihm gehört die Huld, und Ihm gehört das schöne Lob. Es gibt keinen Gott außer Allah; (wir sind) Ihm gegenüber aufrichtig in der Religion, auch wenn es den Ungläubigen zuwider ist.",
     "rep": 1
    }
   ],
@@ -17,7 +17,11 @@
   ],
   "title_de": "Nach dem Salam (am Ende des Gebets)",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Terminologie (D): „… außer durch Allah“ → „keine Macht und keine Kraft außer bei Allah“",
+   "Terminologie (D): „außer Allah, Er allein,“ → „außer Allah allein,“",
+   "Terminologie (D): „Sein ist die Herrschaft und Sein ist das Lob“ → „Ihm gehört die Herrschaft und Ihm gehört das Lob“",
+   "Terminologie (D): „Sein ist …/Ihm gebührt …“ → „Ihm gehört …“"
   ]
  },
  {
@@ -26,19 +30,19 @@
    {
     "ar": "سُبْحانَ اللهِ",
     "tr": "Subḥānallāh,",
-    "de": "Preis sei Allah,",
+    "de": "Preis sei Allah.",
     "rep": 33
    },
    {
     "ar": "والحَمْدُ لله",
     "tr": "walḥamdu lillāh,",
-    "de": "alles Lob gebührt Allah,",
+    "de": "Und (alles) Lob gehört Allah.",
     "rep": 33
    },
    {
     "ar": "واللهُ أكْبَر",
     "tr": "wallāhu 'akbar,",
-    "de": "und Allah ist der Größte.",
+    "de": "Und Allah ist am größten.",
     "rep": 33
    },
    {
@@ -51,7 +55,7 @@
    {
     "ar": "لا إلهَ إلاّ اللّهُ وَحْدَهُ لا شريكَ لهُ لهُ الملكُ ولهُ الحَمْد وهُوَ على كُلّ شَيءٍ قَدير",
     "tr": "Lā 'ilāha 'illallāh waḥdahu lā sharīka lahu, lahul-mulku wa lahul-ḥamd wa huwā`lā kulli shay'in qadīr.",
-    "de": "Es gibt keinen Gott außer Allah, Er allein, Er hat keinen Teilhaber. Sein ist die Herrschaft und Sein ist das Lob, und Er hat zu allem die Macht.",
+    "de": "Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber. Ihm gehört die Herrschaft und Ihm gehört das Lob, und Er hat zu allem die Macht.",
     "rep": 1
    }
   ],
@@ -67,7 +71,12 @@
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 2: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 3: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 5: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+   "Teil 5: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Terminologie (D): „Alles Lob gehört/gebührt Allah“ → „(Alles) Lob gehört Allah“",
+   "Terminologie (D): „Allah ist der Größte“ → „Allah ist am größten“",
+   "Terminologie (D): „außer Allah, Er allein,“ → „außer Allah allein,“",
+   "Terminologie (D): „Sein ist die Herrschaft und Sein ist das Lob“ → „Ihm gehört die Herrschaft und Ihm gehört das Lob“",
+   "Deutsch (D): Tasbih/Tahmid/Takbir in Nr. 69 und 106 gleich formuliert"
   ]
  },
  {
@@ -147,7 +156,7 @@
    {
     "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
     "tr": "Lā ilāha illallāh waḥdahu lā sharīka lah, lahu‘l-mulku wa lahu‘l-ḥamd yuḥyī wa yumīt wa huwa `alā kulli shay'in qadīr.",
-    "de": "Es gibt keinen Gott außer Allah, Er allein, Er hat keinen Teilhaber. Sein ist die Herrschaft und Sein ist das Lob. Er macht lebendig und lässt sterben, und Er hat zu allem die Macht.",
+    "de": "Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber. Ihm gehört die Herrschaft und Ihm gehört das Lob. Er macht lebendig und lässt sterben, und Er hat zu allem die Macht.",
     "rep": 10
    },
    {
@@ -164,7 +173,13 @@
    "Gebet",
    "Gedenken (Dhikr)"
   ],
-  "title_de": "Nach dem Salam (am Ende des Gebets)"
+  "title_de": "Nach dem Salam (am Ende des Gebets)",
+  "korrektur": [
+   "Terminologie (D): „außer Allah, Er allein,“ → „außer Allah allein,“",
+   "Terminologie (D): „Sein ist die Herrschaft und Sein ist das Lob“ → „Ihm gehört die Herrschaft und Ihm gehört das Lob“",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "At-Tirmidhi 5/515, Ahmad 4/227. See its checking in Ibn Al-Qayyim Al-Jawziyyah's Zadul-Ma'ad 1/300."
  },
  {
   "n": 73,
@@ -196,7 +211,7 @@
    {
     "ar": "قال جابر بن عبد الله رضي الله عنهما: كان رسول الله صلى الله عليه وسلم، يُعلمنا الاستخارة في الأمور كلها كما يعلمُنا السورة من القرآن، يقول: إذا هم أحدكم بالأمر فليركع ركعتين من غير الفريضة، ثم ليقل:",
     "tr": "",
-    "de": "Jabir ibn Abdillah (möge Allah mit ihnen beiden zufrieden sein) sagte: Der Gesandte Allahs (ﷺ) pflegte uns die Istichara (die Bitte an Allah, das Gute zu wählen) in allen Angelegenheiten zu lehren, so wie er uns eine Sure aus dem Koran lehrte. Er sagte: „Wenn einer von euch etwas vorhat, so soll er zwei Rak‘a außer dem Pflichtgebet beten und dann sagen:",
+    "de": "Dschabir ibn Abdillah (möge Allah mit ihnen beiden zufrieden sein) sagte: Der Gesandte Allahs (ﷺ) pflegte uns die Istichara (die Bitte an Allah, das Gute zu wählen) in allen Angelegenheiten zu lehren, so wie er uns eine Sure aus dem Koran lehrte. Er sagte: „Wenn einer von euch etwas vorhat, so soll er zwei Rak‘a außer dem Pflichtgebet beten und dann sagen:",
     "rep": 0,
     "hinweis": true
    },
@@ -228,7 +243,8 @@
    "Teil 2: \"اللهم → اللهم (überzähliges Anführungszeichen)",
    "Teil 2: ارضني به \" → أرضني به (Hamza fehlte („arḍinī“, Zweitquelle „أَرْضِنِي“); überzähliges Anführungszeichen)",
    "Teil 3: Koranpassage (Sure 3:159, Teilvers) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)",
-   "Teil 3: فقد قال سبحانه وَشَاوِرْهُمْ → فقد قال سبحانه: وَشَاوِرْهُمْ (Doppelpunkt vor dem Koranzitat (statt der entfernten Zierklammern))"
+   "Teil 3: فقد قال سبحانه وَشَاوِرْهُمْ → فقد قال سبحانه: وَشَاوِرْهُمْ (Doppelpunkt vor dem Koranzitat (statt der entfernten Zierklammern))",
+   "Terminologie (D): Name einheitlich „Dschabir“"
   ]
  },
  {
@@ -251,14 +267,22 @@
   "vorspann": {
    "ar": "الْحَمْدُ لِلَّهِ وَحْدَهُ، وَالصَّلاَةُ وَالسَّلاَمُ عَلَى مَنْ لاَ نَبِيَّ بَعْدَهُ",
    "tr": "Alḥamdulillahi waḥdah waṣ-ṣalatu was-salam `alā man lā nabiyya ba`dah.",
-   "de": "Alles Lob gebührt Allah allein, und Segen und Frieden seien auf dem, nach dem es keinen Propheten (mehr) gibt.",
-   "note": "Einleitung des Kapitels „Morgens und abends“ (bei sunnah.com als Nr. 75a). Anas (möge Allah mit ihm zufrieden sein) berichtete, dass er den Propheten (ﷺ) sagen hörte: „Dass ich mit Leuten sitze, die Allah, des Erhabenen, vom Morgengebet (Fajr) bis zum Sonnenaufgang gedenken, ist mir lieber, als vier Sklaven von den Nachkommen Ismails freizulassen. Und dass ich mit Leuten sitze, die Allahs vom Nachmittagsgebet (Asr) bis zum Sonnenuntergang gedenken, ist mir lieber, als vier Sklaven von den Nachkommen Ismails freizulassen.“ (Abu Dawud Nr. 3667; von al-Albani als hasan eingestuft. Hadith-Text nur auf Englisch in der Quelle, aus dem Englischen übertragen.)"
+   "de": "(Alles) Lob gehört Allah allein, und Segen und Frieden seien auf dem, nach dem es keinen Propheten (mehr) gibt.",
+   "note": "Einleitung des Kapitels „Morgens und abends“ (bei sunnah.com als Nr. 75a). Anas (möge Allah mit ihm zufrieden sein) berichtete, dass er den Propheten (ﷺ) sagen hörte: „Dass ich mit Leuten sitze, die Allahs, des Erhabenen, vom Morgengebet (Fajr) bis zum Sonnenaufgang gedenken, ist mir lieber, als vier Sklaven von den Nachkommen Ismaʿils freizulassen. Und dass ich mit Leuten sitze, die Allahs vom Nachmittagsgebet (Asr) bis zum Sonnenuntergang gedenken, ist mir lieber, als vier Sklaven freizulassen.“ (Abu Dawud Nr. 3667; von al-Albani als hasan eingestuft. Die Quelle bringt den Hadith nur auf Englisch; die Übersetzung ist mit dem arabischen Wortlaut bei Abu Dawud abgeglichen.)",
+   "kind": "info",
+   "tags": [
+    "Morgen & Abend"
+   ]
   },
   "zweifel": "Die Quelle (sunnah.com) enthält zusätzlich einen Eintrag „Hisn al-Muslim 75a“ (Einleitung „الْحَمْدُ لِلَّهِ وَحْدَهُ …“ mit dem Hadith von Anas). Er ist hier im Feld „vorspann“ von Nr. 75 abgelegt, damit die Nummerierung ganzzahlig bleibt; hisnmuslim.com führt ihn nicht als eigene Nummer.",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Koranpassage (Sure 2:255, Ayat al-Kursi) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)"
-  ]
+   "Teil 1: Koranpassage (Sure 2:255, Ayat al-Kursi) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)",
+   "Vorspann 75a (Prüfbericht 2, E5/E7/F): kind „info“, Schlagwort nur „Morgen & Abend“ (Schutz entfernt); Grammatik „die Allahs, des Erhabenen, … gedenken“; „von den Nachkommen Ismails“ im zweiten Satz gestrichen – steht im Arabischen (Abu Dawud 3667) nur im ersten Satz",
+   "Terminologie (D): „Alles Lob gehört/gebührt Allah“ → „(Alles) Lob gehört Allah“",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Whoever says this when he rises in the morning will be protected from jinns until he retires in the evening, and whoever says it when retiring in the evening will be protected from them until he rises in the morning. It was reported by Al-Hakim 1/562, Al-Albani graded it as authentic in Sahihut-Targhib wat-Tarhib 1/273, and traces it to An-Nasa'i and At-Tabarani. He says that At-Tabarani's chain of transmission is reliable (Jayyid)."
  },
  {
   "n": 76,
@@ -308,7 +332,7 @@
    {
     "ar": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي القَبْر.",
     "tr": "Aṣbaḥnā wa aṣbaḥal-mulku lillāh, walḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa `alā kulli shay'in Qadīr. Rabbi as'aluka khayra mā fī hādha ‘l-yawmi wa khayra mā ba`dahu wa a`ūdhu bika min sharri mā fī hātha ‘l-yawmi wa sharri mā ba`dahu, Rabbi a`ūdhu bika minal-kasali, wa sū'il-kibar, Rabbi a`ūdhu bika min `adhābin fin-nāri wa `adhābin fil-qabr.",
-    "de": "Wir haben den Morgen erreicht, und am Morgen gehört die Herrschaft Allah, und alles Lob gebührt Allah. Es gibt keinen Gott außer Allah, Er allein, Er hat keinen Teilhaber. Sein ist die Herrschaft und Sein ist das Lob, und Er hat zu allem die Macht. Mein Herr, ich bitte Dich um das Gute dessen, was an diesem Tag ist, und das Gute dessen, was nach ihm kommt, und ich nehme Zuflucht bei Dir vor dem Übel dessen, was an diesem Tag ist, und dem Übel dessen, was nach ihm kommt. Mein Herr, ich nehme Zuflucht bei Dir vor der Trägheit und vor dem Übel des hohen Alters. Mein Herr, ich nehme Zuflucht bei Dir vor einer Strafe im (Höllen)feuer und einer Strafe im Grab.",
+    "de": "Wir haben den Morgen erreicht, und am Morgen gehört die Herrschaft Allah, und (alles) Lob gehört Allah. Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber. Ihm gehört die Herrschaft und Ihm gehört das Lob, und Er hat zu allem die Macht. Mein Herr, ich bitte Dich um das Gute dessen, was an diesem Tag ist, und das Gute dessen, was nach ihm kommt, und ich nehme Zuflucht bei Dir vor dem Übel dessen, was an diesem Tag ist, und dem Übel dessen, was nach ihm kommt. Mein Herr, ich nehme Zuflucht bei Dir vor der Trägheit und vor dem Übel des hohen Alters. Mein Herr, ich nehme Zuflucht bei Dir vor einer Strafe im (Höllen)feuer und einer Strafe im Grab.",
     "rep": 1
    }
   ],
@@ -319,8 +343,13 @@
   ],
   "title_de": "Morgens und abends",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Terminologie (D): „außer Allah, Er allein,“ → „außer Allah allein,“",
+   "Terminologie (D): „Sein ist die Herrschaft und Sein ist das Lob“ → „Ihm gehört die Herrschaft und Ihm gehört das Lob“",
+   "Terminologie (D): „Alles Lob gehört/gebührt Allah“ → „(Alles) Lob gehört Allah“",
+   "Quellenangabe (ref_fix): Fußnoten 1/2 (Abendform, steht im Hinweis) entfernt, nur Quellenangabe behalten"
+  ],
+  "ref_fix": "Muslim 4/2088."
  },
  {
   "n": 78,
@@ -355,8 +384,10 @@
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 2: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
    "Teil 1: النِّشور → النُّشور (Kasra statt Damma („an-nushūr“))",
-   "Teil 2: أمسي → أمسى (Ya statt Alif maqsura)"
-  ]
+   "Teil 2: أمسي → أمسى (Ya statt Alif maqsura)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Sahih At-Tirmidhi 3/142."
  },
  {
   "n": 79,
@@ -368,7 +399,7 @@
     "rep": 1
    }
   ],
-  "note": "„Herr der Bitten um Vergebung“ (Sayyid al-Istighfar). Wer dies abends mit fester Überzeugung spricht und in dieser Nacht stirbt, kommt ins Paradies; und wer es morgens mit fester Überzeugung spricht und an diesem Tag stirbt, kommt ins Paradies.",
+  "note": "Die vorzüglichste Bitte um Vergebung (Sayyid al-Istighfar). Wer dies abends mit fester Überzeugung spricht und in dieser Nacht stirbt, kommt ins Paradies; und wer es morgens mit fester Überzeugung spricht und an diesem Tag stirbt, kommt ins Paradies.",
   "kind": "dua",
   "tags": [
    "Morgen & Abend",
@@ -376,7 +407,8 @@
   ],
   "title_de": "Morgens und abends",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Hinweis (W3): „die vorzüglichste Bitte um Vergebung (Sayyid al-Istighfar)“"
   ]
  },
  {
@@ -407,8 +439,10 @@
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
    "Teil 1: أَُشْهِدُك → أُشْهِدُك (Fatha und Damma doppelt)",
-   "Teil 1: وَأَنَّ ُ مُحَمّداً → وَأَنَّ مُحَمّداً (verirrte Damma)"
-  ]
+   "Teil 1: وَأَنَّ ُ مُحَمّداً → وَأَنَّ مُحَمّداً (verirrte Damma)",
+   "Quellenangabe (ref_fix): Fußnote 1 (Abendform, steht im Hinweis) und Fußnotenziffer entfernt"
+  ],
+  "ref_fix": "\"Allah will spare whoever says this four times in the morning or evening from the fire of Hell.\" Abu Dawud 4/317. It was also reported by Al-Bukhari in Al-'Adab Al-Mufrad, An-Nasa'i in 'Amalul-Yawm wal-Laylah and Ibn As-Sunni. Nasa'i's and Abu Dawud's chains of transmission are good (Hasan), Ibn Baz, p. 23."
  },
  {
   "n": 81,
@@ -416,7 +450,7 @@
    {
     "ar": "اللّهُمَّ ما أَصْبَحَ بي مِنْ نِعْمَةٍ أَو بِأَحَدٍ مِنْ خَلْقِك، فَمِنْكَ وَحْدَكَ لا شريكَ لَك، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْر",
     "tr": "Allāhumma mā aṣbaha bī min ni`matin aw bi aḥadin min khalqik, fa minka waḥdaka lā sharīka lak, falaka ‘l-ḥamdu wa lakash-shukr.",
-    "de": "O Allah, was mir oder einem Deiner Geschöpfe an Gunst am Morgen zuteilwurde, ist allein von Dir, Du hast keinen Teilhaber. So gebührt Dir das Lob, und Dir gebührt der Dank.",
+    "de": "O Allah, was mir oder einem Deiner Geschöpfe an Gunst am Morgen zuteilwurde, ist allein von Dir, Du hast keinen Teilhaber. So gehört Dir das Lob, und Dir gehört der Dank.",
     "rep": 1
    }
   ],
@@ -430,8 +464,11 @@
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
-   "Teil 1: أَصْبََحَ → أَصْبَحَ (doppelte Fatha)"
-  ]
+   "Teil 1: أَصْبََحَ → أَصْبَحَ (doppelte Fatha)",
+   "Terminologie (D): „gebührt Dir das Lob“ → „gehört Dir das Lob“ (wie „Ihm gehört das Lob“)",
+   "Quellenangabe (ref_fix): Fußnote 1 (Abendform, steht im Hinweis) und Fußnotenziffer entfernt"
+  ],
+  "ref_fix": "Whoever recites this in the morning, has completed his obligation to thank Allah for that day; and whoever says it in the evening, has completed his obligation for that night. Abu Dawud 4/318, An-Nasa'i 'Amalul-Yawm wal-Laylah (no. 7), Ibn As-Sunni (no. 41), Ibn Hibban (no. 2361). Its chain of transmission is good (Hasan), Ibn Baz, p. 24."
  },
  {
   "n": 82,
@@ -439,7 +476,7 @@
    {
     "ar": "اللّهُمَّ عافِني في بَدَني، اللّهُمَّ عافِني في سَمْعي، اللّهُمَّ عافِني في بَصَري، لا إلهَ إلاّ أَنْتَ. اللّهُمَّ إِنّي أَعوذُ بِكَ مِنَ الْكُفر، وَالفَقْر، وَأَعوذُ بِكَ مِنْ عَذابِ القَبْر، لا إلهَ إلاّ أَنْتَ.",
     "tr": "Allāhumma `āfinī fī badanī, Allāhumma `āfinī fī sam`ī, Allāhumma `āfinī fī baṣarī, lā ilāha illā ant. Allāhumma innī a`ūdhu bika mina ‘l-kufri, wa ‘l-faqr, wa a`ūdhu bika min `adhābi ‘l-qabr, lā ilāha illā ant.",
-    "de": "O Allah, schenke mir Wohlbefinden in meinem Körper. O Allah, schenke mir Wohlbefinden in meinem Gehör. O Allah, schenke mir Wohlbefinden in meinem Sehvermögen. Es gibt keinen Gott außer Dir. O Allah, ich nehme Zuflucht bei Dir vor dem Unglauben und der Armut, und ich nehme Zuflucht bei Dir vor der Strafe des Grabes. Es gibt keinen Gott außer Dir.",
+    "de": "O Allah, schenke mir Wohlergehen in meinem Körper. O Allah, schenke mir Wohlergehen in meinem Gehör. O Allah, schenke mir Wohlergehen in meinem Augenlicht. Es gibt keinen Gott außer Dir. O Allah, ich nehme Zuflucht bei Dir vor dem Unglauben und der Armut, und ich nehme Zuflucht bei Dir vor der Strafe des Grabes. Es gibt keinen Gott außer Dir.",
     "rep": 3
    },
    {
@@ -460,7 +497,9 @@
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 1: لا إلهَ إلاّ اللّه أَنْتَ. → لا إلهَ إلاّ أَنْتَ. (überzähliges „اللّه“; Umschrift, Englisch und Zweitquelle: „lā ilāha illā ant“)",
-   "Teil 1: أَعوذُبِكَ → أَعوذُ بِكَ (fehlendes Leerzeichen)"
+   "Teil 1: أَعوذُبِكَ → أَعوذُ بِكَ (fehlendes Leerzeichen)",
+   "Terminologie (D): „Wohlbefinden“ → „Wohlergehen“ (العافية)",
+   "Terminologie (D): „Sehvermögen“ → „Augenlicht“ (البصر)"
   ]
  },
  {
@@ -480,7 +519,7 @@
     "hinweis": true
    }
   ],
-  "note": "Siebenmal morgens und abends sprechen. Wer dies morgens oder abends siebenmal spricht, dem genügt Allah in dem, was ihn an Diesseitigem und Jenseitigem bekümmert.",
+  "note": "Siebenmal morgens und abends sprechen (Koran 9:129, Übersetzung Bubenheim/Elyas). Wer dies morgens oder abends siebenmal spricht, dem genügt Allah in dem, was ihn an Diesseitigem und Jenseitigem bekümmert.",
   "kind": "dua",
   "tags": [
    "Morgen & Abend",
@@ -489,8 +528,11 @@
   "title_de": "Morgens und abends",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Koranpassage (Sure 9:129 ab „حَسْبِىَ ٱللَّهُ“) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)"
-  ]
+   "Teil 1: Koranpassage (Sure 9:129 ab „حَسْبِىَ ٱللَّهُ“) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)",
+   "Hinweis (W3): Koranstelle mit „Übersetzung Bubenheim/Elyas“ angegeben",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Allah will grant whoever recites this seven times in the morning or evening whatever he desires from this world or the next, Ibn As-Sunni (no. 71), Abu Dawud 4/321. Both reports are attributed directly to the Prophet (ﷺ) (Marfu'). The chain of transmission is sound (Sahih). Ibn As-Sunni."
  },
  {
   "n": 84,
@@ -506,12 +548,14 @@
   "kind": "dua",
   "tags": [
    "Morgen & Abend",
-   "Schutz"
+   "Schutz",
+   "Sorgen & Angst"
   ],
   "title_de": "Morgens und abends",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Schlagwörter (W4): ergänzt „Sorgen & Angst“"
   ]
  },
  {
@@ -534,8 +578,10 @@
   "zweifel": "Hauptquelle: „وَشِـرْكِه“ (širkihī – seine Beigesellung/Vielgötterei); hisnmuslim.com: „وَشَرَكِهِ“ (šarakihī – seine Fallstricke). Beide Lesarten sind bekannt; Deutsch folgt der Hauptquelle. Englisch der Quelle hat „his helpers“.",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
-  ]
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Sahih At-Tirmidhi 3/142 and Abu Dawud."
  },
  {
   "n": 86,
@@ -592,8 +638,10 @@
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
-   "Teil 1: وَبِمُحَمَّدٍ نَبِيّاً → وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً (Segensformel ergänzt – steht in Umschrift und Englisch der Hauptquelle)"
-  ]
+   "Teil 1: وَبِمُحَمَّدٍ نَبِيّاً → وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً (Segensformel ergänzt – steht in Umschrift und Englisch der Hauptquelle)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "\"Allah has promised that anyone who says this three times every morning or evening will be pleased on the Day of Resurrection.\" Ahmad 4/337, An-Nasa'i, 'Amalul-Yawm wal-Laylah p. 4, Ibn As-Sunni (no. 68), At-Tirmidhi 5/465. Its chain of transmission is good (Hasan), Ibn Baz, p. 39."
  },
  {
   "n": 88,
@@ -623,8 +671,8 @@
   "parts": [
    {
     "ar": "أَصْبَحْنا وَأَصْبَحَ المُلكُ للهِ رَبِّ العالَمين، اللّهُمَّ إِنِّي أسْأَلُكَ خَيْرَ هذا اليَوْم، فَتْحَهُ، وَنَصْرَهُ، وَنورَهُ وَبَرَكَتَهُ، وَهُداهُ، وَأَعوذُ بِكَ مِنْ شَرِّ ما فيهِ وَشَرِّ ما بَعْدَه",
-    "tr": "Aṣbaḥnā wa aṣbaḥal-mulku lillāhi Rabbi ‘l-a`lāmīn, Allāhumma innī as'aluka khayra hādha ‘l-yawm: Fat’ḥahu wa naṣrahu wa nūrahu, wa barakatahu, wa hudāh, wa a`ūdhu bika min sharri mā fīhi wa sharri mā ba`dah.",
-    "de": "Wir haben den Morgen erreicht, und am Morgen gehört die Herrschaft Allah, dem Herrn der Welten. O Allah, ich bitte Dich um das Gute dieses Tages: seine Eröffnung, seinen Sieg, sein Licht, seinen Segen und seine Rechtleitung, und ich nehme Zuflucht bei Dir vor dem Übel dessen, was in ihm ist, und dem Übel dessen, was nach ihm kommt.",
+    "tr": "Aṣbaḥnā wa aṣbaḥal-mulku lillāhi Rabbi ‘l-`ālamīn, Allāhumma innī as'aluka khayra hādha ‘l-yawm: Fat’ḥahu wa naṣrahu wa nūrahu, wa barakatahu, wa hudāh, wa a`ūdhu bika min sharri mā fīhi wa sharri mā ba`dah.",
+    "de": "Wir haben den Morgen erreicht, und am Morgen gehört die Herrschaft Allah, dem Herrn der Weltenbewohner. O Allah, ich bitte Dich um das Gute dieses Tages: seine Eröffnung, seinen Sieg, sein Licht, seinen Segen und seine Rechtleitung, und ich nehme Zuflucht bei Dir vor dem Übel dessen, was in ihm ist, und dem Übel dessen, was nach ihm kommt.",
     "rep": 1
    },
    {
@@ -636,8 +684,8 @@
    },
    {
     "ar": "أَمْسَيْنا وَأَمْسى المُلكُ للهِ رَبِّ العالَمين، اللّهُمَّ إِنِّي أسْأَلُكَ خَيْرَ هذهِ اللَّيْلَة، فَتْحَها، وَنَصْرَها، وَنورَها وَبَرَكَتَها، وَهُداها، وَأَعوذُ بِكَ مِنْ شَرِّ ما فيها وَشَرِّ ما بَعْدَها",
-    "tr": "",
-    "de": "Wir haben den Abend erreicht, und am Abend gehört die Herrschaft Allah, dem Herrn der Welten. O Allah, ich bitte Dich um das Gute dieser Nacht: ihre Eröffnung, ihren Sieg, ihr Licht, ihren Segen und ihre Rechtleitung, und ich nehme Zuflucht bei Dir vor dem Übel dessen, was in ihr ist, und dem Übel dessen, was nach ihr kommt.",
+    "tr": "Amsaynā wa amsal-mulku lillāhi Rabbi ‘l-`ālamīn, Allāhumma innī as'aluka khayra hādhihi ‘l-laylah: Fat’ḥahā wa naṣrahā wa nūrahā, wa barakatahā, wa hudāhā, wa a`ūdhu bika min sharri mā fīhā wa sharri mā ba`dahā.",
+    "de": "Wir haben den Abend erreicht, und am Abend gehört die Herrschaft Allah, dem Herrn der Weltenbewohner. O Allah, ich bitte Dich um das Gute dieser Nacht: ihre Eröffnung, ihren Sieg, ihr Licht, ihren Segen und ihre Rechtleitung, und ich nehme Zuflucht bei Dir vor dem Übel dessen, was in ihr ist, und dem Übel dessen, was nach ihr kommt.",
     "rep": 1
    }
   ],
@@ -653,8 +701,13 @@
    "Teil 3: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 3: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
    "Teil 1: وَأَصْبَحْ المُلكُ → وَأَصْبَحَ المُلكُ (Sukun statt Fatha („wa aṣbaḥa“))",
-   "Teil 3: فيهاِ → فيها (verirrte Kasra)"
-  ]
+   "Teil 3: فيهاِ → فيها (verirrte Kasra)",
+   "Umschrift-Tippfehler: „‘l-a`lāmīn“ → „‘l-`ālamīn“",
+   "Umschrift der Abendform ergänzt (aus dem Arabischen, im Stil der Morgenform; Anfang „Allāhumma innī as'aluka khayra hādhihi‘l-laylah“ wie in der Fußnote der Quelle)",
+   "Terminologie (D): „Herr der Welten“ → „Herr der Weltenbewohner“",
+   "Quellenangabe (ref_fix): Fußnote 1 (Abendform, steht jetzt als Teil 3) und Fußnotenziffer entfernt; „Zadul- Ma'ad“ zusammengeschrieben"
+  ],
+  "ref_fix": "Abu Dawud 4/322. Its transmission chain is good (Hasan). See also Ibn Al-Qayyim, Zadul-Ma'ad 2/273."
  },
  {
   "n": 90,
@@ -675,8 +728,10 @@
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 1: أَصْبَحْنا[أَمْسَينا] → أَصْبَحْنا [أَمْسَينا] (fehlendes Leerzeichen)",
-   "Teil 1: مُحَمَّدٍ وَعَلى مِلَّةِ → مُحَمَّدٍ صلى الله عليه وسلم وَعَلى مِلَّةِ (Segensformel ergänzt – steht in Umschrift und Englisch der Hauptquelle)"
-  ]
+   "Teil 1: مُحَمَّدٍ وَعَلى مِلَّةِ → مُحَمَّدٍ صلى الله عليه وسلم وَعَلى مِلَّةِ (Segensformel ergänzt – steht in Umschrift und Englisch der Hauptquelle)",
+   "Quellenangabe (ref_fix): Fußnote 1 (Abendform, steht im Hinweis) und Fußnotenziffer entfernt"
+  ],
+  "ref_fix": "Ahmad 3/406-7, 5/123, An-Nasa'i, 'Amalul-Yawm wal-Laylah (no. 34), At-Tirmidhi 4/209."
  },
  {
   "n": 91,
@@ -684,7 +739,7 @@
    {
     "ar": "سُبْحانَ اللهِ وَبِحَمْدِهِ.",
     "tr": "Subḥānallāhi wa biḥamdih.",
-    "de": "Preis sei Allah und Lob gebührt Ihm.",
+    "de": "Preis sei Allah und mit Seinem Lob (preise ich Ihn).",
     "rep": 100
    },
    {
@@ -695,18 +750,22 @@
     "hinweis": true
    }
   ],
-  "note": "Hundertmal morgens und abends. Wer dies morgens und abends hundertmal spricht, den übertrifft am Tag der Auferstehung niemand mit etwas Besserem – außer jemand, der es öfter gesprochen hat.",
+  "note": "Hundertmal morgens und abends. Wer morgens und abends hundertmal „Subḥānallāhi wa biḥamdih“ sagt: Am Tag der Auferstehung kommt niemand mit etwas Vorzüglicherem als dem, womit er kommt – außer jemand, der dasselbe gesagt oder (noch) mehr hinzugefügt hat (Muslim Nr. 2692).",
   "kind": "dua",
   "tags": [
    "Morgen & Abend",
    "Gedenken (Dhikr)"
   ],
   "title_de": "Morgens und abends",
-  "zweifel": "Quellenangabe der Hauptquelle lautet „Al-Bukhari 4/2071“; Band 4, S. 2071 ist die Zählung von Sahih Muslim (vgl. Nr. 93: „Muslim 4/2071“). Vermutlich muss es „Muslim“ heißen – bitte prüfen.",
+  "zweifel": "Erledigt: Quellenangabe per ref_fix auf „Muslim 4/2071“ korrigiert (Hadith Muslim Nr. 2692).",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
-  ]
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Hinweis (Prüfbericht 2, E10) nach dem Wortlaut von Muslim Nr. 2692: „… außer jemand, der dasselbe gesagt oder mehr hinzugefügt hat“",
+   "Terminologie (D): „Preis sei Allah und Lob sei/gebührt Ihm“ → „Preis sei Allah und mit Seinem Lob (preise ich Ihn)“ (wie „… und mit Deinem Lob (preise ich Dich)“)",
+   "Quellenangabe (ref_fix): Quelle (Prüfbericht): „Al-Bukhari 4/2071“ → „Muslim 4/2071“ (Muslim Nr. 2692)"
+  ],
+  "ref_fix": "\"Whoever recites this one hundred times in the morning and in the evening will not be surpassed on the Day of Resurrection by anyone having done better than this except for someone who had recited it more.\" Muslim 4/2071."
  },
  {
   "n": 92,
@@ -714,7 +773,7 @@
    {
     "ar": "لا إلهَ إلاّ اللّهُ وحْدَهُ لا شَريكَ لهُ، لهُ المُلْكُ ولهُ الحَمْد، وهُوَ على كُلّ شَيءٍ قَدير.",
     "tr": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahu ‘l-mulku walahu ‘l-ḥamd, wa huwa `alā kulli shay'in qadīr.",
-    "de": "Es gibt keinen Gott außer Allah, Er allein, Er hat keinen Teilhaber. Sein ist die Herrschaft und Sein ist das Lob, und Er hat zu allem die Macht.",
+    "de": "Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber. Ihm gehört die Herrschaft und Ihm gehört das Lob, und Er hat zu allem die Macht.",
     "rep": 10
    },
    {
@@ -735,8 +794,12 @@
   "zweifel": "Arabisch „أَوْ مرَّةً واحدةً عندَ الكَسَلِ“ = „oder einmal bei Trägheit“; das Englische der Quelle sagt „one time to ward off laziness“ (um Trägheit abzuwehren). Deutsch folgt dem Arabischen.",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
-  ]
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Terminologie (D): „außer Allah, Er allein,“ → „außer Allah allein,“",
+   "Terminologie (D): „Sein ist die Herrschaft und Sein ist das Lob“ → „Ihm gehört die Herrschaft und Ihm gehört das Lob“",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "1. Allah will write ten Hasanaat (rewards) for whoever recites this ten times in the morning, and forgive him ten misdeeds and give him the reward of freeing ten slaves and protect him from Satan. Whoever recites this ten times in the evening will get this same reward. An-Nasa'i, 'Amalul-Yawm wal-Laylah (no. 24). Its chain of transmission is sound (Sahih). Albani 1/272. Abu Hurayrah (RA) narrated that the Prophet (ﷺ) said: \"Allah will write one hundred Hasanat for whoever says 'There is no God but Allah alone, He has no partner. To Allah is possession of everything, and to Him all praise is. He is Capable of all things' ten times in the morning, and forgive him one hundred misdeeds. He will have the reward of freeing a slave and will be protected from Satan throughout the day unto dusk. Whoever says it in the evening will have the same reward.\" Ahmad 8/704, 16/293. Its chain of transmission is good (Hasan), Ibn Baz, p. 44. 2. Whoever recites this in the morning, will have the reward of freeing a slave from the Children of Isma'il. Ten Hasanaat (rewards) will be written for him, and he will be forgiven ten misdeeds, raised up ten degrees, and be protected from Satan until evening. Whoever says it in the evening will have the same reward until morning. Abu Dawud 4/319, 3/957, Ahmad 4/60, Ibn Majah 2/331, Ibn Al-Qayyim Zadul-Ma'ad 2/388. Its chain of transmission is sound (Sahih). Al-Albani 1/270."
  },
  {
   "n": 93,
@@ -744,7 +807,7 @@
    {
     "ar": "لا إلهَ إلاّ اللّهُ وحْدَهُ لا شَريكَ لهُ، لهُ المُلْكُ ولهُ الحَمْد، وهُوَ على كُلّ شَيءٍ قَدير.",
     "tr": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahu ‘l-mulku walahu ‘l-ḥamd, wa huwa `alā kulli shay'in qadīr.",
-    "de": "Es gibt keinen Gott außer Allah, Er allein, Er hat keinen Teilhaber. Sein ist die Herrschaft und Sein ist das Lob, und Er hat zu allem die Macht.",
+    "de": "Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber. Ihm gehört die Herrschaft und Ihm gehört das Lob, und Er hat zu allem die Macht.",
     "rep": 100
    },
    {
@@ -764,7 +827,9 @@
   "title_de": "Morgens und abends",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Terminologie (D): „außer Allah, Er allein,“ → „außer Allah allein,“",
+   "Terminologie (D): „Sein ist die Herrschaft und Sein ist das Lob“ → „Ihm gehört die Herrschaft und Ihm gehört das Lob“"
   ]
  },
  {
@@ -773,7 +838,7 @@
    {
     "ar": "سُبْحانَ اللهِ وَبِحَمْدِهِ عَدَدَ خَلْقِه، وَرِضا نَفْسِه، وَزِنَةَ عَرْشِه، وَمِدادَ كَلِماتِه.",
     "tr": "Subḥānallāhi wa biḥamdih: `adada khalqih, wa riḍā nafsih, wa zinata `arshih, wa midāda kalimātih.",
-    "de": "Preis sei Allah und Lob gebührt Ihm – so zahlreich wie Seine Geschöpfe, so sehr es Ihm wohlgefällt, so schwer wie Sein Thron und so viel wie die Tinte (zum Schreiben) Seiner Worte.",
+    "de": "Preis sei Allah und mit Seinem Lob (preise ich Ihn) – so zahlreich wie Seine Geschöpfe, so sehr es Ihm wohlgefällt, so schwer wie Sein Thron und so viel wie die Tinte (zum Schreiben) Seiner Worte.",
     "rep": 3
    },
    {
@@ -793,7 +858,8 @@
   "title_de": "Morgens und abends",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Terminologie (D): „Preis sei Allah und Lob sei/gebührt Ihm“ → „Preis sei Allah und mit Seinem Lob (preise ich Ihn)“ (wie „… und mit Deinem Lob (preise ich Dich)“)"
   ]
  },
  {
@@ -862,7 +928,7 @@
     "hinweis": true
    }
   ],
-  "note": "Dreimal am Abend. Wer dies abends dreimal spricht, ist vor Insektenstichen geschützt.",
+  "note": "Dreimal am Abend. Wer dies abends dreimal spricht, ist vor giftigen Stichen geschützt.",
   "kind": "dua",
   "tags": [
    "Morgen & Abend",
@@ -870,8 +936,11 @@
   ],
   "title_de": "Morgens und abends",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Hinweis (W3): „giftigen Stichen“ statt „Insektenstichen“",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Whoever recites this three times in the evening will be protected from insect stings, Ahmad 2/290, An-Nasa'i, 'Amalul-Yawm wal-Laylah no. 590, At-Tirmidhi 3/187, Ibn As-Sunni no. 68. According to Al-Albani, Ibn Majah's (2/266) chain of transmission is sound (Sahih), and following Ibn Baz 45, At-Tirmidhi's report is good (Hasan)."
  },
  {
   "n": 98,
@@ -915,19 +984,19 @@
     "ar": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ ﴿١﴾ ٱللَّهُ ٱلصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ ﴿٤﴾",
     "tr": "Bismillāhir-Raḥmānir-Raḥīm. Qul huwallāhu aḥad. Allāhuṣ-ṣamad. Lam yalid wa lam yūlad. Wa lam yakun lahu kufuwan aḥad.",
     "de": "Im Namen Allahs, des Allerbarmers, des Barmherzigen. Sag: Er ist Allah, Einer, Allah, der Überlegene. Er hat nicht gezeugt und ist nicht gezeugt worden, und niemand ist Ihm jemals gleich.",
-    "rep": 3
+    "rep": 1
    },
    {
     "ar": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾",
     "tr": "Bismillāhir-Raḥmānir-Raḥīm. Qul a`ūdhu birabbil-falaq. Min sharri mā khalaq. Wa min sharri ghāsiqin idhā waqab. Wa min sharrin-naffāthāti fil-`uqad. Wa min sharri ḥāsidin idhā ḥasad.",
     "de": "Im Namen Allahs, des Allerbarmers, des Barmherzigen. Sag: Ich nehme Zuflucht beim Herrn des Tagesanbruchs vor dem Übel dessen, was Er erschaffen hat, und vor dem Übel der Dunkelheit, wenn sie zunimmt, und vor dem Übel der Knotenanbläserinnen und vor dem Übel eines (jeden) Neidenden, wenn er neidet.",
-    "rep": 3
+    "rep": 1
    },
    {
     "ar": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ﴿١﴾ مَلِكِ ٱلنَّاسِ ﴿٢﴾ إِلَـٰهِ ٱلنَّاسِ ﴿٣﴾ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ﴿٤﴾ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ ﴿٥﴾ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ ﴿٦﴾",
     "tr": "Bismillāhir-Raḥmānir-Raḥīm. Qul a`ūdhu birabbin-nās. Malikin-nās. 'Ilāhin-nās. Min sharri ‘l-waswāsil-khannās. Alladhī yuwaswisu fī ṣudūrin-nās. Minal-jinnati wannās.",
     "de": "Im Namen Allahs, des Allerbarmers, des Barmherzigen. Sag: Ich nehme Zuflucht beim Herrn der Menschen, dem König der Menschen, dem Gott der Menschen, vor dem Übel des Einflüsterers, des Davonschleichers, der in die Brüste der Menschen einflüstert, von den Ginn und den Menschen.",
-    "rep": 3
+    "rep": 1
    },
    {
     "ar": "ثُمَّ يَمْسَحُ بِهِمَا مَا اسْتَطَاعَ مِنْ جَسَدِهِ يَبْدَأُ بِهِمَا عَلَى رَأْسِهِ وَوَجْهِهِ وَمَا أَقبَلَ مِنْ جَسَدِهِ يفعلُ ذلك ثلاثَ مرَّاتٍ",
@@ -947,8 +1016,11 @@
   "korrektur": [
    "Teil 2: Koranpassage (Sure 112) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)",
    "Teil 3: Koranpassage (Sure 113) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)",
-   "Teil 4: Koranpassage (Sure 114) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)"
-  ]
+   "Teil 4: Koranpassage (Sure 114) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)",
+   "Struktur (Prüfbericht 2, E3): Suren 112–114 je rep 1 – „dreimal“ bezieht sich auf den ganzen Ablauf (Hinweis am Ende)",
+   "Quellenangabe (ref_fix): Umschrift und Übersetzung der Suren aus der Quellenangabe entfernt, nur Quellen behalten"
+  ],
+  "ref_fix": "Al-Ikhlas 112:1-4, Al-Falaq 113:1-5, An-Nas 114:1-6. Al-Bukhari, cf. Al-Asqalani, Fathul-Bari 9/62, and Muslim 4/1723."
  },
  {
   "n": 100,
@@ -996,8 +1068,10 @@
   "title_de": "Vor dem Schlafen",
   "korrektur": [
    "Teil 1: Koranpassage (Sure 2:285) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)",
-   "Teil 2: Koranpassage (Sure 2:286) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)"
-  ]
+   "Teil 2: Koranpassage (Sure 2:286) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Al-Baqarah 2:285-6. These two Verses will be sufficient for anyone who recites them at night before sleeping. Al-Bukhari, cf. Al-Asqalani, Fathul-Bari 9/94, Muslim 1/554."
  },
  {
   "n": 102,
@@ -1014,7 +1088,11 @@
   "tags": [
    "Schlaf"
   ],
-  "title_de": "Vor dem Schlafen"
+  "title_de": "Vor dem Schlafen",
+  "ref_fix": "Al-Bukhari 11/126 and Muslim 4/2084.",
+  "korrektur": [
+   "Quellenangabe (ref_fix): Fußnote 1 (Anweisung, steht im Hinweis) entfernt; OCR „1 1/ 126“ → „11/126“"
+  ]
  },
  {
   "n": 103,
@@ -1022,16 +1100,21 @@
    {
     "ar": "اللَّهُمَّ إِنَّكَ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا، لَكَ مَمَاتُهَا وَمَحْياهَا، إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا، وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا. اللَّهُمَّ إِنِّي أَسْأَلُكَ العَافِيَةَ",
     "tr": "Allāhumma innaka khalaqta nafsī wa anta tawaffāhā, laka mamātuhā wa maḥyāhā, in aḥyaytahā faḥfaẓhā, wa in amattahā faghfir lahā. Allāhumma innī as'aluka ‘l-`āfiyah.",
-    "de": "O Allah, Du hast meine Seele erschaffen, und Du nimmst sie zu Dir. Dir gehören ihr Tod und ihr Leben. Wenn Du sie am Leben lässt, so behüte sie, und wenn Du sie sterben lässt, so vergib ihr. O Allah, ich bitte Dich um Wohlbefinden.",
+    "de": "O Allah, Du hast meine Seele erschaffen, und Du nimmst sie zu Dir. Dir gehören ihr Tod und ihr Leben. Wenn Du sie am Leben lässt, so behüte sie, und wenn Du sie sterben lässt, so vergib ihr. O Allah, ich bitte Dich um Wohlergehen.",
     "rep": 1
    }
   ],
   "note": "",
   "kind": "dua",
   "tags": [
-   "Schlaf"
+   "Schlaf",
+   "Gesundheit"
   ],
-  "title_de": "Vor dem Schlafen"
+  "title_de": "Vor dem Schlafen",
+  "korrektur": [
+   "Schlagwörter (W4): ergänzt „Gesundheit“",
+   "Terminologie (D): „Wohlbefinden“ → „Wohlergehen“ (العافية)"
+  ]
  },
  {
   "n": 104,
@@ -1051,8 +1134,10 @@
   "title_de": "Vor dem Schlafen",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
-  ]
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Quellenangabe (ref_fix): Fußnote 1 (Beschreibung, steht im Hinweis) entfernt"
+  ],
+  "ref_fix": "Abu Dawud 4/311. See also Al-Albani, Sahih At-Tirmidhi 3/143."
  },
  {
   "n": 105,
@@ -1071,8 +1156,10 @@
   ],
   "title_de": "Vor dem Schlafen",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Here, dying and living are metaphors for sleep and wakefulness. This explains why the normal order of these words has been reversed in this Hadith. In other contexts the living is mentioned before dying. See Qur'an Al-Baqarah 2:258, Aal-'Imran 3:156, Al-A'raf 7:158 among many other examples, (trans.). See also Al-Asqalani, Fathul-Bari 11/113, Muslim 4/2083."
  },
  {
   "n": 106,
@@ -1080,7 +1167,7 @@
    {
     "ar": "سُبْحَانَ اللَّهِ",
     "tr": "Subḥānallāh,",
-    "de": "Preis sei Allah",
+    "de": "Preis sei Allah.",
     "rep": 33
    },
    {
@@ -1093,7 +1180,7 @@
    {
     "ar": "وَالْحَمْدُ لِلَّهِ",
     "tr": "Wa ‘l-ḥamdu lillāh,",
-    "de": "und alles Lob gebührt Allah",
+    "de": "Und (alles) Lob gehört Allah.",
     "rep": 33
    },
    {
@@ -1106,7 +1193,7 @@
    {
     "ar": "وَاللَّهُ أَكْبَرُ",
     "tr": "Wallāhu Akbar.",
-    "de": "und Allah ist der Größte",
+    "de": "Und Allah ist am größten.",
     "rep": 34
    },
    {
@@ -1123,15 +1210,20 @@
    "Schlaf",
    "Gedenken (Dhikr)"
   ],
-  "title_de": "Vor dem Schlafen"
+  "title_de": "Vor dem Schlafen",
+  "korrektur": [
+   "Terminologie (D): „Alles Lob gehört/gebührt Allah“ → „(Alles) Lob gehört Allah“",
+   "Terminologie (D): „Allah ist der Größte“ → „Allah ist am größten“",
+   "Deutsch (D): Tasbih/Tahmid/Takbir in Nr. 69 und 106 gleich formuliert"
+  ]
  },
  {
   "n": 107,
   "parts": [
    {
-    "ar": "اللّهُمَّ رَبَّ السّمواتِ السَّبْعِ وَرَبَّ العَرْشِ العَظيم رَبَّنا وَرَبَّ كُلِّ شَيء فالِقَ الحَبِّ وَالنَّوى وَمُنَزِّلَ التَّوْراةِ وَالإنْجيل والفُرْقان أَعوذُ بِكَ مِن شَرِّ كُلِّ شَيءٍ أَنْتَ آخِذٌ بِناصِيَتِه اللّهُمَّ أَنْتَ الأوَّلُ فَلَيسَ قَبْلَكَ شَيء وَأَنْتَ الآخِرُ فَلَيسَ بَعْدَكَ شَيء وَأَنْتَ الظّاهِرُ فَلَيْسَ فَوْقَكَ شَيء وَأَنْتَ الْباطِنُ فَلَيْسَ دونَكَ شَيء اقْضِ عَنّا الدَّيْنَ وَأَغْنِنا مِنَ الفَقْر",
-    "tr": "Allāhumma Rabbas-samāwātis-sab`i wa Rabba ‘l-`Arshi ‘l-`Aẓīm, Rabbanā wa Rabba kulli shay', fāliqa ‘l-ḥabbi wan-nawā, wa munzilat-Tawrāti wal-'Injīli, wal-Furqān, a`ūdhu bika min sharri kulli shay'in anta ākhidhun bināṣiyatih. Allāhumma anta ‘l-awwalu falaysa qablaka shay', wa antal-ākhiru falaysa ba`daka shay', wa antaẓ-ẓāhiru falaysa fawqaka shay', wa antal-bāṭinu falaysa dūnaka shay', iqḍi `annad-dayn, wa aghninā mina ‘l-faqr.",
-    "de": "O Allah, Herr der sieben Himmel und Herr des gewaltigen Thrones, unser Herr und Herr aller Dinge, Der Du das Korn und den Dattelkern spaltest, Der Du die Tora, das Evangelium (Indschil) und den Furqan (den Koran) herabgesandt hast: Ich nehme Zuflucht bei Dir vor dem Übel jedes Dinges, das Du am Schopf hältst. O Allah, Du bist der Erste, so ist nichts vor Dir; Du bist der Letzte, so ist nichts nach Dir; Du bist der Offenbare, so ist nichts über Dir; und Du bist der Verborgene, so ist nichts näher als Du. Begleiche für uns die Schulden und mache uns frei von Armut.",
+    "ar": "اللّهُمَّ رَبَّ السّمواتِ السَّبْعِ وَرَبَّ الأَرْضِ وَرَبَّ العَرْشِ العَظيم رَبَّنا وَرَبَّ كُلِّ شَيء فالِقَ الحَبِّ وَالنَّوى وَمُنَزِّلَ التَّوْراةِ وَالإنْجيل والفُرْقان أَعوذُ بِكَ مِن شَرِّ كُلِّ شَيءٍ أَنْتَ آخِذٌ بِناصِيَتِه اللّهُمَّ أَنْتَ الأوَّلُ فَلَيسَ قَبْلَكَ شَيء وَأَنْتَ الآخِرُ فَلَيسَ بَعْدَكَ شَيء وَأَنْتَ الظّاهِرُ فَلَيْسَ فَوْقَكَ شَيء وَأَنْتَ الْباطِنُ فَلَيْسَ دونَكَ شَيء اقْضِ عَنّا الدَّيْنَ وَأَغْنِنا مِنَ الفَقْر",
+    "tr": "Allāhumma Rabbas-samāwātis-sab`i wa Rabbal-arḍi wa Rabba ‘l-`Arshi ‘l-`Aẓīm, Rabbanā wa Rabba kulli shay', fāliqa ‘l-ḥabbi wan-nawā, wa munzilat-Tawrāti wal-'Injīli, wal-Furqān, a`ūdhu bika min sharri kulli shay'in anta ākhidhun bināṣiyatih. Allāhumma anta ‘l-awwalu falaysa qablaka shay', wa antal-ākhiru falaysa ba`daka shay', wa antaẓ-ẓāhiru falaysa fawqaka shay', wa antal-bāṭinu falaysa dūnaka shay', iqḍi `annad-dayn, wa aghninā mina ‘l-faqr.",
+    "de": "O Allah, Herr der sieben Himmel, Herr der Erde und Herr des gewaltigen Thrones, unser Herr und Herr aller Dinge, Der Du das Korn und den Dattelkern spaltest, Der Du die Tora, das Evangelium (Indschil) und den Furqan (den Koran) herabgesandt hast: Ich nehme Zuflucht bei Dir vor dem Übel jedes Dinges, das Du am Schopf hältst. O Allah, Du bist der Erste, so ist nichts vor Dir; Du bist der Letzte, so ist nichts nach Dir; Du bist der Offenbare, so ist nichts über Dir; und Du bist der Verborgene, so ist nichts näher als Du. Begleiche für uns die Schulden und mache uns frei von Armut.",
     "rep": 1
    }
   ],
@@ -1139,13 +1231,20 @@
   "kind": "dua",
   "tags": [
    "Schlaf",
-   "Schutz"
+   "Schutz",
+   "Schwierigkeiten"
   ],
   "title_de": "Vor dem Schlafen",
-  "zweifel": "hisnmuslim.com hat nach „رَبَّ السَّمَوَاتِ السَّبْعِ“ zusätzlich „وَرَبَّ الأَرْضِ“ (und Herr der Erde); in der Hauptquelle (Arabisch, Umschrift und Englisch) fehlt es. Nach meiner Kenntnis lautet Sahih Muslim (Nr. 2713) „اللَّهُمَّ رَبَّ السَّمَاوَاتِ وَرَبَّ الْأَرْضِ وَرَبَّ الْعَرْشِ الْعَظِيمِ“ – bitte prüfen. Außerdem Hauptquelle „وَمُنَزِّلَ“ (munazzila), Zweitquelle „وَمُنْزِلَ“ (munzila), Umschrift „munzila“ – gleiche Bedeutung (Herabsender); Wortlaut der Hauptquelle beibehalten. Deutsch folgt der Hauptquelle.",
+  "zweifel": "Erledigt: „وَرَبَّ الأَرْضِ“ ergänzt (Muslim Nr. 2713: „اللهم رب السموات ورب الأرض ورب العرش العظيم …“). Weiterhin offen nur Schreibvariante „وَمُنَزِّلَ“ (Hauptquelle) / „وَمُنْزِلَ“ (Zweitquelle, Muslim) – gleiche Bedeutung.",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Arabisch (Prüfbericht 1): „وَرَبَّ الأَرْضِ“ nach „السَّبْعِ“ ergänzt (so bei Muslim Nr. 2713 und hisnmuslim.com)",
+   "Umschrift: „wa Rabbal-arḍi“ ergänzt",
+   "Deutsch: „Herr der Erde“ ergänzt",
+   "Schlagwörter (W4): ergänzt „Schwierigkeiten“",
+   "Quellenangabe (ref_fix): Fußnote 1 (Indschil, steht im Hinweis) und Fußnotenziffern entfernt; „preceeds“ → „precedes“"
+  ],
+  "ref_fix": "Muslim 4/2084. Translator's note on the forelock: see Qur'an Al-'Alaq 96:15, where seizure by the forelock precedes being cast into Hell."
  },
  {
   "n": 108,
@@ -1153,7 +1252,7 @@
    {
     "ar": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا، وَآوَانَا، فَكَمْ مِمَّنْ لاَ كَافِيَ لَهُ وَلاَ مُؤْوِيَ",
     "tr": "Alḥamdu lillāhil-lathī 'aṭ`amanā wa saqānā, wa kafānā, wa 'āwānā, fakam mimman lā kāfiya lahu wa lā mu'wī.",
-    "de": "Alles Lob gebührt Allah, Der uns zu essen und zu trinken gegeben hat, Der uns genügt und uns Unterkunft gewährt hat. Wie viele gibt es doch, die niemanden haben, der ihnen genügt, und niemanden, der ihnen Unterkunft gewährt!",
+    "de": "(Alles) Lob gehört Allah, Der uns zu essen und zu trinken gegeben hat, Der uns genügt und uns Unterkunft gewährt hat. Wie viele gibt es doch, die niemanden haben, der ihnen genügt, und niemanden, der ihnen Unterkunft gewährt!",
     "rep": 1
    }
   ],
@@ -1163,7 +1262,10 @@
    "Schlaf",
    "Dankbarkeit"
   ],
-  "title_de": "Vor dem Schlafen"
+  "title_de": "Vor dem Schlafen",
+  "korrektur": [
+   "Terminologie (D): „Alles Lob gehört/gebührt Allah“ → „(Alles) Lob gehört Allah“"
+  ]
  },
  {
   "n": 109,
@@ -1183,8 +1285,10 @@
   ],
   "title_de": "Vor dem Schlafen",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Abu Dawud 4/317. See also Al-Albani, Sahih At-Tirmidhi 3/142."
  },
  {
   "n": 110,
@@ -1202,7 +1306,11 @@
   "tags": [
    "Schlaf"
   ],
-  "title_de": "Vor dem Schlafen"
+  "title_de": "Vor dem Schlafen",
+  "ref_fix": "At-Tirmidhi, An-Nasa'i. See also Al-Albani, Sahihul-Jami' As-Saghir 4/255",
+  "korrektur": [
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ]
  },
  {
   "n": 111,
@@ -1222,8 +1330,10 @@
   "title_de": "Vor dem Schlafen",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: وَأَلْجَاْتُ → وَأَلْجَأْتُ (Hamza fehlte („wa alja'tu“))"
-  ]
+   "Teil 1: وَأَلْجَاْتُ → وَأَلْجَأْتُ (Hamza fehlte („wa alja'tu“))",
+   "Quellenangabe (ref_fix): Fußnote 1 (Anweisung, steht im Hinweis) und Fußnotenziffer entfernt"
+  ],
+  "ref_fix": "The Prophet (ﷺ) said: \"Whoever says this and dies in his sleep, has died in a state of the natural monotheism (Fitrah).\" Al-Bukhari, cf. Al-Asqalani, Fathul-Bari 11/113, Muslim 4/2081."
  },
  {
   "n": 112,
@@ -1243,8 +1353,10 @@
   ],
   "title_de": "Wenn man sich nachts im Bett umdreht",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "This is to be said if you turn over in bed during the night. Al-Hakim graded it authentic and Adh-Dhahabi agreed 1/540. Also see An-Nasa'i, 'Amalul-Yawm wal-Laylah, and Ibn As-Sunni. See also Al-Albani, Sahihul-Jami' As-Saghir 4/213."
  },
  {
   "n": 113,
@@ -1265,8 +1377,10 @@
   ],
   "title_de": "Bei Unruhe, Angst und Beklemmung im Schlaf",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Abu Dawud 4/12. See also Al-Albani, Sahih At-Tirmidhi 3/171"
  },
  {
   "n": 114,
@@ -1281,7 +1395,7 @@
    {
     "ar": "يَسْتَعِيذُ بِاللَّهِ مِنَ الشَّيطَانِ وَمِنْ شَرِّ مَا رَأَى ثَلاَثَ مَرَّاتٍ.",
     "tr": "",
-    "de": "Er sucht Zuflucht bei Allah vor dem Satan und vor dem Übel dessen, was er gesehen hat – dreimal.",
+    "de": "Er nimmt Zuflucht bei Allah vor dem Satan und vor dem Übel dessen, was er gesehen hat – dreimal.",
     "rep": 0,
     "hinweis": true
    },
@@ -1300,7 +1414,7 @@
     "hinweis": true
    }
   ],
-  "note": "Bei einem schlechten Traum: dreimal (leicht) zur linken Seite spucken; dreimal Zuflucht bei Allah vor dem Satan und vor dem Übel dessen suchen, was man gesehen hat; niemandem davon erzählen; sich von der Seite, auf der man lag, auf die andere Seite drehen.",
+  "note": "Bei einem schlechten Traum: dreimal (leicht) zur linken Seite spucken; dreimal Zuflucht bei Allah vor dem Satan und vor dem Übel dessen nehmen, was man gesehen hat; niemandem davon erzählen; sich von der Seite, auf der man lag, auf die andere Seite drehen.",
   "kind": "info",
   "tags": [
    "Schlaf",
@@ -1309,8 +1423,12 @@
   "title_de": "Bei einem guten oder schlechten Traum",
   "zweifel": "hisnmuslim.com hat im Arabischen nur „يَنْفُثُ عَنْ يَسَارِهِ (ثلاثاً)“; die übrigen drei Anweisungen stehen dort nur in der englischen Übersetzung. Ein Wortlaut für die Zufluchtnahme ist in keiner der beiden Quellen angegeben.",
   "korrektur": [
-   "Teil 4: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 4: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Terminologie (D): „Zuflucht … suchen“ → „Zuflucht … nehmen“",
+   "Terminologie (D): „sucht Zuflucht“ → „nimmt Zuflucht“",
+   "Quellenangabe (ref_fix): OCR „4/1 772“ → „4/1772“; „4/1 772, 3“ als „4/1772-1773“ gelesen"
+  ],
+  "ref_fix": "1. Muslim 4/1772. 2. Muslim 4/1772-1773. 3. Muslim 4/1772. 4. Muslim 4/1773."
  },
  {
   "n": 115,
@@ -1340,7 +1458,7 @@
    {
     "ar": "اللّهُمَّ اهْدِني فيمَنْ هَدَيْت، وَعافِني فيمَنْ عافَيْت، وَتَوَلَّني فيمَنْ تَوَلَّيْت، وَبارِكْ لي فيما أَعْطَيْت، وَقِني شَرَّ ما قَضَيْت، فَإِنَّكَ تَقْضي وَلا يُقْضى عَلَيْك، إِنَّهُ لا يَذِلُّ مَنْ والَيْت، [وَلا يَعِزُّ مَن عادَيْت]، تَبارَكْتَ رَبَّنا وَتَعالَيْت",
     "tr": "Allāhumma’hdinī fī man hadayt, wa `āfinī fī man `āfayt, wa tawallanī fī man tawallayt, wa bārik lī fī mā a`atayt, wa qinī sharra mā qaḍayt, fa innaka taqḍī wa lā yuqḍā `alayk, innahu lā yadhillu man wālayt, [wa lā ya`izzu man `ādayt] , tabārakta Rabbanā wa ta`ālayt.",
-    "de": "O Allah, leite mich recht unter denen, die Du rechtgeleitet hast, schenke mir Wohlbefinden unter denen, denen Du Wohlbefinden geschenkt hast, nimm Dich meiner an unter denen, deren Du Dich angenommen hast, segne mir das, was Du gegeben hast, und bewahre mich vor dem Übel dessen, was Du bestimmt hast. Denn Du bestimmst, und über Dich wird nicht bestimmt. Wahrlich, wen Du zum Schützling nimmst, der wird nicht erniedrigt, [und wen Du zum Feind nimmst, der wird nicht geehrt]. Segensreich bist Du, unser Herr, und erhaben.",
+    "de": "O Allah, leite mich recht unter denen, die Du rechtgeleitet hast, schenke mir Wohlergehen unter denen, denen Du Wohlergehen geschenkt hast, nimm Dich meiner an unter denen, deren Du Dich angenommen hast, segne mir das, was Du gegeben hast, und bewahre mich vor dem Übel dessen, was Du bestimmt hast. Denn Du bestimmst, und über Dich wird nicht bestimmt. Wahrlich, wen Du zum Schützling nimmst, der wird nicht erniedrigt, [und wen Du zum Feind nimmst, der wird nicht geehrt]. Segensreich bist Du, unser Herr, und erhaben.",
     "rep": 1
    }
   ],
@@ -1352,8 +1470,11 @@
   "title_de": "Qunut im Witr-Gebet",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
-  ]
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Terminologie (D): „Wohlbefinden“ → „Wohlergehen“ (العافية)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Abu Dawud, Ibn Majah, An-Nasa'i, At-Tirmidhi, Ahmad, Ad-Darimi, Al-Hakim, and Al-Bayhaqi. See also Al-Albani, Sahih At-Tirmidhi 1/144, Sahih Ibn Majah 1/194, and 'Irwa'ul-Ghalil 2/172."
  },
  {
   "n": 117,
@@ -1372,8 +1493,10 @@
   ],
   "title_de": "Qunut im Witr-Gebet",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Abu Dawud, Ibn Majah, An-Nasa'i, At-Tirmidhi, Ahmad. See Al-Albani, Sahih At-Tirmidhi 3/180, Sahih Ibn Majah 1/194, and 'Irwa'ul-Ghalil 2/175."
  },
  {
   "n": 118,
@@ -1385,15 +1508,18 @@
     "rep": 1
    }
   ],
-  "note": "Überliefert als Wort von ʿUmar (möge Allah mit ihm zufrieden sein); al-Bayhaqi und al-Albani stufen die Überlieferungskette als authentisch ein.",
+  "note": "Überliefert als Wort von ʿUmar (möge Allah mit ihm zufrieden sein); al-Baihaqi und al-Albani stufen die Überlieferungskette als authentisch ein.",
   "kind": "dua",
   "tags": [
    "Gebet"
   ],
   "title_de": "Qunut im Witr-Gebet",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Terminologie (D): Name einheitlich „al-Baihaqi“",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Al-Bayhaqi graded its chain authentic in As-Sunan Al-Kubra. Al-Albani said in 'Irwa'ul-Ghalil 2/170 that its chain is authentic as a statement of 'Umar."
  },
  {
   "n": 119,
@@ -1428,8 +1554,10 @@
   "zweifel": "Nur Anweisungstext: hisnmuslim.com hat vor dem Zusatz noch „يقولُ:“ (er sagt). Der zu sprechende Wortlaut stimmt überein.",
   "korrektur": [
    "Teil 1: \"سبحان الملك القدوس\" → سبحان الملك القدوس (überzählige Anführungszeichen)",
-   "Teil 3: \"ربِّ الملائكةِ والرّوح\" → ربِّ الملائكةِ والرّوح (überzählige Anführungszeichen)"
-  ]
+   "Teil 3: \"ربِّ الملائكةِ والرّوح\" → ربِّ الملائكةِ والرّوح (überzählige Anführungszeichen)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "An-Nasa'i 3/244, Ad-Daraqutni and others. The final addition is from Ad-Daraqutni's version 2/31 and its chain of narration is authentic. See the checking of Zadul-Ma'ad by Shu'aib Al-Arna'ut and 'Abdul-Qadir Al-Arna'ut 1/337."
  },
  {
   "n": 120,
@@ -1458,14 +1586,15 @@
    {
     "ar": "اللّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الهَمِّ وَالْحُزْنِ، والعَجْزِ والكَسَلِ والبُخْلِ والجُبْنِ، وضَلَعِ الدَّيْنِ وغَلَبَةِ الرِّجال",
     "tr": "Allāhumma 'innī 'a`ūdhu bika mina ‘l-ḥammi wa ‘l-ḥuzn, wa ‘l-`ajzi wa ‘l-kasal, wa ‘l-bukhli wa ‘l-jubn, wa ḍala`id-dayn, wa ghalabatir-rijāl.",
-    "de": "O Allah, ich nehme Zuflucht bei Dir vor Sorge und Traurigkeit, vor Unvermögen und Trägheit, vor Geiz und Feigheit, vor der Last der Schulden und davor, von Menschen überwältigt zu werden.",
+    "de": "O Allah, ich nehme Zuflucht bei Dir vor Sorge und Trauer, vor Unvermögen und Trägheit, vor Geiz und Feigheit, vor der drückenden Last der Schulden und davor, von Menschen überwältigt zu werden.",
     "rep": 1
    }
   ],
   "note": "",
   "kind": "dua",
   "tags": [
-   "Sorgen & Angst"
+   "Sorgen & Angst",
+   "Schwierigkeiten"
   ],
   "title_de": "Bei Sorge und Kummer",
   "zweifel": "Hauptquelle „وَالْحُزْنِ“ (al-ḥuzn, Umschrift ebenso), Zweitquelle „وَالْحَزَنِ“ (al-ḥazan, so bei al-Bukhari und in Nr. 137) – gleiche Bedeutung (Trauer); Wortlaut der Hauptquelle beibehalten.",
@@ -1474,7 +1603,9 @@
    "Teil 1: أَعْوذُ → أَعُوذُ (Sukun statt Damma auf dem Ain)",
    "Teil 1: وَ الْحُزْنِ → وَالْحُزْنِ (Leerzeichen nach „وَ“)",
    "Teil 1: والعًجْزِ → والعَجْزِ (Tanwin statt Fatha)",
-   "Teil 1: وضَلْعِ → وضَلَعِ (Sukun statt Fatha („ḍalaʿ“, Last); Umschrift und Zweitquelle ebenso)"
+   "Teil 1: وضَلْعِ → وضَلَعِ (Sukun statt Fatha („ḍalaʿ“, Last); Umschrift und Zweitquelle ebenso)",
+   "Schlagwörter (W4): ergänzt „Schwierigkeiten“",
+   "Deutsch (D): Nr. 121 und 137 (gleicher arabischer Text) einheitlich übersetzt"
   ]
  },
  {
@@ -1536,13 +1667,17 @@
   "kind": "dua",
   "tags": [
    "Schwierigkeiten",
-   "Vergebung"
+   "Vergebung",
+   "Sorgen & Angst"
   ],
   "title_de": "Bei Bedrängnis",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Koranpassage (Sure 21:87 ab „لَآ إِلَـٰهَ“) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s); die Schadda auf dem ersten Lam (im Mushaf durch das vorangehende „أَن“ bedingt) entfällt beim freistehenden Anfang"
-  ]
+   "Teil 1: Koranpassage (Sure 21:87 ab „لَآ إِلَـٰهَ“) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s); die Schadda auf dem ersten Lam (im Mushaf durch das vorangehende „أَن“ bedingt) entfällt beim freistehenden Anfang",
+   "Schlagwörter (W4): ergänzt „Sorgen & Angst“",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "At-Tirmidhi 5/529. Al-Hakim declared it authentic and Adh-Dhahabi agreed with him 1/505. See also Al-Albani, Sahih At-Tirmidhi 3/168."
  },
  {
   "n": 125,
@@ -1557,18 +1692,22 @@
   "note": "",
   "kind": "dua",
   "tags": [
-   "Schwierigkeiten"
+   "Schwierigkeiten",
+   "Sorgen & Angst"
   ],
   "title_de": "Bei Bedrängnis",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Schlagwörter (W4): ergänzt „Sorgen & Angst“",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Abu Dawud 2/87. See also Al-Albani, Sahih Ibn Majah 2/335."
  },
  {
   "n": 126,
   "parts": [
    {
-    "ar": "اللّهُمَّ إِنا نَجْعَلُكَ في نُحورِهِم، وَنَعوذُ بِكَ مِنْ شُرورِهمْ",
+    "ar": "اللّهُمَّ إِنَّا نَجْعَلُكَ في نُحورِهِم، وَنَعوذُ بِكَ مِنْ شُرورِهمْ",
     "tr": "Allāhumma innā naj`aluka fī nuḥūrihim wa na`ūdhu bika min shurūrihim.",
     "de": "O Allah, wir stellen Dich ihnen entgegen (wörtlich: an ihre Kehlen) und nehmen Zuflucht bei Dir vor ihrem Übel.",
     "rep": 1
@@ -1582,8 +1721,11 @@
   ],
   "title_de": "Bei der Begegnung mit einem Feind oder einem Machthaber",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Arabisch (Prüfbericht 1): إِنا → إِنَّا (Schadda fehlte)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Abu Dawud 2/89, and Al-Hakim graded it authentic and Adh-Dhahabi agreed 2/142."
  },
  {
   "n": 127,
@@ -1617,7 +1759,7 @@
     "rep": 1
    }
   ],
-  "note": "Vgl. Koran 3:173.",
+  "note": "Koran 3:173, Übersetzung Bubenheim/Elyas.",
   "kind": "dua",
   "tags": [
    "Schutz",
@@ -1626,7 +1768,8 @@
   "title_de": "Bei der Begegnung mit einem Feind oder einem Machthaber",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Koranpassage (Sure 3:173, Versende) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)"
+   "Teil 1: Koranpassage (Sure 3:173, Versende) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)",
+   "Hinweis (W3): Koranstelle mit „Übersetzung Bubenheim/Elyas“ angegeben"
   ]
  },
  {
@@ -1653,7 +1796,7 @@
    {
     "ar": "الله أكبر، الله أعز من خلقه جميعاً، الله أعز مما أخاف وأحذر، أعوذ بالله الذي لا إله إلا هو، الممسك السموات السبع أن يقعن على الأرض إلا بإذنه، من شر عبدك فلان، وجنوده وأتباعه وأشياعه، من الجن والإنس، اللهم كن لي جاراً من شرهم، جل ثناؤك وعز جارك، وتبارك اسمك، ولا إله غيرك",
     "tr": "Allāhu Akbar, Allāhu a`azzu min khalqihi jamī`a, Allāhu a`azzu mimmā akhāfu wa aḥdhar, a`ūdhu billāhi ‘l-ladhī lā ilāha illā hū, almumsikis-samāwātis-sab`i an yaqa`na `ala ‘l-arḍi illā bi idhnih, min sharri `abdika [name of the person], wa junūdihi wa atbā`ihi wa ashyā`ih, mina ‘l-jinni wa ‘l-ins, Allāhumma kun lī jāran min sharrihim, jalla thanā'uk, wa `azza jāruk, wa tabāraka-smuk, wa lā ilāha ghayruk.",
-    "de": "Allah ist der Größte. Allah ist mächtiger als Seine gesamte Schöpfung. Allah ist mächtiger als das, was ich fürchte und wovor ich mich hüte. Ich nehme Zuflucht bei Allah, außer Dem es keinen Gott gibt, Der die sieben Himmel davon abhält, auf die Erde zu fallen, außer mit Seiner Erlaubnis, vor dem Übel Deines Dieners N., seiner Heerscharen, seiner Gefolgsleute und seiner Anhänger unter den Dschinn und den Menschen. O Allah, sei mir ein Beschützer vor ihrem Übel. Erhaben ist Dein Lob, mächtig ist, wer unter Deinem Schutz steht, gesegnet ist Dein Name, und es gibt keinen Gott außer Dir.",
+    "de": "Allah ist am größten. Allah ist mächtiger als Seine gesamte Schöpfung. Allah ist mächtiger als das, was ich fürchte und wovor ich mich hüte. Ich nehme Zuflucht bei Allah, außer Dem es keinen Gott gibt, Der die sieben Himmel davon abhält, auf die Erde zu fallen, außer mit Seiner Erlaubnis, vor dem Übel Deines Dieners N., seiner Heerscharen, seiner Gefolgsleute und seiner Anhänger unter den Dschinn und den Menschen. O Allah, sei mir ein Beschützer vor ihrem Übel. Erhaben ist Dein Lob, mächtig ist, wer unter Deinem Schutz steht, gesegnet ist Dein Name, und es gibt keinen Gott außer Dir.",
     "rep": 3
    },
    {
@@ -1671,11 +1814,14 @@
    "Sorgen & Angst"
   ],
   "title_de": "Bei Furcht vor der Ungerechtigkeit eines Herrschers",
-  "zweifel": "Quellenangabe der Hauptquelle lautet wie bei Nr. 128 „Al-Bukhari, 5/172“; das passt vermutlich nicht. Nach meiner Kenntnis steht dieses Bittgebet in al-Bukharis al-Adab al-Mufrad (Nr. 708) als Wort von Ibn ʿAbbas – bitte prüfen.",
+  "zweifel": "ref_fix gesetzt: al-Adab al-Mufrad Nr. 708 (Ibn ʿAbbas, mauquf), Sahih al-Adab al-Mufrad Nr. 546 – nach Kenntnis der arabischen Hisn-Fußnote und passend zu Nr. 129 (707/545); online nicht gegengeprüft (sunnah.com gesperrt) – bitte bei der unabhängigen Prüfung bestätigen.",
   "korrektur": [
    "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
-   "Teil 1: والأنس → والإنس (Hamza über statt unter dem Alif („al-ins“, die Menschen))"
-  ]
+   "Teil 1: والأنس → والإنس (Hamza über statt unter dem Alif („al-ins“, die Menschen))",
+   "Terminologie (D): „Allah ist der Größte“ → „Allah ist am größten“",
+   "Quellenangabe (ref_fix): Quelle: „Al-Bukhari, 5/172“ (Kopie von Nr. 128) → al-Adab al-Mufrad Nr. 708 (Ibn ʿAbbas), Sahih al-Adab al-Mufrad Nr. 546"
+  ],
+  "ref_fix": "Al-Bukhari, Al-'Adab Al-Mufrad (no. 708). Al-Albani graded it authentic in Sahih Al-'Adab Al-Mufrad (no. 546)."
  },
  {
   "n": 131,
@@ -1721,7 +1867,7 @@
    {
     "ar": "يَسْتَعِيذُ بِاللَّهِ.",
     "tr": "A`ūdhu billāh",
-    "de": "Er sucht Zuflucht bei Allah.",
+    "de": "Er nimmt Zuflucht bei Allah.",
     "rep": 0,
     "hinweis": true
    },
@@ -1740,7 +1886,10 @@
    "Sorgen & Angst"
   ],
   "title_de": "Bei Zweifeln im Glauben",
-  "zweifel": "Das Arabisch enthält nur die Anweisungen („يستعيذ بالله“ = er sucht Zuflucht bei Allah), nicht den zu sprechenden Wortlaut; die Umschrift der Quelle gibt ihn als „A`ūdhu billāh“ an. Deshalb als „info“ eingetragen."
+  "zweifel": "Das Arabisch enthält nur die Anweisungen („يستعيذ بالله“ = er sucht Zuflucht bei Allah), nicht den zu sprechenden Wortlaut; die Umschrift der Quelle gibt ihn als „A`ūdhu billāh“ an. Deshalb als „info“ eingetragen.",
+  "korrektur": [
+   "Terminologie (D): „sucht Zuflucht“ → „nimmt Zuflucht“"
+  ]
  },
  {
   "n": 134,

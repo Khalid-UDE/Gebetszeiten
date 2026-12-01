@@ -3,13 +3,20 @@
   "n": 135,
   "parts": [
    {
-    "ar": "يقرأ قوله تعالى: هُوَ ٱلْأَوَّلُ وَٱلْـَٔاخِرُ وَٱلظَّـٰهِرُ وَٱلْبَاطِنُ ۖ وَهُوَ بِكُلِّ شَىْءٍ عَلِيمٌ ﴿٣﴾",
+    "ar": "يقرأ قوله تعالى:",
+    "tr": "",
+    "de": "Er rezitiert das Wort Allahs, des Erhabenen:",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "هُوَ ٱلْأَوَّلُ وَٱلْـَٔاخِرُ وَٱلظَّـٰهِرُ وَٱلْبَاطِنُ ۖ وَهُوَ بِكُلِّ شَىْءٍ عَلِيمٌ ﴿٣﴾",
     "tr": "Huwa ‘l-Awwalu wa ‘l-Ākhir, waẓ-Ẓāhiru wal-Bāṭin, wa huwa bikulli shay'in `Alīm.",
-    "de": "(Er rezitiert das Wort Allahs, des Erhabenen:) Er ist der Erste und der Letzte, der Offenbare und der Verborgene. Und Er weiß über alles Bescheid.",
+    "de": "Er ist der Erste und der Letzte, der Offenbare und der Verborgene. Und Er weiß über alles Bescheid.",
     "rep": 1
    }
   ],
-  "note": "Bei Zweifeln im Glauben diesen Vers (Sure al-Hadid 57:3) rezitieren.",
+  "note": "Bei Zweifeln im Glauben diesen Vers rezitieren (Koran 57:3, Übersetzung Bubenheim/Elyas).",
   "kind": "dua",
   "tags": [
    "Sorgen & Angst",
@@ -19,8 +26,12 @@
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 1: Koranpassage (Sure 57:3) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s)",
-   "Teil 1: يقرأ قوله تعالى هُوَ → يقرأ قوله تعالى: هُوَ (Doppelpunkt vor dem Koranzitat)"
-  ]
+   "Teil 1: يقرأ قوله تعالى هُوَ → يقرأ قوله تعالى: هُوَ (Doppelpunkt vor dem Koranzitat)",
+   "Struktur (W2): „يقرأ قوله تعالى:“ als Hinweis abgetrennt",
+   "Hinweis (W3): Koranstelle mit „Übersetzung Bubenheim/Elyas“ angegeben",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Al-Hadid 57:3, Abu Dawud 4/329. Al-Albani graded it good in Sahih Abu Dawud, 3/962."
  },
  {
   "n": 136,
@@ -50,7 +61,7 @@
    {
     "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
     "tr": "Allāhumma innī a`ūdhu bika mina ‘l-ḥammi wa ‘l-ḥazan, wa ‘l-`ajzi wa ‘l-kasal, wa ‘l-bukhli wa ‘l-jubn, wa ḍala`id-dayni wa ghalabatir-rijāl.",
-    "de": "O Allah, ich nehme Zuflucht bei Dir vor Sorge und Trauer, vor Unvermögen und Faulheit, vor Geiz und Feigheit, vor der drückenden Last der Schulden und davor, von Menschen überwältigt zu werden.",
+    "de": "O Allah, ich nehme Zuflucht bei Dir vor Sorge und Trauer, vor Unvermögen und Trägheit, vor Geiz und Feigheit, vor der drückenden Last der Schulden und davor, von Menschen überwältigt zu werden.",
     "rep": 1
    }
   ],
@@ -61,16 +72,26 @@
    "Schwierigkeiten",
    "Schutz"
   ],
-  "title_de": "Zur Begleichung von Schulden"
+  "title_de": "Zur Begleichung von Schulden",
+  "korrektur": [
+   "Deutsch (D): Nr. 121 und 137 (gleicher arabischer Text) einheitlich übersetzt"
+  ]
  },
  {
   "n": 138,
   "parts": [
    {
-    "ar": "أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ، وَاتْفُلْ عَلَى يَسَارِكَ ثلاثاً",
+    "ar": "أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ،",
     "tr": "A`ūdhu billāhi minash-shayṭānir-rajīm.",
-    "de": "Ich nehme Zuflucht bei Allah vor dem gesteinigten Satan. (Und spucke leicht nach links – dreimal.)",
+    "de": "Ich nehme Zuflucht bei Allah vor dem gesteinigten Satan.",
     "rep": 3
+   },
+   {
+    "ar": "وَاتْفُلْ عَلَى يَسَارِكَ ثلاثاً",
+    "tr": "",
+    "de": "Und spucke (leicht) dreimal zu deiner Linken aus.",
+    "rep": 0,
+    "hinweis": true
    }
   ],
   "note": "Dreimal sprechen und dabei jeweils leicht (mit wenig Speichel) nach links ausspucken.",
@@ -79,7 +100,10 @@
    "Gebet",
    "Schutz"
   ],
-  "title_de": "Bei Einflüsterungen im Gebet oder beim Rezitieren"
+  "title_de": "Bei Einflüsterungen im Gebet oder beim Rezitieren",
+  "korrektur": [
+   "Struktur (W2): Anweisung „وَاتْفُلْ عَلَى يَسَارِكَ ثلاثاً“ als Hinweis abgetrennt"
+  ]
  },
  {
   "n": 139,
@@ -96,7 +120,11 @@
   "tags": [
    "Schwierigkeiten"
   ],
-  "title_de": "Wenn einem eine Sache schwerfällt"
+  "title_de": "Wenn einem eine Sache schwerfällt",
+  "ref_fix": "Ibn Hibban in his Sahih (no. 2427), and Ibn As-Sunni (no. 351). Al-Hafidh (Ibn Hajar) said that this Hadith is authentic. It was also declared authentic by 'Abdul-Qadir Al-Arna'ut in his checking of An-Nawawi's Kitabul-'Athkar, p. 106.",
+  "korrektur": [
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ]
  },
  {
   "n": 140,
@@ -104,36 +132,50 @@
    {
     "ar": "مَا مِنْ عَبْدٍ يُذنِبُ ذَنْباً فَيُحْسِنُ الطُّهُورَ، ثُمَّ يَقُومُ فَيُصَلِّي رَكْعَتَيْنِ، ثُمَّ يَسْتَغْفِرُ اللَّهَ إِلاَّ غَفَرَ اللَّهُ لَهُ",
     "tr": "",
-    "de": "Es gibt keinen Diener (Allahs), der eine Sünde begeht, dann die Reinigung (Waschung/Wudu) vollkommen vollzieht, dann aufsteht und zwei Gebetseinheiten (Rak‘a) betet und dann Allah um Vergebung bittet, ohne dass Allah ihm vergibt.",
+    "de": "Es gibt keinen Diener (Allahs), der eine Sünde begeht, dann die Gebetswaschung (Wudu) vollkommen vollzieht, dann aufsteht und zwei Gebetseinheiten (Rak‘a) betet und dann Allah um Vergebung bittet, ohne dass Allah ihm vergibt.",
     "rep": 1
    }
   ],
-  "note": "Es gibt keinen Diener (Allahs), der eine Sünde begeht, dann die Reinigung (Waschung/Wudu) vollkommen vollzieht, dann aufsteht und zwei Gebetseinheiten (Rak‘a) betet und dann Allah um Vergebung bittet, ohne dass Allah ihm vergibt.",
+  "note": "",
   "kind": "info",
   "tags": [
    "Vergebung",
    "Gebet",
    "Waschung"
   ],
-  "title_de": "Wenn man eine Sünde begangen hat"
+  "title_de": "Wenn man eine Sünde begangen hat",
+  "korrektur": [
+   "Hinweis geleert, da wortgleich mit der Übersetzung im Teil (keine Doppelung, wie E1)",
+   "Terminologie (D): „Reinigung (Waschung/Wudu)“ → „Gebetswaschung (Wudu)“"
+  ]
  },
  {
   "n": 141,
   "parts": [
    {
     "ar": "الاستعاذة بالله منه",
+    "tr": "",
+    "de": "Die Zufluchtnahme bei Allah vor ihm (dem Satan), indem man spricht:",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
     "tr": "A`ūdhu billāhi minash-shayṭānir-rajīm.",
-    "de": "Die Zufluchtnahme bei Allah vor ihm (d. h. zu sprechen: „Ich nehme Zuflucht bei Allah vor dem gesteinigten Satan.“)",
+    "de": "Ich nehme Zuflucht bei Allah vor dem gesteinigten Satan.",
     "rep": 1
    }
   ],
-  "note": "Den Satan abwehren, indem man bei Allah Zuflucht vor ihm sucht.",
+  "note": "Den Satan abwehren, indem man bei Allah Zuflucht vor ihm nimmt (vgl. Koran 23:97–98).",
   "kind": "dua",
   "tags": [
    "Schutz"
   ],
   "title_de": "Zur Abwehr des Satans und seiner Einflüsterungen",
-  "zweifel": "Der arabische Quelltext (auch Zweitquelle) enthält nur die Beschreibung „الاستعاذة بالله منه“ (die Zufluchtnahme bei Allah vor ihm), nicht die Formel selbst; Umschrift und Englisch nennen die Formel „A`ūdhu billāhi minash-shayṭānir-rajīm“ (أعوذ بالله من الشيطان الرجيم). Arabisch und Umschrift passen daher nicht wörtlich zusammen."
+  "zweifel": "Erledigt: Der arabische Quelltext enthält nur die Beschreibung; die Formel (aus Umschrift/Englisch der Quelle) ist jetzt als eigener Teil auf Arabisch ergänzt.",
+  "korrektur": [
+   "Arabisch (Prüfbericht 1): Beschreibung „الاستعاذة بالله منه“ als Hinweis abgetrennt; zu sprechender Teil „أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ“ mit Umschrift und Deutsch ergänzt (Formel wie in Umschrift und Englisch der Quelle)"
+  ]
  },
  {
   "n": 142,
@@ -163,13 +205,20 @@
     "rep": 1
    }
   ],
-  "note": "Das Gedenken Allahs (Dhikr) und das Rezitieren des Korans. Der Prophet (ﷺ) sagte: „Macht eure Häuser nicht zu Friedhöfen; wahrlich, der Satan flieht aus dem Haus, in dem Sure al-Baqara rezitiert wird.“ (Muslim). Ebenso wird der Satan vertrieben durch die Gedenkworte für Morgen und Abend, vor dem Schlafen und beim Aufwachen, beim Betreten und Verlassen des Hauses und der Moschee sowie durch viele weitere authentische Bittgebete, die der Prophet (ﷺ) gelehrt hat, etwa das Rezitieren des Thronverses (al-Baqara 2:255) und der letzten beiden Verse der Sure al-Baqara vor dem Schlafen. Wer hundertmal sagt: „Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber; Ihm gehört die Herrschaft, und Ihm gebührt das Lob, und Er hat Macht über alle Dinge“, für den ist dies den ganzen Tag lang ein Schutz vor dem Satan.",
+  "note": "Der Prophet (ﷺ) sagte: „Macht eure Häuser nicht zu Friedhöfen; wahrlich, der Satan flieht aus dem Haus, in dem Sure al-Baqara rezitiert wird.“ (Muslim). Ebenso wird der Satan vertrieben durch die Gedenkworte für Morgen und Abend, vor dem Schlafen und beim Aufwachen, beim Betreten und Verlassen des Hauses und der Moschee sowie durch viele weitere authentische Bittgebete, die der Prophet (ﷺ) gelehrt hat, etwa das Rezitieren des Thronverses (al-Baqara 2:255) und der letzten beiden Verse der Sure al-Baqara vor dem Schlafen. Wer hundertmal sagt: „Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber; Ihm gehört die Herrschaft und Ihm gehört das Lob, und Er hat zu allem die Macht“, für den ist dies den ganzen Tag lang ein Schutz vor dem Satan.",
   "kind": "info",
   "tags": [
    "Schutz",
    "Gedenken (Dhikr)"
   ],
-  "title_de": "Zur Abwehr des Satans und seiner Einflüsterungen"
+  "title_de": "Zur Abwehr des Satans und seiner Einflüsterungen",
+  "korrektur": [
+   "Hinweis gekürzt: erster Satz stand doppelt (Teil und Hinweis)",
+   "Terminologie (D): „Ihm gehört die Herrschaft und Ihm gehört das Lob“ (einheitlich)",
+   "Terminologie (D): „Er hat Macht über alle Dinge“ → „Er hat zu allem die Macht“",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "\"Do not turn your homes into graveyards, surely the Devil flees from the house in which Surat Al-Baqarah is read,\" Muslim 1/539. The Devil is also driven out by the invocations for morning and evening, those that are said before sleeping and upon waking up, those for entering and leaving the house, including those for entering and leaving the mosque, and by many other authentic invocations taught to us by the Prophet (ﷺ) such as the reading of 'Ayatul-Kursi, (Al-Baqarah 2:255), and the last two 'Ayat of Surat Al-Baqarah before going to sleep. Whoever says: \"There is none worthy of worship but Allah alone, Who has no partner, His is the dominion and His is the praise, and he is Able to do all things,\" one hundred times, it will be a protection for him from the Devil throughout the day."
  },
  {
   "n": 144,
@@ -203,9 +252,16 @@
     "rep": 1
    },
    {
-    "ar": "وَيَرُدُّ عَلَيْهِ الْمُهَنَّأُ فَيَقُولُ: بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ، وَجَزَاكَ اللَّهُ خَيْراً، وَرَزَقَكَ اللَّهُ مِثْلَهُ، وَأَجْزَلَ ثَوَابَكَ.",
+    "ar": "وَيَرُدُّ عَلَيْهِ الْمُهَنَّأُ فَيَقُولُ:",
+    "tr": "",
+    "de": "Der Beglückwünschte erwidert ihm und sagt:",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ، وَجَزَاكَ اللَّهُ خَيْراً، وَرَزَقَكَ اللَّهُ مِثْلَهُ، وَأَجْزَلَ ثَوَابَكَ.",
     "tr": "Bārakallahu laka wa bāraka `alayk, wa jazākallāhu khayra, wa razaqakallāhu mithlah, wa ajzala thawābak.",
-    "de": "(Der Beglückwünschte erwidert ihm:) Allah gebe dir Segen und lasse Segen auf dir ruhen, Allah vergelte es dir mit Gutem, Allah beschere dir Gleiches, und Er mache deinen Lohn reichlich.",
+    "de": "Allah gebe dir Segen und lasse Segen auf dir ruhen, Allah vergelte es dir mit Gutem, Allah beschere dir Gleiches, und Er mache deinen Lohn reichlich.",
     "rep": 1
    }
   ],
@@ -218,30 +274,45 @@
   ],
   "title_de": "Glückwunsch zur Geburt und die Erwiderung",
   "korrektur": [
-   "Teil 2: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 2: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Struktur (W2): „وَيَرُدُّ عَلَيْهِ الْمُهَنَّأُ فَيَقُولُ“ als Hinweis abgetrennt",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "An-Nawawi, Kitabul-'Athkar, p. 349, and Sahihul-'Athkar 2/713 by Saleem Al-Hilali."
  },
  {
   "n": 146,
   "parts": [
    {
-    "ar": "كان رسول الله صلى الله عليه وسلم يعوذ الحسن والحسين \" أعيذكما بكلمات الله التامة، من كل شيطان وهامة، ومن كل عينٍ لامة \"",
+    "ar": "كان رسول الله صلى الله عليه وسلم يعوذ الحسن والحسين",
+    "tr": "",
+    "de": "Der Gesandte Allahs (ﷺ) pflegte für al-Hasan und al-Husain Schutz zu erbitten (mit den Worten):",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "أعيذكما بكلمات الله التامة، من كل شيطان وهامة، ومن كل عينٍ لامة",
     "tr": "U`īthukumā bikalimāti ‘llāhit-tāmmati min kulli shayṭānin wa hāmmah, wa min kulli `aynin lāmmah",
-    "de": "(Der Gesandte Allahs (ﷺ) pflegte für al-Hasan und al-Husain Schutz zu erbitten:) „Ich stelle euch beide unter den Schutz der vollkommenen Worte Allahs vor jedem Satan und jedem giftigen Getier und vor jedem schädigenden (bösen) Blick.“",
+    "de": "Ich stelle euch beide unter den Schutz der vollkommenen Worte Allahs vor jedem Satan und jedem giftigen Getier und vor jedem schädigenden (bösen) Blick.",
     "rep": 1
    }
   ],
-  "note": "So erbat der Prophet (ﷺ) Schutz für seine Enkel al-Hasan und al-Husain; die Form „euch beide“ richtet sich an zwei Kinder.",
+  "note": "Die Form „euch beide“ richtet sich an zwei Kinder.",
   "kind": "dua",
   "tags": [
    "Kinder",
-   "Schutz"
+   "Schutz",
+   "Familie"
   ],
   "title_de": "Kinder unter Allahs Schutz stellen",
   "korrektur": [
    "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
-   "Teil 1: عينِ لامة → عينٍ لامة (Tanwin fehlte („ʿaynin lāmmah“))"
-  ]
+   "Teil 1: عينِ لامة → عينٍ لامة (Tanwin fehlte („ʿaynin lāmmah“))",
+   "Struktur (W2): Bericht „كان رسول الله ﷺ يعوذ الحسن والحسين“ als Hinweis abgetrennt",
+   "Schlagwörter (W4): ergänzt „Familie“",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Al-Bukhari 4/119."
  },
  {
   "n": 147,
@@ -267,10 +338,17 @@
   "n": 148,
   "parts": [
    {
-    "ar": "أَسْأَلُ اللهَ العَظيم، رَبَّ العَرْشِ العَظيم أَنْ يَشْفيك. سبع مرات",
+    "ar": "أَسْأَلُ اللهَ العَظيم، رَبَّ العَرْشِ العَظيم أَنْ يَشْفيك.",
     "tr": "As'alullāha ‘l-`Aẓīma Rabba ‘l-`Arshil-`Aẓīmi an yashfiyak.",
-    "de": "Ich bitte Allah, den Allgewaltigen, den Herrn des gewaltigen Thrones, dich zu heilen. (Siebenmal.)",
+    "de": "Ich bitte Allah, den Allgewaltigen, den Herrn des gewaltigen Thrones, dich zu heilen.",
     "rep": 7
+   },
+   {
+    "ar": "سبع مرات",
+    "tr": "",
+    "de": "(siebenmal)",
+    "rep": 0,
+    "hinweis": true
    }
   ],
   "note": "Beim Kranken siebenmal sprechen.",
@@ -281,7 +359,8 @@
   "title_de": "Beim Krankenbesuch",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Struktur (W2): Zählwort „سبع مرات“ als Hinweis abgetrennt"
   ]
  },
  {
@@ -294,14 +373,17 @@
     "rep": 1
    }
   ],
-  "note": "Er (ﷺ) sagte: „Wenn ein Mann seinen (kranken) muslimischen Bruder besucht, geht er inmitten der (gepflückten) Früchte des Paradieses, bis er sich setzt. Und wenn er sich setzt, hüllt ihn die Barmherzigkeit ein. Ist es am Morgen, so bitten siebzigtausend Engel für ihn, bis es Abend wird; und ist es am Abend, so bitten siebzigtausend Engel für ihn, bis es Morgen wird.“",
+  "note": "",
   "kind": "info",
   "tags": [
    "Gesundheit",
    "Gäste & Begegnung"
   ],
   "title_de": "Der Lohn des Krankenbesuchs",
-  "zweifel": "In der Quelle (sunnah.com) fehlt bei diesem Eintrag die Referenzangabe. „خِرافة الجنة“ = die (gepflückten) Früchte des Paradieses; Englisch frei „path of Paradise“."
+  "zweifel": "In der Quelle (sunnah.com) fehlt bei diesem Eintrag die Referenzangabe. „خِرافة الجنة“ = die (gepflückten) Früchte des Paradieses; Englisch frei „path of Paradise“.",
+  "korrektur": [
+   "Hinweis geleert, da wortgleich mit der Übersetzung im Teil (keine Doppelung, wie E1)"
+  ]
  },
  {
   "n": 150,
@@ -320,20 +402,30 @@
    "Gesundheit",
    "Vergebung"
   ],
-  "title_de": "Für den Kranken ohne Hoffnung auf Genesung",
+  "title_de": "Bittgebet des Kranken, der keine Hoffnung mehr auf Genesung hat",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 1: أللّهُمَّ → اللّهُمَّ (Hamza auf dem Alif von „Allāhumma“ falsch)",
-   "Teil 1: الأّعْلى → الأَعْلى (Schadda statt Fatha auf dem Alif)"
-  ]
+   "Teil 1: الأّعْلى → الأَعْلى (Schadda statt Fatha auf dem Alif)",
+   "Kapiteltitel (Prüfbericht 2, E6): „Bittgebet des Kranken, der keine Hoffnung mehr auf Genesung hat“",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Al-Bukhari 7/10, Muslim 4/1893."
  },
  {
   "n": 151,
   "parts": [
    {
-    "ar": "جعل النبي صلى الله عليه وسلم عند موته يدخل يديه في الماء فيمسح بهما وجههُ ويقول: لا إله إلا الله إن للموت لسكرات",
+    "ar": "جعل النبي صلى الله عليه وسلم عند موته يدخل يديه في الماء فيمسح بهما وجههُ ويقول:",
+    "tr": "",
+    "de": "Als der Prophet (ﷺ) im Sterben lag, tauchte er seine Hände ins Wasser, strich sich damit über das Gesicht und sagte:",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "لا إله إلا الله إن للموت لسكرات",
     "tr": "Lā ilāha illallāh inna li ‘lmawti la’sakarāt.",
-    "de": "(Als der Prophet (ﷺ) im Sterben lag, tauchte er seine Hände ins Wasser, strich sich damit über das Gesicht und sagte:) Es gibt keinen Gott außer Allah. Wahrlich, der Tod hat (seine) Qualen.",
+    "de": "Es gibt keinen Gott außer Allah. Wahrlich, der Tod hat (seine) Qualen.",
     "rep": 1
    }
   ],
@@ -342,10 +434,14 @@
   "tags": [
    "Tod & Trauer"
   ],
-  "title_de": "Für den Kranken ohne Hoffnung auf Genesung",
+  "title_de": "Bittgebet des Kranken, der keine Hoffnung mehr auf Genesung hat",
   "korrektur": [
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
-  ]
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Kapiteltitel (Prüfbericht 2, E6): „Bittgebet des Kranken, der keine Hoffnung mehr auf Genesung hat“",
+   "Struktur (W2): Bericht als Hinweis abgetrennt",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Al-Bukhari, cf. Al-Asqalani, Fathul-Bari 8/144. The Hadith also mentions him using the Siwak (tooth stick)."
  },
  {
   "n": 152,
@@ -353,7 +449,7 @@
    {
     "ar": "لا إلهَ إلاّ اللّهُ وَاللّهُ أَكْبَر، لا إلهَ إلاّ اللّهُ وحْدَهُ، لا إلهَ إلاّ اللّهُ وحْدَهُ لا شَريكَ لهُ، لا إلهَ إلاّ اللّهُ لهُ المُلكُ ولهُ الحَمْد، لا إلهَ إلاّ اللّهُ وَلا حَوْلَ وَلا قُوَّةَ إِلاّ بِالله",
     "tr": "Lā ilāha illallāh wallāhu Akbar, lā ilāha illallāhu waḥdah, lā ilāha illallāh waḥdahu lā sharīka lah, lā ilāha illallāh lahu ‘l-mulku wa lahu ‘l-ḥamd, lā ilāha illallāh wa lā ḥawla wa lā quwwata illā billāh.",
-    "de": "Es gibt keinen Gott außer Allah, und Allah ist größer. Es gibt keinen Gott außer Allah allein. Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber. Es gibt keinen Gott außer Allah, Ihm gehört die Herrschaft, und Ihm gebührt das Lob. Es gibt keinen Gott außer Allah, und es gibt keine Macht und keine Kraft außer durch Allah.",
+    "de": "Es gibt keinen Gott außer Allah, und Allah ist am größten. Es gibt keinen Gott außer Allah allein. Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber. Es gibt keinen Gott außer Allah, Ihm gehört die Herrschaft und Ihm gehört das Lob. Es gibt keinen Gott außer Allah, und es gibt keine Macht und keine Kraft außer bei Allah.",
     "rep": 1
    }
   ],
@@ -364,9 +460,13 @@
    "Gesundheit",
    "Gedenken (Dhikr)"
   ],
-  "title_de": "Für den Kranken ohne Hoffnung auf Genesung",
+  "title_de": "Bittgebet des Kranken, der keine Hoffnung mehr auf Genesung hat",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Kapiteltitel (Prüfbericht 2, E6): „Bittgebet des Kranken, der keine Hoffnung mehr auf Genesung hat“",
+   "Terminologie (D): „Allah ist größer“ → „Allah ist am größten“",
+   "Terminologie (D): „… außer durch Allah“ → „keine Macht und keine Kraft außer bei Allah“",
+   "Terminologie (D): „Ihm gehört die Herrschaft und Ihm gehört das Lob“ (einheitlich)"
   ]
  },
  {
@@ -374,8 +474,15 @@
   "parts": [
    {
     "ar": "من كان آخر كلامه \"لا إله إلا الله\" دخل الجنة",
-    "tr": "Lā ilāha illallāh",
+    "tr": "",
     "de": "Wessen letzte Worte „Es gibt keinen Gott außer Allah“ sind, der geht ins Paradies ein.",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "لا إله إلا الله",
+    "tr": "Lā ilāha illallāh",
+    "de": "Es gibt keinen Gott außer Allah.",
     "rep": 1
    }
   ],
@@ -384,19 +491,22 @@
   "tags": [
    "Tod & Trauer"
   ],
-  "title_de": "Dem Sterbenden das Glaubensbekenntnis nahelegen"
+  "title_de": "Dem Sterbenden das Glaubensbekenntnis nahelegen",
+  "korrektur": [
+   "Struktur (Prüfbericht 2, E5): Hadith als Hinweis (rep 0); zu sprechender Teil „لا إله إلا الله“ / „Es gibt keinen Gott außer Allah.“ ergänzt"
+  ]
  },
  {
   "n": 154,
   "parts": [
    {
-    "ar": "إِنَّا لِلَّهِ وَإِنَّآ إِلَيْهِ رَٰجِعُونَ ﴿١٥٦﴾، اللّهُمَّ أْجُرْني في مُصيبَتي، وَاخْلُفْ لي خَيْراً مِنْها",
-    "tr": "Innā lillāhi wa innā ilayhi rāji`ūn, Allāhumma-jurni fī muṣībatī wa 'khluf lī khayran minhā.",
+    "ar": "إِنَّا لِلَّهِ وَإِنَّآ إِلَيْهِ رَٰجِعُونَ ﴿١٥٦﴾، اللّهُمَّ أْجُرْني في مُصيبَتي، وَأَخْلِفْ لي خَيْراً مِنْها",
+    "tr": "Innā lillāhi wa innā ilayhi rāji`ūn, Allāhumma-jurni fī muṣībatī wa akhlif lī khayran minhā.",
     "de": "Wir gehören Allah, und zu Ihm kehren wir zurück. O Allah, belohne mich in meinem Unglück und gib mir dafür Besseres als Ersatz.",
     "rep": 1
    }
   ],
-  "note": "",
+  "note": "Der erste Satz ist Koran 2:156, Übersetzung Bubenheim/Elyas.",
   "kind": "dua",
   "tags": [
    "Schwierigkeiten",
@@ -404,12 +514,15 @@
    "Sorgen & Angst"
   ],
   "title_de": "Bei einem Unglück",
-  "zweifel": "Hauptquelle „وَاخْلُفْ لي“ (Umschrift „wa 'khluf“), Zweitquelle „وَأَخْلِفْ لِي“ (so nach meiner Kenntnis bei Muslim Nr. 918) – Sinn gleich, Wortlaut der Hauptquelle beibehalten. Das Englische „take me out of my plight“ gibt „أْجُرْني“ (belohne mich) ungenau wieder; übersetzt nach dem Arabischen.",
+  "zweifel": "Erledigt: „وَأَخْلِفْ“ (Muslim Nr. 918). Das Englische „take me out of my plight“ gibt „أْجُرْني“ (belohne mich) ungenau wieder; übersetzt nach dem Arabischen.",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
    "Teil 1: اللهُمِّ اْجُرْني → اللّهُمَّ أْجُرْني (Kasra statt Fatha auf dem Mim von „Allāhumma“; Hamza von „أْجُرْني“ fehlte)",
-   "Teil 1: Koranpassage (Sure 2:156, Versende) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s); dabei fehlende Schadda in „وَإِنَّآ“ korrigiert"
+   "Teil 1: Koranpassage (Sure 2:156, Versende) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s); dabei fehlende Schadda in „وَإِنَّآ“ korrigiert",
+   "Arabisch (Prüfbericht 1): وَاخْلُفْ → وَأَخْلِفْ (so bei Muslim Nr. 918)",
+   "Umschrift: wa 'khluf → wa akhlif",
+   "Hinweis (W3): Koranstelle mit „Übersetzung Bubenheim/Elyas“ angegeben"
   ]
  },
  {
@@ -504,8 +617,10 @@
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
-   "Teil 1: اللهُمِّ → اللّهُمَّ (Kasra statt Fatha auf dem Mim von „Allāhumma“)"
-  ]
+   "Teil 1: اللهُمِّ → اللّهُمَّ (Kasra statt Fatha auf dem Mim von „Allāhumma“)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Ibn Majah, Abu Dawud 3/211. See also Al-Albani, Sahih Ibn Majah 1/251."
  },
  {
   "n": 159,
@@ -527,8 +642,10 @@
   "title_de": "Für den Verstorbenen im Totengebet",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: اللهُمِّ → اللّهُمَّ (Kasra statt Fatha auf dem Mim von „Allāhumma“)"
-  ]
+   "Teil 1: اللهُمِّ → اللّهُمَّ (Kasra statt Fatha auf dem Mim von „Allāhumma“)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Al-Hakim 1/359 who graded it authentic and Adh-Dhahabi agreed with him. See also Al-Albani, Ahkamul-Jana'iz, p. 125."
  },
  {
   "n": 160,
@@ -540,10 +657,24 @@
     "rep": 1
    },
    {
-    "ar": "وإن قال: \"اللهم اجعله فرطاً وذخراً لوالديه، وشفيعاً مجاباً. اللهم ثقل به موازينهما وأعظم به أجورهما، وألحقهُ بصالح المؤمنين، واجعلهُ في كفالة إبراهيم، وقه برحمتك عذاب الجحيم، وأبدله داراً خيراً من داره، وأهلاً خيراً من أهله، اللهم اغفر لأسلافنا، وأفراطنا، ومن سبقنا بالإيمان\" فحسن",
+    "ar": "وإن قال:",
+    "tr": "",
+    "de": "Und wenn man (dazu) sagt:",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "اللهم اجعله فرطاً وذخراً لوالديه، وشفيعاً مجاباً. اللهم ثقل به موازينهما وأعظم به أجورهما، وألحقهُ بصالح المؤمنين، واجعلهُ في كفالة إبراهيم، وقه برحمتك عذاب الجحيم، وأبدله داراً خيراً من داره، وأهلاً خيراً من أهله، اللهم اغفر لأسلافنا، وأفراطنا، ومن سبقنا بالإيمان",
     "tr": "Allāhumma ‘j`alhu faraṭan wa dhukhran liwālidayh, wa shafī`an mujāban. Allāhumma thaqqil bihi mawāzīnahumā wa a`ẓim bihi ujūrahumā, wa alḥiqhu biṣāliḥi ‘l-mu'minīn, waj`alhu fī kafālati Ibrāhīm, wa qihi biraḥmatika `adhāba ‘l-jaḥīm, wa abdilhu dāran khayran min dārih, wa ahlan khayran min ahlih, Allāhumma’ghfir li aslāfinā wa afrāṭinā wa man sabaqanā bil īmān.",
-    "de": "(Und wenn er sagt:) O Allah, mache ihn zu einem Vorausgegangenen (der für sie vorsorgt) und zu einem Schatz für seine Eltern und zu einem Fürsprecher, dessen Fürsprache angenommen wird. O Allah, mache durch ihn ihre Waagschalen schwer und ihren Lohn groß. Lass ihn sich den Rechtschaffenen unter den Gläubigen anschließen, gib ihn in die Obhut Ibrahims und bewahre ihn durch Deine Barmherzigkeit vor der Strafe der Hölle. Gib ihm im Tausch eine Wohnstätte, die besser ist als seine Wohnstätte, und eine Familie, die besser ist als seine Familie. O Allah, vergib unseren Vorfahren, unseren (vor uns verstorbenen) Kindern und denen, die uns im Glauben vorausgegangen sind. (… so ist das gut.)",
+    "de": "O Allah, mache ihn zu einem Vorausgegangenen (der für sie vorsorgt) und zu einem Schatz für seine Eltern und zu einem Fürsprecher, dessen Fürsprache angenommen wird. O Allah, mache durch ihn ihre Waagschalen schwer und ihren Lohn groß. Lass ihn sich den Rechtschaffenen unter den Gläubigen anschließen, gib ihn in die Obhut Ibrahims und bewahre ihn durch Deine Barmherzigkeit vor der Strafe der Hölle. Gib ihm im Tausch eine Wohnstätte, die besser ist als seine Wohnstätte, und eine Familie, die besser ist als seine Familie. O Allah, vergib unseren Vorfahren, unseren (vor uns verstorbenen) Kindern und denen, die uns im Glauben vorausgegangen sind.",
     "rep": 1
+   },
+   {
+    "ar": "فحسن",
+    "tr": "",
+    "de": "… so ist das gut.",
+    "rep": 0,
+    "hinweis": true
    }
   ],
   "note": "",
@@ -551,7 +682,8 @@
   "tags": [
    "Kinder",
    "Tod & Trauer",
-   "Gebet"
+   "Gebet",
+   "Familie"
   ],
   "title_de": "Für ein verstorbenes Kind im Totengebet",
   "korrektur": [
@@ -559,7 +691,9 @@
    "Teil 1: \"اللهم أعذه من عذاب القبر \" → اللهم أعذه من عذاب القبر (überzählige Anführungszeichen)",
    "Teil 2: موازينها → موازينهما (Mim fehlte („mawāzīnahumā“, die Waagschalen der Eltern); Umschrift und Zweitquelle ebenso)",
    "Teil 2: لاسلافنا → لأسلافنا (Hamza fehlte)",
-   "Teil 2: بالإيمان \" فحسن → بالإيمان\" فحسن (Leerzeichen vor Anführungszeichen)"
+   "Teil 2: بالإيمان \" فحسن → بالإيمان\" فحسن (Leerzeichen vor Anführungszeichen)",
+   "Struktur (W2): „وإن قال: … فحسن“ als Hinweise abgetrennt",
+   "Schlagwörter (W4): ergänzt „Familie“"
   ]
  },
  {
@@ -577,12 +711,14 @@
   "tags": [
    "Kinder",
    "Tod & Trauer",
-   "Gebet"
+   "Gebet",
+   "Familie"
   ],
   "title_de": "Für ein verstorbenes Kind im Totengebet",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: اللهُمِّ → اللّهُمَّ (Kasra statt Fatha auf dem Mim von „Allāhumma“)"
+   "Teil 1: اللهُمِّ → اللّهُمَّ (Kasra statt Fatha auf dem Mim von „Allāhumma“)",
+   "Schlagwörter (W4): ergänzt „Familie“"
   ]
  },
  {
@@ -595,10 +731,24 @@
     "rep": 1
    },
    {
-    "ar": "وإن قال: \"أعظم الله أجرك، وأحسن عزاءك وغفر لميتك\" فحسن",
+    "ar": "وإن قال:",
+    "tr": "",
+    "de": "Und wenn man sagt:",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "أعظم الله أجرك، وأحسن عزاءك وغفر لميتك",
     "tr": "A`ẓamallāhu ajrak, wa 'aḥsana `azā'ak, wa ghafara limayyitik.",
-    "de": "(Und wenn er sagt:) Allah mache deinen Lohn groß, schenke dir schönen Trost und vergebe deinem Verstorbenen. (… so ist das gut.)",
+    "de": "Allah mache deinen Lohn groß, schenke dir schönen Trost und vergebe deinem Verstorbenen.",
     "rep": 1
+   },
+   {
+    "ar": "فحسن",
+    "tr": "",
+    "de": "… so ist das gut.",
+    "rep": 0,
+    "hinweis": true
    }
   ],
   "note": "Beileid an die Hinterbliebenen; der zweite Satz ist ebenfalls gut (an-Nawawi).",
@@ -612,8 +762,11 @@
    "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
    "Teil 2: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
    "Teil 1: \"إن لله → إن لله (überzähliges Anführungszeichen)",
-   "Teil 1: ولتحتسب \" → ولتحتسب (überzähliges Anführungszeichen)"
-  ]
+   "Teil 1: ولتحتسب \" → ولتحتسب (überzähliges Anführungszeichen)",
+   "Struktur (W2): „وإن قال: … فحسن“ als Hinweise abgetrennt",
+   "Quellenangabe (ref_fix): Fußnotenziffern als „1.“/„2.“ (zu Teil 1 und 2) gesetzt; „Kitabul-'Athkar“"
+  ],
+  "ref_fix": "1. Al-Bukhari 2/80, Muslim 2/636. 2. An-Nawawi, Kitabul-'Athkar, p. 126."
  },
  {
   "n": 163,
@@ -651,7 +804,11 @@
    "Tod & Trauer",
    "Vergebung"
   ],
-  "title_de": "Nach der Beerdigung"
+  "title_de": "Nach der Beerdigung",
+  "ref_fix": "The Prophet (ﷺ) used to stop after burying the dead and say to the people: \"Ask Allah to forgive your brother and pray for him to be strengthened, for indeed he is now being questioned.\" Abu Dawud 3/315, and Al-Hakim 1/370 who graded it authentic and Adh-Dhahabi agreed.",
+  "korrektur": [
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ]
  },
  {
   "n": 165,
@@ -676,8 +833,10 @@
    "Teil 1: وَلَكُمْ العافِيَة → وَلَكُمُ العافِيَة (Sukun vor Wasla; „lakumul-ʿāfiyah“)",
    "Teil 1: لاحِقون، نَسْأَلُ → لاحِقون، [وَيَرْحَمُ اللهُ المُسْتَقْدِمِينَ مِنّا وَالمُسْتَأْخِرِينَ] نَسْأَلُ (Zusatz in Klammern ergänzt – steht im Englischen der Hauptquelle („[May Allah have mercy on the first of us and the last of us]“, Muslim) und in der Zweitquelle)",
    "Teil 1 (Umschrift): lāḥiqūn nas → lāḥiqūn, [wa yarḥamullāhul-mustaqdimīna minnā wal-musta'khirīn] nas (an den ergänzten Zusatz angepasst)",
-   "Teil 1 (Deutsch): zu euch stoßen. Wir bitten → zu euch stoßen. [Allah erbarme Sich derer von uns, die vorausgegangen sind, und derer, die später kommen.] Wir bitten (an den ergänzten Zusatz angepasst)"
-  ]
+   "Teil 1 (Deutsch): zu euch stoßen. Wir bitten → zu euch stoßen. [Allah erbarme Sich derer von uns, die vorausgegangen sind, und derer, die später kommen.] Wir bitten (an den ergänzten Zusatz angepasst)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Muslim 2/671, Ibn Majah 1/494, the portion in brackets is from Muslim 2/671."
  },
  {
   "n": 166,
@@ -734,7 +893,7 @@
     "rep": 1
    }
   ],
-  "note": "Wenn Abdullah ibn az-Zubair (r) Donner hörte, unterbrach er jedes Gespräch und sprach dies (al-Muwatta’). Al-Albani stufte es als authentisch ein – als Aussage Abdullah ibn az-Zubairs, nicht des Propheten (ﷺ). Wortlaut angelehnt an Sure ar-Ra‘d 13:13.",
+  "note": "Wenn Abdullah ibn az-Zubair (möge Allah mit ihm zufrieden sein) Donner hörte, unterbrach er jedes Gespräch und sprach dies (al-Muwatta’). Al-Albani stufte es als authentisch ein – als Aussage Abdullah ibn az-Zubairs, nicht des Propheten (ﷺ). Wortlaut angelehnt an Sure ar-Ra‘d 13:13.",
   "kind": "dua",
   "tags": [
    "Wetter",
@@ -743,7 +902,8 @@
   "title_de": "Beim Hören des Donners",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Koranpassage (Sure 13:13, Teilvers) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s); das „وَ“ von „وَيُسَبِّحُ“ entfällt wie im überlieferten Wortlaut nach „سُبْحانَ الّذي“"
+   "Teil 1: Koranpassage (Sure 13:13, Teilvers) durch den geprüften Uthmani-Text ersetzt (Tanzil/King-Fahd-Text aus data/quran/s); das „وَ“ von „وَيُسَبِّحُ“ entfällt wie im überlieferten Wortlaut nach „سُبْحانَ الّذي“",
+   "Terminologie (D): „(r)“ → „(möge Allah mit ihm zufrieden sein)“"
   ]
  },
  {
@@ -764,8 +924,10 @@
   "title_de": "Bitte um Regen",
   "zweifel": "Hauptquelle „مُرِيعاً“ (murīʿan, Umschrift ebenso), Zweitquelle „مَرِيعاً“ (marīʿan) – beide Lesarten sind überliefert (fruchtbringend); Wortlaut der Hauptquelle beibehalten.",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Abu Dawud 1/303. See also Al-Albani Sahih Abu Dawud 1/216."
  },
  {
   "n": 170,
@@ -865,10 +1027,12 @@
    "Wetter"
   ],
   "title_de": "Bitte um Aufklaren des Himmels",
-  "zweifel": "Das Englische „pastures, hills“ gibt „الآكام والظراب“ (Anhöhen und Hügel) ungenau wieder; übersetzt nach dem Arabischen.",
+  "zweifel": "Das Englische „pastures, hills“ gibt „الآكام والظراب“ (Anhöhen und Hügel) ungenau wieder; übersetzt nach dem Arabischen. Quellenangabe per ref_fix „Muslim 1/614“ → „Muslim 2/614“ (Muslim Nr. 897, Kitab al-Istisqa, Band 2; vgl. Nr. 170 „Muslim 2/613“) – Seitenzahl nach Kenntnis, bitte bestätigen.",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Quellenangabe (ref_fix): Quelle: „Muslim 1/614“ → „Muslim 2/614“ (Muslim Nr. 897 steht in Band 2, Kitab al-Istisqa)"
+  ],
+  "ref_fix": "Al-Bukhari 1/224, Muslim 2/614."
  },
  {
   "n": 175,
@@ -876,7 +1040,7 @@
    {
     "ar": "اللهُ أَكْبَر، اللّهُمَّ أَهِلَّهُ عَلَيْنا بِالأمْنِ وَالإيمان، والسَّلامَةِ والإسْلام، وَالتَّوْفيقِ لِما تُحِبُّ رَبَّنا وَتَرْضى، رَبُّنا وَرَبُّكَ الله",
     "tr": "Allāhu Akbar, Allāhumma ahillahu `alayna bi ‘l-amni wa ‘l-īmān, was-salāmati wa ‘l-'Islām, wat-tawfīqi limā tuḥibbu Rabbanā wa tarḍā, Rabbunā wa Rabbukallāh.",
-    "de": "Allah ist größer. O Allah, lass ihn (den Neumond) über uns aufgehen mit Sicherheit und Glauben, mit Unversehrtheit und Islam und mit dem Gelingen zu dem, was Du liebst, unser Herr, und woran Du Wohlgefallen hast. Unser Herr und dein Herr ist Allah.",
+    "de": "Allah ist am größten. O Allah, lass ihn (den Neumond) über uns aufgehen mit Sicherheit und Glauben, mit Unversehrtheit und Islam und mit dem Gelingen zu dem, was Du liebst, unser Herr, und woran Du Wohlgefallen hast. Unser Herr und dein Herr ist Allah.",
     "rep": 1
    }
   ],
@@ -888,7 +1052,8 @@
   ],
   "title_de": "Beim Sichten der Mondsichel",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Terminologie (D): „Allah ist größer“ → „Allah ist am größten“"
   ]
  },
  {
@@ -908,8 +1073,10 @@
   ],
   "title_de": "Beim Fastenbrechen",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Abu Dawud 2/306 and others. See also Al-Albani, Sahihul-Jami' As-Saghir 4/209."
  },
  {
   "n": 177,
@@ -921,7 +1088,7 @@
     "rep": 1
    }
   ],
-  "note": "Bittgebet von Abdullah ibn Amr (r) beim Fastenbrechen (Ibn Madscha).",
+  "note": "Bittgebet von Abdullah ibn Amr (möge Allah mit ihm zufrieden sein) beim Fastenbrechen (Ibn Madscha).",
   "kind": "dua",
   "tags": [
    "Essen",
@@ -930,22 +1097,39 @@
   "title_de": "Beim Fastenbrechen",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: إِنَّي → إِنِّي (Fatha statt Kasra unter dem Nun)"
-  ]
+   "Teil 1: إِنَّي → إِنِّي (Fatha statt Kasra unter dem Nun)",
+   "Terminologie (D): „(r)“ → „(möge Allah mit ihm zufrieden sein)“",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Ibn Majah 1/557 from a supplication of Abdullah bin 'Amr. Al-Hafidh graded it as good in his checking of An-Nawawi's Kitabul-'Athkar. See Sharhul-Athkar 4/342."
  },
  {
   "n": 178,
   "parts": [
    {
-    "ar": "إِذَا أَكَلَ أَحَدُكُمْ طَعَاماً فَلْيَقُلْ بِسْمِ اللَّهِ،",
+    "ar": "إِذَا أَكَلَ أَحَدُكُمْ طَعَاماً فَلْيَقُلْ",
+    "tr": "",
+    "de": "Wenn einer von euch etwas isst, soll er sagen:",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "بِسْمِ اللَّهِ،",
     "tr": "Bismillāh.",
-    "de": "(Wenn einer von euch etwas isst, soll er sagen:) Im Namen Allahs.",
+    "de": "Im Namen Allahs.",
     "rep": 1
    },
    {
-    "ar": "فَإِنْ نَسِيَ فِي أَوَّلِهِ فَلْيَقُلْ بسمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",
+    "ar": "فَإِنْ نَسِيَ فِي أَوَّلِهِ فَلْيَقُلْ",
+    "tr": "",
+    "de": "Vergisst er es zu Beginn, soll er sagen:",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "بسمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",
     "tr": "Bismillāhi fī awwalihi wa ākhirih.",
-    "de": "(Vergisst er es zu Beginn, soll er sagen:) Im Namen Allahs zu seinem Beginn und zu seinem Ende.",
+    "de": "Im Namen Allahs zu seinem Beginn und zu seinem Ende.",
     "rep": 1
    }
   ],
@@ -954,21 +1138,41 @@
   "tags": [
    "Essen"
   ],
-  "title_de": "Vor dem Essen"
+  "title_de": "Vor dem Essen",
+  "korrektur": [
+   "Struktur (W2): Anweisung in Teil 2 als Hinweis abgetrennt",
+   "Struktur (W2): Anweisung in Teil 1 als Hinweis abgetrennt",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Abu Dawud 3/347, At-Tirmidhi 4/288. See Al-Albani's Sahih At-Tirmidhi 2/167."
  },
  {
   "n": 179,
   "parts": [
    {
-    "ar": "مَنْ أَطْعَمَهُ اللَّهُ الطَّعَامَ فَلْيَقُلْ: \"اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْراً مِنْهُ\"،",
+    "ar": "مَنْ أَطْعَمَهُ اللَّهُ الطَّعَامَ فَلْيَقُلْ:",
+    "tr": "",
+    "de": "Wem Allah Speise gegeben hat, der soll sagen:",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْراً مِنْهُ،",
     "tr": "Allāhumma bārik lanā fīhi, wa aṭ`imnā khayran minh.",
-    "de": "(Wem Allah Speise gegeben hat, der soll sagen:) O Allah, segne sie uns und gib uns Besseres als sie zu essen.",
+    "de": "O Allah, segne sie uns und gib uns Besseres als sie zu essen.",
     "rep": 1
    },
    {
-    "ar": "وَمَنْ سَقَاهُ اللَّهُ لَبَناً فَلْيَقُلْ \"اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ\"",
+    "ar": "وَمَنْ سَقَاهُ اللَّهُ لَبَناً فَلْيَقُلْ",
+    "tr": "",
+    "de": "Und wem Allah Milch zu trinken gegeben hat, der soll sagen:",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ",
     "tr": "Allāhumma bārik lanā fīhi, wa zidnā minh.",
-    "de": "(Und wem Allah Milch zu trinken gegeben hat, der soll sagen:) O Allah, segne sie uns und gib uns mehr davon.",
+    "de": "O Allah, segne sie uns und gib uns mehr davon.",
     "rep": 1
    }
   ],
@@ -977,7 +1181,11 @@
   "tags": [
    "Essen"
   ],
-  "title_de": "Vor dem Essen"
+  "title_de": "Vor dem Essen",
+  "korrektur": [
+   "Struktur (W2): Anweisung in Teil 2 als Hinweis abgetrennt",
+   "Struktur (W2): Anweisung in Teil 1 als Hinweis abgetrennt"
+  ]
  },
  {
   "n": 180,
@@ -1060,10 +1268,12 @@
    "Gäste & Begegnung"
   ],
   "title_de": "Für den, der einem zu essen oder zu trinken gibt",
-  "zweifel": "Referenz in der Quelle „Muslim 3/126“ – vermutlich Tippfehler für 3/1626 (bitte bei der Quellenangabe prüfen).",
+  "zweifel": "Erledigt: Quellenangabe per ref_fix auf „Muslim 3/1626“ korrigiert (Muslim Nr. 2055).",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Quellenangabe (ref_fix): Quelle: „Muslim 3/126“ → „Muslim 3/1626“ (Muslim Nr. 2055)"
+  ],
+  "ref_fix": "Muslim 3/1626."
  },
  {
   "n": 184,
@@ -1096,7 +1306,7 @@
     "rep": 1
    }
   ],
-  "note": "„Wenn einer von euch (zum Essen) eingeladen wird, soll er der Einladung folgen. Fastet er, so soll er beten; fastet er nicht, so soll er essen.“ Mit „soll er beten“ ist gemeint: Er soll (für den Gastgeber) Bittgebete sprechen.",
+  "note": "",
   "kind": "info",
   "tags": [
    "Essen",
@@ -1104,7 +1314,8 @@
   ],
   "title_de": "Wenn der Fastende zum Essen eingeladen wird",
   "korrektur": [
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Hinweis geleert, da wortgleich mit der Übersetzung im Teil (keine Doppelung, wie E1)"
   ]
  },
  {
@@ -1122,7 +1333,11 @@
   "tags": [
    "Alltag"
   ],
-  "title_de": "Wenn man beim Fasten beschimpft wird"
+  "title_de": "Wenn man beim Fasten beschimpft wird",
+  "ref_fix": "Al-Bukhari, cf. Al-Asqalani, Fathul-Bari 4/103, Muslim 2/806.",
+  "korrektur": [
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ]
  },
  {
   "n": 187,
@@ -1142,28 +1357,51 @@
   ],
   "title_de": "Beim Anblick der ersten Früchte",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Muslim 2/1000 (Sa' and Mudd are both dry measures used for agricultural produce by the Arabs in the Prophet's time. Of the two, the Sa' was the larger measure.) (Translator)"
  },
  {
   "n": 188,
   "parts": [
    {
-    "ar": "إِذَا عَطَسَ أَحَدُكُم فَلْيَقُلِ الْحَمْدُ لِلَّهِ،",
+    "ar": "إِذَا عَطَسَ أَحَدُكُم فَلْيَقُلِ",
+    "tr": "",
+    "de": "Wenn einer von euch niest, soll er sagen:",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "الْحَمْدُ لِلَّهِ،",
     "tr": "Alḥamdulillāh",
-    "de": "(Wenn einer von euch niest, soll er sagen:) (Alles) Lob gehört Allah.",
+    "de": "(Alles) Lob gehört Allah.",
     "rep": 1
    },
    {
-    "ar": "وَلْيَقُلْ لَهُ أَخُوهُ أَوْ صَاحِبُهُ: يَرْحَمُكَ اللَّهُ،",
+    "ar": "وَلْيَقُلْ لَهُ أَخُوهُ أَوْ صَاحِبُهُ:",
+    "tr": "",
+    "de": "Und sein Bruder oder Gefährte soll zu ihm sagen:",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "يَرْحَمُكَ اللَّهُ،",
     "tr": "Yarḥamukallāh",
-    "de": "(Und sein Bruder oder Gefährte soll zu ihm sagen:) Allah erbarme Sich deiner.",
+    "de": "Allah erbarme Sich deiner.",
     "rep": 1
    },
    {
-    "ar": "فَإِذَا قَالَ لَهُ: يَرحَمُكَ اللَّهُ، فَلْيَقُلْ: يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ",
+    "ar": "فَإِذَا قَالَ لَهُ: يَرحَمُكَ اللَّهُ، فَلْيَقُلْ:",
+    "tr": "",
+    "de": "Wenn dieser zu ihm sagt: „Allah erbarme Sich deiner“, soll er sagen:",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ",
     "tr": "Yahdīkumu ‘llāhu wa yuṣliḥu bālakum.",
-    "de": "(Wenn dieser zu ihm sagt: „Allah erbarme Sich deiner“, soll er sagen:) Allah leite euch recht und bringe eure Angelegenheiten in Ordnung.",
+    "de": "Allah leite euch recht und bringe eure Angelegenheiten in Ordnung.",
     "rep": 1
    }
   ],
@@ -1173,7 +1411,12 @@
    "Alltag",
    "Gäste & Begegnung"
   ],
-  "title_de": "Beim Niesen"
+  "title_de": "Beim Niesen",
+  "korrektur": [
+   "Struktur (W2): Anweisung in Teil 3 als Hinweis abgetrennt",
+   "Struktur (W2): Anweisung in Teil 2 als Hinweis abgetrennt",
+   "Struktur (W2): Anweisung in Teil 1 als Hinweis abgetrennt"
+  ]
  },
  {
   "n": 189,
@@ -1193,8 +1436,10 @@
   ],
   "title_de": "Wenn ein Nichtmuslim niest und Allah lobt",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "At-Tirmidhi 5/82, Ahmad 4/400, Abu Dawud 4/308. See also Al-Albani, Sahih At-Tirmidhi 2/354."
  },
  {
   "n": 190,
@@ -1221,10 +1466,24 @@
   "n": 191,
   "parts": [
    {
-    "ar": "إِذَا تَزَوَّجَ أَحَدُكُمُ امْرَأَةً، أَوْ إِذَا اشْتَرَى خَادِماً فَلْيَقُلْ: اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَخَيْرَ مَا جَبَلْتَهَا عَلَيْهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ مَا جَبَلْتَهَا عَلَيْهِ، وَإِذَا اشْتَرَى بَعِيراً فَلْيَأْخُذْ بِذِرْوَةِ سَنَامِهِ وَلْيَقُلْ مِثْلَ ذَلِكَ.",
+    "ar": "إِذَا تَزَوَّجَ أَحَدُكُمُ امْرَأَةً، أَوْ إِذَا اشْتَرَى خَادِماً فَلْيَقُلْ:",
+    "tr": "",
+    "de": "Wenn einer von euch eine Frau heiratet oder eine Dienerin kauft, soll er sagen:",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَخَيْرَ مَا جَبَلْتَهَا عَلَيْهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ مَا جَبَلْتَهَا عَلَيْهِ،",
     "tr": "Allāhumma innī as'aluka khayrahā wa khayra mā jabaltahā `alayh, wa a`ūdhu bika min sharrihā wa sharri mā jabaltahā `alayh.",
-    "de": "(Wenn einer von euch eine Frau heiratet oder einen Diener kauft, soll er sagen:) O Allah, ich bitte Dich um ihr Gutes und um das Gute dessen, worauf Du sie (von Natur aus) geschaffen hast, und ich nehme Zuflucht bei Dir vor ihrem Übel und vor dem Übel dessen, worauf Du sie geschaffen hast. (Und wenn er ein Kamel kauft, soll er es oben am Höcker fassen und dasselbe sagen.)",
+    "de": "O Allah, ich bitte Dich um ihr Gutes und um das Gute dessen, worauf Du sie (von Natur aus) geschaffen hast, und ich nehme Zuflucht bei Dir vor ihrem Übel und vor dem Übel dessen, worauf Du sie geschaffen hast.",
     "rep": 1
+   },
+   {
+    "ar": "وَإِذَا اشْتَرَى بَعِيراً فَلْيَأْخُذْ بِذِرْوَةِ سَنَامِهِ وَلْيَقُلْ مِثْلَ ذَلِكَ.",
+    "tr": "",
+    "de": "Und wenn er ein Kamel kauft, soll er es oben am Höcker fassen und dasselbe sagen.",
+    "rep": 0,
+    "hinweis": true
    }
   ],
   "note": "",
@@ -1232,7 +1491,11 @@
   "tags": [
    "Ehe"
   ],
-  "title_de": "In der Hochzeitsnacht oder beim Kauf eines Tieres"
+  "title_de": "In der Hochzeitsnacht oder beim Kauf eines Tieres",
+  "korrektur": [
+   "Deutsch (Prüfbericht 2, E8): „einen Diener“ → „eine Dienerin“ (Pronomen im Arabischen feminin)",
+   "Struktur (W2, gleiches Prinzip wie die Liste des Prüfberichts): Überlieferungs-/Anweisungstext als Hinweis (rep 0) abgetrennt"
+  ]
  },
  {
   "n": 192,
@@ -1248,11 +1511,14 @@
   "kind": "dua",
   "tags": [
    "Ehe",
-   "Schutz"
+   "Schutz",
+   "Kinder",
+   "Familie"
   ],
   "title_de": "Vor dem ehelichen Verkehr",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Schlagwörter (W4): ergänzt „Kinder“, „Familie“"
   ]
  },
  {
@@ -1301,9 +1567,16 @@
   "n": 195,
   "parts": [
    {
-    "ar": "عن ابن عمر قال: كان يعد لرسول الله صلى الله عليه وسلم في المجلس الواحد مائة مرة من قبل أن يقوم \"رب اغفر لي وتب علي إنك أنت التواب الغفور\"",
+    "ar": "عن ابن عمر قال: كان يعد لرسول الله صلى الله عليه وسلم في المجلس الواحد مائة مرة من قبل أن يقوم",
+    "tr": "",
+    "de": "Ibn ʿUmar sagte: Beim Gesandten Allahs (ﷺ) zählte man in einer einzigen Sitzung, bevor er aufstand, hundertmal (die Worte):",
+    "rep": 0,
+    "hinweis": true
+   },
+   {
+    "ar": "رب اغفر لي وتب علي إنك أنت التواب الغفور",
     "tr": "Rabbigh’fir lī wa tub `alayy innaka antat-Tawwābu ‘l-Ghafūr.",
-    "de": "(Ibn Umar sagte: Beim Gesandten Allahs (ﷺ) zählte man in einer einzigen Sitzung hundertmal, bevor er aufstand:) Mein Herr, vergib mir und nimm meine Reue an; wahrlich, Du bist der Reue-Annehmende, der Allvergebende.",
+    "de": "Mein Herr, vergib mir und nimm meine Reue an; wahrlich, Du bist der Reue-Annehmende, der Allvergebende.",
     "rep": 100
    }
   ],
@@ -1316,7 +1589,8 @@
   "title_de": "In einer Sitzung oder Versammlung",
   "zweifel": "Das Englische lässt „hundertmal“ (مائة مرة) aus; aus dem Arabischen übernommen (rep 100). Zweitquelle hat zusätzlich „رضي الله عنه“ nach Ibn Umar.",
   "korrektur": [
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Struktur (Prüfbericht 2, E2): Bericht des Ibn ʿUmar als Hinweis (rep 0), Bittgebet als eigener Teil (100×)"
   ]
  },
  {
@@ -1325,11 +1599,11 @@
    {
     "ar": "سُبْحانَكَ اللّهُمَّ وَبِحَمدِك، أَشْهَدُ أَنْ لا إِلهَ إِلاّ أَنْتَ أَسْتَغْفِرُكَ وَأَتوبُ إِلَيْك",
     "tr": "Subhānaka Allāhumma wa biḥamdik, ash-hadu an lā ilāha illā ant, astaghfiruka wa atūbu ilayk.",
-    "de": "Preis sei Dir, o Allah, und Lob sei Dir. Ich bezeuge, dass es keinen Gott gibt außer Dir. Ich bitte Dich um Vergebung und wende mich Dir in Reue zu.",
+    "de": "Preis sei Dir, o Allah, und mit Deinem Lob (preise ich Dich). Ich bezeuge, dass es keinen Gott gibt außer Dir. Ich bitte Dich um Vergebung und wende mich Dir in Reue zu.",
     "rep": 1
    }
   ],
-  "note": "Zum Abschluss einer Sitzung sprechen. Aischa (r) berichtete, dass der Gesandte Allahs (ﷺ) keine Sitzung, keine Koranrezitation und kein Gebet beendete, ohne dies zu sagen (an-Nasa’i).",
+  "note": "Zum Abschluss einer Sitzung sprechen. Aischa (möge Allah mit ihr zufrieden sein) berichtete, dass der Gesandte Allahs (ﷺ) keine Sitzung, keine Koranrezitation und kein Gebet beendete, ohne dies zu sagen (an-Nasa’i).",
   "kind": "dua",
   "tags": [
    "Vergebung",
@@ -1339,8 +1613,12 @@
   "title_de": "Sühne für eine Versammlung (Kaffarat al-Madschlis)",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1 (Umschrift): atību → atūbu (Tippfehler der Umschrift (أَتوبُ))"
-  ]
+   "Teil 1 (Umschrift): atību → atūbu (Tippfehler der Umschrift (أَتوبُ))",
+   "Deutsch (D): gleicher Wortlaut wie Nr. 15 (gleicher arabischer Text): „… und mit Deinem Lob (preise ich Dich)“",
+   "Terminologie (D): „(r)“ → „(möge Allah mit ihr zufrieden sein)“",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Abu Dawud, Ibn Majah, At-Tirmidhi and An-Nasa'i. See also Al-Albani, Sahih At-Tirmidhi 3/153. Aishah (RA) said: \"Allah's Messenger (ﷺ) did not sit in a gathering, and did not recite the Qur'an, and did not perform any prayer without concluding by saying ... (then she quoted the above).\" This was reported by An-Nasa'i in 'Amalul-Yawm wal-Laylah (no. 308), and Dr. Farooq Hamadah graded it authentic in his checking of the same book, p. 273. See also Ahmad 6/77"
  },
  {
   "n": 197,
@@ -1391,7 +1669,7 @@
     "rep": 1
    }
   ],
-  "note": "„Wer sich zehn Verse vom Anfang der Sure al-Kahf einprägt, wird vor dem Daddschal (dem falschen Messias) geschützt.“ Ferner: die Zufluchtnahme bei Allah vor seiner Versuchung nach dem letzten Taschahhud in jedem Gebet. (Eine andere Überlieferung bei Muslim nennt die letzten zehn Verse. Zur Zufluchtnahme nach dem Taschahhud siehe Nr. 55 und 56.)",
+  "note": "(Eine andere Überlieferung bei Muslim nennt die letzten zehn Verse. Zur Zufluchtnahme nach dem Taschahhud siehe Nr. 55 und 56.)",
   "kind": "info",
   "tags": [
    "Schutz",
@@ -1401,8 +1679,11 @@
   "zweifel": "Das Englische vermengt die beiden Punkte (Auswendiglernen / Zufluchtnahme nach dem Taschahhud); übersetzt nach dem Arabischen.",
   "korrektur": [
    "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
-   "Teil 1: .مَنْ حَفِظَ → مَنْ حَفِظَ (verirrter Punkt am Anfang)"
-  ]
+   "Teil 1: .مَنْ حَفِظَ → مَنْ حَفِظَ (verirrter Punkt am Anfang)",
+   "Hinweis gekürzt: Übersetzung stand doppelt (Teil und Hinweis)",
+   "Quellenangabe (ref_fix): Fußnotenziffern als „1.“/„2.“ gesetzt"
+  ],
+  "ref_fix": "1. Muslim 1/555; another version mentions the last ten 'Ayat, Muslim 1/556. 2. See invocations no. 55 and 56 of this book."
  },
  {
   "n": 200,
@@ -1440,6 +1721,10 @@
    "Gäste & Begegnung",
    "Dankbarkeit"
   ],
-  "title_de": "Für den, der einem von seinem Vermögen anbietet"
+  "title_de": "Für den, der einem von seinem Vermögen anbietet",
+  "ref_fix": "Al-Bukhari, cf. Al-Asqalani, Fathul-Bari 4/88.",
+  "korrektur": [
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ]
  }
 ]

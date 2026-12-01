@@ -5,7 +5,7 @@
    {
     "ar": "الحَمْدُ لِلّهِ الّذي أَحْيانا بَعْدَ ما أَماتَنا وَإليه النُّشور",
     "tr": "Alḥamdu lillāhil-ladhī 'aḥyānā ba`da mā 'amātanā wa 'ilayhin-nushūr.",
-    "de": "Alles Lob gehört Allah, Der uns (wieder) lebendig gemacht hat, nachdem Er uns hatte sterben lassen, und zu Ihm ist die Auferstehung.",
+    "de": "(Alles) Lob gehört Allah, Der uns (wieder) lebendig gemacht hat, nachdem Er uns hatte sterben lassen, und zu Ihm ist die Auferstehung.",
     "rep": 1
    }
   ],
@@ -16,7 +16,8 @@
   ],
   "title_de": "Beim Aufwachen",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Terminologie (D): „Alles Lob gehört/gebührt Allah“ → „(Alles) Lob gehört Allah“"
   ]
  },
  {
@@ -25,11 +26,11 @@
    {
     "ar": "لا إلهَ إلاّ اللّهُ وَحْدَهُ لا شَريكَ له، لهُ المُلكُ ولهُ الحَمد، وهوَ على كلّ شيءٍ قدير، سُبْحانَ اللهِ، والحمْدُ لله، ولا إلهَ إلاّ اللهُ واللهُ أكبَر، وَلا حَولَ وَلا قوّة إلاّ باللّهِ العليّ العظيم، رَبِّ اغْفرْ لي",
     "tr": "Lā 'ilāha 'illallāhu waḥdahu la sharīka lahu, lahul-mulku wa lahul-ḥamdu, wa huwa 'alā kulli shay'in qadīr Subḥānallāhi, walḥamdu lillāhi, wa lā 'ilāha 'illallāhu, wallāhu 'akbar, wa lā ḥaula wa lā quwwata 'illā billāhil-`aliyyil-`aẓīm, rabbighfir lī.",
-    "de": "Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber. Ihm gehört die Herrschaft, und Ihm gehört das Lob, und Er hat zu allem die Macht. Preis sei Allah, und (alles) Lob gehört Allah, und es gibt keinen Gott außer Allah, und Allah ist am größten. Und es gibt keine Macht und keine Kraft außer durch Allah, den Erhabenen, den Allgewaltigen. Mein Herr, vergib mir.",
+    "de": "Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber. Ihm gehört die Herrschaft und Ihm gehört das Lob, und Er hat zu allem die Macht. Preis sei Allah, und (alles) Lob gehört Allah, und es gibt keinen Gott außer Allah, und Allah ist am größten. Und es gibt keine Macht und keine Kraft außer bei Allah, den Erhabenen, den Allgewaltigen. Mein Herr, vergib mir.",
     "rep": 1
    }
   ],
-  "note": "Wer dies spricht, dem wird vergeben; bittet er (danach) Allah, so wird ihm geantwortet; vollzieht er (dann) die Gebetswaschung und betet, so wird sein Gebet angenommen.",
+  "note": "Wer nachts aufwacht und dies spricht, dem wird vergeben; bittet er (danach) Allah, so wird ihm geantwortet; vollzieht er (dann) die Gebetswaschung (Wudu) und betet, so wird sein Gebet angenommen.",
   "kind": "dua",
   "tags": [
    "Aufwachen",
@@ -37,7 +38,11 @@
   ],
   "title_de": "Beim Aufwachen",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Hinweis (W3): Zusammenhang „wer nachts aufwacht“ ergänzt",
+   "Terminologie (D): „Gebetswaschung (Wudu)“",
+   "Terminologie (D): „… außer durch Allah“ → „keine Macht und keine Kraft außer bei Allah“",
+   "Terminologie (D): „Ihm gehört die Herrschaft und Ihm gehört das Lob“ (einheitlich)"
   ]
  },
  {
@@ -46,7 +51,7 @@
    {
     "ar": "الحمدُ للهِ الذي عافاني في جَسَدي وَرَدّ عَليّ روحي وَأَذِنَ لي بِذِكْرِه",
     "tr": "Al-ḥamdu lillāhil-ladhī `āfānī fī jasadī, wa radda `alayya rūḥī, wa 'adhina lī bidhikrihi.",
-    "de": "Alles Lob gehört Allah, Der mir Wohlbefinden in meinem Körper geschenkt, mir meine Seele zurückgegeben und mir erlaubt hat, Seiner zu gedenken.",
+    "de": "(Alles) Lob gehört Allah, Der mir Wohlergehen in meinem Körper geschenkt, mir meine Seele zurückgegeben und mir erlaubt hat, Seiner zu gedenken.",
     "rep": 1
    }
   ],
@@ -56,7 +61,11 @@
    "Aufwachen",
    "Dankbarkeit"
   ],
-  "title_de": "Beim Aufwachen"
+  "title_de": "Beim Aufwachen",
+  "korrektur": [
+   "Terminologie (D): „Alles Lob gehört/gebührt Allah“ → „(Alles) Lob gehört Allah“",
+   "Terminologie (D): „Wohlbefinden“ → „Wohlergehen“ (العافية)"
+  ]
  },
  {
   "n": 4,
@@ -84,7 +93,7 @@
    {
     "ar": "الحمدُ للهِ الّذي كَساني هذا الثّوب وَرَزَقَنيه مِنْ غَيْرِ حَولٍ مِنّي وَلا قوّة",
     "tr": "Alḥamdu lillāhil-ladhī kasānī hādhā (aththawba) wa razaqanīhi min ghayri hawlim-minnī wa lā quwwah.",
-    "de": "Alles Lob gehört Allah, Der mich mit diesem (Gewand) bekleidet und es mir beschert hat, ohne Macht und ohne Kraft von mir.",
+    "de": "(Alles) Lob gehört Allah, Der mich mit diesem (Gewand) bekleidet und es mir beschert hat, ohne Macht und ohne Kraft von mir.",
     "rep": 1
    }
   ],
@@ -96,7 +105,8 @@
   ],
   "title_de": "Beim Anziehen eines Kleidungsstücks",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Terminologie (D): „Alles Lob gehört/gebührt Allah“ → „(Alles) Lob gehört Allah“"
   ]
  },
  {
@@ -105,7 +115,7 @@
    {
     "ar": "اللّهُمَّ لَكَ الحَمْدُ أنْتَ كَسَوْتَنيهِ، أَسْأَلُكَ مِنْ خَيرِهِ وَخَيْرِ مَا صُنِعَ لَه، وَأَعوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ ما صُنِعَ لَهُ",
     "tr": "Allāhumma lakal-ḥamdu 'anta kasawtanīhi, 'as'aluka min khayrihi wa khayri mā ṣuni`a lahu, wa 'a`oothu bika min sharrihi wa sharri mā ṣuni`a lahu.",
-    "de": "O Allah, Dir gehört das Lob. Du hast mich damit bekleidet. Ich bitte Dich um sein Gutes und um das Gute dessen, wofür es gemacht wurde, und ich suche Zuflucht bei Dir vor seinem Übel und vor dem Übel dessen, wofür es gemacht wurde.",
+    "de": "O Allah, Dir gehört das Lob. Du hast mich damit bekleidet. Ich bitte Dich um sein Gutes und um das Gute dessen, wofür es gemacht wurde, und ich nehme Zuflucht bei Dir vor seinem Übel und vor dem Übel dessen, wofür es gemacht wurde.",
     "rep": 1
    }
   ],
@@ -118,7 +128,8 @@
   "title_de": "Beim Anziehen neuer Kleidung",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: أََسْأََلُكَ → أَسْأَلُكَ (doppelte Fatha)"
+   "Teil 1: أََسْأََلُكَ → أَسْأَلُكَ (doppelte Fatha)",
+   "Terminologie (D): „ich suche Zuflucht“ → „ich nehme Zuflucht“"
   ]
  },
  {
@@ -186,7 +197,7 @@
    {
     "ar": "بِسْمِ الله اللّهُمَّ إِنِّي أَعوذُ بِكَ مِنَ الْخُبْثِ وَالْخَبائِث",
     "tr": "[Bismillāhi] Allāhumma 'innī 'a`ūdhu bika minal-khubthi walkhabā'ith.",
-    "de": "[Im Namen Allahs.] O Allah, ich suche Zuflucht bei Dir vor dem Bösen und den Bösen (oder: vor den männlichen und weiblichen bösen Dschinn).",
+    "de": "[Im Namen Allahs.] O Allah, ich nehme Zuflucht bei Dir vor dem Bösen und den Bösen (oder: vor den männlichen und weiblichen bösen Dschinn).",
     "rep": 1
    }
   ],
@@ -198,7 +209,8 @@
   ],
   "title_de": "Vor dem Betreten der Toilette",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Terminologie (D): „ich suche Zuflucht“ → „ich nehme Zuflucht“"
   ]
  },
  {
@@ -237,7 +249,11 @@
   "tags": [
    "Waschung"
   ],
-  "title_de": "Vor der Gebetswaschung (Wudu)"
+  "title_de": "Vor der Gebetswaschung (Wudu)",
+  "ref_fix": "Abu Dawud, Ibn Majah, and Ahmad. See also Al-Albani, 'Irwa'ul-Ghalil 1/122.",
+  "korrektur": [
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ]
  },
  {
   "n": 13,
@@ -278,8 +294,10 @@
   ],
   "title_de": "Nach der Gebetswaschung (Wudu)",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "At-Tirmidhi 1/78. See also Al-Albani, Sahih At-Tirmidhi 1/18"
  },
  {
   "n": 15,
@@ -308,29 +326,7 @@
    {
     "ar": "بِسْمِ اللهِ، تَوَكَّلْتُ عَلى اللهِ وَلا حَوْلَ وَلا قُوَّةَ إِلاّ بِالله",
     "tr": "Bismillāhi, tawakkaltu `alallāhi, wa lā ḥawla wa lā quwwata illā billāh.",
-    "de": "Im Namen Allahs. Ich verlasse mich auf Allah, und es gibt keine Macht und keine Kraft außer durch Allah.",
-    "rep": 1
-   }
-  ],
-  "note": "",
-  "kind": "dua",
-  "tags": [
-   "Haus",
-   "Schutz"
-  ],
-  "title_de": "Beim Verlassen des Hauses",
-  "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
-  ]
- },
- {
-  "n": 17,
-  "parts": [
-   {
-    "ar": "اللّهُمَّ إِنِّي أَعوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَل، أَوْ أَزِلَّ أَوْ أُزَل، أَوْ أَظْلِمَ أَوْ أُظْلَم، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيّ",
-    "tr": "Allāhumma 'innī 'a`ūdhu bika 'an 'aḍilla, 'aw 'uḍalla, 'aw 'azilla, 'aw 'uzalla, 'aw 'aẓlima, 'aw 'uẓlama, 'aw 'ajhala 'aw yujhala `alayya.",
-    "de": "O Allah, ich suche Zuflucht bei Dir davor, dass ich irregehe oder irregeführt werde, dass ich strauchle oder zum Straucheln gebracht werde, dass ich Unrecht tue oder mir Unrecht getan wird, dass ich mich töricht verhalte oder man sich mir gegenüber töricht verhält.",
+    "de": "Im Namen Allahs. Ich verlasse mich auf Allah, und es gibt keine Macht und keine Kraft außer bei Allah.",
     "rep": 1
    }
   ],
@@ -344,48 +340,80 @@
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
-   "Teil 1: أَُظْلَم → أُظْلَم (Fatha und Damma doppelt; passiv „uẓlama“)"
+   "Terminologie (D): „… außer durch Allah“ → „keine Macht und keine Kraft außer bei Allah“"
+  ]
+ },
+ {
+  "n": 17,
+  "parts": [
+   {
+    "ar": "اللّهُمَّ إِنِّي أَعوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَل، أَوْ أَزِلَّ أَوْ أُزَل، أَوْ أَظْلِمَ أَوْ أُظْلَم، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيّ",
+    "tr": "Allāhumma 'innī 'a`ūdhu bika 'an 'aḍilla, 'aw 'uḍalla, 'aw 'azilla, 'aw 'uzalla, 'aw 'aẓlima, 'aw 'uẓlama, 'aw 'ajhala 'aw yujhala `alayya.",
+    "de": "O Allah, ich nehme Zuflucht bei Dir davor, dass ich irregehe oder irregeführt werde, dass ich strauchle oder zum Straucheln gebracht werde, dass ich Unrecht tue oder mir Unrecht getan wird, dass ich mich töricht verhalte oder man sich mir gegenüber töricht verhält.",
+    "rep": 1
+   }
+  ],
+  "note": "",
+  "kind": "dua",
+  "tags": [
+   "Haus",
+   "Schutz"
+  ],
+  "title_de": "Beim Verlassen des Hauses",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Teil 1: أَُظْلَم → أُظْلَم (Fatha und Damma doppelt; passiv „uẓlama“)",
+   "Terminologie (D): „ich suche Zuflucht“ → „ich nehme Zuflucht“"
   ]
  },
  {
   "n": 18,
   "parts": [
    {
-    "ar": "بِسْمِ اللهِ وَلَجْنا، وَبِسْمِ اللهِ خَرَجْنا، وَعَلى رَبِّنا تَوَكّلْنا",
-    "tr": "Bismillāhi walajnā, wa bismillāhi kharajnā, wa `ala Rabbinā tawakkalnā",
-    "de": "Im Namen Allahs treten wir ein, und im Namen Allahs gehen wir hinaus, und auf unseren Herrn verlassen wir uns.",
+    "ar": "بِسْمِ اللهِ وَلَجْنا، وَبِسْمِ اللهِ خَرَجْنا، وَعَلَى اللَّهِ رَبِّنَا تَوَكّلْنا",
+    "tr": "Bismillāhi walajnā, wa bismillāhi kharajnā, wa `alallāhi Rabbinā tawakkalnā",
+    "de": "Im Namen Allahs treten wir ein, und im Namen Allahs gehen wir hinaus, und auf Allah, unseren Herrn, verlassen wir uns.",
     "rep": 1
    },
    {
     "ar": "ثم ليسلم على أهله.",
     "tr": "",
-    "de": "[Danach soll man seine Angehörigen (mit dem Friedensgruß) grüßen.]",
-    "rep": 1
+    "de": "Danach soll man seine Angehörigen (mit dem Friedensgruß) grüßen.",
+    "rep": 0,
+    "hinweis": true
    }
   ],
-  "note": "Danach die Anwesenden mit „As-salāmu ʿalaikum“ grüßen. Muslim (Hadith Nr. 2018) berichtet: Wer beim Betreten des Hauses und vor dem Essen den Namen Allahs nennt, über den sagt der Satan: „Hier gibt es für uns heute Nacht weder Unterkunft noch Essen.“",
+  "note": "Muslim (Hadith Nr. 2018) berichtet: Wer beim Betreten seines Hauses und bei seinem Essen Allahs gedenkt, über den sagt der Satan (zu seinen Gefährten): „Für euch gibt es (hier) weder Nachtlager noch Abendessen.“",
   "kind": "dua",
   "tags": [
    "Haus"
   ],
   "title_de": "Beim Betreten des Hauses",
-  "zweifel": "Zweitquelle hisnmuslim.com: „وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا“ (mit zusätzlichem „اللَّهِ“). Wortlaut der Hauptquelle beibehalten (Umschrift und Englisch ohne „Allah“).",
+  "zweifel": "Erledigt: „وَعَلَى اللَّهِ رَبِّنَا“ nach Prüfbericht übernommen.",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: تَوَكّلْن → تَوَكّلْنا (Schluss-Alif fehlte; Umschrift „tawakkalnā“)"
-  ]
+   "Teil 1: تَوَكّلْن → تَوَكّلْنا (Schluss-Alif fehlte; Umschrift „tawakkalnā“)",
+   "Arabisch (Prüfbericht 1): وَعَلى رَبِّنا → وَعَلَى اللَّهِ رَبِّنَا (so bei Abu Dawud und hisnmuslim.com)",
+   "Umschrift: „Allāhi“ ergänzt",
+   "Deutsch: „auf Allah, unseren Herrn“",
+   "Struktur (Prüfbericht 2, E4): Teil „ثم ليسلم على أهله“ als Hinweis (rep 0)",
+   "Hinweis (W3): Grüßen „seiner Angehörigen“ (أهله, nicht „die Anwesenden“) steht jetzt im Hinweis-Teil; Wiedergabe von Muslim 2018 am arabischen Wortlaut korrigiert („لا مبيت لكم ولا عشاء“)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Abu Dawud 4/325. Muslim (Hadith no. 2018) says that one should mention the Name of Allah when entering the home and when beginning to eat; and that the devil, hearing this, says: \"There is no shelter for us here tonight and no food.\""
  },
  {
   "n": 19,
   "parts": [
    {
     "ar": "اللّهُمَّ اجْعَلْ فِي قَلْبي نُوراً، وَفي لِسَانِي نُوراً، وَفِي سَمْعِي نُوراً، وَفِي بَصَرِي نُوراً، وَمِنْ فَوْقِي نُوراً، وَمِنْ تَحْتِي نُوراً، وَعَنْ يَمِينِي نُوراً، وعَنْ شِمَالِي نُوراً، وَمِنْ أَمَامِي نُوراً، وَمِنْ خَلْفِي نُوراً، واجْعَلْ فِي نَفْسِي نُوراً، وأَعْظِمْ لِي نُوراً، وَعظِّمْ لِي نُوراً، وَاجْعَلْ لِي نُوراً، واجْعَلنِي نُوراً، اللَّهُمَّ أَعْطِنِي نُوراً، واجْعَلْ فِي عَصَبِي نُوراً، وَفِي لَحْمِي نُوراً، وَفِي دَمِي نُوراً وَفِي شَعْرِي نُوراً، وفِي بَشَرِي نُوراً اللَّهُمَّ اجْعَلْ لِي نُوراً فِي قَبْرِي وَنُوراً فِي عِظَامِي وَزِدْنِي نُوراً، وَزِدْنِي نُوراً، وَزِدْنِي نُوراً وَهَبْ لِي نُوراً عَلَى نُورٍ",
-    "tr": "Allāhummaj'al fī qalbī nūran, wa fī lisānī nūran, wa fī sam`ī nūran, wa fī baṣarī nūran, wa min fawqī nūran, wa min taḥtī nūran, wa `an yamīnī nūran, wa `an shimālī nūran, wa min 'amāmī nūran, wa min khalfī nūran, waj`al fī nafsī nūran, wa 'a`ẓim lī nūran, wa `ẓẓim lī nūran, waj`allī nūran, waj`alnī nūran, Allāhumma 'a`tinī nūran, waj'al fī `aṣabī nūran, wa fī laḥmī nūran, wa fī damī nūran, wa fī sha`rī nūran, wa fī basharī nūran. [Allāhummaj`allī nūran fī qabrī wa nūran fī `iẓāmī.] [Wa zidnī nūran, wa zidnī nūran, wa zidnī nūran.] [Wa hab lī nūran `alā nūr.]",
+    "tr": "Allāhummaj'al fī qalbī nūran, wa fī lisānī nūran, wa fī sam`ī nūran, wa fī baṣarī nūran, wa min fawqī nūran, wa min taḥtī nūran, wa `an yamīnī nūran, wa `an shimālī nūran, wa min 'amāmī nūran, wa min khalfī nūran, waj`al fī nafsī nūran, wa 'a`ẓim lī nūran, wa `aẓẓim lī nūran, waj`allī nūran, waj`alnī nūran, Allāhumma 'a`tinī nūran, waj'al fī `aṣabī nūran, wa fī laḥmī nūran, wa fī damī nūran, wa fī sha`rī nūran, wa fī basharī nūran. [Allāhummaj`allī nūran fī qabrī wa nūran fī `iẓāmī.] [Wa zidnī nūran, wa zidnī nūran, wa zidnī nūran.] [Wa hab lī nūran `alā nūr.]",
     "de": "O Allah, lege Licht in mein Herz und auf meine Zunge Licht und in mein Gehör Licht und in mein Augenlicht Licht, und über mich Licht und unter mich Licht und zu meiner Rechten Licht und zu meiner Linken Licht und vor mich Licht und hinter mich Licht. Und lege in meine Seele Licht, und mache mir das Licht groß, und vergrößere mir das Licht, und schaffe mir Licht, und mache mich zu Licht. O Allah, gib mir Licht, und lege in meine Nerven Licht und in mein Fleisch Licht und in mein Blut Licht und in mein Haar Licht und in meine Haut Licht. [O Allah, schaffe mir Licht in meinem Grab und Licht in meinen Knochen.] [Und mehre mir das Licht, und mehre mir das Licht, und mehre mir das Licht.] [Und schenke mir Licht über Licht.]",
     "rep": 1
    }
   ],
-  "note": "Bis „… in meine Haut Licht“ überliefert von al-Buchārī (Nr. 6316) und Muslim (Nr. 763). Die Zusätze in eckigen Klammern: at-Tirmidhī (Nr. 3419), al-Buchārī in al-Adab al-Mufrad (Nr. 695) und al-Buchārī (vgl. Fatḥ al-Bārī 11/118).",
+  "note": "Bis „… in meine Haut Licht“ überliefert von al-Buchari (Nr. 6316) und Muslim (Nr. 763). Die Zusätze in eckigen Klammern: at-Tirmidhi (Nr. 3419), al-Buchari in al-Adab al-Mufrad (Nr. 695) und al-Buchari (vgl. Fatḥ al-Bārī 11/118).",
   "kind": "dua",
   "tags": [
    "Moschee",
@@ -408,8 +436,13 @@
    "Teil 1: اجِعَلْ → اجْعَلْ (Kasra statt Sukun auf dem Dschim)",
    "Teil 1: قّبْرِي → قَبْرِي (Schadda statt Fatha auf dem Qaf)",
    "Teil 1: وَ نُوراً فِي عِظاَمِي → وَنُوراً فِي عِظَامِي (Leerzeichen nach „وَ“; Fatha auf dem Alif)",
-   "Teil 1: عَلَى نُوراً → عَلَى نُورٍ (nach „عَلَى“ Genitiv; Umschrift „`alā nūr“)"
-  ]
+   "Teil 1: عَلَى نُوراً → عَلَى نُورٍ (nach „عَلَى“ Genitiv; Umschrift „`alā nūr“)",
+   "Umschrift-Tippfehler: „wa `ẓẓim“ → „wa `aẓẓim“",
+   "Terminologie (D): Name einheitlich „al-Buchari“",
+   "Terminologie (D): Name einheitlich „at-Tirmidhi“",
+   "Quellenangabe (ref_fix): Fußnotenziffer und Satzrest „1 Up to this point …“ entfernt (Umfang steht im Hinweis), OCR „Hadithno.“ korrigiert"
+  ],
+  "ref_fix": "Al-Bukhari 11/116 (Hadith no. 6316) and Muslim 1/526, 529-530 (Hadith no. 763)."
  },
  {
   "n": 20,
@@ -417,11 +450,11 @@
    {
     "ar": "أَعوذُ باللهِ العَظيم وَبِوَجْهِهِ الكَرِيم وَسُلْطانِه القَديم مِنَ الشّيْطانِ الرَّجيم، [بِسْمِ الله، وَالصَّلاةُ وَالسَّلامُ عَلى رَسولِ الله]، اللّهُمَّ افْتَحْ لي أَبْوابَ رَحْمَتِك",
     "tr": "'A`ūdhu billāhi l-`aẓīm, wa bi-wajhihil-karīm, wa sultānihil-qadīm, min ash-shaytānir-rajīm. [Bismillāhi, wassalātu wassalāmu `alā rasūlillāhi.] Allāhummaftaḥ lī 'abwāba raḥmatik.",
-    "de": "Ich suche Zuflucht bei Allah, dem Allgewaltigen, und bei Seinem edlen Angesicht und Seiner urewigen Herrschaft vor dem gesteinigten Satan. [Im Namen Allahs, und Segen und Frieden auf den Gesandten Allahs.] O Allah, öffne mir die Tore Deiner Barmherzigkeit.",
+    "de": "Ich nehme Zuflucht bei Allah, dem Allgewaltigen, und bei Seinem edlen Angesicht und Seiner urewigen Herrschaft vor dem gesteinigten Satan. [Im Namen Allahs, und Segen und Frieden auf den Gesandten Allahs.] O Allah, öffne mir die Tore Deiner Barmherzigkeit.",
     "rep": 1
    }
   ],
-  "note": "Bei Ibn Mādscha wird von Fāṭima (r) überliefert: „O Allah, vergib mir meine Sünden und öffne mir die Tore Deiner Barmherzigkeit.“ Al-Albānī stufte dies wegen stützender Überlieferungen als authentisch ein.",
+  "note": "Bei Ibn Madscha wird von Fāṭima (möge Allah mit ihr zufrieden sein) überliefert: „O Allah, vergib mir meine Sünden und öffne mir die Tore Deiner Barmherzigkeit.“ Al-Albani stufte dies wegen stützender Überlieferungen als authentisch ein.",
   "kind": "dua",
   "tags": [
    "Moschee",
@@ -431,8 +464,14 @@
   "zweifel": "Zweitquelle hisnmuslim.com hat zusätzlich die Anweisung „يَبْدَأُ بِرِجْلِهِ الْيُمْنَى، وَيَقُولُ“ (mit dem rechten Fuß beginnen) – im Bittgebet selbst keine Abweichung.",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
-  ]
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Terminologie (D): Name einheitlich „Ibn Madscha“",
+   "Terminologie (D): Name einheitlich „al-Albani“",
+   "Terminologie (D): „(r)“ → „(möge Allah mit ihr zufrieden sein)“",
+   "Terminologie (D): „ich suche Zuflucht“ → „ich nehme Zuflucht“",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "1. Abu Dawud and Al-Albani, Sahihul-Jami' As-Saghir (Hadith no. 4591). 2. Ibn As-Sunni (Hadith no. 88), graded good by Al-Albani. 3. Abu Dawud 1/126, see also Al-Albani, Sahihul-Jami' As-Saghir 1/528. 4. Muslim 1/494. There is also a report in Sunan Ibn Majah on the authority of Fatimah (RA): \"O Allah, forgive me my sins and open for me the doors of Your mercy.\" It was graded authentic by Al-Albani due to supporting Ahadith. See Sahih Ibn Majah 1/128-9."
  },
  {
   "n": 21,
@@ -453,8 +492,10 @@
   "title_de": "Beim Verlassen der Moschee",
   "zweifel": "Zweitquelle hisnmuslim.com hat zusätzlich die Anweisung „يَبْدَأُ بِرِجْلِهِ الْيُسْرَى، وَيَقُولُ“ (mit dem linken Fuß beginnen) – im Bittgebet selbst keine Abweichung.",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Quellenangabe (ref_fix): „ibid.“ durch die Quellen von Nr. 20 ersetzt (ohne den Zusatz zu Fatima, der sich auf das Betreten bezieht)"
+  ],
+  "ref_fix": "1. Abu Dawud and Al-Albani, Sahihul-Jami' As-Saghir (Hadith no. 4591). 2. Ibn As-Sunni (Hadith no. 88), graded good by Al-Albani. 3. Abu Dawud 1/126, see also Al-Albani, Sahihul-Jami' As-Saghir 1/528. 4. Muslim 1/494."
  },
  {
   "n": 22,
@@ -462,13 +503,14 @@
    {
     "ar": "يقول مثل ما يقول المؤذن إلا في حي على الصلاة، وحي على الفلاح فيقول",
     "tr": "",
-    "de": "[Man wiederholt, was der Muezzin sagt, außer bei „Ḥayya ʿala-ṣ-ṣalāh“ (Auf zum Gebet) und „Ḥayya ʿala-l-falāḥ“ (Auf zum Erfolg); dort sagt man:]",
-    "rep": 1
+    "de": "Man wiederholt, was der Muezzin sagt, außer bei „Ḥayya ʿala-ṣ-ṣalāh“ (Auf zum Gebet) und „Ḥayya ʿala-l-falāḥ“ (Auf zum Erfolg); dort sagt man:",
+    "rep": 0,
+    "hinweis": true
    },
    {
     "ar": "لا حول ولا قوة إلا بالله.",
     "tr": "Lā ḥawla wa lā quwwata 'illā billāh.",
-    "de": "Es gibt keine Macht und keine Kraft außer durch Allah.",
+    "de": "Es gibt keine Macht und keine Kraft außer bei Allah.",
     "rep": 1
    }
   ],
@@ -479,7 +521,9 @@
   ],
   "title_de": "Beim Gebetsruf (Adhān)",
   "korrektur": [
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Struktur (Prüfbericht 2, E4): Anweisung (Teil 1) als Hinweis (rep 0)",
+   "Terminologie (D): „… außer durch Allah“ → „keine Macht und keine Kraft außer bei Allah“"
   ]
  },
  {
@@ -530,15 +574,18 @@
     "rep": 1
    }
   ],
-  "note": "Nach dem Gebetsruf sprechen. Die Ergänzung in eckigen Klammern überliefert al-Baihaqī (1/410) mit guter (ḥasan) Überliefererkette.",
+  "note": "Nach dem Gebetsruf sprechen. Die Ergänzung in eckigen Klammern überliefert al-Baihaqi (1/410) mit guter (ḥasan) Überliefererkette.",
   "kind": "dua",
   "tags": [
    "Gebetsruf"
   ],
   "title_de": "Beim Gebetsruf (Adhān)",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Terminologie (D): Name einheitlich „al-Baihaqi“",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Al-Bukhari 1/152, and the addition between brackets is from Al-Bayhaqi 1/410 with a good (Hasan) chain of narration. See 'Abdul-Aziz bin Baz's Tuhfatul-'Akhyar, pg. 38."
  },
  {
   "n": 26,
@@ -562,7 +609,7 @@
   "parts": [
    {
     "ar": "اللّهُمَّ باعِدْ بَيني وَبَيْنَ خَطايايَ كَما باعَدْتَ بَيْنَ المَشْرِقِ وَالمَغْرِبْ، اللّهُمَّ نَقِّني مِنْ خَطايايَ كَما يُنَقَّى الثَّوْبُ الأَبْيَضُ مِنَ الدَّنَسْ، اللّهُمَّ اغْسِلْني مِنْ خَطايايَ بِالثَّلجِ وَالماءِ وَالْبَرَدْ.",
-    "tr": "Allāhumma bā'id baynī wa bayna khatāyāya kamā bāa'adta bayn al-mashriqi wal-maghribi, Allāhumma naqqinī min khatāyāya kamā yunaqqa 'th-thawbu 'l-'abyaḍu min ad-danasi, Allāhumma 'ghsilnī min khatāyāya, bi 'th-thalji wal-mā'i wal-barad.",
+    "tr": "Allāhumma bā'id baynī wa bayna khatāyāya kamā bā`adta bayn al-mashriqi wal-maghribi, Allāhumma naqqinī min khatāyāya kamā yunaqqa 'th-thawbu 'l-'abyaḍu min ad-danasi, Allāhumma 'ghsilnī min khatāyāya, bi 'th-thalji wal-mā'i wal-barad.",
     "de": "O Allah, entferne mich von meinen Verfehlungen, so wie Du den Osten vom Westen entfernt hast. O Allah, reinige mich von meinen Verfehlungen, so wie das weiße Gewand vom Schmutz gereinigt wird. O Allah, wasche mich von meinen Verfehlungen mit Schnee, Wasser und Hagel.",
     "rep": 1
    }
@@ -576,7 +623,8 @@
   "title_de": "Zu Beginn des Gebets (nach dem Takbīr)",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Umschrift-Tippfehler: „bāa'adta“ → „bā`adta“"
   ]
  },
  {
@@ -653,15 +701,22 @@
     "rep": 1
    },
    {
-    "ar": "وَسُبْحانَ اللهِ بكْرَةً وَأَصيلا. ثَلاثاً",
+    "ar": "وَسُبْحانَ اللهِ بكْرَةً وَأَصيلا.",
     "tr": "wa Subḥānallāhi bukratan wa'aṣīla.",
-    "de": "Und Preis sei Allah morgens und abends. (dreimal)",
+    "de": "Und Preis sei Allah morgens und abends.",
     "rep": 3
+   },
+   {
+    "ar": "ثَلاثاً",
+    "tr": "",
+    "de": "(dreimal)",
+    "rep": 0,
+    "hinweis": true
    },
    {
     "ar": "أَعوذُ بِاللهِ مِنَ الشَّيْطانِ مِنْ نَفْخِهِ وَنَفْثِهِ وَهَمْزِه",
     "tr": "'A `ūdhu billāhi min ash-shayṭān min nafkhihi, wa nafthihi, wa hamzihi.",
-    "de": "Ich suche Zuflucht bei Allah vor dem Satan: vor seinem Aufblasen, seinem Anhauchen und seinem Aufstacheln.",
+    "de": "Ich nehme Zuflucht bei Allah vor dem Satan: vor seinem Aufblasen, seinem Anhauchen und seinem Aufstacheln.",
     "rep": 1
    }
   ],
@@ -677,8 +732,12 @@
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
    "Teil 2: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 3: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
+   "Teil 3: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Struktur (W2): Zählwort „ثَلاثاً“ als Hinweis abgetrennt",
+   "Terminologie (D): „ich suche Zuflucht“ → „ich nehme Zuflucht“",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Abu Dawud 1/203, Ibn Majah 1/265, and Ahmad 4/85. Muslim recorded a similar Hadith 1/420."
  },
  {
   "n": 32,
@@ -690,7 +749,7 @@
     "rep": 1
    }
   ],
-  "note": "Bei al-Buchārī in mehreren Fassungen überliefert (vgl. Fatḥ al-Bārī 3/3, 11/116, 13/371, 423, 465); Muslim (1/532) überliefert eine kürzere Fassung.",
+  "note": "Bei al-Buchari in mehreren Fassungen überliefert (vgl. Fatḥ al-Bārī 3/3, 11/116, 13/371, 423, 465); Muslim (1/532) überliefert eine kürzere Fassung.",
   "kind": "dua",
   "tags": [
    "Gebet",
@@ -706,17 +765,27 @@
    "Teil 1: وَالسّاعَةُحَق → وَالسّاعَةُ حَق (fehlendes Leerzeichen)",
    "Teil 1: وَمحَمَّدٌ حَق → وَمحَمَّدٌ صلى الله عليه وسلم حَق (Segensformel ergänzt – steht in Umschrift und Englisch der Hauptquelle)",
    "Teil 1: إِلهي لا إِلَهَ إِلاّ أَنْت → إِلهي لا إِلَهَ إِلاّ أَنْت] (schließende Klammer fehlte)",
-   "Teil 1 (Deutsch): und Muhammad ist wahr → und Muhammad (ﷺ) ist wahr (an das ergänzte „صلى الله عليه وسلم“ angepasst)"
-  ]
+   "Teil 1 (Deutsch): und Muhammad ist wahr → und Muhammad (ﷺ) ist wahr (an das ergänzte „صلى الله عليه وسلم“ angepasst)",
+   "Terminologie (D): Name einheitlich „al-Buchari“",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Al-Bukhari, cf. Al-Asqalani, Fathul-Bari 3/3, 11/116, 13/371, 423, 465. See also Muslim for a shorter account, 1/532."
  },
  {
   "n": 33,
   "parts": [
    {
-    "ar": "سُبْحانَ رَبِّيَ الْعَظيم ثلاث مرات",
+    "ar": "سُبْحانَ رَبِّيَ الْعَظيم",
     "tr": "Subḥāna Rabbiyal-`Aẓīm.",
-    "de": "Preis sei meinem Herrn, dem Allgewaltigen. (dreimal)",
+    "de": "Preis sei meinem Herrn, dem Allgewaltigen.",
     "rep": 3
+   },
+   {
+    "ar": "ثلاث مرات",
+    "tr": "",
+    "de": "(dreimal)",
+    "rep": 0,
+    "hinweis": true
    }
   ],
   "note": "",
@@ -726,7 +795,8 @@
   ],
   "title_de": "Bei der Verbeugung (Rukūʿ)",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Struktur (W2): Zählwort „ثلاث مرات“ als Hinweis abgetrennt"
   ]
  },
  {
@@ -777,8 +847,8 @@
   "n": 36,
   "parts": [
    {
-    "ar": "اللّهُمَّ لَكَ رَكَعْتُ وَبِكَ آمَنْت، ولَكَ أَسْلَمْت، خَشَعَ لَكَ سَمْعي، وَبَصَري، وَمُخِّي، وَعَظْمي، وَعَصَبي، وَما استَقَلَّ بِهِ قَدَمي",
-    "tr": "Allāhumma laka raka`tu, wa bika 'āmantu, wa laka 'aslamtu khasha`a laka sam`ee wa baṣarī, wa mukhkhī, wa `aẓmī, wa `aṣabī, wa mastaqalla bihi qadamī.",
+    "ar": "اللّهُمَّ لَكَ رَكَعْتُ وَبِكَ آمَنْت، ولَكَ أَسْلَمْت، خَشَعَ لَكَ سَمْعي، وَبَصَري، وَمُخِّي، وَعَظْمي، وَعَصَبي، وَما اسْتَقَلَّتْ بِهِ قَدَمي",
+    "tr": "Allāhumma laka raka`tu, wa bika 'āmantu, wa laka 'aslamtu khasha`a laka sam`ee wa baṣarī, wa mukhkhī, wa `aẓmī, wa `aṣabī, wa mastaqallat bihi qadamī.",
     "de": "O Allah, vor Dir habe ich mich verbeugt, an Dich glaube ich, und Dir habe ich mich ergeben. Demütig vor Dir sind mein Gehör, mein Augenlicht, mein Gehirn, meine Knochen, meine Sehnen und das, was meine Füße tragen.",
     "rep": 1
    }
@@ -789,11 +859,15 @@
    "Gebet"
   ],
   "title_de": "Bei der Verbeugung (Rukūʿ)",
-  "zweifel": "Zweitquelle hisnmuslim.com: „[وَمَا استَقَلَّتْ بِهِ قَدَمِي]“ (Verb in femininer Form, in Klammern) statt „وَما استَقَـلَّ بِهِ قَدَمي“ – gleiche Bedeutung.",
+  "zweifel": "Erledigt: „اسْتَقَلَّتْ“ nach Prüfbericht übernommen.",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
-  ]
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Arabisch (Prüfbericht 1): اسْتَقَلَّ → اسْتَقَلَّتْ (Verb feminin, bezogen auf „قَدَمي“)",
+   "Umschrift: mastaqalla → mastaqallat",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Muslim 1/534, Abu Dawud, An-Nasa'i and At-Tirmidhi."
  },
  {
   "n": 37,
@@ -881,10 +955,17 @@
   "n": 41,
   "parts": [
    {
-    "ar": "سُبْحانَ رَبِّيَ الأَعْلى. ثلاث مرات",
+    "ar": "سُبْحانَ رَبِّيَ الأَعْلى.",
     "tr": "Subḥāna Rabbiya ‘l-a`lā.",
-    "de": "Preis sei meinem Herrn, dem Höchsten. (dreimal)",
+    "de": "Preis sei meinem Herrn, dem Höchsten.",
     "rep": 3
+   },
+   {
+    "ar": "ثلاث مرات",
+    "tr": "",
+    "de": "(dreimal)",
+    "rep": 0,
+    "hinweis": true
    }
   ],
   "note": "",
@@ -894,7 +975,8 @@
   ],
   "title_de": "In der Niederwerfung (Sudschūd)",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Struktur (W2): Zählwort „ثلاث مرات“ als Hinweis abgetrennt"
   ]
  },
  {
@@ -1008,7 +1090,7 @@
    {
     "ar": "اللّهُمَّ إِنِّي أَعوذُ بِرِضاكَ مِنْ سَخَطِك، وَبِمعافاتِكَ مِنْ عُقوبَتِك، وَأَعوذُ بِكَ مِنْك، لا أُحْصي ثَناءً عَلَيْك، أَنْتَ كَما أَثْنَيْتَ عَلى نَفْسِك",
     "tr": "Allāhumma innī a`ūdhu biriḍāka min sakhaṭika, wa bimu`āfātika min `uqūbatika wa a`ūdhu bika minka lā uḥṣī thanā'an `alayka anta kamā athnayta `alā nafsika.",
-    "de": "O Allah, ich suche Zuflucht in Deinem Wohlgefallen vor Deinem Zorn und in Deiner Verschonung vor Deiner Strafe, und ich suche Zuflucht bei Dir vor Dir. Ich vermag Dein Lob nicht zu erfassen; Du bist so, wie Du Dich Selbst gelobt hast.",
+    "de": "O Allah, ich nehme Zuflucht bei Deinem Wohlgefallen vor Deinem Zorn und bei Deiner Verschonung vor Deiner Bestrafung, und ich nehme Zuflucht bei Dir vor Dir. Ich kann Dein Lob nicht erschöpfend aufzählen; Du bist so, wie Du Dich Selbst gelobt hast.",
     "rep": 1
    }
   ],
@@ -1021,7 +1103,8 @@
   "title_de": "In der Niederwerfung (Sudschūd)",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Deutsch (Prüfbericht 2, E9): Wortlaut wie Nr. 117 (gleicher arabischer Text)"
   ]
  },
  {
@@ -1043,8 +1126,10 @@
   "title_de": "Zwischen den beiden Niederwerfungen",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
-  ]
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Abu Dawud 1/231. See also Al-Albani, Sahih Ibn Majah 1/148."
  },
  {
   "n": 49,
@@ -1060,12 +1145,14 @@
   "kind": "dua",
   "tags": [
    "Gebet",
-   "Vergebung"
+   "Vergebung",
+   "Gesundheit"
   ],
   "title_de": "Zwischen den beiden Niederwerfungen",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Schlagwörter (W4): ergänzt „Gesundheit“"
   ]
  },
  {
@@ -1107,8 +1194,10 @@
   "title_de": "Bei der Niederwerfung wegen einer Koranrezitation",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
-  ]
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "At-Tirmidhi 2/473, and Al-Hakim who graded it authentic and Adh-Dhahabi agreed 1/219."
  },
  {
   "n": 52,
@@ -1130,8 +1219,10 @@
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
    "Teil 1: عَلَيْناوَعَلى → عَلَيْنا وَعَلى (fehlendes Leerzeichen)",
-   "Teil 1: عِبادِ للهِ → عِبادِ اللهِ (Alif fehlte; Umschrift „‘ibādillāhi“)"
-  ]
+   "Teil 1: عِبادِ للهِ → عِبادِ اللهِ (Alif fehlte; Umschrift „‘ibādillāhi“)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Al-Bukhari, Muslim 1/301. See also Al-Asqalani, Fathul-Bari 1/13"
  },
  {
   "n": 53,
@@ -1174,8 +1265,10 @@
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
-   "Teil 1: بارِكْتَ → بارَكْتَ (Kasra statt Fatha auf dem Ra („bārakta“))"
-  ]
+   "Teil 1: بارِكْتَ → بارَكْتَ (Kasra statt Fatha auf dem Ra („bārakta“))",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Al-Bukhari, from Al-Asqalani, Fathul-Bari 6/407, Muslim 1/306."
  },
  {
   "n": 55,
@@ -1183,28 +1276,7 @@
    {
     "ar": "اللّهُمَّ إِنِّي أَعوذُ بِكَ مِنْ عَذابِ القَبْر، وَمِنْ عَذابِ جَهَنَّم، وَمِنْ فِتْنَةِ المَحْيا وَالمَمات، وَمِنْ شَرِّ فِتْنَةِ المَسيحِ الدَّجّال",
     "tr": "Allāhumma ‘innī ‘a`ūdhu bika min `adhābi ‘l-qabri, wa min `adhābi jahannam, wa min fitnati ‘l-maḥyā wa ‘l-mamāti, wa min sharri fitnati ‘l-masīḥid-dajjāl.",
-    "de": "O Allah, ich suche Zuflucht bei Dir vor der Strafe des Grabes und vor der Strafe der Hölle und vor der Versuchung des Lebens und des Todes und vor dem Übel der Versuchung des falschen Messias (ad-Daddschāl).",
-    "rep": 1
-   }
-  ],
-  "note": "",
-  "kind": "dua",
-  "tags": [
-   "Gebet",
-   "Schutz"
-  ],
-  "title_de": "Nach dem letzten Taschahhud, vor dem Salām",
-  "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
-  ]
- },
- {
-  "n": 56,
-  "parts": [
-   {
-    "ar": "اللّهُمَّ إِنِّي أَعوذُ بِكَ مِنْ عَذابِ القَبْر، وَأَعوذُ بِكَ مِنْ فِتْنَةِ المَسيحِ الدَّجّال، وَأَعوذُ بِكَ مِنْ فِتْنَةِ المَحْيا وَالمَمات. اللّهُمَّ إِنِّي أَعوذُ بِكَ مِنَ المَأْثَمِ وَالمَغْرَم",
-    "tr": "Allāhumma 'innī ‘a`ūdhu bika min `adhābi ‘l-qabr, wa ‘a`ūdhu bika min fitnati ‘l-masīḥid-dajjāl, wa ‘a`ūdhu bika min fitnati ‘l-maḥyā wa ‘l-mamāt. Allāhumma ‘innī ‘a`ūdhu bika mina ‘l-m’athami wa ‘l-maghram.",
-    "de": "O Allah, ich suche Zuflucht bei Dir vor der Strafe des Grabes, und ich suche Zuflucht bei Dir vor der Versuchung des falschen Messias (ad-Daddschāl), ich suche Zuflucht bei Dir vor der Versuchung des Lebens und des Todes. O Allah, ich suche Zuflucht bei Dir vor der Sünde und vor der Verschuldung.",
+    "de": "O Allah, ich nehme Zuflucht bei Dir vor der Strafe des Grabes und vor der Strafe der Hölle und vor der Versuchung des Lebens und des Todes und vor dem Übel der Versuchung des falschen Messias (ad-Daddschāl).",
     "rep": 1
    }
   ],
@@ -1217,8 +1289,33 @@
   "title_de": "Nach dem letzten Taschahhud, vor dem Salām",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Terminologie (D): „ich suche Zuflucht“ → „ich nehme Zuflucht“"
+  ]
+ },
+ {
+  "n": 56,
+  "parts": [
+   {
+    "ar": "اللّهُمَّ إِنِّي أَعوذُ بِكَ مِنْ عَذابِ القَبْر، وَأَعوذُ بِكَ مِنْ فِتْنَةِ المَسيحِ الدَّجّال، وَأَعوذُ بِكَ مِنْ فِتْنَةِ المَحْيا وَالمَمات. اللّهُمَّ إِنِّي أَعوذُ بِكَ مِنَ المَأْثَمِ وَالمَغْرَم",
+    "tr": "Allāhumma 'innī ‘a`ūdhu bika min `adhābi ‘l-qabr, wa ‘a`ūdhu bika min fitnati ‘l-masīḥid-dajjāl, wa ‘a`ūdhu bika min fitnati ‘l-maḥyā wa ‘l-mamāt. Allāhumma ‘innī ‘a`ūdhu bika mina ‘l-m’athami wa ‘l-maghram.",
+    "de": "O Allah, ich nehme Zuflucht bei Dir vor der Strafe des Grabes, und ich nehme Zuflucht bei Dir vor der Versuchung des falschen Messias (ad-Daddschāl), ich nehme Zuflucht bei Dir vor der Versuchung des Lebens und des Todes. O Allah, ich nehme Zuflucht bei Dir vor der Sünde und vor der Verschuldung.",
+    "rep": 1
+   }
+  ],
+  "note": "",
+  "kind": "dua",
+  "tags": [
+   "Gebet",
+   "Schutz",
+   "Schwierigkeiten"
+  ],
+  "title_de": "Nach dem letzten Taschahhud, vor dem Salām",
+  "korrektur": [
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
    "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
-   "Teil 1: الدَّجّال، أَعوذُ → الدَّجّال، وَأَعوذُ („وَ“ fehlte; Umschrift „wa ‘a`ūdhu“, Zweitquelle ebenso)"
+   "Teil 1: الدَّجّال، أَعوذُ → الدَّجّال، وَأَعوذُ („وَ“ fehlte; Umschrift „wa ‘a`ūdhu“, Zweitquelle ebenso)",
+   "Schlagwörter (W4): ergänzt „Schwierigkeiten“",
+   "Terminologie (D): „ich suche Zuflucht“ → „ich nehme Zuflucht“"
   ]
  },
  {
@@ -1283,8 +1380,10 @@
   "title_de": "Nach dem letzten Taschahhud, vor dem Salām",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)"
-  ]
+   "Teil 1: Leerzeichen/Satzzeichen bereinigt (Leerzeichen vor Komma/Punkt entfernt, lateinisches Komma → „،“)",
+   "Quellenangabe (ref_fix): OCR-Fehler/Leerzeichen bereinigt"
+  ],
+  "ref_fix": "Abu Dawud 2/86, An-Nasa'i 3/53. See also Al-Albani Sahih Abu Dawud 1/284."
  },
  {
   "n": 60,
@@ -1292,7 +1391,7 @@
    {
     "ar": "اللّهُمَّ إِنِّي أَعوذُ بِكَ مِنَ البُخْل، وَأَعوذُ بِكَ مِنَ الجُبْن، وَأَعوذُ بِكَ مِنْ أَنْ أُرَدَّ إِلى أَرْذَلِ العُمُر، وَأَعوذُ بِكَ مِنْ فِتْنَةِ الدُّنْيا وَعَذابِ القَبْر",
     "tr": "Allāhumma 'innī ‘a`udhu bika mina ‘l-bukhl, wa ‘a`udhu bika mina ‘l-jubn, wa ‘a`udhu bika min ‘an ‘uradda ilā ‘ardhali ‘l-`umur, wa ‘a`udhu bika min fitnatid-dunyā wa `adhābi ‘l-qabr.",
-    "de": "O Allah, ich suche Zuflucht bei Dir vor dem Geiz, und ich suche Zuflucht bei Dir vor der Feigheit, und ich suche Zuflucht bei Dir davor, in das niedrigste (Greisen)alter zurückgebracht zu werden, und ich suche Zuflucht bei Dir vor der Versuchung des Diesseits und der Strafe des Grabes.",
+    "de": "O Allah, ich nehme Zuflucht bei Dir vor dem Geiz, und ich nehme Zuflucht bei Dir vor der Feigheit, und ich nehme Zuflucht bei Dir davor, in das niedrigste (Greisen)alter zurückgebracht zu werden, und ich nehme Zuflucht bei Dir vor der Versuchung des Diesseits und der Strafe des Grabes.",
     "rep": 1
    }
   ],
@@ -1305,7 +1404,8 @@
   "title_de": "Nach dem letzten Taschahhud, vor dem Salām",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: وَأََعوذُ → وَأَعوذُ (doppelte Fatha)"
+   "Teil 1: وَأََعوذُ → وَأَعوذُ (doppelte Fatha)",
+   "Terminologie (D): „ich suche Zuflucht“ → „ich nehme Zuflucht“"
   ]
  },
  {
@@ -1314,7 +1414,7 @@
    {
     "ar": "اللّهُمَّ إِنِّي أَسْأَلُكَ الجَنَّةَ وأَعوذُ بِكَ مِنَ النّار",
     "tr": "Allāhumma innī as'aluka ‘l-jannah wa a`ūdhu bika minan-nār.",
-    "de": "O Allah, ich bitte Dich um das Paradies, und ich suche Zuflucht bei Dir vor dem (Höllen)feuer.",
+    "de": "O Allah, ich bitte Dich um das Paradies, und ich nehme Zuflucht bei Dir vor dem (Höllen)feuer.",
     "rep": 1
    }
   ],
@@ -1327,7 +1427,8 @@
   "title_de": "Nach dem letzten Taschahhud, vor dem Salām",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: وأََعوذُ → وأَعوذُ (doppelte Fatha)"
+   "Teil 1: وأََعوذُ → وأَعوذُ (doppelte Fatha)",
+   "Terminologie (D): „ich suche Zuflucht“ → „ich nehme Zuflucht“"
   ]
  },
  {
@@ -1384,7 +1485,7 @@
    {
     "ar": "اللّهُمَّ إِنِّي أَسْأَلُكَ بِأَنَّ لَكَ الْحَمْدَ لا إِلهَ إِلاّ أَنْتَ وَحْدَكَ لا شَريكَ لَكَ المَنّانُ يا بَديعَ السَّمواتِ وَالأَرْضِ يا ذا الجَلالِ وَالإِكْرام يا حَيُّ يا قَيّومُ إِنِّي أَسْأَلُكَ الجَنَّةَ وَأَعوذُ بِكَ مِنَ النّار",
     "tr": "Allāhumma innī as'aluka bi'anna laka ‘l-ḥamd, lā ilāha illā ant, waḥdaka lā sharīka lak, al-Mannān, yā Badī`as-samāwāti wa ‘l-arḍ yā dha ‘l-Jalāli wa ‘l-'Ikrām, yā ḥayyu yā Qayyūm, innī as'aluka ‘l-jannah, wa a`ūdhu bika minan-nār.",
-    "de": "O Allah, ich bitte Dich – (bei dem,) dass Dir das Lob gehört; es gibt keinen Gott außer Dir allein, Du hast keinen Teilhaber; (Du bist) der Wohltäter (al-Mannān). O Schöpfer der Himmel und der Erde, o Besitzer der Erhabenheit und Ehre, o Lebendiger, o Beständiger: Ich bitte Dich um das Paradies, und ich suche Zuflucht bei Dir vor dem (Höllen)feuer.",
+    "de": "O Allah, ich bitte Dich – (bei dem,) dass Dir das Lob gehört; es gibt keinen Gott außer Dir allein, Du hast keinen Teilhaber; (Du bist) der Wohltäter (al-Mannān). O Schöpfer der Himmel und der Erde, o Besitzer der Erhabenheit und Ehre, o Lebendiger, o Beständiger: Ich bitte Dich um das Paradies, und ich nehme Zuflucht bei Dir vor dem (Höllen)feuer.",
     "rep": 1
    }
   ],
@@ -1397,7 +1498,8 @@
   "title_de": "Nach dem letzten Taschahhud, vor dem Salām",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 1: لَكَ الْحَمْدُ لا → لَكَ الْحَمْدَ لا (Nomen von „أَنَّ“ im Akkusativ; Zweitquelle ebenso)"
+   "Teil 1: لَكَ الْحَمْدُ لا → لَكَ الْحَمْدَ لا (Nomen von „أَنَّ“ im Akkusativ; Zweitquelle ebenso)",
+   "Terminologie (D): „ich suche Zuflucht“ → „ich nehme Zuflucht“"
   ]
  },
  {
@@ -1425,10 +1527,17 @@
   "n": 66,
   "parts": [
    {
-    "ar": "أَسْتَغْفِرُ الله ثَلاثاً",
+    "ar": "أَسْتَغْفِرُ الله",
     "tr": "Astaghfirullāh",
-    "de": "Ich bitte Allah um Vergebung. (dreimal)",
+    "de": "Ich bitte Allah um Vergebung.",
     "rep": 3
+   },
+   {
+    "ar": "ثَلاثاً",
+    "tr": "",
+    "de": "(dreimal)",
+    "rep": 0,
+    "hinweis": true
    },
    {
     "ar": "اللّهُمَّ أَنْتَ السَّلامُ وَمِنْكَ السَّلام تَبارَكْتَ يا ذا الجَلالِ وَالإِكْرام",
@@ -1446,7 +1555,8 @@
   "title_de": "Nach dem Salām (nach dem Gebet)",
   "korrektur": [
    "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
-   "Teil 2: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+   "Teil 2: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Struktur (W2): Zählwort „ثَلاثاً“ als Hinweis abgetrennt"
   ]
  },
  {
@@ -1455,7 +1565,7 @@
    {
     "ar": "لا إلهَ إلاّ اللّهُ وحدَهُ لا شريكَ لهُ لهُ المُلْكُ ولهُ الحَمْد وهوَ على كلّ شَيءٍ قَدير اللّهُمَّ لا مانِعَ لِما أَعْطَيْت وَلا مُعْطِيَ لِما مَنَعْت وَلا يَنْفَعُ ذا الجَدِّ مِنْكَ الجَد",
     "tr": "Lā 'ilāha 'illallāh, waḥdahu lā sharīka lah, lahu ‘l-mulku wa lahu ‘l-ḥamd, wa huwa `alā kulli shay'in qadīr, Allāhumma lā māni`a limā 'a`tayt, wa lā mu`tiya limā mana`t, wa lā yanfa`u dhal-jaddi minkal-jadd.",
-    "de": "Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber. Ihm gehört die Herrschaft, und Ihm gehört das Lob, und Er hat zu allem die Macht. O Allah, niemand kann vorenthalten, was Du gibst, und niemand kann geben, was Du vorenthältst, und keinem, der Reichtum (und Ansehen) besitzt, nützt sein Reichtum vor Dir.",
+    "de": "Es gibt keinen Gott außer Allah allein, Er hat keinen Teilhaber. Ihm gehört die Herrschaft und Ihm gehört das Lob, und Er hat zu allem die Macht. O Allah, niemand kann vorenthalten, was Du gibst, und niemand kann geben, was Du vorenthältst, und keinem, der Reichtum (und Ansehen) besitzt, nützt sein Reichtum vor Dir.",
     "rep": 1
    }
   ],
@@ -1468,7 +1578,8 @@
   "title_de": "Nach dem Salām (nach dem Gebet)",
   "zweifel": "Zweitquelle hisnmuslim.com hat nach „وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ“ zusätzlich „[ثلاثاً]“ (dreimal); in der Quelle (sunnah.com) fehlt diese Angabe. rep daher 1.",
   "korrektur": [
-   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)"
+   "Teil 1: Tatweel-Zeichen (ـ) entfernt (nur Darstellung, Text unverändert)",
+   "Terminologie (D): „Ihm gehört die Herrschaft und Ihm gehört das Lob“ (einheitlich)"
   ]
  }
 ]

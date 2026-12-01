@@ -749,6 +749,7 @@ TAKHRIJ_FIX = {
     ('b1375', 2769): 2869,       # Druckfehler 2769 statt 2869 (Kapitel „ʿArḍ maqʿad al-mayyit“)
     ('b1081', 694): 693,         # gemeint ist 693 (Anas, Reise nach Mekka)
     ('b1022', 1254): 'm1254b',   # Abdul-Baqi 1254 = Zaid ibn Arqam, bei sunnah.com 1254b
+    ('b3949', 1254): 'm1254b',
     ('b6243', 2657): 'm2658a',   # sunnah.com zählt verschoben: Abdul-Baqi 2657 (Anteil an Zinā) = „2658a“
     ('b1358', 2658): 'm2658b',   # Abdul-Baqi 2658 (Fiṭra) = sunnah.com „2658b–g“
     ('b5270', 1691): None,       # Māʿiz-Fassungen; Zuordnung zum Haupt 1691a (ʿUmars Predigt) falsch
@@ -860,15 +861,18 @@ _COMPANION_FATHER = {'الخطاب', 'عفان', 'سعد', 'عبد', 'مالك',
                      'الحارث'}
 EN_STOP = {'bin', 'ibn', 'abu', 'abi', 'al', 'the', 'and', 'of', 'narrated', 'that', 'from', 'his', 'her', 'father',
            'reported', 'it', 'is', 'on', 'authority', 'was', 'bint', 'mother', 'faithful', 'believers', 'wife', 'prophet',
-           'ra', 'ummul', 'as', 'said', 'heard', 'by', 'a', 'man', 'to', 'with', 'who', 'umm', 'abdullah', 'abdur',
-           'rahman', 'son', 'has', 'been', 'this', 'tradition', 'hadith', 'narrates', 'transmitted'}
+           'ra', 'ummul', 'as', 'heard', 'by', 'a', 'man', 'to', 'with', 'who', 'umm', 'son', 'has', 'been', 'this',
+           'tradition', 'hadith', 'narrates', 'transmitted', 'messenger', 'allah', 'allahs', 'apostle', 'when', 'while',
+           'used', 'were', 'went', 'came', 'asked', 'told', 'peace', 'upon', 'him', 'pbuh', 'saying', 'once', 'there',
+           'one', 'day', 'have', 'had', 'they', 'them', 'for', 'not', 'which', 'what', 'will', 'you', 'your', 'are',
+           'but', 'then', 'should', 'would', 'any', 'all', 'some', 'people', 'person', 'during', 'time', 'about', 'be'}
 
 
 def _companions(e):
     w = e['t'].split()
     k = len(w) - len(e['_mw'])
     out = set()
-    for i in range(max(0, k - 8), min(len(w), k + 12)):
+    for i in range(max(0, k - 12), min(len(w), k + 25)):
         x = w[i]
         x2 = x[1:] if x.startswith('و') and x[1:] in COMPANION else x
         if x2 not in COMPANION:
@@ -888,7 +892,7 @@ def _en_names(e):
     en = e.get('en') or ''
     m = (re.match(r"\s*(?:And narrated|Narrated|Narrates)\s+([^:]{1,90}):", en)
          or re.match(r"\s*([^:]{1,90}?)\s+(?:reported|narrated)", en))
-    head = m.group(1) if m else en[:60]
+    head = (m.group(1) + ' ' if m else '') + ' '.join(en.split()[:25])   # Kopf + Anfang (Rahmenerzählung)
     toks = {re.sub(r'[^a-z]', '', t.lower()) for t in re.split(r'[\s\-]+', head.replace('`', '').replace("'", ''))}
     fix = {'hurayra': 'huraira', 'hurayrah': 'huraira', 'aishah': 'aisha'}
     return {fix.get(t, t) for t in toks if len(t) > 2 and t not in EN_STOP}
@@ -1471,7 +1475,12 @@ def main():
         'muslim_1824': 'Die Nummer 1824 ist bei Abdul-Baqi nicht vergeben: an dieser Stelle (Buch 33) stehen nur '
                        'Wiederholungen früherer Hadithe, die ihre alten Nummern (1652, 1733) behalten. So auch in '
                        'Hauptquelle und sunnah.com-Fassung.',
-        'muslim_2483': 'sunnah.com führt 2483 als „2383“ (Tippfehler); korrigiert, siehe n_note.'}}
+        'muslim_2483': 'sunnah.com führt 2483 als „2383“ (Tippfehler); korrigiert, siehe n_note.',
+        'bukhari_896': 'Der Satz „حق على كل مسلم أن يغتسل …“ steht im Eintrag „896, 897“ doppelt (nach einem '
+                       'Tabulator). Die sunnah.com-Fassung hat ihn ebenfalls doppelt; 896 und 897 sind dort '
+                       'zusammengefasst. Unverändert gelassen.',
+        'muqaddima_englisch': 'Bei Muqaddima 36, 76, 81, 84, 92 ist das Englisch in der Quelle unvollständig; leer '
+                              'gelassen, en_note gesetzt.'}}
     maic = load_maic(os.path.join(a.src2, 'allhadith_bm.json'))
     colls, rowsd, metas = {}, {}, {}
     for coll in ('bukhari', 'muslim'):

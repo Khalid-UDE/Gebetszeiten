@@ -706,7 +706,7 @@
    },
    {
     "ar": "أَحْسِبُ فُلاَناً وَاللَّهُ حَسِيبُهُ، وَلاَ أُزَكِّي عَلَى اللَّهِ أَحَداً، أَحْسِبُهُ – إِنْ كَانَ يَعْلَمُ ذَاكَ – كَذَا وَكَذَا",
-    "tr": "Aḥsibu fulānan wallāhu ḥasībuh wa lā uzakkī `alallāhi aḥada.",
+    "tr": "Aḥsibu fulānan wallāhu ḥasībuh wa lā uzakkī `alallāhi aḥada, aḥsibuhu – in kāna ya`lamu dhāka – kadhā wa kadhā.",
     "de": "Ich halte den Soundso für (so), und Allah ist es, Der ihn (richtig) beurteilt, und ich erkläre vor Allah niemanden für rein. Ich halte ihn – wenn er das (von ihm) weiß – für so und so.",
     "rep": 1
    }
@@ -719,7 +719,8 @@
   ],
   "title_de": "Wie ein Muslim einen anderen lobt",
   "korrektur": [
-   "Struktur (W2, gleiches Prinzip wie die Liste des Prüfberichts): Überlieferungs-/Anweisungstext als Hinweis (rep 0) abgetrennt"
+   "Struktur (W2, gleiches Prinzip wie die Liste des Prüfberichts): Überlieferungs-/Anweisungstext als Hinweis (rep 0) abgetrennt",
+   "Umschrift um den Schluss ergänzt (أحسبه – إن كان يعلم ذاك – كذا وكذا)."
   ]
  },
  {

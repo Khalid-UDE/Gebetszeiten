@@ -1,5 +1,7 @@
 // Tab „Lernen“ – Bereich Duas: schlaue Suche, Themen, Lernansicht, „auswendig gelernt“.
 import { ICON } from "./icons.js";
+import { logOnce } from "./activity.js";
+import { lt, learnLang, topicName, TOPIC_NAMES, TOPIC_SYN } from "./learn-i18n.js";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -39,20 +41,28 @@ const SYNONYMS = {
   "Gedenken (Dhikr)": ["dhikr", "gedenken", "tasbih", "subhanallah", "allahu akbar"],
   "Alltag": ["alltag", "markt", "arbeit", "wissen", "lernen", "entscheidung", "istikhara"]
 };
-const norm = s => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss");
+// Kleinbuchstaben ohne Akzente (auch tr ı, bs đ, arabische Vokal-/Hamza-Zeichen), damit Suchwörter ohne Sonderzeichen passen
+const norm = s => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ\u064B-\u065F\u0670\u0640]/g, "").replace(/ß/g, "ss").replace(/ı/g, "i").replace(/đ/g, "dj");
 
 // Treffer bewerten: Thema (über Synonyme) zählt stark, Text zählt schwächer
-export function search(items, query) {
+// lang: Suchwörter und Themen-Namen dieser Sprache zusätzlich zu den deutschen verstehen
+export function search(items, query, lang = learnLang()) {
   const q = norm(query).trim();
   if (!q) return { items, topics: [] };
   const words = q.split(/\s+/);
-  const topics = Object.entries(SYNONYMS).filter(([t, ws]) => norm(t).includes(q) || words.some(w => w.length > 2 && ws.some(x => norm(x).startsWith(w) || w.startsWith(norm(x))))).map(([t]) => t);
+  // arabischer Artikel: „المرض“ → auch „مرض“
+  const tw = words.flatMap(w => /^ال./.test(w) && w.length > 4 ? [w, w.slice(2)] : [w]);
+  const names = TOPIC_NAMES[lang] || {}, extra = TOPIC_SYN[lang] || {};
+  const topicSyn = Object.fromEntries([...new Set([...Object.keys(SYNONYMS), ...Object.keys(extra)])].map(t => [t, [...(SYNONYMS[t] || []), ...(extra[t] || [])]]));
+  const topics = Object.entries(topicSyn).filter(([t, ws]) => norm(t).includes(q) || (names[t] && norm(names[t]).includes(q)) ||
+    tw.some(w => w.length > 2 && ws.some(x => norm(x).startsWith(w) || w.startsWith(norm(x))))).map(([t]) => t);
   const scored = items.map(it => {
     let sc = 0;
     if (it.tags.some(t => topics.includes(t))) sc += 10;
-    const text = norm([it.title || "", it.note, ...(it.parts || []).map(p => `${p.de} ${p.tr}`)].join(" "));
+    const text = norm([it.title || "", it.note, it.alsoText || "", ...(it.parts || []).map(p => `${p.de} ${p.tr}`)].join(" "));
     for (const w of words) if (w.length > 1 && text.includes(w)) sc += 3;
     if (it.ref && norm(it.ref).includes(q)) sc += 2;
+    if (/^\d+$/.test(q) && [it.n, ...(it.also || []).map(a => a.n)].map(String).includes(q)) sc += 20; // Nummer in Hisnul Muslim
     return [sc, it];
   }).filter(([sc]) => sc > 0).sort((a, b) => b[0] - a[0]);
   return { items: scored.map(x => x[1]), topics };
@@ -69,7 +79,7 @@ export function audioList(it, reciter) {
   return (it.parts || []).filter(p => p.key).map(p => { const [s, a] = p.key.split(":"); return `https://everyayah.com/data/${folder}/${pad(s)}${pad(a)}.mp3`; });
 }
 
-export function initDuas({ store, save, beforePlay = () => {} }) {
+export function initDuas({ store, save, beforePlay = () => {}, onActivity = () => {} }) {
   const au = $("dAudio");
   let queue = [], qi = 0, loops = 0, loopsWanted = 1, current = null, queueId = null;
   function playList(list, times) {
@@ -85,11 +95,13 @@ export function initDuas({ store, save, beforePlay = () => {} }) {
     renderAudio();
   });
   for (const ev of ["play", "pause"]) au.addEventListener(ev, () => renderAudio());
-  au.addEventListener("error", () => { const b = $("dPlay"); if (b) b.textContent = "Aufnahme nicht verfügbar"; });
+  au.addEventListener("error", () => { const b = $("dPlay"); if (b) b.textContent = lt("dNoAudio"); });
   function renderAudio() {
     const b = $("dPlay");
-    if (b && b.dataset.st !== String(au.paused)) b.dataset.st = String(au.paused), b.innerHTML = au.paused ? `${ICON.playSm}<span>Vorlesen</span>` : `${ICON.pauseSm}<span>Pause</span>`;
+    const st = `${au.paused}:${learnLang()}`;
+    if (b && b.dataset.st !== st) b.dataset.st = st, b.innerHTML = au.paused ? `${ICON.playSm}<span>${lt("dPlay")}</span>` : `${ICON.pauseSm}<span>${lt("qPause")}</span>`;
   }
+  let chapName = {};
   let data = null, all = [], view = { list: [], idx: -1 }, hide = false, topic = "";
   const q = () => { const st = store(); st.duas ||= { learned: {} }; return st.duas; };
 
@@ -97,11 +109,17 @@ export function initDuas({ store, save, beforePlay = () => {} }) {
     if (data) return;
     data = await fetch("data/duas/duas.json").then(r => r.json());
     const chap = Object.fromEntries(data.hisn.chapters.map(c => [c.c, c.de]));
+    chapName = chap;
     all = [
-      ...data.hisn.items.map(it => ({ ...it, title: chap[it.c] || "", group: chap[it.c] || "" })),
-      ...data.quran.map(it => ({ ...it, group: "Aus dem Koran" }))
+      ...data.hisn.items.map(it => ({ ...it, title: chap[it.c] || "", group: chap[it.c] || "",
+        alsoText: (it.also || []).map(a => `${chap[a.c] || ""} ${a.note}`).join(" ") })),
+      ...data.quran.map(it => ({ ...it, group: "" }))
     ];
-    $("dCredits").textContent = data.credits;
+    // zusammengeführte Einträge: „auswendig“ vom zweiten Anlass übernehmen
+    const L = q().learned;
+    for (const it of data.hisn.items) for (const a of it.also || []) if (L[`h${a.n}`]) { L[it.id] ||= L[`h${a.n}`]; delete L[`h${a.n}`]; save(); }
+    // Koran-Dua 2:201 steht jetzt nur noch in Hisnul Muslim Nr. 235 (gleicher Dua-Wortlaut)
+    if (L["q2-201"]) { L.h235 ||= L["q2-201"]; delete L["q2-201"]; save(); }
     render();
   }
 
@@ -109,30 +127,37 @@ export function initDuas({ store, save, beforePlay = () => {} }) {
     const learned = q().learned[it.id];
     const p = it.parts?.find(x => !x.hinweis);
     return `<li><button type="button" class="dcard" data-dua="${esc(it.id)}">
-      <span class="dtitle">${esc(it.title)}${learned ? ' <span class="dbadge">auswendig</span>' : ""}</span>
+      <span class="dtitle">${esc(it.title)}${learned ? ` <span class="dbadge">${esc(lt("dBadge"))}</span>` : ""}</span>
       ${p ? `<span class="dar" lang="ar" dir="rtl">${esc(p.ar.length > 90 ? p.ar.slice(0, 90) + " …" : p.ar)}</span>` : ""}
       <span class="dsub">${esc(p ? p.de.slice(0, 110) + (p.de.length > 110 ? " …" : "") : it.note.slice(0, 110))}</span>
-      <span class="dref">${esc(it.src === "quran" ? it.ref : `Hisnul Muslim ${it.n}`)}</span>
+      <span class="dref">${esc(it.src === "quran" ? it.ref : `Hisnul Muslim ${[it.n, ...(it.also || []).map(a => a.n)].join(" · ")}`)}</span>
     </button></li>`;
   }
 
   function render() {
     if (!data) return;
     const query = $("dSearch").value;
-    $("dTopics").innerHTML = TOPICS.map(t => `<button type="button" class="chip mini" data-topic="${esc(t)}" aria-pressed="${t === topic}">${esc(t)}</button>`).join("");
+    // Quellenangabe: Deutsch wie in den Daten, sonst übersetzt
+    $("dCredits").textContent = learnLang() === "de" ? data.credits : lt("dCredits");
+    $("dTopics").innerHTML = TOPICS.map(t => `<button type="button" class="chip mini" data-topic="${esc(t)}" aria-pressed="${t === topic}">${esc(topicName(t))}</button>`).join("");
     let list = all.filter(it => it.kind !== "info" || query || topic);
     if (topic) list = list.filter(it => it.tags.includes(topic));
     const res = search(list, query);
     view.list = res.items;
-    const learnedCount = Object.keys(q().learned).length;
-    $("dCount").textContent = `${learnedCount} von ${all.filter(i => i.kind !== "info").length} auswendig`;
-    $("dHint").textContent = query ? `${res.items.length} Treffer${res.topics.length ? ` · Themen: ${res.topics.join(", ")}` : ""}` : topic ? `${res.items.length} Duas zum Thema „${topic}“` : "";
+    const learnedCount = all.filter(i => i.kind !== "info" && q().learned[i.id]).length;
+    $("dCount").textContent = lt("duasLearned", { n: learnedCount, t: all.filter(i => i.kind !== "info").length });
+    $("dHint").textContent = query ? `${lt("hHits", { n: res.items.length })}${res.topics.length ? ` · ${lt("dTopicsHit", { list: res.topics.map(topicName).join(", ") })}` : ""}`
+      : topic ? lt("dTopicCount", { n: res.items.length, t: topicName(topic) }) : "";
     if (query || topic) {
-      $("dList").innerHTML = res.items.slice(0, 80).map(card).join("") || `<li class="empty">Nichts gefunden – anderes Wort oder Thema versuchen</li>`;
+      $("dList").innerHTML = res.items.slice(0, 80).map(card).join("") || `<li class="empty">${lt("dNoHits")}</li>`;
     } else {
       // ohne Suche: nach Kapiteln gruppiert
-      const groups = [];
-      for (const it of res.items) { const g = groups.at(-1); if (g && g.name === it.group) g.items.push(it); else groups.push({ name: it.group, items: [it] }); }
+      // gleicher Text an mehreren Stellen (it.also): ein Eintrag, aber unter jedem Anlass aufgeführt
+      const groups = [], byC = new Map();
+      const add = (key, name, it) => { let g = byC.get(key); if (!g) { g = { name, items: [], c: key === "q" ? Infinity : key }; byC.set(key, g); groups.push(g); } g.items.push(it); };
+      for (const it of res.items) add(it.src === "hisn" ? it.c : "q", it.src === "hisn" ? it.group : lt("dFromQuran"), it);
+      for (const it of res.items) for (const a of it.also || []) add(a.c, chapName[a.c] || "", it);
+      groups.sort((a, b) => (a.c === b.c ? 0 : a.c < b.c ? -1 : 1)); // nach Kapitel-Nr. (nicht nach dem Kapitel des ersten Eintrags), Koran zuletzt
       $("dList").innerHTML = groups.map(g => `<li class="dgroup"><details><summary>${esc(g.name)} <span class="muted small">${g.items.length}</span></summary><ul class="dsublist">${g.items.map(card).join("")}</ul></details></li>`).join("");
     }
   }
@@ -144,41 +169,44 @@ export function initDuas({ store, save, beforePlay = () => {} }) {
     showDetail(i >= 0 ? view.list[i] : all.find(x => x.id === id));
   }
 
-  function showDetail(it) {
+  let shownItem = null;
+  function showDetail(it, scroll = true) {
     if (!it) return;
     $("dHome").hidden = true; $("dDetail").hidden = false;
     const learned = Boolean(q().learned[it.id]);
     $("dDetail").innerHTML = `
-      <button type="button" class="btn link qback" data-dback>‹ Alle Duas</button>
-      <div><h2 class="dhead">${esc(it.title)}</h2><span class="small muted">${esc(it.src === "quran" ? "Aus dem Koran" : `Hisnul Muslim · Nr. ${it.n}`)}</span></div>
+      <button type="button" class="btn link qback" data-dback>${lt("dBack")}</button>
+      <div><h2 class="dhead">${esc(it.title)}</h2><span class="small muted">${esc(it.src === "quran" ? lt("dFromQuran") : lt("dHisnNr", { list: [it.n, ...(it.also || []).map(a => a.n)].join(` ${lt("dAnd")} `) }))}</span></div>
       ${it.note ? `<p class="hint small">${esc(it.note)}</p>` : ""}
+      ${(it.also || []).map(a => `<p class="hint small">${esc(lt("dAlso", { c: chapName[a.c] || "", n: a.n }))}${a.note ? ` – ${esc(a.note)}` : ""}</p>`).join("")}
       ${(it.parts || []).map(p => p.hinweis ? `<p class="hint small">${esc(p.de)}</p>` : `<section class="panel dpart${hide ? " dhide" : ""}">
         <p class="dar big" lang="ar" dir="rtl">${esc(p.ar)}</p>
-        ${p.rep > 1 ? `<span class="dbadge">${p.rep}× sprechen</span>` : ""}
-        <div class="dfield dtr"><span class="t">Umschrift</span><p>${esc(p.tr || "–")}</p></div>
-        <div class="dfield"><span class="t">Bedeutung</span><p>${esc(p.de)}</p></div>
-        ${p.key ? `<span class="small muted">Koran ${esc(p.key)}</span>` : ""}
+        ${p.rep > 1 ? `<span class="dbadge">${esc(lt("dRepSay", { n: p.rep }))}</span>` : ""}
+        <div class="dfield dtr"><span class="t">${lt("dTr")}</span><p>${esc(p.tr || "–")}</p></div>
+        <div class="dfield"><span class="t">${lt("dMeaning")}</span><p>${esc(p.de)}</p></div>
+        ${p.key ? `<span class="small muted">${esc(lt("quranRef", { k: p.key }))}</span>` : ""}
       </section>`).join("")}
-      <p class="small muted">Quelle: ${esc(it.ref || "–")}${it.src === "hisn" ? " · Deutsch: eigene Übersetzung aus dem Arabischen" : " · Deutsch: Bubenheim/Elyas"}</p>
+      <p class="small muted">${esc(lt("dSource", { s: it.ref || "–" }))}${(it.also || []).filter(a => a.ref && a.ref !== it.ref).map(a => ` · ${esc(lt("dNr", { n: a.n }))}: ${esc(a.ref)}`).join("")} · ${esc(lt(it.src === "hisn" ? "dDeOwn" : "deBub"))}</p>
       ${audioList(it, store().quran?.reciter).length ? `<div class="daudio">
-        <button type="button" class="btn primary" id="dPlay">${ICON.playSm}<span>Vorlesen</span></button>
-        <div class="chips" role="group" aria-label="Wiederholen">${[[1, "1×"], [3, "3×"], [0, "∞"]].map(([n, l]) =>
+        <button type="button" class="btn primary" id="dPlay">${ICON.playSm}<span>${lt("dPlay")}</span></button>
+        <div class="chips" role="group" aria-label="${esc(lt("dRepeat"))}">${[[1, "1×"], [3, "3×"], [0, "∞"]].map(([n, l]) =>
           `<button type="button" class="chip mini" data-dloop="${n}" aria-pressed="${loopsWanted === n}">${l}</button>`).join("")}</div>
-        <span class="small muted">${it.src === "hisn" ? "Gelesen von Hamad Ad-Duraihim (hisnmuslim.com)" : "Rezitation: dein gewählter Rezitator"}</span>
+        <span class="small muted">${lt(it.src === "hisn" ? "dReader" : "dRecitation")}</span>
         ${it.audio_note ? `<span class="small muted">${esc(it.audio_note)}</span>` : ""}
       </div>` : ""}
       <div class="dlearn">
-        <label class="dtoggle"><input type="checkbox" id="dHide" ${hide ? "checked" : ""}> Üben: Arabisch und Umschrift verdecken</label>
-        <button type="button" class="btn ${learned ? "outline" : "primary"}" data-dlearned="${esc(it.id)}">${learned ? "✓ Auswendig gelernt" : "Auswendig gelernt"}</button>
+        <label class="dtoggle"><input type="checkbox" id="dHide" ${hide ? "checked" : ""}> ${lt("dHide")}</label>
+        <button type="button" class="btn ${learned ? "outline" : "primary"}" data-dlearned="${esc(it.id)}">${learned ? `✓ ${lt("dLearned")}` : lt("dLearned")}</button>
       </div>
       <div class="dnav">
-        <button type="button" class="btn link" data-dprev ${view.idx <= 0 ? "disabled" : ""}>‹ Vorherige</button>
-        <button type="button" class="btn link" data-dnext ${view.idx >= view.list.length - 1 ? "disabled" : ""}>Nächste ›</button>
+        <button type="button" class="btn link" data-dprev ${view.idx <= 0 ? "disabled" : ""}>${lt("dPrev")}</button>
+        <button type="button" class="btn link" data-dnext ${view.idx >= view.list.length - 1 ? "disabled" : ""}>${lt("dNext")}</button>
       </div>`;
     $("dHide").onchange = e => { hide = e.target.checked; showDetail(it); };
     if (current !== it.id) { au.pause(); current = it.id; }
+    shownItem = it;
     renderAudio();
-    window.scrollTo(0, 0);
+    if (scroll) window.scrollTo(0, 0);
   }
 
   function back() { au.pause(); $("dDetail").hidden = true; $("dHome").hidden = false; render(); }
@@ -197,6 +225,7 @@ export function initDuas({ store, save, beforePlay = () => {} }) {
       // nur fortsetzen, wenn die geladene Aufnahme wirklich zu dieser Dua gehört
       if (queue.length && queueId === it.id && au.currentTime > 0 && !au.ended) return au.play().catch(() => {});
       current = it.id;
+      logOnce(store(), "d", it.id); save(); onActivity(); // Vorlesen/Üben zählt als „Dua geübt“
       return playList(audioList(it, store().quran?.reciter), loopsWanted);
     }
     if (b.dataset.dloop !== undefined) {
@@ -206,12 +235,19 @@ export function initDuas({ store, save, beforePlay = () => {} }) {
     }
     if (b.dataset.dlearned) {
       const id = b.dataset.dlearned, l = q().learned;
-      if (l[id]) delete l[id]; else l[id] = Date.now();
+      if (l[id]) delete l[id]; else { l[id] = Date.now(); logOnce(store(), "d", id); onActivity(); }
       save();
       return showDetail(view.list[view.idx] || all.find(x => x.id === id));
     }
   });
   $("dSearch").addEventListener("input", () => { topic = ""; render(); });
 
-  return { shown: () => load().catch(() => { $("dList").innerHTML = `<li class="empty">Duas konnten nicht geladen werden</li>`; }) };
+  // Sprache gewechselt: offene Ansicht neu zeichnen (ohne zu scrollen)
+  function relang() {
+    if (!data) return;
+    if (!$("dDetail").hidden && shownItem) showDetail(shownItem, false); else render();
+  }
+
+  return { relang, counts: async () => { await load(); return { n: all.filter(i => i.kind !== "info" && q().learned[i.id]).length, t: all.filter(i => i.kind !== "info").length }; },
+    shown: () => load().catch(() => { $("dList").innerHTML = `<li class="empty">${lt("dLoadErr")}</li>`; }) };
 }

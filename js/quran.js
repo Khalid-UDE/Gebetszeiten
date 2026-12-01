@@ -8,6 +8,8 @@
 // Der Stand merkt sich nur die Stelle, nie den Rezitator: weiter geht es immer mit dem gewählten.
 // Eine Sure, die bis zum Ende gehört wurde, wird als „gehört“ abgehakt (von Hand änderbar).
 
+import { lt } from "./learn-i18n.js";
+
 // Mitlesen läuft bei allen Vers für Vers (exakt berechnete Versgrenzen, siehe tools/build_verses.py)
 export const RECITERS = [
   { id: "yasser", name: "Yasser Al-Dosari" },
@@ -60,7 +62,8 @@ export function locate(timing, ms) {
 // Startzeit eines Verses in Sekunden. Vers 1 beginnt bei 0, damit die Basmala mitläuft.
 export const verseStart = (timing, a) => (a <= 1 ? 0 : timing.v[a - 1][0] / 1000);
 
-export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSession = () => {}, onError = () => {} }) {
+export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSession = () => {}, onError = () => {}, onVerseDone = () => {} }) {
+  // onVerseDone(mode, s, a): Vers bis zum Ende gehört (beim Lernen: alle Wiederholungen) – nicht bei Sprüngen
   // store(): liefert das gespeicherte Objekt (wird direkt verändert) · store.save(): sichert es
   const s = {
     session: null, timing: null, loading: false, token: 0, want: false, sleepAt: 0, sleepTimer: 0, repLeft: 0, edgeTimer: 0,
@@ -98,7 +101,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     let timing;
     try { timing = await loadTiming(reciter, surah); }
     catch (e) {
-      if (token === s.token) { s.loading = false; s.want = false; emit(); onError("Daten konnten nicht geladen werden"); }
+      if (token === s.token) { s.loading = false; s.want = false; emit(); onError(lt("qErrData")); }
       return false;
     }
     if (token !== s.token) return true; // inzwischen etwas anderes gewählt
@@ -124,7 +127,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
         audio.src = prev.src;
         if (await whenReady()) seekTo(prev.time, s.session.a);
       }
-      emit(); onError("Aufnahme konnte nicht geladen werden"); return false;
+      emit(); onError(lt("qErrAudio")); return false;
     }
     onError(null);
     seekTo(verseStart(timing, s.session.a), s.session.a);
@@ -175,6 +178,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
       }
     }
     if (pos.v >= 0 && vIdx + 1 !== ses.a) {
+      if (vIdx === ses.a) onVerseDone(ses.mode, ses.s, ses.a); // regulär in den nächsten Vers übergegangen
       ses.a = vIdx + 1;
       s.repLeft = repeatCount() - 1;
       remember();
@@ -211,10 +215,12 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
         seekTo(verseStart(s.timing, ses.a), ses.a);
         return audio.play().catch(() => {});
       }
+      onVerseDone(ses.mode, ses.s, ses.a); // letzter Vers fertig gelernt
       if (q().repSurah) return open("learn", ses.s, 1);
       emit();
       return;
     }
+    onVerseDone(ses.mode, ses.s, ses.a); // letzter Vers der Sure gehört
     // Hören: Sure abhaken; beim Weiterhören geht es mit der nächsten Sure weiter
     (q().heard ||= {})[ses.s] = Date.now();
     store.save();

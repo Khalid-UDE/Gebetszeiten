@@ -100,33 +100,54 @@ def align_everyayah(A, ayahs, prior):
 
 
 _mms = None
-def mms_word_spans(A, verses_words):
+def mms_word_spans(A, verses_words, bounds=None, seg=30, ov=3):
     """Unabhängige Gegenprobe: bekannter Text wird per MMS-Forced-Alignment an A angelegt.
-    Liefert je Vers (erstes Wort Beginn, letztes Wort Ende) in Sekunden."""
+    Liefert je Vers (erstes Wort Beginn, letztes Wort Ende) in Sekunden.
+    bounds (Sekunden, grobe Versgrenzen der Quelle): lange Suren abschnittsweise ausrichten
+    (je seg Verse, Überlappung ov Verse, nur innere Verse übernehmen) – ganze Suren am Stück
+    bringen das Alignment an Speichergrenzen (Absturz)."""
     global _mms
     import torch, torchaudio, uroman as ur
     if _mms is None:
         b = torchaudio.pipelines.MMS_FA
         _mms = (b.get_model(with_star=False), b.get_tokenizer(), b.get_aligner(), ur.Uroman())
     model, tok, aligner, U = _mms
-    words, owner = [], []
-    for vi, ws in enumerate(verses_words):
-        for w in ws:
-            t = re.sub(r"[^a-z']", "", U.romanize_string(w).lower())
-            if t:
-                words.append(t); owner.append(vi)
+    rom = [[t for t in (re.sub(r"[^a-z']", "", U.romanize_string(w).lower()) for w in ws) if t] for ws in verses_words]
     wav16 = np.interp(np.arange(0, len(A) * 2) / 2, np.arange(len(A)), A).astype(np.float32)  # 8k → 16k
-    spans_all = []
-    step = 16000 * 30  # in 30-s-Blöcken, damit der Speicher reicht (ganze Suren bräuchten viele GB)
+    step = 16000 * 30  # in 30-s-Blöcken, damit der Speicher reicht
     with torch.inference_mode():
         em = torch.cat([model(torch.from_numpy(wav16[i:i + step]).unsqueeze(0))[0][0] for i in range(0, len(wav16), step)])
-    spans = aligner(em, tok(words))
-    ratio = len(wav16) / em.shape[0] / 16000
+    ratio = len(wav16) / em.shape[0] / 16000  # Sekunden je Frame
+    n = len(verses_words)
     res = [[None, None] for _ in verses_words]
-    for vi, sp in zip(owner, spans):
-        a, b = sp[0].start * ratio, sp[-1].end * ratio
-        if res[vi][0] is None: res[vi][0] = a
-        res[vi][1] = b
+
+    def run(k0, k1, f0, f1, keep):
+        words, owner = [], []
+        for vi in range(k0, k1):
+            for t in rom[vi]:
+                words.append(t); owner.append(vi)
+        if not words:
+            return
+        spans = aligner(em[f0:f1], tok(words))
+        for vi, sp in zip(owner, spans):
+            if not keep(vi):
+                continue
+            a, b = (sp[0].start + f0) * ratio, (sp[-1].end + f0) * ratio
+            if res[vi][0] is None or vi not in seen: res[vi][0] = a; seen.add(vi)
+            res[vi][1] = b
+    seen = set()
+    if bounds is None or n <= seg:
+        run(0, n, 0, em.shape[0], lambda vi: True)
+        return res
+    k = 0
+    while k < n:
+        k1 = min(n, k + seg)
+        a = 0.0 if k == 0 else max(0.0, bounds[k][0] - 0.6)
+        b = len(A) / SR if k1 == n else min(len(A) / SR, bounds[k1 - 1][1] + 0.6)  # letzter Abschnitt bis Dateiende
+        lo = k if k == 0 else k + ov
+        hi = k1 if k1 == n else k1 - ov
+        run(k, k1, int(a / ratio), min(em.shape[0], int(b / ratio) + 1), lambda vi, lo=lo, hi=hi: lo <= vi < hi)
+        k = n if k1 == n else k1 - 2 * ov
     return res
 
 
@@ -166,7 +187,8 @@ def build(reciter, n, verses_words, outdir, use_mms):
         # Basmala (vor jeder Sure außer 1 und 9) mit anlegen, damit Vers 1 nicht auf sie rutscht
         BASM = ["بِسْمِ", "ٱللَّهِ", "ٱلرَّحْمَـٰنِ", "ٱلرَّحِيمِ"]
         pre = [BASM] if n not in (1, 9) else []
-        mm = mms_word_spans(A, pre + verses_words)[len(pre):] if use_mms else None
+        bnds = ([(0.0, prior[0][0] / 1000)] if pre else []) + [(a / 1000, b / 1000) for a, b in prior]
+        mm = mms_word_spans(A, pre + verses_words, bnds)[len(pre):] if use_mms else None
         for k, (a, b) in enumerate(prior):
             ok = a < b <= dur + 500
             if ok and mm:

@@ -207,6 +207,11 @@ ul.times{list-style:none;margin:0;padding:2px 6px 4px 16px}
 .chip.mini{min-height:32px;padding:4px 10px;font-size:12.5px}
 body.has-qbar main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px + var(--qbar-h,90px))}
 [dir="rtl"] .qstat .lbl,[dir="rtl"] .qv .qar{letter-spacing:0}
+/* RTL: Wiedergabe-Tasten bleiben wie üblich links→rechts (zurück · Play · weiter), Titel bleibt rechtsbündig */
+[dir="rtl"] .qplayer-row,[dir="rtl"] .qlearn-ctrl{direction:ltr}
+[dir="rtl"] .qpinfo{direction:rtl}
+/* RTL: deutsche/lateinische Inhalte (Übersetzung, Umschrift, Titel) in eigener Leserichtung – Satzzeichen am richtigen Ende */
+[dir="rtl"] :is(.qde,.qtr,.wde,.dfield p,.dtitle,.dsub,.dhead,.wsrc li,#wDetail > p,#wIntro,.wwhy){unicode-bidi:plaintext}
 .qpplay span{display:grid}
 @media (max-width:360px){.qpbtn{width:32px}.qsleep span{display:none}.qpinfo strong{font-size:13.5px}}
 
@@ -257,3 +262,60 @@ body.has-qbar main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px + 
 .qtext.learning .qv.now{opacity:1;background:var(--soft);border-radius:10px;padding-inline:8px}
 .qv.now .w{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.qtext.learning .qv{transition:none}}
+
+/* Bereiche des Lernen-Tabs */
+.segnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+.segnav::-webkit-scrollbar{display:none}
+.segnav .chip{flex:none}
+/* Heute */
+.tstreak{padding:14px 16px;gap:6px}
+.tstreak .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;opacity:.9}
+.tstreak strong{font-family:var(--display);font-size:22px;line-height:1.2}
+.tweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:4px}
+.tday{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;opacity:.9}
+.tday i{width:22px;height:22px;border-radius:11px;border:2px solid rgba(255,255,255,.6);display:block}
+.tday.done i{background:var(--oncard);border-color:var(--oncard)}
+.tday.today i{box-shadow:0 0 0 2px var(--gold)}
+.tday.future{opacity:.45}
+.tgoals,.tcards{list-style:none;margin:0;padding:6px 16px 12px;display:flex;flex-direction:column;gap:12px}
+.tgoal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.tgoal.reached .tgoal-top span::after{content:" ✓";color:var(--accent);font-weight:700}
+.tgoal.reached .qbar-track div{background:var(--gold)}
+.tgoal.off{opacity:.55}
+.tcards{gap:0;padding-top:0}
+.tcard{width:100%;display:flex;flex-direction:column;gap:4px;text-align:start;border:0;border-top:1px solid var(--line);background:transparent;padding:10px 0;cursor:pointer;min-height:52px}
+.tcards li:first-child .tcard{border-top:0}
+.tcard .lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tcard strong{font-weight:600}
+.tcard .qbar-track{display:block;margin-top:2px}
+.tcard .qbar-track span{display:block;height:6px;border-radius:3px;background:var(--accent)}
+/* Hadithe */
+.hresume{border:0;text-align:start;cursor:pointer;padding:12px 16px;gap:2px;font:inherit}
+.hresume .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;opacity:.9}
+.hresume strong{font-family:var(--display);font-size:18px}
+.hlist{display:flex;flex-direction:column;gap:12px}
+.hchap{margin:8px 0 0;font-family:var(--display);font-size:16px;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.hchap .qar{font-family:var(--quran);font-size:17px;font-weight:400}
+.hcard{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.hcard.hsub{border-style:dashed}
+.hhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hnote{margin:0}
+.har{font-family:var(--quran);font-size:clamp(19px,5.2vw,22px);line-height:2;text-align:right;margin:0}
+.hreadbtn{align-self:flex-start;min-height:40px;padding:8px 14px}
+/* Wunder */
+.wrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wbadge{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;border:1px solid currentColor}
+.w-klassisch{color:var(--accent)}
+.w-verbreitet{color:var(--gold)}
+.w-umstritten{color:#B5534A}
+:root[data-theme="dark"] .w-umstritten{color:#E08A80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .w-umstritten{color:#E08A80}}
+.wde{margin:0;color:var(--ink)}
+.wwhy{color:var(--ink);border-style:solid;border-color:currentColor}
+.wwhy strong{color:inherit}
+.wwhy.w-klassisch,.wwhy.w-verbreitet,.wwhy.w-umstritten{color:var(--ink)}
+.wwhy.w-klassisch{border-color:var(--accent)}
+.wwhy.w-verbreitet{border-color:var(--gold)}
+.wwhy.w-umstritten{border-color:#B5534A}
+.wsrc{margin:4px 0 0;padding-inline-start:18px}
+.hjump{padding:0;min-height:32px;font-size:12.5px;text-align:start}

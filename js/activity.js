@@ -1,0 +1,56 @@
+// Tagesaktivität für „Heute“: Zähler je Tag, Ziele, Serie. Alles lokal im Gerät.
+export const GOALS = [
+  { k: "qh", def: 20, steps: [0, 5, 10, 20, 50, 100] },
+  { k: "ql", def: 3, steps: [0, 1, 3, 5, 10] },
+  { k: "h", def: 3, steps: [0, 1, 3, 5, 10] },
+  { k: "d", def: 1, steps: [0, 1, 3, 5] }
+];
+
+export function dayKey(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+export function activity(st) {
+  st.activity ||= {};
+  st.activity.log ||= {};
+  st.activity.goals ||= {};
+  for (const g of GOALS) st.activity.goals[g.k] ??= g.def;
+  return st.activity;
+}
+
+// Zähler erhöhen; alte Tage (über 400) werden entfernt
+export function logActivity(st, key, n = 1, now = new Date()) {
+  const a = activity(st);
+  const k = dayKey(now);
+  const day = (a.log[k] ||= {});
+  day[key] = (day[key] || 0) + n;
+  const keys = Object.keys(a.log);
+  if (keys.length > 400) keys.sort().slice(0, keys.length - 400).forEach(x => delete a.log[x]);
+  return day[key];
+}
+
+// Nur einmal pro Tag und Sache zählen (z. B. derselbe Hadith mehrmals abgehakt)
+export function logOnce(st, key, id, now = new Date()) {
+  const a = activity(st);
+  const day = (a.log[dayKey(now)] ||= {});
+  const ids = (day[`${key}_ids`] ||= []);
+  if (ids.includes(id)) return day[key] || 0;
+  ids.push(id);
+  return logActivity(st, key, 1, now);
+}
+
+// Ein Tag zählt, wenn mindestens ein (eingeschaltetes) Tagesziel erreicht ist
+export function dayDone(a, k) {
+  const day = a.log[k];
+  if (!day) return false;
+  return GOALS.some(g => a.goals[g.k] > 0 && (day[g.k] || 0) >= a.goals[g.k]);
+}
+
+// Serie: aufeinanderfolgende erledigte Tage bis heute (heute darf noch offen sein)
+export function streak(a, now = new Date()) {
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let n = 0;
+  if (!dayDone(a, dayKey(d))) d.setDate(d.getDate() - 1);
+  while (dayDone(a, dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}

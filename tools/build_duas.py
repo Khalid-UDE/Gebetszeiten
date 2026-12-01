@@ -15,14 +15,11 @@ QURAN_DUAS = [
     ([(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7)], "Al-Fatiha – die Eröffnende", ["Gebet", "Gedenken (Dhikr)"]),
     ([(2, 127)], "Annahme unserer Taten (Ibrahim und Ismail)", ["Gedenken (Dhikr)"]),
     ([(2, 128)], "Ergebenheit und Annahme der Reue", ["Vergebung"]),
-    ([(2, 201)], "Gutes im Diesseits und im Jenseits", ["Alltag", "Schutz"]),
     ([(2, 250)], "Geduld und Standhaftigkeit", ["Schwierigkeiten"]),
-    ([(2, 286)], "Erleichterung, Verzeihung und Erbarmen", ["Vergebung", "Schwierigkeiten"]),
     ([(3, 8)], "Standhafte Herzen nach der Rechtleitung", ["Schutz"]),
     ([(3, 16)], "Vergebung und Schutz vor dem Feuer", ["Vergebung"]),
     ([(3, 38)], "Gute Nachkommenschaft (Zakariya)", ["Kinder", "Familie"]),
     ([(3, 147)], "Vergebung und Standhaftigkeit", ["Vergebung", "Schwierigkeiten"]),
-    ([(3, 193), (3, 194)], "Vergebung und ein gutes Ende", ["Vergebung"]),
     ([(7, 23)], "Reue (Adam und Hawwa)", ["Vergebung"]),
     ([(7, 126)], "Geduld und Sterben als Muslim", ["Schwierigkeiten", "Tod & Trauer"]),
     ([(10, 85), (10, 86)], "Schutz vor Unterdrückung", ["Schutz"]),
@@ -51,6 +48,13 @@ QURAN_DUAS = [
     ([(66, 8)], "Vollendetes Licht und Vergebung", ["Vergebung"]),
     ([(71, 28)], "Vergebung für die Eltern und die Gläubigen (Nuh)", ["Familie", "Vergebung"]),
 ]
+
+
+# Keine Doppelungen: Diese Koran-Duas stehen schon in Hisnul Muslim (2:201 = Nr. 235, 2:286 in Nr. 101,
+# 3:193–194 in Nr. 4) und werden dort angezeigt; ihre Themen werden dort ergänzt.
+EXTRA_TAGS = {235: ["Alltag", "Schutz"], 101: ["Vergebung", "Schwierigkeiten"], 4: ["Vergebung"]}
+# Gleicher Text in Hisnul Muslim an zwei Stellen: ein Eintrag (der erste), der zweite Anlass als „auch“.
+MERGE = {196: 15, 42: 34, 45: 37, 117: 47, 109: 85, 137: 121}
 
 
 def quran(s):
@@ -83,6 +87,14 @@ def main():
                           "note": it.get("note", ""), "kind": it.get("kind", "dua"), "tags": it.get("tags", []),
                           "ref": re.sub(r"\s+", " ", it.get("ref_fix") or src.get(n, {}).get("ref", "")).strip(),
                           **({"audio_note": it["audio_note"]} if it.get("audio_note") else {})})
+    byn = {x["n"]: x for x in items}
+    for n, t in EXTRA_TAGS.items():
+        byn[n]["tags"] = byn[n]["tags"] + [x for x in t if x not in byn[n]["tags"]]
+    for dup, keep in MERGE.items():
+        d, k = byn[dup], byn[keep]
+        k.setdefault("also", []).append({"n": dup, "c": d["c"], "note": d["note"], "ref": d["ref"]})
+        k["tags"] = k["tags"] + [x for x in d["tags"] if x not in k["tags"]]
+        items.remove(d)
     items.sort(key=lambda x: x["sort"])
     for x in items: x.pop("sort")
     qd = []

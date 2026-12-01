@@ -1,6 +1,7 @@
 // Tab „Lernen“ – Bereich Koran: Suren-Liste, Lese-Ansicht mit Mitlesen, Player, Stände.
 import { RECITERS, SURAHS, PAGES, createPlayer, loadChapters, loadSurah } from "./quran.js";
 import { initDuas } from "./duas.js";
+import { ICON } from "./icons.js";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -11,14 +12,6 @@ const MODE = { listen: "Weiterhören", free: "Nur anhören", learn: "Lernen" };
 const REPS = [[1, "1×"], [3, "3×"], [5, "5×"], [0, "∞"]];
 const SLEEP = [15, 30, 45, 60];
 
-const ICON = {
-  play: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
-  pause: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
-  prev: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14M18 6l-9 6 9 6z"/></svg>',
-  next: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14M6 6l9 6-9 6z"/></svg>',
-  moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
-  check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
-};
 
 export function initLearn({ getStore, save, showTab = () => {}, isShown = () => true }) {
   const store = () => {
@@ -217,7 +210,8 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qlVerse").textContent = `Lernen · Vers ${ses.a} von ${snap.verses}`;
     const r = snap.rep;
     $("qlRound").textContent = r.total === 0 ? "Wiederholung ∞" : r.total > 1 ? `Durchgang ${Math.min(r.round, r.total)} von ${r.total}` : "";
-    $("qlPlay").textContent = snap.playing ? "⏸" : "▶";
+    const qp = $("qlPlay");
+    if (qp.dataset.st !== String(snap.playing)) { qp.dataset.st = String(snap.playing); qp.innerHTML = snap.playing ? ICON.pause : ICON.play; }
     $("qlPlay").setAttribute("aria-label", snap.playing ? "Pause" : "Abspielen");
     const q = store();
     $("qlReps").querySelectorAll("[data-rep]").forEach(b => b.setAttribute("aria-pressed", String(q.rep === +b.dataset.rep)));

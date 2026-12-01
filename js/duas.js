@@ -1,4 +1,6 @@
 // Tab „Lernen“ – Bereich Duas: schlaue Suche, Themen, Lernansicht, „auswendig gelernt“.
+import { ICON } from "./icons.js";
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -86,7 +88,7 @@ export function initDuas({ store, save, beforePlay = () => {} }) {
   au.addEventListener("error", () => { const b = $("dPlay"); if (b) b.textContent = "Aufnahme nicht verfügbar"; });
   function renderAudio() {
     const b = $("dPlay");
-    if (b) b.textContent = au.paused ? "▶ Vorlesen" : "⏸ Pause";
+    if (b && b.dataset.st !== String(au.paused)) b.dataset.st = String(au.paused), b.innerHTML = au.paused ? `${ICON.playSm}<span>Vorlesen</span>` : `${ICON.pauseSm}<span>Pause</span>`;
   }
   let data = null, all = [], view = { list: [], idx: -1 }, hide = false, topic = "";
   const q = () => { const st = store(); st.duas ||= { learned: {} }; return st.duas; };
@@ -159,7 +161,7 @@ export function initDuas({ store, save, beforePlay = () => {} }) {
       </section>`).join("")}
       <p class="small muted">Quelle: ${esc(it.ref || "–")}${it.src === "hisn" ? " · Deutsch: eigene Übersetzung aus dem Arabischen" : " · Deutsch: Bubenheim/Elyas"}</p>
       ${audioList(it, store().quran?.reciter).length ? `<div class="daudio">
-        <button type="button" class="btn primary" id="dPlay">▶ Vorlesen</button>
+        <button type="button" class="btn primary" id="dPlay">${ICON.playSm}<span>Vorlesen</span></button>
         <div class="chips" role="group" aria-label="Wiederholen">${[[1, "1×"], [3, "3×"], [0, "∞"]].map(([n, l]) =>
           `<button type="button" class="chip mini" data-dloop="${n}" aria-pressed="${loopsWanted === n}">${l}</button>`).join("")}</div>
         <span class="small muted">${it.src === "hisn" ? "Gelesen von Hamad Ad-Duraihim (hisnmuslim.com)" : "Rezitation: dein gewählter Rezitator"}</span>

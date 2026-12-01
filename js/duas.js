@@ -118,6 +118,8 @@ export function initDuas({ store, save, beforePlay = () => {}, onActivity = () =
     // zusammengeführte Einträge: „auswendig“ vom zweiten Anlass übernehmen
     const L = q().learned;
     for (const it of data.hisn.items) for (const a of it.also || []) if (L[`h${a.n}`]) { L[it.id] ||= L[`h${a.n}`]; delete L[`h${a.n}`]; save(); }
+    // Koran-Dua 2:201 steht jetzt nur noch in Hisnul Muslim Nr. 235 (gleicher Dua-Wortlaut)
+    if (L["q2-201"]) { L.h235 ||= L["q2-201"]; delete L["q2-201"]; save(); }
     render();
   }
 

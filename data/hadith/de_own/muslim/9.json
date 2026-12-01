@@ -1,20 +1,22 @@
 {
  "m896": {
   "de": "Von Anas (ibn Malik, möge Allah mit ihm zufrieden sein) wird vom Propheten (ﷺ) Ähnliches überliefert (wie im vorigen Bericht über Qatada: Er erhob seine Hände bei keinem seiner Bittgebete außer beim Bittgebet um Regen, (und zwar so hoch,) dass man das Weiße seiner Achselhöhlen sah).",
-  "hinweis": "Im arabischen Text der Datenquelle ist die Stelle verderbt („أنحدثهم“); richtig: „عن قتادة أن أنس بن مالك حدثهم“ (so an-Nawawi, Scharh, Bd. 6, S. 190, und Muslim, Ausgabe ʿAbd al-Baqi). – Nach an-Nawawi (Scharh, Bd. 6, S. 190) ist vielfach belegt, dass der Prophet (ﷺ) die Hände auch bei anderen Bittgebeten erhob (er nennt rund dreißig Hadithe); der Bericht bedeutet, dass er sie nur beim Bittgebet um Regen so hoch erhob, dass man das Weiße seiner Achselhöhlen sah, oder dass Anas es sonst nicht gesehen hat.",
-  "zweifel": "Arabischer Text in data/hadith/muslim/9.json verderbt („أنحدثهم“); Lesart nach an-Nawawi (Bd. 6, S. 190) und islamweb (Ausgabe ʿAbd al-Baqi) bestätigt; Bezug Nr. 895c; siehe hinweis.",
-  "geprueft": true
+  "hinweis": "Nach an-Nawawi (Scharh, Bd. 6, S. 190) ist vielfach belegt, dass der Prophet (ﷺ) die Hände auch bei anderen Bittgebeten erhob (er nennt rund dreißig Hadithe); der Bericht bedeutet, dass er sie nur beim Bittgebet um Regen so hoch erhob, dass man das Weiße seiner Achselhöhlen sah, oder dass Anas es sonst nicht gesehen hat.",
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m897a": {
   "de": "Von Anas ibn Malik (möge Allah mit ihm zufrieden sein) wird überliefert, dass ein Mann an einem Freitag die Moschee durch eine Tür betrat, die in Richtung des Dar al-Qadaʾ lag, während der Gesandte Allahs (ﷺ) stand und predigte. Er stellte sich stehend dem Gesandten Allahs (ﷺ) gegenüber und sagte: „O Gesandter Allahs, das Vieh ist zugrunde gegangen, und die Wege sind unterbrochen; so bitte Allah, dass Er uns Regen schenkt.“ Er sagte: Da hob der Gesandte Allahs (ﷺ) seine Hände und sagte: „O Allah, schenke uns Regen! O Allah, schenke uns Regen! O Allah, schenke uns Regen!“ Anas sagte: Nein, bei Allah, wir sahen am Himmel weder Wolken noch einen Wolkenfetzen, und zwischen uns und (dem Berg) Salʿ war weder ein Haus noch ein Gebäude. Er sagte: Da stieg hinter ihm eine Wolke wie ein Schild auf; als sie in die Mitte des Himmels gelangte, breitete sie sich aus und regnete dann. Er sagte: Nein, bei Allah, wir sahen die Sonne eine Woche lang nicht. Er sagte: Dann trat am folgenden Freitag ein Mann durch jene Tür ein, während der Gesandte Allahs (ﷺ) stand und predigte. Er stellte sich ihm stehend gegenüber und sagte: „O Gesandter Allahs, das Vieh ist zugrunde gegangen, und die Wege sind unterbrochen; so bitte Allah, dass Er ihn (den Regen) von uns zurückhält.“ Er sagte: Da hob der Gesandte Allahs (ﷺ) seine Hände und sagte: „O Allah, um uns herum und nicht auf uns! O Allah, auf die Anhöhen, die Hügel, die Talgründe und die Stellen, wo Bäume wachsen!“ Da hörte er auf, und wir gingen hinaus und liefen in der Sonne. Scharik (einer der Überlieferer) sagte: Ich fragte Anas ibn Malik: „War das der erste Mann?“ Er sagte: „Ich weiß es nicht.“",
-  "zweifel": "Arabischer Text in data/hadith/muslim/9.json verderbt („أنجمعة“); richtig nach Muslim 897 (Ausgabe ʿAbd al-Baqi, islamweb): „أن رجلا دخل المسجد يوم جمعة من باب …“; siehe hinweis.",
-  "hinweis": "Im arabischen Text der Datenquelle ist der Anfang verderbt („أنجمعة“); ergänzt nach dem vollständigen Wortlaut bei Muslim, Nr. 897 (Ausgabe ʿAbd al-Baqi): „dass ein Mann am Freitag die Moschee durch eine Tür betrat, die in Richtung des Dar al-Qadaʾ lag“.",
-  "geprueft": true
+  "zweifel": "",
+  "geprueft": true,
+  "nachgeprueft": true
  },
  "m898": {
   "de": "Von Anas (ibn Malik, möge Allah mit ihm zufrieden sein) wird überliefert: Es traf uns Regen, während wir mit dem Gesandten Allahs (ﷺ) waren. Er sagte: Da schob der Gesandte Allahs (ﷺ) sein Gewand (ein Stück) zurück, bis ihn etwas vom Regen traf. Wir sagten: „O Gesandter Allahs, warum hast du das getan?“ Er sagte: „Weil er frisch von seinem Herrn, dem Erhabenen, kommt.“",
   "hinweis": "Nach an-Nawawi (Scharh, Bd. 6, S. 195) bedeutet „frisch von seinem Herrn“: erst vor kurzem von Allah erschaffen; der Regen ist eine Barmherzigkeit, durch die man Segen sucht.",
   "zweifel": "",
-  "geprueft": true
+  "geprueft": true,
+  "nachgeprueft": true
  }
 }

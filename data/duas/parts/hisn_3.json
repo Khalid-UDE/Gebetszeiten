@@ -175,7 +175,8 @@
   "zweifel": "Erledigt: Der arabische Quelltext enthält nur die Beschreibung; die Formel (aus Umschrift/Englisch der Quelle) ist jetzt als eigener Teil auf Arabisch ergänzt.",
   "korrektur": [
    "Arabisch (Prüfbericht 1): Beschreibung „الاستعاذة بالله منه“ als Hinweis abgetrennt; zu sprechender Teil „أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ“ mit Umschrift und Deutsch ergänzt (Formel wie in Umschrift und Englisch der Quelle)"
-  ]
+  ],
+  "audio_note": "Die Aufnahme liest nur die Beschreibung, nicht die Formel."
  },
  {
   "n": 142,
@@ -382,8 +383,10 @@
   "title_de": "Der Lohn des Krankenbesuchs",
   "zweifel": "In der Quelle (sunnah.com) fehlt bei diesem Eintrag die Referenzangabe. „خِرافة الجنة“ = die (gepflückten) Früchte des Paradieses; Englisch frei „path of Paradise“.",
   "korrektur": [
-   "Hinweis geleert, da wortgleich mit der Übersetzung im Teil (keine Doppelung, wie E1)"
-  ]
+   "Hinweis geleert, da wortgleich mit der Übersetzung im Teil (keine Doppelung, wie E1)",
+   "Quellenangabe ergänzt (in der Vorlage fehlte sie)."
+  ],
+  "ref_fix": "At-Tirmidhi, Ibn Madscha und Ahmad; von Al-Albani als authentisch eingestuft (Sahih Ibn Madscha 1/244, Sahih At-Tirmidhi 1/286)."
  },
  {
   "n": 150,

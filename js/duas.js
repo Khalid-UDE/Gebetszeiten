@@ -163,6 +163,7 @@ export function initDuas({ store, save, beforePlay = () => {} }) {
         <div class="chips" role="group" aria-label="Wiederholen">${[[1, "1×"], [3, "3×"], [0, "∞"]].map(([n, l]) =>
           `<button type="button" class="chip mini" data-dloop="${n}" aria-pressed="${loopsWanted === n}">${l}</button>`).join("")}</div>
         <span class="small muted">${it.src === "hisn" ? "Gelesen von Hamad Ad-Duraihim (hisnmuslim.com)" : "Rezitation: dein gewählter Rezitator"}</span>
+        ${it.audio_note ? `<span class="small muted">${esc(it.audio_note)}</span>` : ""}
       </div>` : ""}
       <div class="dlearn">
         <label class="dtoggle"><input type="checkbox" id="dHide" ${hide ? "checked" : ""}> Üben: Arabisch und Umschrift verdecken</label>

@@ -96,10 +96,10 @@ test("Hören speichert den Stand beim Versewechsel, Lernen hat eigenen Stand", a
 test("Rezitator wechseln startet die Sure von vorn", async () => {
   const { audio, data, player } = setup();
   await player.free(55, 3);
-  await player.setReciter("alafasy");
+  await player.setReciter("abdulbasit");
   assert.equal(player.session.a, 1);
   assert.equal(audio.currentTime, 0);
-  assert.equal(data.reciter, "alafasy");
+  assert.equal(data.reciter, "abdulbasit");
 });
 
 test("Lernen wiederholt den Vers (3×) und geht dann weiter", async () => {

@@ -70,7 +70,7 @@ export function search(items, query, lang = learnLang()) {
 // Vorlesen: Hisnul Muslim – Aufnahmen von hisnmuslim.com (gelesen von Hamad Ad-Duraihim);
 // Koran-Duas – die Verse vom gewählten Rezitator (Einzelverse von EveryAyah)
 const EVERYAYAH = { yasser: "Yasser_Ad-Dussary_128kbps", maher: "Maher_AlMuaiqly_64kbps", abdulbasit: "Abdul_Basit_Murattal_192kbps",
-  sudais: "Abdurrahmaan_As-Sudais_192kbps", shuraim: "Saood_ash-Shuraym_128kbps", alafasy: "Alafasy_128kbps" };
+  shuraim: "Saood_ash-Shuraym_128kbps" };
 const pad = n => String(n).padStart(3, "0");
 export function audioList(it, reciter) {
   if (it.src === "hisn") return typeof it.n === "number" ? [`https://www.hisnmuslim.com/audio/ar/${it.n}.mp3`] : [];

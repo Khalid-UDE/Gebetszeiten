@@ -63,7 +63,8 @@ def main():
     src = {}
     if SRC:
         for r in json.load(open(SRC, encoding="utf-8")):
-            n = int(re.search(r"(\d+)", r["reference"]).group(1))
+            m0 = re.search(r"(\d+a?)\s*$", r["reference"].strip())
+            n = m0.group(1) if m0.group(1).endswith("a") else int(m0.group(1))  # „75a“ eigener Schlüssel
             m = re.search(r"Reference:\s*(.*)$", r["english"], re.S)
             src[n] = {"ref": (m.group(1).strip() if m else ""), "en_title": r["title"].replace("Chapter:", "").strip()}
     for p in sorted(glob.glob(os.path.join(ROOT, "data", "duas", "parts", "hisn_*.json"))):
@@ -77,7 +78,7 @@ def main():
                 vs = it["vorspann"]
                 items.append({"id": "h75a", "src": "hisn", "n": "75a", "sort": 74.5, "c": ch["c"],
                               "parts": clean([{"ar": vs.get("ar", ""), "tr": vs.get("tr", ""), "de": vs.get("de", ""), "rep": 1}]),
-                              "note": vs.get("note", ""), "kind": "dua", "tags": it.get("tags", []), "ref": src.get(75, {}).get("ref", "")})
+                              "note": vs.get("note", ""), "kind": "dua", "tags": it.get("tags", []), "ref": src.get("75a", {}).get("ref", "")})
             items.append({"id": f"h{n}", "src": "hisn", "n": n, "sort": n, "c": ch["c"], "parts": clean(it.get("parts", [])),
                           "note": it.get("note", ""), "kind": it.get("kind", "dua"), "tags": it.get("tags", []),
                           "ref": src.get(n, {}).get("ref", "")})

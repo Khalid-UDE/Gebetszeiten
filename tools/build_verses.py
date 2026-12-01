@@ -117,7 +117,7 @@ def mms_word_spans(A, verses_words):
                 words.append(t); owner.append(vi)
     wav16 = np.interp(np.arange(0, len(A) * 2) / 2, np.arange(len(A)), A).astype(np.float32)  # 8k → 16k
     spans_all = []
-    step = 16000 * 60 * 20  # in Blöcken, damit der Speicher reicht
+    step = 16000 * 30  # in 30-s-Blöcken, damit der Speicher reicht (ganze Suren bräuchten viele GB)
     with torch.inference_mode():
         em = torch.cat([model(torch.from_numpy(wav16[i:i + step]).unsqueeze(0))[0][0] for i in range(0, len(wav16), step)])
     spans = aligner(em, tok(words))

@@ -55,6 +55,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   if ("ResizeObserver" in window) new ResizeObserver(() => document.body.style.setProperty("--qbar-h", `${$("qBar").offsetHeight}px`)).observe($("qBar"));
 
   function onError(msg) {
+    if (!msg) { if (errorText) { errorText = ""; clearTimeout(errorTimer); renderBar(player.snapshot()); } return; }
     errorText = msg;
     clearTimeout(errorTimer);
     errorTimer = setTimeout(() => { errorText = ""; renderBar(player.snapshot()); }, 6000);
@@ -190,7 +191,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qbPlay").querySelector(".ico-play").hidden = snap.playing;
     $("qbPlay").querySelector(".ico-pause").hidden = !snap.playing;
     $("qbPlay").setAttribute("aria-label", snap.playing ? "Pause" : "Abspielen");
-    $("qbTitle").textContent = `${chName(ses.s)} · Vers ${ses.a}`;
+    $("qbTitle").innerHTML = `<span class="qbn">${esc(chName(ses.s))}</span><span class="qbv">&nbsp;· Vers ${ses.a}</span>`;
     const unsureLearn = snap.pos.unsure && ses.mode === "learn";
     $("qbSub").textContent = errorText || `${MODE[ses.mode]} · ${recName(ses.reciter)}${snap.loading ? " · lädt …" : ""}${
       unsureLearn ? " · hier ungenau, Wiederholen aus" : snap.pos.unsure ? " · Mitlesen hier ungenau" : ""}`;
@@ -210,9 +211,9 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     paint(snap);
     // Hören läuft in die nächste Sure: Lese-Ansicht folgt, wenn sie die laufende Sure zeigte
     const ss = snap.session?.s || 0;
-    if (ss && lastSesS && ss !== lastSesS && view.data && view.s === lastSesS) {
-      // nur sichtbar umblättern; sonst beim nächsten Öffnen des Tabs
-      if (isShown()) openReader(ss); else pendingFollow = ss;
+    if (ss && lastSesS && ss !== lastSesS && view.data && (view.s === lastSesS || pendingFollow === lastSesS)) {
+      // nur sichtbar umblättern; sonst beim nächsten Öffnen des Tabs (auch über mehrere Suren hinweg)
+      if (isShown()) { pendingFollow = 0; openReader(ss); } else pendingFollow = ss;
     }
     lastSesS = ss;
     if (!$("qHome").hidden) {

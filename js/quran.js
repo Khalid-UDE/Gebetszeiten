@@ -91,9 +91,9 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     try { timing = await loadTiming(reciter, surah); }
     catch (e) {
       if (token === s.token) { s.loading = false; s.want = false; emit(); onError("Daten konnten nicht geladen werden"); }
-      return;
+      return false;
     }
-    if (token !== s.token) return; // inzwischen etwas anderes gewählt
+    if (token !== s.token) return true; // inzwischen etwas anderes gewählt
     s.session = { mode, s: surah, a: Math.max(1, Math.min(ayah || 1, timing.v.length)), reciter };
     s.timing = timing;
     s.repLeft = repeatCount() - 1;
@@ -101,17 +101,20 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     s.hold = hold;
     const src = new URL(timing.audio, location.href).href;
     if (audio.src !== src) audio.src = src;
+    else if (audio.error || audio.networkState === 3) audio.load(); // nach Ladefehler neu versuchen
     // iOS: play() möglichst früh (noch während der Nutzeraktion) anstoßen
     if (s.want) audio.play().catch(() => {});
     const ok = await whenReady();
-    if (token !== s.token) return;
+    if (token !== s.token) return true;
     s.loading = false;
-    if (!ok) { s.want = false; emit(); onError("Aufnahme konnte nicht geladen werden"); return; }
+    if (!ok) { s.want = false; emit(); onError("Aufnahme konnte nicht geladen werden"); return false; }
+    onError(null);
     seekTo(verseStart(timing, s.session.a), s.session.a);
     remember();
     setMediaSession(s.session);
     if (s.want && audio.paused) await audio.play().catch(() => {});
     emit();
+    return true;
   }
 
   const repeatCount = () => (s.session?.mode === "learn" ? (q().rep ?? 1) : 1); // 0 = endlos
@@ -272,12 +275,14 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     // Der gespeicherte Stand bleibt dabei erhalten, bis die Wiedergabe ihn wieder erreicht.
     async setReciter(id) {
       if (q().reciter === id) return;
-      const ses = s.session, keepPlaying = s.want || !audio.paused;
+      const ses = s.session, keepPlaying = s.want || !audio.paused, before = q().reciter;
       q().reciter = id; store.save();
       if (!ses) return emit();
       const stored = ses.mode === "listen" ? q().listen : ses.mode === "learn" ? q().learn : null;
       const hold = stored && stored.s === ses.s ? { s: stored.s, a: stored.a } : null;
-      await open(ses.mode, ses.s, 1, keepPlaying, hold);
+      if (!(await open(ses.mode, ses.s, 1, keepPlaying, hold)) && q().reciter === id) {
+        q().reciter = before; store.save(); emit(); // Wechsel fehlgeschlagen: alter Rezitator bleibt
+      }
     },
     setRepeat(n) { q().rep = n; store.save(); s.repLeft = repeatCount() - 1; emit(); },
     setRepeatSurah(on) { q().repSurah = on; store.save(); emit(); },

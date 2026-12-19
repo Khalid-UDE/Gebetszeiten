@@ -11,6 +11,9 @@ on:
       surahs:
         description: "Nur diese Suren (leer = alle)"
         default: ""
+      chunks:
+        description: "Parallel in Teilen rechnen (JSON-Liste von Suren-Listen, z. B. [\"1 2\",\"3\"]; leer = ein Teil)"
+        default: '[""]'
 
 permissions:
   contents: write
@@ -23,6 +26,7 @@ jobs:
       fail-fast: false
       matrix:
         reciter: ${{ fromJSON(github.event.inputs.reciters) }}
+        chunk: ${{ fromJSON(github.event.inputs.chunks || '[""]') }}
     steps:
       - uses: actions/checkout@v4
       - name: Werkzeuge
@@ -31,10 +35,11 @@ jobs:
           pip install -q numpy uroman
           pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchaudio
       - name: Versgrenzen berechnen
-        run: python3 tools/build_verses.py ${{ matrix.reciter }} out ${{ github.event.inputs.surahs }}
+        run: python3 tools/build_verses.py ${{ matrix.reciter }} out ${{ matrix.chunk || github.event.inputs.surahs }}
       - uses: actions/upload-artifact@v4
+        if: always()  # auch bei Zeitüberschreitung: fertige Suren sichern
         with:
-          name: timings-${{ matrix.reciter }}
+          name: timings-${{ matrix.reciter }}-${{ strategy.job-index }}
           path: out/${{ matrix.reciter }}
 
   save:
@@ -50,7 +55,21 @@ jobs:
           mkdir -p prev && cd prev
           git init -q && git fetch -q --depth=1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" timings 2>/dev/null && git checkout -q FETCH_HEAD || true
           rm -rf .git && cd ../out
-          for d in timings-*; do mv "$d" "${d#timings-}"; done
+          # Teile eines Rezitators zusammenführen (report.json aneinanderhängen)
+          python3 - <<'PY'
+          import glob, json, os, shutil
+          for d in sorted(glob.glob("timings-*")):
+              n = d[len("timings-"):].rsplit("-", 1)[0]
+              os.makedirs(n, exist_ok=True)
+              for f in os.listdir(d):
+                  src, dst = os.path.join(d, f), os.path.join(n, f)
+                  if f == "report.json":
+                      old = json.load(open(dst)) if os.path.exists(dst) else []
+                      json.dump(old + json.load(open(src)), open(dst, "w"), indent=1)
+                  else:
+                      shutil.copy(src, dst)
+              shutil.rmtree(d)
+          PY
           for d in ../prev/*/; do n=$(basename "$d"); [ -e "$n" ] || cp -r "$d" "$n"; done
           git init -q -b timings
           git config user.name "github-actions[bot]"

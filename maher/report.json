@@ -1,0 +1,972 @@
+[
+ {
+  "surah": 2,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   122,
+   124
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 1,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 3,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 50,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   30,
+   42
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 51,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 52,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   1,
+   4
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 53,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   35,
+   38,
+   57
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 54,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   18,
+   45
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 55,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   32
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 56,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   14,
+   50,
+   86,
+   93,
+   94
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 57,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 58,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   9
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 59,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   22,
+   24
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 60,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 61,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 62,
+  "matched": 0.091,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 63,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 64,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   12,
+   16
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 65,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   6,
+   10
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 66,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 67,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   12
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 68,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 69,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   18
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 70,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   29,
+   41
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 71,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   7,
+   15,
+   27
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 72,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   13,
+   15
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 73,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   8
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 74,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   48
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 75,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   33
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 76,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 77,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 78,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 79,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 80,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   25,
+   34,
+   35,
+   36
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 81,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 82,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 83,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 84,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 85,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 86,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 87,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 88,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 89,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   1,
+   23
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 90,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 91,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 92,
+  "matched": 1.0,
+  "method": "everyayah",
+  "flagged": [],
+  "max_prior_diff": 0.11
+ },
+ {
+  "surah": 93,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   1
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 94,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   6
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 95,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   6
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 96,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 97,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 98,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 99,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 100,
+  "matched": 1.0,
+  "method": "everyayah",
+  "flagged": [],
+  "max_prior_diff": 0.04
+ },
+ {
+  "surah": 101,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 102,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 103,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   1
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 104,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 105,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 106,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 107,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 108,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 109,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 110,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 111,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 112,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 113,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 114,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 4,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   51,
+   58,
+   63,
+   146
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 5,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   11,
+   15,
+   75,
+   116
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 6,
+  "matched": 0.006,
+  "method": "mp3quran+mms",
+  "flagged": [
+   64,
+   133
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 7,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   117,
+   151,
+   157
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 8,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   42,
+   59
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 9,
+  "matched": 0.016,
+  "method": "mp3quran+mms",
+  "flagged": [
+   119
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 10,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 11,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   91
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 12,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 13,
+  "matched": 0.023,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 14,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 15,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 16,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   18,
+   31,
+   52,
+   109
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 17,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   7,
+   20,
+   69,
+   84
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 18,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   41,
+   72,
+   79,
+   102
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 19,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   34,
+   45,
+   56,
+   64,
+   71
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 20,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   1,
+   2,
+   48,
+   73,
+   74,
+   91,
+   98
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 21,
+  "matched": 0.018,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 22,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   26,
+   52,
+   62
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 23,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   46,
+   100
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 24,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   17,
+   25
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 25,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   14,
+   30,
+   44
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 26,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   39,
+   190
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 27,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 28,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 29,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   69
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 30,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 31,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 32,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 33,
+  "matched": 0.014,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 34,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 35,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   44
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 36,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 37,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   34,
+   61,
+   65,
+   177
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 38,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 39,
+  "matched": 0.013,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 40,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   65
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 41,
+  "matched": 0.019,
+  "method": "mp3quran+mms",
+  "flagged": [
+   20
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 42,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 43,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   74,
+   80,
+   82
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 44,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   26,
+   27
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 45,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   30,
+   36,
+   37
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 46,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   21
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 47,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   24
+  ],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 48,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [],
+  "max_prior_diff": 0.0
+ },
+ {
+  "surah": 49,
+  "matched": 0.0,
+  "method": "mp3quran+mms",
+  "flagged": [
+   12,
+   14
+  ],
+  "max_prior_diff": 0.0
+ }
+]

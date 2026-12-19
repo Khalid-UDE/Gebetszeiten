@@ -1,0 +1,458 @@
+[
+ {
+  "surah": 1,
+  "error": "AssertionError(('abdulbasit', 1, 8, 7))"
+ },
+ {
+  "surah": 2,
+  "error": "AssertionError(('abdulbasit', 2, 287, 286))"
+ },
+ {
+  "surah": 3,
+  "error": "AssertionError(('abdulbasit', 3, 201, 200))"
+ },
+ {
+  "surah": 4,
+  "error": "AssertionError(('abdulbasit', 4, 177, 176))"
+ },
+ {
+  "surah": 5,
+  "error": "AssertionError(('abdulbasit', 5, 121, 120))"
+ },
+ {
+  "surah": 6,
+  "error": "AssertionError(('abdulbasit', 6, 166, 165))"
+ },
+ {
+  "surah": 7,
+  "error": "AssertionError(('abdulbasit', 7, 207, 206))"
+ },
+ {
+  "surah": 8,
+  "error": "AssertionError(('abdulbasit', 8, 76, 75))"
+ },
+ {
+  "surah": 9,
+  "error": "AssertionError(('abdulbasit', 9, 130, 129))"
+ },
+ {
+  "surah": 10,
+  "error": "AssertionError(('abdulbasit', 10, 110, 109))"
+ },
+ {
+  "surah": 11,
+  "error": "AssertionError(('abdulbasit', 11, 124, 123))"
+ },
+ {
+  "surah": 12,
+  "error": "AssertionError(('abdulbasit', 12, 112, 111))"
+ },
+ {
+  "surah": 13,
+  "error": "AssertionError(('abdulbasit', 13, 44, 43))"
+ },
+ {
+  "surah": 14,
+  "error": "AssertionError(('abdulbasit', 14, 53, 52))"
+ },
+ {
+  "surah": 15,
+  "error": "AssertionError(('abdulbasit', 15, 100, 99))"
+ },
+ {
+  "surah": 16,
+  "error": "AssertionError(('abdulbasit', 16, 129, 128))"
+ },
+ {
+  "surah": 17,
+  "error": "AssertionError(('abdulbasit', 17, 112, 111))"
+ },
+ {
+  "surah": 18,
+  "error": "AssertionError(('abdulbasit', 18, 111, 110))"
+ },
+ {
+  "surah": 19,
+  "error": "AssertionError(('abdulbasit', 19, 99, 98))"
+ },
+ {
+  "surah": 20,
+  "error": "AssertionError(('abdulbasit', 20, 136, 135))"
+ },
+ {
+  "surah": 21,
+  "error": "AssertionError(('abdulbasit', 21, 113, 112))"
+ },
+ {
+  "surah": 22,
+  "error": "AssertionError(('abdulbasit', 22, 79, 78))"
+ },
+ {
+  "surah": 23,
+  "error": "AssertionError(('abdulbasit', 23, 119, 118))"
+ },
+ {
+  "surah": 24,
+  "error": "AssertionError(('abdulbasit', 24, 65, 64))"
+ },
+ {
+  "surah": 25,
+  "error": "AssertionError(('abdulbasit', 25, 78, 77))"
+ },
+ {
+  "surah": 26,
+  "error": "AssertionError(('abdulbasit', 26, 228, 227))"
+ },
+ {
+  "surah": 27,
+  "error": "AssertionError(('abdulbasit', 27, 94, 93))"
+ },
+ {
+  "surah": 28,
+  "error": "AssertionError(('abdulbasit', 28, 89, 88))"
+ },
+ {
+  "surah": 29,
+  "error": "AssertionError(('abdulbasit', 29, 70, 69))"
+ },
+ {
+  "surah": 30,
+  "error": "AssertionError(('abdulbasit', 30, 61, 60))"
+ },
+ {
+  "surah": 31,
+  "error": "AssertionError(('abdulbasit', 31, 35, 34))"
+ },
+ {
+  "surah": 32,
+  "error": "AssertionError(('abdulbasit', 32, 31, 30))"
+ },
+ {
+  "surah": 33,
+  "error": "AssertionError(('abdulbasit', 33, 74, 73))"
+ },
+ {
+  "surah": 34,
+  "error": "AssertionError(('abdulbasit', 34, 55, 54))"
+ },
+ {
+  "surah": 35,
+  "error": "AssertionError(('abdulbasit', 35, 46, 45))"
+ },
+ {
+  "surah": 36,
+  "error": "AssertionError(('abdulbasit', 36, 84, 83))"
+ },
+ {
+  "surah": 37,
+  "error": "AssertionError(('abdulbasit', 37, 183, 182))"
+ },
+ {
+  "surah": 38,
+  "error": "AssertionError(('abdulbasit', 38, 89, 88))"
+ },
+ {
+  "surah": 39,
+  "error": "AssertionError(('abdulbasit', 39, 76, 75))"
+ },
+ {
+  "surah": 40,
+  "error": "AssertionError(('abdulbasit', 40, 86, 85))"
+ },
+ {
+  "surah": 41,
+  "error": "AssertionError(('abdulbasit', 41, 55, 54))"
+ },
+ {
+  "surah": 42,
+  "error": "AssertionError(('abdulbasit', 42, 54, 53))"
+ },
+ {
+  "surah": 43,
+  "error": "AssertionError(('abdulbasit', 43, 90, 89))"
+ },
+ {
+  "surah": 44,
+  "error": "AssertionError(('abdulbasit', 44, 60, 59))"
+ },
+ {
+  "surah": 45,
+  "error": "AssertionError(('abdulbasit', 45, 38, 37))"
+ },
+ {
+  "surah": 46,
+  "error": "AssertionError(('abdulbasit', 46, 36, 35))"
+ },
+ {
+  "surah": 47,
+  "error": "AssertionError(('abdulbasit', 47, 39, 38))"
+ },
+ {
+  "surah": 48,
+  "error": "AssertionError(('abdulbasit', 48, 30, 29))"
+ },
+ {
+  "surah": 49,
+  "error": "AssertionError(('abdulbasit', 49, 19, 18))"
+ },
+ {
+  "surah": 50,
+  "error": "AssertionError(('abdulbasit', 50, 46, 45))"
+ },
+ {
+  "surah": 51,
+  "error": "AssertionError(('abdulbasit', 51, 61, 60))"
+ },
+ {
+  "surah": 52,
+  "error": "AssertionError(('abdulbasit', 52, 50, 49))"
+ },
+ {
+  "surah": 53,
+  "error": "AssertionError(('abdulbasit', 53, 63, 62))"
+ },
+ {
+  "surah": 54,
+  "error": "AssertionError(('abdulbasit', 54, 56, 55))"
+ },
+ {
+  "surah": 55,
+  "error": "AssertionError(('abdulbasit', 55, 79, 78))"
+ },
+ {
+  "surah": 56,
+  "error": "AssertionError(('abdulbasit', 56, 97, 96))"
+ },
+ {
+  "surah": 57,
+  "error": "AssertionError(('abdulbasit', 57, 30, 29))"
+ },
+ {
+  "surah": 58,
+  "error": "AssertionError(('abdulbasit', 58, 23, 22))"
+ },
+ {
+  "surah": 59,
+  "error": "AssertionError(('abdulbasit', 59, 25, 24))"
+ },
+ {
+  "surah": 60,
+  "error": "AssertionError(('abdulbasit', 60, 14, 13))"
+ },
+ {
+  "surah": 61,
+  "error": "AssertionError(('abdulbasit', 61, 15, 14))"
+ },
+ {
+  "surah": 62,
+  "error": "AssertionError(('abdulbasit', 62, 12, 11))"
+ },
+ {
+  "surah": 63,
+  "error": "AssertionError(('abdulbasit', 63, 12, 11))"
+ },
+ {
+  "surah": 64,
+  "error": "AssertionError(('abdulbasit', 64, 19, 18))"
+ },
+ {
+  "surah": 65,
+  "error": "AssertionError(('abdulbasit', 65, 13, 12))"
+ },
+ {
+  "surah": 66,
+  "error": "AssertionError(('abdulbasit', 66, 13, 12))"
+ },
+ {
+  "surah": 67,
+  "error": "AssertionError(('abdulbasit', 67, 31, 30))"
+ },
+ {
+  "surah": 68,
+  "error": "AssertionError(('abdulbasit', 68, 53, 52))"
+ },
+ {
+  "surah": 69,
+  "error": "AssertionError(('abdulbasit', 69, 53, 52))"
+ },
+ {
+  "surah": 70,
+  "error": "AssertionError(('abdulbasit', 70, 45, 44))"
+ },
+ {
+  "surah": 71,
+  "error": "AssertionError(('abdulbasit', 71, 29, 28))"
+ },
+ {
+  "surah": 72,
+  "error": "AssertionError(('abdulbasit', 72, 29, 28))"
+ },
+ {
+  "surah": 73,
+  "error": "AssertionError(('abdulbasit', 73, 21, 20))"
+ },
+ {
+  "surah": 74,
+  "error": "AssertionError(('abdulbasit', 74, 57, 56))"
+ },
+ {
+  "surah": 75,
+  "error": "AssertionError(('abdulbasit', 75, 41, 40))"
+ },
+ {
+  "surah": 76,
+  "error": "AssertionError(('abdulbasit', 76, 32, 31))"
+ },
+ {
+  "surah": 77,
+  "error": "AssertionError(('abdulbasit', 77, 51, 50))"
+ },
+ {
+  "surah": 78,
+  "error": "AssertionError(('abdulbasit', 78, 41, 40))"
+ },
+ {
+  "surah": 79,
+  "error": "AssertionError(('abdulbasit', 79, 47, 46))"
+ },
+ {
+  "surah": 80,
+  "error": "AssertionError(('abdulbasit', 80, 43, 42))"
+ },
+ {
+  "surah": 81,
+  "error": "AssertionError(('abdulbasit', 81, 30, 29))"
+ },
+ {
+  "surah": 82,
+  "error": "AssertionError(('abdulbasit', 82, 20, 19))"
+ },
+ {
+  "surah": 83,
+  "error": "AssertionError(('abdulbasit', 83, 37, 36))"
+ },
+ {
+  "surah": 84,
+  "error": "AssertionError(('abdulbasit', 84, 26, 25))"
+ },
+ {
+  "surah": 85,
+  "error": "AssertionError(('abdulbasit', 85, 23, 22))"
+ },
+ {
+  "surah": 86,
+  "error": "AssertionError(('abdulbasit', 86, 18, 17))"
+ },
+ {
+  "surah": 87,
+  "error": "AssertionError(('abdulbasit', 87, 20, 19))"
+ },
+ {
+  "surah": 88,
+  "error": "AssertionError(('abdulbasit', 88, 27, 26))"
+ },
+ {
+  "surah": 89,
+  "error": "AssertionError(('abdulbasit', 89, 31, 30))"
+ },
+ {
+  "surah": 90,
+  "error": "AssertionError(('abdulbasit', 90, 21, 20))"
+ },
+ {
+  "surah": 91,
+  "error": "AssertionError(('abdulbasit', 91, 16, 15))"
+ },
+ {
+  "surah": 92,
+  "error": "AssertionError(('abdulbasit', 92, 22, 21))"
+ },
+ {
+  "surah": 93,
+  "error": "AssertionError(('abdulbasit', 93, 12, 11))"
+ },
+ {
+  "surah": 94,
+  "error": "AssertionError(('abdulbasit', 94, 9, 8))"
+ },
+ {
+  "surah": 95,
+  "error": "AssertionError(('abdulbasit', 95, 9, 8))"
+ },
+ {
+  "surah": 96,
+  "error": "AssertionError(('abdulbasit', 96, 20, 19))"
+ },
+ {
+  "surah": 97,
+  "error": "AssertionError(('abdulbasit', 97, 6, 5))"
+ },
+ {
+  "surah": 98,
+  "error": "AssertionError(('abdulbasit', 98, 9, 8))"
+ },
+ {
+  "surah": 99,
+  "error": "AssertionError(('abdulbasit', 99, 9, 8))"
+ },
+ {
+  "surah": 100,
+  "error": "AssertionError(('abdulbasit', 100, 12, 11))"
+ },
+ {
+  "surah": 101,
+  "error": "AssertionError(('abdulbasit', 101, 12, 11))"
+ },
+ {
+  "surah": 102,
+  "error": "AssertionError(('abdulbasit', 102, 9, 8))"
+ },
+ {
+  "surah": 103,
+  "error": "AssertionError(('abdulbasit', 103, 4, 3))"
+ },
+ {
+  "surah": 104,
+  "error": "AssertionError(('abdulbasit', 104, 10, 9))"
+ },
+ {
+  "surah": 105,
+  "error": "AssertionError(('abdulbasit', 105, 6, 5))"
+ },
+ {
+  "surah": 106,
+  "error": "AssertionError(('abdulbasit', 106, 5, 4))"
+ },
+ {
+  "surah": 107,
+  "error": "AssertionError(('abdulbasit', 107, 8, 7))"
+ },
+ {
+  "surah": 108,
+  "error": "AssertionError(('abdulbasit', 108, 4, 3))"
+ },
+ {
+  "surah": 109,
+  "error": "AssertionError(('abdulbasit', 109, 7, 6))"
+ },
+ {
+  "surah": 110,
+  "error": "AssertionError(('abdulbasit', 110, 4, 3))"
+ },
+ {
+  "surah": 111,
+  "error": "AssertionError(('abdulbasit', 111, 6, 5))"
+ },
+ {
+  "surah": 112,
+  "error": "AssertionError(('abdulbasit', 112, 5, 4))"
+ },
+ {
+  "surah": 113,
+  "error": "AssertionError(('abdulbasit', 113, 6, 5))"
+ },
+ {
+  "surah": 114,
+  "error": "AssertionError(('abdulbasit', 114, 7, 6))"
+ }
+]

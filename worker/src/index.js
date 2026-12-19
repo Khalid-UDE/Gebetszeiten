@@ -160,7 +160,8 @@ export default {
   },
 
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(handleCron(env, { planNext, message, logFailure, pushOptions, send: sendPush, rowToSub })
-      .then(() => handleNews(env, { newsMessage, logFailure, pushOptions, send: sendPush })));
+    // direkt abwarten (nicht nur waitUntil): handleCron wartet bis zur exakten Gebetszeit (max. 60 s)
+    await handleCron(env, { planNext, message, logFailure, pushOptions, send: sendPush, rowToSub });
+    await handleNews(env, { newsMessage, logFailure, pushOptions, send: sendPush });
   }
 };

@@ -1,12 +1,18 @@
-// Cron (jede Minute): fällige Gebete verschicken – jeder Termin genau einmal.
+// Cron (jede Minute): fällige Gebete verschicken – jeder Termin genau einmal und nie zu früh.
+// Der Cron startet irgendwann innerhalb der Minute; Termine der nächsten 60 s werden deshalb
+// vorgemerkt und erst zur exakten Zeit (volle Minute) verschickt.
 const MAX_LATE_MS = 10 * 60e3; // ältere verpasste Termine nicht mehr senden
+const AHEAD_MS = 60e3;
+const sleepMs = ms => new Promise(r => setTimeout(r, ms));
 
-export async function handleCron(env, { planNext, message, logFailure, pushOptions, send, rowToSub }, now = Date.now()) {
-  const { results } = await env.DB.prepare("SELECT * FROM subs WHERE next_at IS NOT NULL AND next_at <= ? ORDER BY next_at LIMIT 500").bind(now + 20e3).all();
+export async function handleCron(env, { planNext, message, logFailure, pushOptions, send, rowToSub, sleep = sleepMs, clock = Date.now }, now = clock()) {
+  const { results } = await env.DB.prepare("SELECT * FROM subs WHERE next_at IS NOT NULL AND next_at <= ? ORDER BY next_at LIMIT 500").bind(now + AHEAD_MS).all();
   await Promise.all(results.map(async r => {
+    const wait = r.next_at - clock();
+    if (wait > 0) await sleep(wait);  // bis zur Gebetszeit warten – nie vorher senden
     const sub = rowToSub(r);
-    const late = now - r.next_at > MAX_LATE_MS;
-    const next = await planNext(env, sub, late ? now : r.next_at + 30e3);
+    const late = clock() - r.next_at > MAX_LATE_MS;
+    const next = await planNext(env, sub, late ? clock() : r.next_at + 30e3);
     // Termin zuerst beanspruchen: nur wer next_at noch im alten Zustand vorfindet, darf senden.
     // So verschickt ein zweiter, gleichzeitig laufender Durchlauf nichts doppelt.
     const claim = await env.DB.prepare("UPDATE subs SET next_at = ?, next_key = ?, sent_for = ? WHERE endpoint = ? AND next_at = ?")

@@ -12,9 +12,11 @@ data/hadith/de_fixes.json (tools/merge_hadith_de.py). Alte Rechtschreibung der Q
 - Koran Arabisch: Uthmani-Text (Tanzil / Quran.com, King-Fahd-Komplex). Zweitquelle zum Abgleich jeweils die andere.
 - Koran Deutsch: Bubenheim/Elyas über QuranEnc (Quelle nennen, nicht verändern, neueste Fassung).
 - Rezitation: mp3quran.net (Audio + Ausgangszeiten), EveryAyah.com (Einzelverse); Versgrenzen werden mit
-  tools/build_verses.py exakt berechnet (Abgleich mit EveryAyah bzw. MMS-Gegenprobe). Maher: tools/build_maher.py.
+  tools/build_verses.py exakt berechnet (Abgleich mit EveryAyah bzw. MMS-Gegenprobe), auch für Maher (mp3quran r1;
+  die alten aus EveryAyah zusammengefügten Maher-Dateien von tools/build_maher.py sind zu knapp geschnitten).
   Mitlesen einheitlich Vers für Vers. Quran.com-Wortzeitstempel sind unzuverlässig und werden nicht mehr genutzt.
-- Dua-Aufnahmen: hisnmuslim.com (gelesen von Hamad Ad-Duraihim); Koran-Duas: Verse des gewählten Rezitators.
+- Dua-Aufnahmen: hisnmuslim.com (gelesen von Hamad Ad-Duraihim); Koran-Duas: am Stück aus der durchgehenden
+  Aufnahme des gewählten Rezitators (geprüfte Versgrenzen), keine EveryAyah-Einzelverse aneinanderreihen (abgehackt).
 - Hadith: Sahih al-Bukhari, Sahih Muslim (Arabisch + Englisch); deutsche Übersetzung von HadeethEnc, wo vorhanden,
   sonst eigene Übersetzung aus dem Arabischen, gegen das Englische geprüft und als solche gekennzeichnet.
   Zitiert wird mit Hadith-Nummer, nicht mit Seitenzahl.

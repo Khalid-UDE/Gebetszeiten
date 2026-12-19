@@ -1,6 +1,7 @@
 // Tab „Lernen“ – Bereich Duas: schlaue Suche, Themen, Lernansicht, „auswendig gelernt“.
 import { ICON } from "./icons.js";
 import { lt, learnLang, topicName, TOPIC_NAMES, TOPIC_SYN } from "./learn-i18n.js";
+import { loadTiming } from "./quran.js";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -68,31 +69,111 @@ export function search(items, query, lang = learnLang()) {
 }
 
 // Vorlesen: Hisnul Muslim – Aufnahmen von hisnmuslim.com (gelesen von Hamad Ad-Duraihim);
-// Koran-Duas – die Verse vom gewählten Rezitator (Einzelverse von EveryAyah)
+// Koran-Duas – am Stück aus der durchgehenden Aufnahme des gewählten Rezitators (wie im Koran-Player),
+// vom Beginn des ersten bis zum Ende des letzten Verses. Die Grenzen liegen in der Pause zwischen
+// zwei Versen (geprüfte Versgrenzen, data/quran/t) – zwischen den Versen wird nichts geschnitten.
+// Nur wenn die Grenzen eines Verses unsicher sind (Markierung), die Einzelvers-Datei von EveryAyah.
 const EVERYAYAH = { yasser: "Yasser_Ad-Dussary_128kbps", maher: "Maher_AlMuaiqly_64kbps", abdulbasit: "Abdul_Basit_Murattal_192kbps",
   shuraim: "Saood_ash-Shuraym_128kbps" };
 const pad = n => String(n).padStart(3, "0");
-export function audioList(it, reciter) {
-  if (it.src === "hisn") return typeof it.n === "number" ? [`https://www.hisnmuslim.com/audio/ar/${it.n}.mp3`] : [];
-  const folder = EVERYAYAH[reciter] || EVERYAYAH.maher;
-  return (it.parts || []).filter(p => p.key).map(p => { const [s, a] = p.key.split(":"); return `https://everyayah.com/data/${folder}/${pad(s)}${pad(a)}.mp3`; });
+export const hasAudio = it => (it.src === "hisn" ? typeof it.n === "number" : (it.parts || []).some(p => p.key));
+
+// Abschnitte {src, from, to} in Sekunden (to = null: bis zum Dateiende).
+// Die Grenzen liegen bei manchen Aufnahmen kurz vor dem Einsatz des nächsten Verses: deshalb 60 ms
+// früher beginnen (Einsatz nicht anschneiden) und 60 ms früher enden (nichts vom Folgevers).
+// Ist ein Vers der Dua unsicher, die ganze Dua aus EveryAyah (nicht zwei Aufnahmen mischen).
+const LEAD = 0.06;
+export function segmentsFrom(it, reciter, timings) {
+  if (it.src === "hisn") return typeof it.n === "number" ? [{ src: `https://www.hisnmuslim.com/audio/ar/${it.n}.mp3`, from: 0, to: null }] : [];
+  const keys = (it.parts || []).filter(p => p.key).map(p => p.key.split(":").map(Number));
+  const ok = keys.every(([s, a]) => { const v = timings[s]?.v?.[a - 1]; return v && !v[3]; });
+  if (!ok) return keys.map(([s, a]) => ({ src: `https://everyayah.com/data/${EVERYAYAH[reciter] || EVERYAYAH.yasser}/${pad(s)}${pad(a)}.mp3`, from: 0, to: null, fallback: true }));
+  const out = [];
+  for (const [s, a] of keys) {
+    const t = timings[s], v = t.v[a - 1];
+    const src = new URL(t.audio, location.href).href, last = out[out.length - 1];
+    const to = a === t.v.length ? null : v[1] / 1000 - LEAD; // letzter Vers der Sure: bis zum Dateiende
+    if (last && last.src === src && last.next === a && last.s === s) Object.assign(last, { to, next: a + 1 }); // Folgevers: am Stück
+    else out.push({ src, from: Math.max(0, v[0] / 1000 - LEAD), to, s, next: a + 1 });
+  }
+  return out;
+}
+
+export async function audioSegments(it, reciter) {
+  if (it.src === "hisn") return segmentsFrom(it, reciter, {});
+  const timings = {};
+  let loadFailed = false;
+  for (const s of new Set((it.parts || []).filter(p => p.key).map(p => +p.key.split(":")[0]))) {
+    try { timings[s] = await loadTiming(reciter, s); } catch { loadFailed = true; /* dann Einzelverse */ }
+  }
+  return Object.assign(segmentsFrom(it, reciter, timings), { loadFailed });
 }
 
 export function initDuas({ store, save, beforePlay = () => {}, onActivity = () => {} }) {
   const au = $("dAudio");
-  let queue = [], qi = 0, loops = 0, loopsWanted = 1, current = null, queueId = null;
+  let queue = [], qi = 0, loops = 0, loopsWanted = 1, current = null, queueId = null, edge = null, finished = false;
+  // Abschnitte je Dua und Rezitator vorab laden (beim Öffnen), damit play() noch in der Nutzeraktion startet (iOS)
+  const segCache = new Map();
+  const segKey = it => `${it.id}|${store().quran?.reciter}`;
+  function prepareSegs(it) {
+    const k = segKey(it);
+    if (!segCache.has(k)) {
+      const e = { val: null, p: null };
+      e.p = audioSegments(it, store().quran?.reciter).then(v => {
+        e.val = v;
+        if (v.loadFailed) segCache.delete(k); // Versgrenzen nicht geladen (z. B. offline): später neu versuchen
+        return v;
+      });
+      segCache.set(k, e);
+    }
+    return segCache.get(k);
+  }
+  // Abschnitt starten: Quelle nur wechseln, wenn nötig; erst nach dem Laden an den Anfang springen
+  let pendingGo = null;
+  function startSeg(i) {
+    qi = i;
+    const g = queue[i];
+    if (pendingGo) au.removeEventListener("loadedmetadata", pendingGo);
+    pendingGo = null;
+    const go = () => {
+      pendingGo = null;
+      if (queue[qi] !== g) return; // inzwischen anderer Abschnitt/andere Dua
+      if (Math.abs(au.currentTime - g.from) > 0.05) au.currentTime = g.from;
+      au.play().catch(() => {}); watch();
+    };
+    if (au.src !== g.src || au.readyState < 1 || au.error) {
+      if (au.src !== g.src) au.src = g.src; else au.load();
+      pendingGo = go;
+      au.addEventListener("loadedmetadata", go, { once: true });
+      au.play().catch(() => {}); // iOS: noch in der Nutzeraktion anstoßen
+    } else go();
+  }
+  function next() {
+    clearTimeout(edge);
+    if (qi + 1 < queue.length) return startSeg(qi + 1);
+    if (++loops < loopsWanted || loopsWanted === 0) return startSeg(0);
+    finished = true; au.pause(); renderAudio();
+  }
+  // Ende des Abschnitts genau treffen (timeupdate allein ist zu grob): Zeitgeber bis kurz vor das Ende
+  function watch() {
+    clearTimeout(edge);
+    const g = queue[qi];
+    if (!g || g.to == null || au.paused) return;
+    const left = g.to - au.currentTime;
+    if (left <= 0.02) return next();
+    edge = setTimeout(watch, Math.max(15, Math.min(500, (left * 1000) / (au.playbackRate || 1) - 10)));
+  }
   function playList(list, times) {
     beforePlay();
-    queue = list; qi = 0; loops = 0; loopsWanted = times; queueId = current;
+    queue = list; loops = 0; loopsWanted = times; queueId = `${current}|${store().quran?.reciter}`; finished = false;
     if (!queue.length) return;
-    au.src = queue[0]; au.play().catch(() => {});
+    startSeg(0);
     renderAudio();
   }
-  au.addEventListener("ended", () => {
-    if (++qi < queue.length) { au.src = queue[qi]; au.play().catch(() => {}); return; }
-    if (++loops < loopsWanted || loopsWanted === 0) { qi = 0; au.src = queue[0]; au.play().catch(() => {}); return; }
-    renderAudio();
-  });
+  au.addEventListener("ended", () => next());
+  // zusätzlich timeupdate/seeked: Zeitgeber werden bei gesperrtem Bildschirm gedrosselt
+  for (const ev of ["playing", "timeupdate", "seeked"]) au.addEventListener(ev, () => watch());
+  au.addEventListener("pause", () => clearTimeout(edge));
   for (const ev of ["play", "pause"]) au.addEventListener(ev, () => renderAudio());
   au.addEventListener("error", () => { const b = $("dPlay"); if (b) b.textContent = lt("dNoAudio"); });
   function renderAudio() {
@@ -171,6 +252,7 @@ export function initDuas({ store, save, beforePlay = () => {}, onActivity = () =
   let shownItem = null;
   function showDetail(it, scroll = true) {
     if (!it) return;
+    if (hasAudio(it)) prepareSegs(it).p.catch(() => {});
     $("dHome").hidden = true; $("dDetail").hidden = false;
     const learned = Boolean(q().learned[it.id]);
     $("dDetail").innerHTML = `
@@ -186,7 +268,7 @@ export function initDuas({ store, save, beforePlay = () => {}, onActivity = () =
         ${p.key ? `<span class="small muted">${esc(lt("quranRef", { k: p.key }))}</span>` : ""}
       </section>`).join("")}
       <p class="small muted">${esc(lt("dSource", { s: it.ref || "–" }))}${(it.also || []).filter(a => a.ref && a.ref !== it.ref).map(a => ` · ${esc(lt("dNr", { n: a.n }))}: ${esc(a.ref)}`).join("")} · ${esc(lt(it.src === "hisn" ? "dDeOwn" : "deBub"))}</p>
-      ${audioList(it, store().quran?.reciter).length ? `<div class="daudio">
+      ${hasAudio(it) ? `<div class="daudio">
         <button type="button" class="btn primary" id="dPlay">${ICON.playSm}<span>${lt("dPlay")}</span></button>
         <div class="chips" role="group" aria-label="${esc(lt("dRepeat"))}">${[[1, "1×"], [3, "3×"], [0, "∞"]].map(([n, l]) =>
           `<button type="button" class="chip mini" data-dloop="${n}" aria-pressed="${loopsWanted === n}">${l}</button>`).join("")}</div>
@@ -210,7 +292,7 @@ export function initDuas({ store, save, beforePlay = () => {}, onActivity = () =
 
   function back() { au.pause(); $("dDetail").hidden = true; $("dHome").hidden = false; render(); }
 
-  $("dView").addEventListener("click", e => {
+  $("dView").addEventListener("click", async e => {
     const b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.dua) return open(b.dataset.dua);
@@ -222,9 +304,12 @@ export function initDuas({ store, save, beforePlay = () => {}, onActivity = () =
       const it = view.list[view.idx] || all.find(x => x.id === current);
       if (!au.paused) return au.pause();
       // nur fortsetzen, wenn die geladene Aufnahme wirklich zu dieser Dua gehört
-      if (queue.length && queueId === it.id && au.currentTime > 0 && !au.ended) return au.play().catch(() => {});
+      if (queue.length && queueId === `${it.id}|${store().quran?.reciter}` && au.currentTime > 0 && !au.ended && !finished) return au.play().catch(() => {});
       current = it.id;
-      return playList(audioList(it, store().quran?.reciter), loopsWanted);
+      const want = it.id, pre = prepareSegs(it);
+      const segs = pre.val || await pre.p;
+      if (current !== want) return; // inzwischen andere Dua gewählt
+      return playList(segs, loopsWanted);
     }
     if (b.dataset.dloop !== undefined) {
       loopsWanted = +b.dataset.dloop;

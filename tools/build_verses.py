@@ -24,6 +24,7 @@ RECITERS = {
     "sudais": (54, "abdulrahman-sudais/r1", "Abdurrahmaan_As-Sudais_192kbps"),
     "shuraim": (31, "saud-shuraim/r1", "Saood_ash-Shuraym_128kbps"),
     "alafasy": (123, "mishary-alafasy/r1", "Alafasy_128kbps"),
+    "maher": (102, "maher-muaiqly/r1", "Maher_AlMuaiqly_64kbps"),
 }
 SR = 8000
 UA = {"User-Agent": "gebetszeiten-build/1.0"}

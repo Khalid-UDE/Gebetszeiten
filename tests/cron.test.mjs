@@ -36,20 +36,26 @@ function fakeDB(rows) {
 }
 
 const FAJR = Date.parse("2026-10-19T04:12:00Z");
-const deps = sent => ({
-  planNext: async () => ({ at: FAJR + 7 * 36e5, key: "dhuhr" }),
-  message: (sub, key) => ({ title: key }),
-  logFailure: async () => {},
-  pushOptions: () => ({}),
-  rowToSub: r => r,
-  send: async (s, msg) => { sent.push(msg.title); return { status: 201 }; }
-});
+// Uhr der Attrappe: startet bei start, sleep() stellt sie vor (kein echtes Warten)
+const deps = (sent, start) => {
+  const c = { t: start };
+  return {
+    planNext: async () => ({ at: FAJR + 7 * 36e5, key: "dhuhr" }),
+    message: (sub, key) => ({ title: key }),
+    logFailure: async () => {},
+    pushOptions: () => ({}),
+    rowToSub: r => r,
+    clock: () => c.t,
+    sleep: async ms => { c.t += ms; },
+    send: async (s, msg) => { sent.push({ title: msg.title, at: c.t }); return { status: 201 }; }
+  };
+};
 
 test("zwei gleichzeitige Cron-Läufe senden Fajr nur einmal", async () => {
   const env = { DB: fakeDB([{ endpoint: "https://push.example/1", p256dh: "x", auth: "y", next_at: FAJR, next_key: "fajr", fails: 0 }]) };
   const sent = [];
-  await Promise.all([handleCron(env, deps(sent), FAJR + 5e3), handleCron(env, deps(sent), FAJR + 6e3)]);
-  assert.deepEqual(sent, ["fajr"]);
+  await Promise.all([handleCron(env, deps(sent, FAJR + 5e3)), handleCron(env, deps(sent, FAJR + 6e3))]);
+  assert.deepEqual(sent.map(x => x.title), ["fajr"]);
   assert.equal(env.DB.rows[0].next_key, "dhuhr");
   assert.equal(env.DB.rows[0].sent_for, FAJR);
 });
@@ -57,9 +63,24 @@ test("zwei gleichzeitige Cron-Läufe senden Fajr nur einmal", async () => {
 test("verpasste Termine (älter als 10 min) werden nicht nachgeschickt", async () => {
   const env = { DB: fakeDB([{ endpoint: "https://push.example/2", next_at: FAJR, next_key: "fajr", fails: 0 }]) };
   const sent = [];
-  await handleCron(env, deps(sent), FAJR + 20 * 60e3);
+  await handleCron(env, deps(sent, FAJR + 20 * 60e3));
   assert.deepEqual(sent, []);
   assert.equal(env.DB.rows[0].next_key, "dhuhr");
+});
+
+test("nie zu früh: Cron 40 s vor Fajr wartet bis zur vollen Minute", async () => {
+  const env = { DB: fakeDB([{ endpoint: "https://push.example/3", next_at: FAJR, next_key: "fajr", fails: 0 }]) };
+  const sent = [];
+  await handleCron(env, deps(sent, FAJR - 40e3));
+  assert.deepEqual(sent, [{ title: "fajr", at: FAJR }]);
+});
+
+test("Termin weiter als 60 s entfernt: noch nicht angefasst", async () => {
+  const env = { DB: fakeDB([{ endpoint: "https://push.example/4", next_at: FAJR, next_key: "fajr", fails: 0 }]) };
+  const sent = [];
+  await handleCron(env, deps(sent, FAJR - 61e3));
+  assert.deepEqual(sent, []);
+  assert.equal(env.DB.rows[0].next_key, "fajr");
 });
 
 // ---------- Rundmeldung ----------

@@ -133,3 +133,15 @@ test("Unzuverlässiger Vers: locate meldet es, Lernen wiederholt dort nicht", as
   assert.equal(locate(U, 2000).unsure, true);
   assert.equal(locate(U, 4000).unsure, false);
 });
+
+test("loadTiming: Grenzen einmal 60 ms vorziehen (Schnitt an der Fuge), Ende der Sure bleibt", async () => {
+  const orig = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ audio: "x.mp3", v: [[30, 1000, null], [1000, 2000, null], [2000, 3000, null]] }) });
+  try {
+    const { loadTiming } = await import("../js/quran.js");
+    const t = await loadTiming("testleser", 999);
+    assert.deepEqual(t.v.map(v => v.slice(0, 2)), [[0, 940], [940, 1940], [1940, 3000]]);
+    const again = await loadTiming("testleser", 999);
+    assert.deepEqual(again.v.map(v => v.slice(0, 2)), [[0, 940], [940, 1940], [1940, 3000]], "nicht doppelt verschieben");
+  } finally { globalThis.fetch = orig; }
+});

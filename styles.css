@@ -187,6 +187,11 @@ ul.times{list-style:none;margin:0;padding:2px 6px 4px 16px}
 .qv .w.now{color:var(--gold)}
 .qtail{white-space:nowrap}
 .qnum{font-family:var(--quran);color:var(--gold);border:0;background:none;padding:0 2px;font-size:inherit;line-height:inherit;cursor:pointer}
+.qbm{border:0;background:none;color:var(--faint);opacity:.55;padding:0 4px;min-width:32px;min-height:32px;vertical-align:middle;cursor:pointer;line-height:1}
+.qbm svg{display:block;margin:auto}
+.qbm[aria-pressed="true"]{color:var(--gold);opacity:1}
+.qv.bm{box-shadow:inset 3px 0 0 var(--gold);padding-inline-start:10px;scroll-margin-top:12px}
+.qhint{grid-column:1/3;font-size:12.5px;opacity:.85;margin-top:4px}
 .qtr{margin:2px 0 0;color:var(--muted);font-style:italic;font-size:14px}
 .qde{margin:4px 0 0;font-size:14.5px}
 .qdn{font-family:var(--mono);font-size:12px;color:var(--faint);margin-inline-end:4px}
@@ -322,3 +327,4 @@ body.has-qbar main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px + 
 .hjump{padding:0;min-height:32px;font-size:12.5px;text-align:start}
 .qlgot{align-self:stretch;border:1px solid rgba(255,255,255,.7);background:transparent;color:var(--oncard);border-radius:10px;min-height:40px;font:inherit;font-weight:700;cursor:pointer}
 .qlgot[aria-pressed="true"]{background:var(--oncard);color:var(--card);border-color:var(--oncard)}
+[dir="rtl"] .qv.bm{box-shadow:inset -3px 0 0 var(--gold)}

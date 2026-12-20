@@ -28,13 +28,16 @@ async function json(url) {
 }
 export const loadChapters = () => json("data/quran/chapters.json");
 export const loadSurah = n => json(`data/quran/s/${pad(n)}.json`);
+export const CUT_LEAD_MS = 60;
 export async function loadTiming(reciter, n) {
   const t = await json(`data/quran/t/${reciter}/${pad(n)}.json`);
   if (!t.prepared) {
-    // Manche Wörter beginnen minimal vor dem Vers: Vers dann dort beginnen lassen
+    // Die gespeicherten Grenzen sind so geprüft, dass die Fuge zwischen zwei Versen bei (Grenze − 60 ms)
+    // liegt. Hier einmal vorziehen – Mitlesen, Lernen, Springen und Duas schneiden dann alle an der Fuge.
     t.v.forEach((v, i, all) => {
       const first = v[2] && v[2][0];
       if (first) v[0] = Math.min(v[0], first[0]);
+      v[0] = Math.max(0, v[0] - CUT_LEAD_MS);
       if (i > 0) all[i - 1][1] = Math.min(all[i - 1][1], v[0]);
     });
     t.prepared = true;
@@ -166,7 +169,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     // Lernen: am Versende wiederholen
     if (ses.mode === "learn" && pos.v >= 0 && !s.timing.v[ses.a - 1][3]) {
       const end = s.timing.v[ses.a - 1][1];
-      const crossed = vIdx + 1 > ses.a || ms >= end - 30;
+      const crossed = vIdx + 1 > ses.a || ms >= end - 15;
       if (crossed && vIdx + 1 >= ses.a && vIdx + 1 <= ses.a + 1 && (repeatCount() === 0 || s.repLeft > 0)) {
         if (repeatCount() !== 0) s.repLeft--;
         seekTo(verseStart(s.timing, ses.a), ses.a);
@@ -194,7 +197,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     const ses = s.session;
     if (!ses || ses.mode !== "learn" || audio.paused || !s.timing) return;
     const end = s.timing.v[ses.a - 1][1] / 1000;
-    const wait = (end - audio.currentTime) / (audio.playbackRate || 1) * 1000 - 20;
+    const wait = (end - audio.currentTime) / (audio.playbackRate || 1) * 1000 - 10;
     if (wait > 0) s.edgeTimer = setTimeout(() => { tick(); scheduleEdge(); }, wait);
   }
 

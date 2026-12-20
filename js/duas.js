@@ -79,10 +79,8 @@ const pad = n => String(n).padStart(3, "0");
 export const hasAudio = it => (it.src === "hisn" ? typeof it.n === "number" : (it.parts || []).some(p => p.key));
 
 // Abschnitte {src, from, to} in Sekunden (to = null: bis zum Dateiende).
-// Die Grenzen liegen bei manchen Aufnahmen kurz vor dem Einsatz des nächsten Verses: deshalb 60 ms
-// früher beginnen (Einsatz nicht anschneiden) und 60 ms früher enden (nichts vom Folgevers).
+// Die Grenzen kommen aus loadTiming und liegen dort schon genau an der Fuge zwischen zwei Versen.
 // Ist ein Vers der Dua unsicher, die ganze Dua aus EveryAyah (nicht zwei Aufnahmen mischen).
-const LEAD = 0.06;
 export function segmentsFrom(it, reciter, timings) {
   if (it.src === "hisn") return typeof it.n === "number" ? [{ src: `https://www.hisnmuslim.com/audio/ar/${it.n}.mp3`, from: 0, to: null }] : [];
   const keys = (it.parts || []).filter(p => p.key).map(p => p.key.split(":").map(Number));
@@ -92,9 +90,9 @@ export function segmentsFrom(it, reciter, timings) {
   for (const [s, a] of keys) {
     const t = timings[s], v = t.v[a - 1];
     const src = new URL(t.audio, location.href).href, last = out[out.length - 1];
-    const to = a === t.v.length ? null : v[1] / 1000 - LEAD; // letzter Vers der Sure: bis zum Dateiende
+    const to = a === t.v.length ? null : v[1] / 1000; // letzter Vers der Sure: bis zum Dateiende (Grenzen sind in loadTiming schon an die Fuge gelegt)
     if (last && last.src === src && last.next === a && last.s === s) Object.assign(last, { to, next: a + 1 }); // Folgevers: am Stück
-    else out.push({ src, from: Math.max(0, v[0] / 1000 - LEAD), to, s, next: a + 1 });
+    else out.push({ src, from: v[0] / 1000, to, s, next: a + 1 });
   }
   return out;
 }

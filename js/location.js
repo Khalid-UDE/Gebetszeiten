@@ -27,7 +27,7 @@ export async function getPosition() {
 // Laufende Aktualisierung, solange die App offen ist.
 export function watchPosition(onPos, onErr) {
   const id = navigator.geolocation.watchPosition(
-    p => onPos({ lat: p.coords.latitude, lng: p.coords.longitude }),
+    p => onPos({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }),
     e => onErr && onErr(e),
     { enableHighAccuracy: true, timeout: 30000, maximumAge: 60000 }
   );

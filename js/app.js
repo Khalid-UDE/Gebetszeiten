@@ -3,6 +3,7 @@ import { LANGS, LANG_ORDER, METHOD_LABELS, ARABIC_NAMES, getLang, fmt, detectLan
 import { fetchSchedule, nearestFromList, matchByAddress } from "./diyanet.js";
 import { geoSupported, geoPermission, getPosition, watchPosition, distanceKm, reverseGeocode, searchPlaces } from "./location.js";
 import { declination } from "./geomag.js";
+import { placeWarning, tzMismatch, countryKnown, GPS_KM } from "./placecheck.js";
 import { initLearn } from "./learn.js";
 import { qiblaBearing, kaabaDistanceKm, angleDiff, needsPermission, requestPermission, watchHeading } from "./qibla.js";
 import { pushSupported, isIOS, isStandalone, permission, serverConfigured, currentSubscription, enablePush, syncSubscription, sendTest, prefetchKey } from "./push.js";
@@ -20,7 +21,8 @@ const state = {
   bells: { fajr: true, sunrise: false, dhuhr: true, asr: true, maghrib: true, isha: true },
   onboarded: false,
   theme: "system",      // "system" | "light" | "dark"
-  geo: "unknown"        // Erlaubnisstatus Standort
+  geo: "unknown",       // Erlaubnisstatus Standort
+  locAck: null          // Standort-Hinweis mit „Stimmt so“ bestätigt: {tz, place, gps}
 };
 try { Object.assign(state, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch { /* frischer Start */ }
 if (!LANGS[state.lang]) state.lang = "std";
@@ -103,6 +105,8 @@ async function applyPlace(pos, manual, knownName) {
   const moved = !prev || distanceKm(prev, pos) > 1 || prev.manual !== manual;
   // Der Name gilt nur für die Stelle, an der er zuletzt erfolgreich ermittelt wurde
   const stale = !prev?.name || !prev.nameAt || distanceKm(prev.nameAt, pos) > 1;
+  // GPS bestätigt den gespeicherten Ort: dessen Zeitzone ist die jetzige des Geräts
+  if (!moved && !manual && prev.tz !== TZ) { prev.tz = TZ; save(); }
   if (!moved && !knownName && (!stale || Date.now() - nameFailAt < 60e3)) return;
   let name = knownName || prev?.name || "", address = prev?.address, nameAt = prev?.nameAt || null;
   try {
@@ -114,7 +118,7 @@ async function applyPlace(pos, manual, knownName) {
     if (knownName) nameAt = { lat: pos.lat, lng: pos.lng };
     else if (!nameAt || distanceKm(nameAt, pos) > 1) name = ""; // lieber Koordinaten als einen falschen Ort zeigen
   }
-  state.place = { lat: +pos.lat.toFixed(4), lng: +pos.lng.toFixed(4), name, manual, address, nameAt };
+  state.place = { lat: +pos.lat.toFixed(4), lng: +pos.lng.toFixed(4), name, manual, address, nameAt, tz: TZ };
   save();
   await afterPlaceOrMethodChange();
 }
@@ -131,10 +135,32 @@ const gotFix = () => { fix.at = Date.now(); fix.err = null; fix.busy = false; };
 const fixFailed = e => { fix.err = e?.code === 1 ? T("locationDenied") : (e?.message || "Timeout"); fix.busy = false; render(); };
 
 let stopWatch = null;
+let lastGps = null; // letzte Ortung in dieser Sitzung (für den Standort-Hinweis)
+
+// Von Hand gewählter Ort, Ortung aber erlaubt: still orten und nur vergleichen (nichts übernehmen)
+async function quietGpsCheck() {
+  if (!state.place?.manual || !geoSupported() || (await geoPermission()) !== "granted") return;
+  try { lastGps = await getPosition(); render(); } catch { /* ohne Ortung nur die Zeitzonen-Probe */ }
+}
+
+// Kleiner Hinweis über den Gebetszeiten, wenn der gespeicherte Ort nicht mehr zu passen scheint
+function renderPlaceWarning() {
+  const p = state.place;
+  // Ort aus der Zeit vor dem Hinweis: Zeitzone ergänzen, sobald sie zum Ort passt
+  if (p && !p.tz && countryKnown(p) && !tzMismatch(p, TZ)) { p.tz = TZ; save(); }
+  // automatischer Ort, Ortung läuft gerade: nicht kurz aufblitzen lassen
+  // Automatischer Ort folgt ohnehin der Ortung: GPS nur bei von Hand gewähltem Ort vergleichen (kein kurzes Aufblitzen)
+  const w = p && !p.manual && fix.busy ? null : placeWarning({ place: p, deviceTz: TZ, gps: p?.manual ? lastGps : null, ack: state.locAck, distanceKm });
+  $("locWarn").hidden = !w;
+  if (!w) return;
+  const place = p.name || `${p.lat.toFixed(2)}, ${p.lng.toFixed(2)}`;
+  $("locWarnText").textContent = w.kind === "gps" ? T("locWarnGps", { km: w.km, place }) : T("locWarnTz", { place });
+}
+
 function startWatching() {
   if (stopWatch || !geoSupported() || state.place?.manual) return;
   stopWatch = watchPosition(
-    pos => { state.geo = "granted"; gotFix(); setPlace(pos, false); render(); },
+    pos => { state.geo = "granted"; lastGps = pos; gotFix(); setPlace(pos, false); render(); },
     err => { if (err.code === 1) { state.geo = "denied"; stopWatch?.(); stopWatch = null; save(); } fixFailed(err); }
   );
 }
@@ -143,6 +169,7 @@ async function requestLocation() {
   fix.busy = true; render();
   try {
     const pos = await getPosition();
+    lastGps = pos;
     gotFix();
     state.geo = "granted";
     save();
@@ -310,6 +337,7 @@ function render() {
   // „Live“ nur, wenn in den letzten 5 Minuten wirklich eine Ortung ankam
   $("locLive").hidden = !p || p.manual || !fix.at || fix.err || Date.now() - fix.at > 5 * 60e3;
   $("btnGps").hidden = !geoSupported();
+  renderPlaceWarning();
   $("btnGps").textContent = p && !p.manual ? T("locRefresh") : T("useGps");
 
   if (!p) {
@@ -488,6 +516,22 @@ document.addEventListener("click", async e => {
     case "obNotif": case "btnNotif": await turnOnNotifications(); break;
     case "obDone": state.onboarded = true; save(); render(); break;
     case "btnGps": if (state.place) state.place.manual = false; await requestLocation(); break;
+    case "locWarnFix": {
+      // Orten; klappt das nicht (keine Erlaubnis), gleich die Ortssuche öffnen
+      b.disabled = true;
+      const ok = geoSupported() && await requestLocation();
+      b.disabled = false;
+      if (!ok) { showTab("settings"); openSearch(); }
+      break;
+    }
+    case "locWarnOk": {
+      const p = state.place;
+      if (!p) break;
+      const far = lastGps && distanceKm(lastGps, p) - (lastGps.acc || 0) / 1000 > GPS_KM;
+      state.locAck = { tz: TZ, place: { lat: p.lat, lng: p.lng }, gps: far ? { lat: lastGps.lat, lng: lastGps.lng } : null };
+      save(); render();
+      break;
+    }
     case "btnSearch": openSearch(); break;
     case "btnTest": {
       // Tippen = Nutzeraktion: fehlendes Abo hier nachholen (iOS verlangt das)
@@ -567,6 +611,7 @@ async function init() {
     if (perm === "granted" || (perm !== "denied" && state.geo === "granted")) { state.geo = "granted"; requestLocation(); }
     else if (perm === "denied") state.geo = "denied";
   }
+  quietGpsCheck();
   if (state.method === "diyanet") { await resolveDiyanet(); await loadSchedule(); }
   render();
   syncServer();
@@ -576,6 +621,7 @@ async function init() {
   document.addEventListener("visibilitychange", async () => {
     if (document.hidden) return;
     if (state.geo === "granted" && !state.place?.manual) requestLocation();
+    quietGpsCheck();
     await loadSchedule(); render();
   });
 }

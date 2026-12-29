@@ -25,7 +25,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     const st = getStore();
     st.quran ||= {};
     const q = st.quran;
-    if (!RECITERS.some(r => r.id === q.reciter)) q.reciter = "yasser"; // u. a. entfernte Rezitatoren (Alafasy, As-Sudais)
+    if (!RECITERS.some(r => r.id === q.reciter)) q.reciter = RECITERS[0].id; // Standard: Maher; auch für entfernte Rezitatoren (Alafasy, As-Sudais)
     q.listen ||= { s: 1, a: 1 };
     q.learn ||= { s: 1, a: 1 };
     q.learned ||= {};

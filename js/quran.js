@@ -12,8 +12,8 @@ import { lt } from "./learn-i18n.js";
 
 // Mitlesen läuft bei allen Vers für Vers (exakt berechnete Versgrenzen, siehe tools/build_verses.py)
 export const RECITERS = [
-  { id: "yasser", name: "Yasser Al-Dosari" },
   { id: "maher", name: "Maher Al-Muaiqly" },
+  { id: "yasser", name: "Yasser Al-Dosari" },
   { id: "abdulbasit", name: "Abdul Basit" },
   { id: "shuraim", name: "Ash-Shuraim" }
 ];

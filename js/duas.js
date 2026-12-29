@@ -85,7 +85,7 @@ export function segmentsFrom(it, reciter, timings) {
   if (it.src === "hisn") return typeof it.n === "number" ? [{ src: `https://www.hisnmuslim.com/audio/ar/${it.n}.mp3`, from: 0, to: null }] : [];
   const keys = (it.parts || []).filter(p => p.key).map(p => p.key.split(":").map(Number));
   const ok = keys.every(([s, a]) => { const v = timings[s]?.v?.[a - 1]; return v && !v[3]; });
-  if (!ok) return keys.map(([s, a]) => ({ src: `https://everyayah.com/data/${EVERYAYAH[reciter] || EVERYAYAH.yasser}/${pad(s)}${pad(a)}.mp3`, from: 0, to: null, fallback: true }));
+  if (!ok) return keys.map(([s, a]) => ({ src: `https://everyayah.com/data/${EVERYAYAH[reciter] || EVERYAYAH.maher}/${pad(s)}${pad(a)}.mp3`, from: 0, to: null, fallback: true }));
   const out = [];
   for (const [s, a] of keys) {
     const t = timings[s], v = t.v[a - 1];

@@ -303,7 +303,7 @@
           <button type="button" class="qlbtn" id="qlPrev" aria-label="Vorheriger Vers" data-lta="qPrevVerse">‹</button>
           <button type="button" class="qlplay" id="qlPlay" aria-label="Abspielen" data-lta="qPlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg></button>
           <button type="button" class="qlbtn" id="qlNext" aria-label="Nächster Vers" data-lta="qNextVerse">›</button>
-          <div class="chips" id="qlReps" role="group" aria-label="Jeden Vers wiederholen" data-lta="qRepEach"></div>
+          <button type="button" class="qlbtn qloop" id="qlLoop" aria-label="Nicht wiederholen" aria-pressed="false"></button>
         </div>
         <button type="button" class="qlgot" id="qlGot" aria-pressed="false">Sitzt ✓</button>
       </section>
@@ -374,10 +374,10 @@
       <button type="button" class="qpplay" id="qbPlay" aria-label="Abspielen" data-lta="qPlay"></button>
       <button type="button" class="qpbtn" id="qbNext" aria-label="Nächster Vers" data-lta="qNextVerse"></button>
       <button type="button" class="qpinfo" id="qbTitleBtn"><strong id="qbTitle"></strong><span id="qbSub"></span></button>
+      <button type="button" class="qpbtn qloop" id="qbLoop" aria-label="Nicht wiederholen" aria-pressed="false"></button>
       <button type="button" class="qpbtn qsleep" id="qbSleep" aria-label="Sleep-Timer" data-lta="qSleep" aria-pressed="false"></button>
     </div>
     <div class="chips qpopts" id="qbSleepMenu" hidden></div>
-    <div class="qpopts" id="qbLearn" hidden><span class="small" data-lt="qRepVerse">Vers wiederholen</span><div class="chips" id="qbReps"></div></div>
    </div>
    <audio id="qAudio" preload="auto"></audio>
    <audio id="dAudio" preload="none"></audio>

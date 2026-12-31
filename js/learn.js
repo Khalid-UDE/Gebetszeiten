@@ -15,8 +15,8 @@ const arNum = n => String(n).replace(/\d/g, d => AR[d]);
 const BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
 const MODE = { listen: "qModeListen", free: "qModeFree", learn: "qModeLearn" };
 const modeName = m => (MODE[m] ? lt(MODE[m]) : "");
-const REPS = [[1, "1×"], [3, "3×"], [5, "5×"], [0, "∞"]];
 const SLEEP = [15, 30, 45, 60];
+const LOOP_TEXT = ["qLoopOff", "qLoopSurah", "qLoopVerse"];
 
 
 export function initLearn({ getStore, save, showTab = () => {}, isShown = () => true, getLang = () => "std", locale = () => "de-DE" }) {
@@ -33,7 +33,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     q.page ||= 0;
     q.showDe ??= true;
     q.showTr ??= false;
-    q.rep ??= 1;
+    if (q.rep !== 0) q.rep = 1; // Lernen: 0 = Vers in Dauerschleife, 1 = ohne (frühere 3×/5× entfallen)
     q.mark ??= null; // Lesezeichen {s, a, t} – setzt nur der Nutzer selbst (nicht automatisch)
     q.memorized ||= {}; // Verse, die der Nutzer selbst als „sitzt“ bestätigt hat: "s:a" → Zeitpunkt
     return q;
@@ -43,6 +43,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   const audio = $("qAudio");
   let lastSesS = 0;
   let chapters = [], view = { s: 0, data: null }, paintState = { s: 0, v: -2, w: -2, after: false }, userScrollAt = 0, sleepOpen = false;
+  let loopNote = "", loopTimer = 0;
   let errorText = "", errorTimer = 0, pendingFollow = 0;
 
   const player = createPlayer(audio, { store, onUpdate, setMediaSession, onError, onVerseDone: countActivity });
@@ -50,21 +51,26 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   $("qbPrev").innerHTML = ICON.prev;
   $("qbNext").innerHTML = ICON.next;
   $("qbPlay").innerHTML = `<span class="ico-play">${ICON.play}</span><span class="ico-pause" hidden>${ICON.pause}</span>`;
+  for (const id of ["qbLoop", "qlLoop"]) $(id).innerHTML = `<span>${ICON.loop}</span><span hidden>${ICON.loop1}</span>`;
+  function renderLoop(id, loop) {
+    const b = $(id);
+    b.setAttribute("aria-pressed", String(loop > 0));
+    b.setAttribute("aria-label", lt(LOOP_TEXT[loop]));
+    b.firstElementChild.hidden = loop === 2;
+    b.lastElementChild.hidden = loop !== 2;
+  }
   $("qbSleep").innerHTML = `${ICON.moon}<span id="qbSleepLeft"></span>`;
-  $("qbReps").innerHTML = REPS.map(([n, l]) => `<button type="button" class="chip mini" data-rep="${n}">${l}</button>`).join("") +
-    `<button type="button" class="chip mini" data-repsurah data-lt="qRepSurah">${lt("qRepSurah")}</button>`;
   // Texte der Leiste (auch bei Sprachwechsel)
   function barTexts() {
     $("qbSleepMenu").innerHTML = SLEEP.map(m => `<button type="button" class="chip mini" data-sleep="${m}">${lt("qMin", { n: m })}</button>`).join("") +
       `<button type="button" class="chip mini" data-sleep="0">${lt("qSleepOff")}</button>`;
   }
   barTexts();
-  $("qlReps").innerHTML = REPS.map(([n, l]) => `<button type="button" class="chip mini" data-rep="${n}">${l}</button>`).join("");
   $("qLearnCard").addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b) return;
     player.prime();
-    if (b.dataset.rep) player.setRepeat(+b.dataset.rep);
+    if (b.id === "qlLoop") player.cycleLoop();
     else if (b.id === "qlPlay") player.toggle();
     else if (b.id === "qlPrev") player.prev();
     else if (b.id === "qlNext") player.next();
@@ -258,13 +264,12 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qLearnCard").hidden = !learning;
     if (!learning) return;
     $("qlVerse").textContent = lt("qlVerseOf", { a: ses.a, t: snap.verses });
-    const r = snap.rep;
-    $("qlRound").textContent = r.total === 0 ? lt("qRepInf") : r.total > 1 ? lt("qRound", { n: Math.min(r.round, r.total), t: r.total }) : "";
+    $("qlRound").textContent = snap.loop ? lt(LOOP_TEXT[snap.loop]) : "";
+    renderLoop("qlLoop", snap.loop);
     const qp = $("qlPlay");
     if (qp.dataset.st !== String(snap.playing)) { qp.dataset.st = String(snap.playing); qp.innerHTML = snap.playing ? ICON.pause : ICON.play; }
     $("qlPlay").setAttribute("aria-label", lt(snap.playing ? "qPause" : "qPlay"));
     const q = store();
-    $("qlReps").querySelectorAll("[data-rep]").forEach(b => b.setAttribute("aria-pressed", String(q.rep === +b.dataset.rep)));
     const got = Boolean(q.memorized[`${ses.s}:${ses.a}`]);
     $("qlGot").setAttribute("aria-pressed", String(got));
     $("qlGot").textContent = lt(got ? "qlGotDone" : "qlGot");
@@ -283,16 +288,13 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qbPlay").setAttribute("aria-label", lt(snap.playing ? "qPause" : "qPlay"));
     $("qbTitle").innerHTML = `<span class="qbn">${esc(chName(ses.s))}</span><span class="qbv">&nbsp;· ${esc(lt("qVerseN", { n: ses.a }))}</span>`;
     const unsureLearn = snap.pos.unsure && ses.mode === "learn";
-    $("qbSub").textContent = errorText || `${modeName(ses.mode)} · ${recName(ses.reciter)}${snap.loading ? ` · ${lt("qLoadingSub")}` : ""}${
+    $("qbSub").textContent = errorText || loopNote || `${modeName(ses.mode)} · ${recName(ses.reciter)}${snap.loading ? ` · ${lt("qLoadingSub")}` : ""}${
       unsureLearn ? ` · ${lt("qUnsureLearn")}` : snap.pos.unsure ? ` · ${lt("qUnsure")}` : ""}`;
     const left = snap.sleepLeft;
     $("qbSleepLeft").textContent = left ? lt("qMin", { n: Math.ceil(left / 60000) }) : "";
     $("qbSleep").setAttribute("aria-label", left ? lt("qSleepLeft", { n: Math.ceil(left / 60000) }) : lt("qSleep"));
     $("qbSleep").setAttribute("aria-pressed", String(Boolean(left)));
-    $("qbLearn").hidden = ses.mode !== "learn";
-    const q = store();
-    $("qbReps").querySelectorAll("[data-rep]").forEach(b => b.setAttribute("aria-pressed", String(q.rep === +b.dataset.rep)));
-    $("qbReps").querySelector("[data-repsurah]").setAttribute("aria-pressed", String(Boolean(q.repSurah)));
+    renderLoop("qbLoop", snap.loop);
     $("qbSleepMenu").hidden = !sleepOpen;
   }
 
@@ -499,8 +501,13 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     const b = e.target.closest("button");
     if (!b) return;
     player.prime();
-    if (b.dataset.rep) player.setRepeat(+b.dataset.rep);
-    else if ("repsurah" in b.dataset) player.setRepeatSurah(!store().repSurah);
+    if (b.id === "qbLoop") {
+      // kurz sagen, was jetzt gilt (Symbol allein erklärt „1“ nicht)
+      loopNote = lt(LOOP_TEXT[player.cycleLoop()]);
+      clearTimeout(loopTimer);
+      loopTimer = setTimeout(() => { loopNote = ""; renderBar(player.snapshot()); }, 2500);
+      renderBar(player.snapshot());
+    }
     else if (b.dataset.sleep !== undefined) { sleepOpen = false; player.sleep(+b.dataset.sleep); }
     else if (b.id === "qbPlay") player.toggle();
     else if (b.id === "qbPrev") player.prev();

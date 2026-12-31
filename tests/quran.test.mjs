@@ -36,17 +36,17 @@ function fakeAudio() {
   };
 }
 
-function setup() {
+function setup(opts = {}) {
   globalThis.location = { href: "http://x/" };
   globalThis.fetch = async url => ({ ok: true, json: async () => JSON.parse(JSON.stringify({ audio: `${url}.mp3`, v: T.v })) });
   const audio = fakeAudio();
   // Neue Quelle → Metadaten sofort „geladen“
   let src = "";
-  Object.defineProperty(audio, "src", { get: () => src, set: v => { src = v; queueMicrotask(() => audio.fire("loadedmetadata")); } });
+  Object.defineProperty(audio, "src", { get: () => src, set: v => { src = v; audio.readyState = 0; queueMicrotask(() => { audio.readyState = 1; audio.fire("loadedmetadata"); }); } });
   const data = { reciter: "yasser", listen: { s: 2, a: 22 }, learn: { s: 112, a: 1 }, rep: 1 };
   const store = () => data;
   store.save = () => {};
-  const player = createPlayer(audio, { store });
+  const player = createPlayer(audio, { store, ...opts });
   return { audio, data, player };
 }
 
@@ -102,15 +102,18 @@ test("Rezitator wechseln startet die Sure von vorn", async () => {
   assert.equal(data.reciter, "abdulbasit");
 });
 
-test("Lernen wiederholt den Vers (3×) und geht dann weiter", async () => {
-  const { audio, data, player } = setup();
-  data.rep = 3;
+test("Lernen: Vers in Dauerschleife bleibt, ohne geht es weiter; gezählt wird nur einmal", async () => {
+  const done = [];
+  const { audio, data, player } = setup({ onVerseDone: (m, s, a) => done.push(a) });
+  data.rep = 0;
   await player.learn(112, 1);
-  let loops = 0;
-  for (let i = 0; i < 3; i++) { audio.currentTime = 2.99; audio.fire("timeupdate"); if (audio.currentTime === 0) loops++; }
-  assert.equal(loops, 2, "zwei Wiederholungen nach dem ersten Durchgang");
+  for (let i = 0; i < 4; i++) { audio.currentTime = 2.99; audio.fire("timeupdate"); assert.equal(audio.currentTime, 0); }
+  assert.deepEqual(done, [1]);
+  assert.equal(player.cycleLoop(), 0);
   audio.currentTime = 3.2; audio.fire("timeupdate");
-  assert.equal(player.session.a, 2);  player.stop();
+  assert.equal(player.session.a, 2);
+  assert.deepEqual(done, [1], "nicht doppelt");
+  player.stop();
 });
 
 test("Am Ende einer Sure geht fortlaufendes Hören in die nächste", async () => {
@@ -144,4 +147,58 @@ test("loadTiming: Grenzen einmal 60 ms vorziehen (Schnitt an der Fuge), Ende der
     const again = await loadTiming("testleser", 999);
     assert.deepEqual(again.v.map(v => v.slice(0, 2)), [[0, 940], [940, 1940], [1940, 3000]], "nicht doppelt verschieben");
   } finally { globalThis.fetch = orig; }
+});
+
+test("Dauerschleife: ganze Sure beginnt in jedem Modus von vorn", async () => {
+  const { audio, data, player } = setup();
+  const end = async () => { audio.paused = true; audio.currentTime = 9; audio.fire("ended"); await new Promise(r => setTimeout(r, 0)); };
+  for (const mode of ["free", "listenFrom", "learn"]) {
+    data.repSurah = false;
+    await player[mode](112, 3);
+    assert.equal(player.cycleLoop(), 1);
+    for (let i = 0; i < 3; i++) {
+      await end();
+      assert.equal(player.session.s, 112, `${mode}: gleiche Sure`);
+      assert.equal(player.session.a, 1, `${mode}: ab Vers 1`);
+      assert.equal(audio.currentTime, 0, `${mode}: mit Basmala`);
+      assert.equal(audio.paused, false, `${mode}: läuft weiter`);
+    }
+  }
+  data.repSurah = false;
+  await player.listenFrom(112, 3);
+  await end();
+  assert.equal(player.session.s, 113, "ausgeschaltet: nächste Sure");
+  audio.pause();
+});
+
+test("Dauerschleife-Knopf: aus → Sure → dieser Vers → aus", async () => {
+  const { audio, data, player } = setup();
+  await player.free(112, 2);
+  assert.equal(player.snapshot().loop, 0);
+  assert.equal(player.cycleLoop(), 1);
+  assert.equal(data.repSurah, true);
+  assert.equal(player.cycleLoop(), 2);
+  assert.equal(data.repSurah, false);
+  await new Promise(r => setTimeout(r, 650)); // Sprung-Schutz ablaufen lassen
+  for (let i = 0; i < 4; i++) {
+    audio.currentTime = 5; audio.fire("timeupdate");
+    assert.equal(player.session.a, 2, "gleicher Vers");
+    assert.equal(audio.currentTime, 2.94, "zurück an den Versanfang");
+    audio.currentTime = 4; audio.fire("timeupdate");
+  }
+  player.seekVerse(3);
+  audio.currentTime = 9; audio.paused = true; audio.fire("ended");
+  assert.equal(audio.currentTime, 5.14, "letzter Vers wiederholt sich");
+  assert.equal(audio.paused, false);
+  assert.equal(player.cycleLoop(), 0);
+  assert.equal(data.rep, 1, "Lern-Einstellung bleibt");
+  audio.pause();
+  // Lernen: „1“ entspricht ∞ je Vers
+  await player.learn(112, 1);
+  assert.equal(player.cycleLoop(), 1);
+  assert.equal(player.cycleLoop(), 2);
+  assert.equal(data.rep, 0);
+  assert.equal(player.cycleLoop(), 0);
+  assert.equal(data.rep, 1);
+  audio.pause();
 });

@@ -10,6 +10,9 @@ export const ICON = {
   pauseSm: svg(18, PAUSE),
   prev: svg(20, '<path d="M6 5v14M18 6l-9 6 9 6z"/>', false),
   next: svg(20, '<path d="M18 5v14M6 6l9 6-9 6z"/>', false),
+  // Dauerschleife: Rahmen mit Pfeil; loop1 mit einer 1 darin (nur dieser Vers)
+  loop: svg(22, '<path d="M9 18H7a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-3.5M16.5 14.8L13.3 18l3.2 3.2"/>', false),
+  loop1: svg(22, '<path d="M9 18H7a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h1M16 5h1a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-3.5M16.5 14.8L13.3 18l3.2 3.2M10.6 6.2L12.5 4.8v8"/>', false),
   moon: svg(18, '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', false),
   mark: svg(18, '<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/>', false),
   markOn: svg(18, '<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/>'),

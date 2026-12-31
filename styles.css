@@ -214,6 +214,12 @@ ul.times{list-style:none;margin:0;padding:2px 6px 4px 16px}
 #qbSub{font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qsleep{width:auto;min-width:40px;display:flex;gap:3px;padding:0 6px;font-size:12px;font-weight:600}
 .qsleep[aria-pressed="true"]{background:rgba(255,255,255,.18)}
+/* Dauerschleife: an = gefüllt mit Punkt darunter (nicht nur Farbe) */
+.qloop{position:relative;opacity:.75;padding:0}
+.qloop span{display:grid;margin-top:-3px}
+.qloop span[hidden]{display:none}
+.qloop[aria-pressed="true"]{opacity:1;background:rgba(255,255,255,.18)}
+.qloop[aria-pressed="true"]::after{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
 .qpopts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:6px}
 .chip.mini{min-height:32px;padding:4px 10px;font-size:12.5px}
 body.has-qbar main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px + var(--qbar-h,90px))}
@@ -224,7 +230,7 @@ body.has-qbar main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px + 
 /* RTL: deutsche/lateinische Inhalte (Übersetzung, Umschrift, Titel) in eigener Leserichtung – Satzzeichen am richtigen Ende */
 [dir="rtl"] :is(.qde,.qtr,.wde,.dfield p,.dtitle,.dsub,.dhead,.wsrc li,#wDetail > p,#wIntro,.wwhy){unicode-bidi:plaintext}
 .qpplay span{display:grid}
-@media (max-width:360px){.qpbtn{width:32px}.qsleep span{display:none}.qpinfo strong{font-size:13.5px}}
+@media (max-width:360px){.qplayer-row{gap:2px}.qpbtn{width:28px}.qpplay{width:40px;height:40px}.qsleep{min-width:28px;padding:0 4px}.qsleep span{display:none}.qpinfo strong{font-size:13.5px}}
 
 /* Lernen · Duas */
 .dsearch{padding:0}
@@ -265,9 +271,7 @@ body.has-qbar main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px + 
 .qlbtn{width:44px;height:44px;border:1px solid rgba(255,255,255,.7);background:transparent;color:var(--oncard);border-radius:22px;font:inherit;font-size:22px;line-height:1;cursor:pointer}
 .qlplay{width:48px;height:48px;border-radius:24px;border:0;background:var(--oncard);color:var(--card);font-size:20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 #dPlay{display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.qlearn-ctrl .chips{margin-inline-start:auto;gap:4px}
-.qlearn .chip{border-color:rgba(255,255,255,.6);color:var(--oncard)}
-.qlearn .chip[aria-pressed="true"]{background:var(--oncard);color:var(--card);border-color:var(--oncard)}
+.qlbtn.qloop{margin-inline-start:auto;display:grid;place-items:center;opacity:1}
 /* Lernen: aktueller Vers hervorgehoben, übrige blasser */
 .qtext.learning .qv{opacity:.35;transition:opacity .2s}
 .qtext.learning .qv.now{opacity:1;background:var(--soft);border-radius:10px;padding-inline:8px}

@@ -64,10 +64,10 @@ export function locate(timing, ms) {
 export const verseStart = (timing, a) => (a <= 1 ? 0 : timing.v[a - 1][0] / 1000);
 
 export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSession = () => {}, onError = () => {}, onVerseDone = () => {} }) {
-  // onVerseDone(mode, s, a): Vers bis zum Ende gehört (beim Lernen: alle Wiederholungen) – nicht bei Sprüngen
+  // onVerseDone(mode, s, a): Vers bis zum Ende gehört – nicht bei Sprüngen
   // store(): liefert das gespeicherte Objekt (wird direkt verändert) · store.save(): sichert es
   const s = {
-    session: null, timing: null, loading: false, token: 0, want: false, sleepAt: 0, sleepTimer: 0, repLeft: 0, edgeTimer: 0,
+    session: null, timing: null, loading: false, token: 0, want: false, sleepAt: 0, sleepTimer: 0, edgeTimer: 0, loopVerse: false, counted: "",
     last: { v: -2, w: -2 }, hold: null, guard: null, raf: 0
   };
   const q = () => store();
@@ -79,9 +79,8 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
   function snapshot() {
     const ses = s.session;
     const pos = ses && s.timing ? locate(s.timing, nowMs()) : { v: -1, w: -1, after: false, unsure: false };
-    const total = repeatCount();
     return { session: ses ? { ...ses } : null, playing: !audio.paused, pos, sleepLeft: s.sleepAt ? Math.max(0, s.sleepAt - Date.now()) : 0, loading: s.loading,
-      verses: s.timing ? s.timing.v.length : 0, rep: { total, round: total === 0 ? 0 : total - s.repLeft } };
+      loop: loopState(), verses: s.timing ? s.timing.v.length : 0 };
   }
 
   // Metadaten abwarten – mit Zeitlimit, damit nichts ewig „lädt“
@@ -109,7 +108,8 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     const prev = s.session ? { session: s.session, timing: s.timing, src: audio.src, time: audio.currentTime, hold: s.hold } : null;
     s.session = { mode, s: surah, a: Math.max(1, Math.min(ayah || 1, timing.v.length)), reciter };
     s.timing = timing;
-    s.repLeft = repeatCount() - 1;
+    s.loopVerse = false; // „nur dieser Vers“ gilt nur für die laufende Wiedergabe
+    s.counted = "";
     s.last = { v: -2, w: -2 };
     s.hold = hold;
     const src = new URL(timing.audio, location.href).href;
@@ -139,7 +139,17 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     return true;
   }
 
-  const repeatCount = () => (s.session?.mode === "learn" ? (q().rep ?? 1) : 1); // 0 = endlos
+  // Dauerschleife: 0 aus · 1 ganze Sure · 2 nur dieser Vers.
+  // Beim Lernen wird „dieser Vers“ gemerkt (rep 0), beim Hören gilt es nur für die laufende Wiedergabe.
+  const loopsVerse = () => (s.session?.mode === "learn" ? q().rep === 0 : s.loopVerse);
+  const loopState = () => (loopsVerse() ? 2 : q().repSurah ? 1 : 0);
+  // Vers bis zum Ende gehört – in der Vers-Schleife nur beim ersten Durchgang zählen
+  function verseDone(ses) {
+    const k = `${ses.s}:${ses.a}`;
+    if (s.counted === k) return;
+    s.counted = k;
+    onVerseDone(ses.mode, ses.s, ses.a);
+  }
 
   // Kurz nach einem Sprung nicht auf einen früheren Vers zurückfallen (Safari landet manchmal knapp davor)
   function seekTo(sec, a) {
@@ -166,12 +176,12 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     const pos = locate(s.timing, ms);
     let vIdx = Math.max(0, pos.v);
     if (s.guard && Date.now() < s.guard.until && vIdx + 1 < s.guard.a) vIdx = s.guard.a - 1;
-    // Lernen: am Versende wiederholen
-    if (ses.mode === "learn" && pos.v >= 0 && !s.timing.v[ses.a - 1][3]) {
+    // Dauerschleife „dieser Vers“: am Versende zurück an den Anfang
+    if (loopsVerse() && pos.v >= 0 && !s.timing.v[ses.a - 1][3]) {
       const end = s.timing.v[ses.a - 1][1];
       const crossed = vIdx + 1 > ses.a || ms >= end - 15;
-      if (crossed && vIdx + 1 >= ses.a && vIdx + 1 <= ses.a + 1 && (repeatCount() === 0 || s.repLeft > 0)) {
-        if (repeatCount() !== 0) s.repLeft--;
+      if (crossed && vIdx + 1 >= ses.a && vIdx + 1 <= ses.a + 1) {
+        verseDone(ses);
         seekTo(verseStart(s.timing, ses.a), ses.a);
         scheduleEdge();
         s.last = { v: -2, w: -2 }; // nach dem Sprung sicher neu zeichnen
@@ -179,14 +189,14 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
       }
     }
     if (pos.v >= 0 && vIdx + 1 !== ses.a) {
-      if (vIdx === ses.a) onVerseDone(ses.mode, ses.s, ses.a); // regulär in den nächsten Vers übergegangen
+      if (vIdx === ses.a) verseDone(ses); // regulär in den nächsten Vers übergegangen
       ses.a = vIdx + 1;
-      s.repLeft = repeatCount() - 1;
+      s.counted = "";
       remember();
       setMediaSession(ses);
     }
     // Nächste Sure schon vorladen, damit es bei gesperrtem Bildschirm ohne Pause weitergeht
-    if (ses.mode === "listen" && ses.s < SURAHS && audio.duration - audio.currentTime < 60) loadTiming(q().reciter, ses.s + 1).catch(() => {});
+    if (ses.mode === "listen" && !q().repSurah && ses.s < SURAHS && audio.duration - audio.currentTime < 60) loadTiming(q().reciter, ses.s + 1).catch(() => {});
     if (pos.v !== s.last.v || pos.w !== s.last.w) { s.last = { v: pos.v, w: pos.w }; emit(); }
     checkSleep();
   }
@@ -195,7 +205,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
   function scheduleEdge() {
     clearTimeout(s.edgeTimer);
     const ses = s.session;
-    if (!ses || ses.mode !== "learn" || audio.paused || !s.timing) return;
+    if (!ses || !loopsVerse() || audio.paused || !s.timing) return;
     const end = s.timing.v[ses.a - 1][1] / 1000;
     const wait = (end - audio.currentTime) / (audio.playbackRate || 1) * 1000 - 10;
     if (wait > 0) s.edgeTimer = setTimeout(() => { tick(); scheduleEdge(); }, wait);
@@ -210,24 +220,38 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
   async function ended() {
     const ses = s.session;
     if (!ses) return;
+    verseDone(ses); // letzter Vers der Sure
+    if (loopsVerse() && !s.timing.v[ses.a - 1][3]) {
+      seekTo(verseStart(s.timing, ses.a), ses.a);
+      return audio.play().catch(() => {});
+    }
     if (ses.mode === "learn") {
-      if (!s.timing.v[ses.a - 1][3] && (repeatCount() === 0 || s.repLeft > 0)) { // letzter Vers wird wiederholt
-        if (repeatCount() !== 0) s.repLeft--;
-        seekTo(verseStart(s.timing, ses.a), ses.a);
-        return audio.play().catch(() => {});
-      }
-      onVerseDone(ses.mode, ses.s, ses.a); // letzter Vers fertig gelernt
-      if (q().repSurah) return open("learn", ses.s, 1);
+      if (q().repSurah) return loopSurah();
       emit();
       return;
     }
-    onVerseDone(ses.mode, ses.s, ses.a); // letzter Vers der Sure gehört
     // Hören: Sure abhaken; beim Weiterhören geht es mit der nächsten Sure weiter
     (q().heard ||= {})[ses.s] = Date.now();
     store.save();
+    if (q().repSurah) return loopSurah();
     if (ses.mode === "free") { s.want = false; emit(); return; }
     if (ses.s < SURAHS) await open(ses.mode, ses.s + 1, 1);
     else { if (ses.mode === "listen") { q().listen = { s: 1, a: 1, done: true }; store.save(); } emit(); }
+  }
+
+  // Sure in Dauerschleife: dieselbe Aufnahme von vorn (mit Basmala). Ohne Laden und ohne Wartezeit,
+  // damit es auch bei gesperrtem Bildschirm weiterläuft.
+  function loopSurah() {
+    const ses = s.session;
+    ses.a = 1;
+    s.hold = null;
+    s.counted = "";
+    s.last = { v: -2, w: -2 };
+    seekTo(0, 1);
+    remember(); setMediaSession(ses);
+    s.want = true;
+    emit();
+    return audio.play().catch(() => {});
   }
 
   function checkSleep() {
@@ -287,7 +311,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
       if (!s.session || !s.timing || s.loading) return;
       s.hold = null;
       s.session.a = Math.max(1, Math.min(a, s.timing.v.length));
-      s.repLeft = repeatCount() - 1;
+      s.counted = "";
       seekTo(verseStart(s.timing, s.session.a), s.session.a);
       remember(); setMediaSession(s.session);
       if (audio.paused) play();
@@ -298,7 +322,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
       const t = s.timing.v[a - 1]?.[2]?.[w];
       if (!t) return this.seekVerse(a);
       s.hold = null;
-      s.session.a = a; s.repLeft = repeatCount() - 1;
+      s.session.a = a; s.counted = "";
       seekTo(t[0] / 1000, a);
       remember(); setMediaSession(s.session);
       if (audio.paused) play();
@@ -319,8 +343,15 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
         q().reciter = before; store.save(); emit(); // Wechsel fehlgeschlagen: alter Rezitator bleibt
       }
     },
-    setRepeat(n) { q().rep = n; store.save(); s.repLeft = repeatCount() - 1; emit(); },
-    setRepeatSurah(on) { q().repSurah = on; store.save(); emit(); },
+    // Ein Tipp weiter: aus → ganze Sure → nur dieser Vers → aus. Rückgabe: neuer Zustand
+    cycleLoop() {
+      const next = (loopState() + 1) % 3;
+      q().repSurah = next === 1;
+      if (s.session?.mode === "learn") q().rep = next === 2 ? 0 : 1;
+      else s.loopVerse = next === 2;
+      store.save(); scheduleEdge(); emit();
+      return next;
+    },
     sleep(minutes) {
       clearInterval(s.sleepTimer);
       s.sleepAt = minutes ? Date.now() + minutes * 60e3 : 0;

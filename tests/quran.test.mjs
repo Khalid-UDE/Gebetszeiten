@@ -202,3 +202,51 @@ test("Dauerschleife-Knopf: aus → Sure → dieser Vers → aus", async () => {
   assert.equal(data.rep, 1);
   audio.pause();
 });
+
+test("Dauerschleife Sure: der Browser wiederholt selbst – kein Ende, kein erneutes play()", async () => {
+  const done = [];
+  const { audio, data, player } = setup({ onVerseDone: (m, s, a) => done.push(a) });
+  for (const mode of ["free", "listenFrom", "learn"]) {
+    data.repSurah = true; data.heard = {};
+    await player[mode](112, 3);
+    assert.equal(audio.loop, true, mode);
+    let plays = 0; const play = audio.play; audio.play = function () { plays++; return play.call(this); };
+    for (let i = 0; i < 20; i++) {
+      audio.currentTime = 7.9; audio.fire("timeupdate");
+      assert.equal(player.session.a, 3);
+      audio.currentTime = 0.02; audio.fire("timeupdate"); // Browser springt selbst an den Anfang
+      assert.equal(player.session.a, 1, mode); assert.equal(player.session.s, 112);
+    }
+    assert.equal(plays, 0, "JavaScript muss nicht neu starten");
+    assert.equal(Boolean(data.heard[112]), mode !== "learn", "gehört abgehakt");
+    audio.play = play;
+  }
+  data.repSurah = false; await player.free(112, 1);
+  assert.equal(audio.loop, false);
+  player.stop();
+});
+
+test("Dauerschleife Vers: letzter Vers läuft weiter, auch wenn das Dateiende zuerst kommt", async () => {
+  const { audio, player } = setup();
+  await player.free(112, 3);
+  player.cycleLoop(); player.cycleLoop();
+  assert.equal(audio.loop, true);
+  for (let i = 0; i < 5; i++) {
+    audio.currentTime = 7.5; audio.fire("timeupdate");
+    audio.currentTime = 0.01; audio.fire("timeupdate");
+    assert.equal(player.session.a, 3);
+    assert.equal(audio.currentTime, 5.14, "zurück an den Anfang des Verses");
+  }
+  player.cycleLoop();
+  assert.equal(audio.loop, false);
+  player.stop();
+});
+
+test("active: bleibt am Ende einer Sure wahr (kein Neuladen der App dazwischen), nach Pause falsch", async () => {
+  const { audio, player } = setup();
+  await player.listenFrom(112, 3);
+  audio.paused = true; // am Ende der Aufnahme meldet der Browser kurz „pausiert“
+  assert.equal(player.active, true);
+  player.pause();
+  assert.equal(player.active, false);
+});

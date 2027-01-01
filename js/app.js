@@ -383,6 +383,8 @@ function render() {
 // ---------- Tabs ----------
 let tab = "times";
 function showTab(t) {
+  if (tab === "learn" && t !== "learn") learn.leave();
+  const back = tab !== t;
   tab = t;
   $("viewTimes").hidden = t !== "times";
   $("viewQibla").hidden = t !== "qibla";
@@ -394,6 +396,7 @@ function showTab(t) {
     if (b.dataset.tab === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
   window.scrollTo(0, 0);
+  if (t === "learn" && back) learn.restore();
   if (t === "qibla") startCompass(false); else stopCompass();
   render();
 }

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { logPage, logActivity, logOnce, streak, dayKey, activity, dayDone } from "../js/activity.js";
+import { completeSurah, logPage, logActivity, logOnce, streak, dayKey, activity, dayDone } from "../js/activity.js";
 import { canon, scoreHadith, normAr, normLat } from "../js/hadith.js";
 import { verseLabel } from "../js/wunder.js";
 
@@ -69,4 +69,16 @@ test("Gelesene Seiten: Abstand des Lesezeichens, Tageswert korrigiert sich selbs
   const k = {}; logPage(k, 600, 604, d1);
   assert.equal(logPage(k, 604, 1, d1), 4, "neuer Durchgang behält den Tageswert");
   assert.equal(logPage(k, 1, 6, d1), 9);
+});
+
+test("Alle Verse abgehakt → Sure gelernt", () => {
+  const q = { learned: {}, memorized: { "112:1": 5, "112:2": 9, "112:3": 7, "11:4": 1 } };
+  assert.equal(completeSurah(q, 112, 4), false);
+  assert.deepEqual(q.learned, {});
+  q.memorized["112:4"] = 8;
+  assert.equal(completeSurah(q, 112, 4), true);
+  assert.deepEqual(q.learned, { 112: 9 });
+  q.learned[1] = 3; // schon als gelernt markiert: bleibt, auch ohne einzelne Haken
+  assert.equal(completeSurah(q, 1, 7), true);
+  assert.equal(q.learned[1], 3);
 });

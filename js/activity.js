@@ -51,6 +51,19 @@ export function logPage(st, from, to, now = new Date()) {
   return day.r;
 }
 
+// Sure mit n Versen: sind alle Verse abgehakt, gilt sie als gelernt (Zeitpunkt = letzter Haken)
+export function completeSurah(q, s, n) {
+  if (q.learned[s]) return true;
+  let last = 0;
+  for (let a = 1; a <= n; a++) {
+    const t = q.memorized[`${s}:${a}`];
+    if (!t) return false;
+    last = Math.max(last, t);
+  }
+  if (n > 0) q.learned[s] = last;
+  return n > 0;
+}
+
 // Ein Tag zählt, wenn mindestens ein (eingeschaltetes) Tagesziel erreicht ist
 export function dayDone(a, k) {
   const day = a.log[k];

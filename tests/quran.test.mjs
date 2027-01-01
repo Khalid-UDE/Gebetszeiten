@@ -250,3 +250,49 @@ test("active: bleibt am Ende einer Sure wahr (kein Neuladen der App dazwischen),
   player.pause();
   assert.equal(player.active, false);
 });
+
+test("Absicherung: an der Nahtstelle angehalten → läuft weiter; Pause mitten im Vers bleibt", async () => {
+  const { audio, data, player } = setup();
+  audio.duration = 8; data.repSurah = true;
+  await player.free(112, 1);
+  for (const t of [7.9, 0, 0.4]) { audio.currentTime = t; audio.pause(); assert.equal(audio.paused, false, `bei ${t} s`); }
+  audio.currentTime = 4; audio.pause();
+  assert.equal(audio.paused, true, "Anruf/Kopfhörer mitten im Vers: bleibt pausiert");
+  await audio.play(); audio.currentTime = 0.2; player.pause();
+  assert.equal(audio.paused, true, "eigene Pause gilt immer");
+});
+
+test("Absicherung: Ladefehler und Stillstand laden neu, Vers-Schleife bleibt an", async t => {
+  t.mock.timers.enable({ apis: ["setInterval", "Date"], now: 1e6 });
+  const { audio, player } = setup();
+  audio.duration = 8;
+  let loads = 0; audio.load = () => { loads++; audio.error = null; audio.src = audio.src; };
+  const flush = async () => { for (let i = 0; i < 5; i++) await new Promise(r => setImmediate(r)); };
+  await player.free(112, 2);
+  player.cycleLoop(); player.cycleLoop();
+  audio.currentTime = 3.5; t.mock.timers.tick(1000);
+  audio.error = { code: 2 }; t.mock.timers.tick(1000); await flush();
+  assert.equal(loads, 1); assert.equal(player.session.a, 2); assert.equal(player.snapshot().loop, 2); assert.equal(audio.loop, true); assert.equal(audio.paused, false);
+  audio.currentTime = 3.6; t.mock.timers.tick(1000); t.mock.timers.tick(14000); assert.equal(loads, 1, "kurzes Stocken: abwarten");
+  t.mock.timers.tick(3000); await flush(); assert.equal(loads, 2, "Stillstand: neu geladen");
+  player.stop();
+});
+
+test("Absicherung: im Funkloch ruhig weiter versuchen, mit Netz läuft es wieder", async t => {
+  t.mock.timers.enable({ apis: ["setInterval", "Date"], now: 1e6 });
+  const { audio, data, player } = setup();
+  audio.duration = 8; data.repSurah = true;
+  let loads = 0, netz = false;
+  await player.free(112, 2);
+  audio.load = () => {
+    loads++; audio.error = null; audio.readyState = 0; audio.paused = true;
+    setImmediate(() => { if (netz) { audio.readyState = 1; audio.fire("loadedmetadata"); } else { audio.error = { code: 4 }; audio.fire("error"); audio.fire("pause"); } });
+  };
+  const sek = async n => { for (let i = 0; i < n; i++) { t.mock.timers.tick(1000); for (let k = 0; k < 6; k++) await new Promise(r => setImmediate(r)); } };
+  audio.error = { code: 2 };
+  await sek(60);
+  assert.ok(loads >= 10 && loads <= 25, `etwa alle 3 s, war ${loads}`);
+  netz = true; await sek(5);
+  assert.equal(audio.paused, false); assert.equal(audio.error, null); assert.equal(player.session.a, 2);
+  player.stop();
+});

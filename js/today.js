@@ -4,7 +4,7 @@ import { GOALS, activity, dayKey, dayDone, streak } from "./activity.js";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const GOAL_LABEL = { qh: "goalQh", ql: "goalQl", h: "goalH", d: "goalD" };
+const GOAL_LABEL = { qh: "goalQh", r: "goalR", ql: "goalQl", h: "goalH", d: "goalD" };
 
 export function initToday({ store, save, locale = () => "de-DE", cards = async () => [], onGo = () => {}, hide = () => [] }) {
   // „Verse gelernt“ und „Duas gelernt“ zählen nur, was der Nutzer selbst bestätigt hat (Zeitpunkt des Abhakens)

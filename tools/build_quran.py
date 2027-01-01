@@ -75,7 +75,7 @@ def surah(n, count, de_version):
     verses, page = [], 1
     while page:
         j = get(f"https://api.quran.com/api/v4/verses/by_chapter/{n}?words=true&word_fields=text_uthmani,transliteration"
-                f"&fields=page_number,juz_number,text_uthmani&per_page=50&page={page}")
+                f"&fields=v2_page,juz_number,text_uthmani&per_page=50&page={page}")
         for v in j["verses"]:
             words = [" ".join(w["text_uthmani"].replace("\u200f", "").split()) for w in v["words"] if w["char_type_name"] == "word"]
             for (fs, fa, fi), ti in WORD_FIXES.items():
@@ -84,7 +84,7 @@ def surah(n, count, de_version):
                     fix = toks[ti] + (" " + toks[ti + 1] if ti + 1 < len(toks) and set(toks[ti + 1]) <= MARKS else "")
                     print(f"  Korrektur {fs}:{fa} Wort {fi + 1}: {words[fi]} -> {fix}", flush=True)
                     words[fi] = fix
-            verses.append({"a": v["verse_number"], "page": v["page_number"], "juz": v["juz_number"],
+            verses.append({"a": v["verse_number"], "page": v["v2_page"], "juz": v["juz_number"],
                            "w": words,
                            # Umschrift Wort für Wort (Quran.com, englische Schreibweise)
                            "tr": [(w.get("transliteration") or {}).get("text") or "" for w in v["words"] if w["char_type_name"] == "word"]})

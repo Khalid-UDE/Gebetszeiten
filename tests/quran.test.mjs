@@ -43,34 +43,33 @@ function setup(opts = {}) {
   // Neue Quelle → Metadaten sofort „geladen“
   let src = "";
   Object.defineProperty(audio, "src", { get: () => src, set: v => { src = v; audio.readyState = 0; queueMicrotask(() => { audio.readyState = 1; audio.fire("loadedmetadata"); }); } });
-  const data = { reciter: "yasser", listen: { s: 2, a: 22 }, learn: { s: 112, a: 1 }, rep: 1 };
+  const data = { reciter: "yasser", listen: { s: 2, a: 22 } };
   const store = () => data;
   store.save = () => {};
   const player = createPlayer(audio, { store, ...opts });
   return { audio, data, player };
 }
 
-test("Hör-Stand ist immer die zuletzt gehörte Stelle – Lern-Stand bleibt", async () => {
+test("Hör-Stand ist immer die zuletzt gehörte Stelle", async () => {
   const { audio, data, player } = setup();
-  await player.free(55, 1);
+  await player.play(55, 1);
   audio.currentTime = 6; audio.fire("timeupdate");
   assert.equal(player.session.a, 3);
   assert.deepEqual(data.listen, { s: 55, a: 3 });
-  assert.deepEqual(data.learn, { s: 112, a: 1 });
 });
 
-test("Ende einer Sure hakt sie als gehört ab; Nur anhören hält an", async () => {
+test("Ende einer Sure hakt sie als gehört ab, dann kommt die nächste; nach An-Nas ist Schluss", async () => {
   const { audio, data, player } = setup();
-  await player.free(112, 4);
-  audio.fire("ended");
-  await new Promise(r => setTimeout(r, 0));
-  assert.ok(data.heard[112]);
-  assert.equal(player.session.s, 112, "Nur anhören: keine nächste Sure");
-  await player.listenFrom(113, 5);
+  await player.play(113, 5);
   audio.fire("ended");
   await new Promise(r => setTimeout(r, 0));
   assert.ok(data.heard[113]);
-  assert.equal(player.session.s, 114, "Weiterhören: nächste Sure");
+  assert.equal(player.session.s, 114);
+  audio.paused = true; audio.fire("ended");
+  await new Promise(r => setTimeout(r, 0));
+  assert.ok(data.heard[114]);
+  assert.equal(data.listen.done, true);
+  assert.equal(player.active, false);
 });
 
 test("Weiterhören startet am Stand – mit dem aktuell gewählten Rezitator", async () => {
@@ -82,31 +81,31 @@ test("Weiterhören startet am Stand – mit dem aktuell gewählten Rezitator", a
   assert.ok(audio.src.includes("/maher/"));
 });
 
-test("Hören speichert den Stand beim Versewechsel, Lernen hat eigenen Stand", async () => {
+test("Ein Stand für alles: was zuletzt lief, zählt", async () => {
   const { audio, data, player } = setup();
-  await player.listenFrom(2, 1);
+  await player.play(2, 1);
   audio.currentTime = 4; audio.fire("timeupdate");
   assert.deepEqual(data.listen, { s: 2, a: 2 });
-  await player.learn(112, 1);
+  await player.play(105, 1);
   audio.currentTime = 6; audio.fire("timeupdate");
-  assert.deepEqual(data.learn, { s: 112, a: 3 });
-  assert.deepEqual(data.listen, { s: 2, a: 2 });  player.stop();
+  assert.deepEqual(data.listen, { s: 105, a: 3 });
+  player.stop();
 });
 
 test("Rezitator wechseln startet die Sure von vorn", async () => {
   const { audio, data, player } = setup();
-  await player.free(55, 3);
+  await player.play(55, 3);
   await player.setReciter("abdulbasit");
   assert.equal(player.session.a, 1);
   assert.equal(audio.currentTime, 0);
   assert.equal(data.reciter, "abdulbasit");
 });
 
-test("Lernen: Vers in Dauerschleife bleibt, ohne geht es weiter; gezählt wird nur einmal", async () => {
+test("Vers in Dauerschleife bleibt, ohne geht es weiter; gezählt wird nur einmal", async () => {
   const done = [];
-  const { audio, data, player } = setup({ onVerseDone: (m, s, a) => done.push(a) });
-  data.rep = 0;
-  await player.learn(112, 1);
+  const { audio, data, player } = setup({ onVerseDone: (s, a) => done.push(a) });
+  await player.play(112, 1);
+  player.cycleLoop(); player.cycleLoop();
   for (let i = 0; i < 4; i++) { audio.currentTime = 2.99; audio.fire("timeupdate"); assert.equal(audio.currentTime, 0); }
   assert.deepEqual(done, [1]);
   assert.equal(player.cycleLoop(), 0);
@@ -118,7 +117,7 @@ test("Lernen: Vers in Dauerschleife bleibt, ohne geht es weiter; gezählt wird n
 
 test("Am Ende einer Sure geht fortlaufendes Hören in die nächste", async () => {
   const { audio, data, player } = setup();
-  await player.listenFrom(112, 3);
+  await player.play(112, 3);
   audio.fire("ended");
   await new Promise(r => setTimeout(r, 0));
   assert.equal(player.session.s, 113);
@@ -129,6 +128,14 @@ test("Koran-Daten: 114 Suren, 6236 Verse", () => {
   const ch = JSON.parse(readFileSync(new URL("../data/quran/chapters.json", import.meta.url)));
   assert.equal(ch.length, 114);
   assert.equal(ch.reduce((a, c) => a + c.verses, 0), 6236);
+  // Seiten (Druck des King-Fahd-Komplexes, quran.com v2_page): Übersicht passt zu den Versen, 1–604 lückenlos
+  let last = 1;
+  for (const c of ch) {
+    const v = JSON.parse(readFileSync(new URL(`../data/quran/s/${String(c.n).padStart(3, "0")}.json`, import.meta.url))).v;
+    assert.deepEqual(c.pages, [v[0].page, v.at(-1).page], `Sure ${c.n}`);
+    for (const x of v) { assert.ok(x.page === last || x.page === last + 1, `${c.n}:${x.a}`); last = x.page; }
+  }
+  assert.equal(last, 604);
 });
 
 test("Unzuverlässiger Vers: locate meldet es, Lernen wiederholt dort nicht", async () => {
@@ -149,10 +156,10 @@ test("loadTiming: Grenzen einmal 60 ms vorziehen (Schnitt an der Fuge), Ende der
   } finally { globalThis.fetch = orig; }
 });
 
-test("Dauerschleife: ganze Sure beginnt in jedem Modus von vorn", async () => {
+test("Dauerschleife: ganze Sure beginnt von vorn", async () => {
   const { audio, data, player } = setup();
   const end = async () => { audio.paused = true; audio.currentTime = 9; audio.fire("ended"); await new Promise(r => setTimeout(r, 0)); };
-  for (const mode of ["free", "listenFrom", "learn"]) {
+  for (const mode of ["play"]) {
     data.repSurah = false;
     await player[mode](112, 3);
     assert.equal(player.cycleLoop(), 1);
@@ -165,7 +172,7 @@ test("Dauerschleife: ganze Sure beginnt in jedem Modus von vorn", async () => {
     }
   }
   data.repSurah = false;
-  await player.listenFrom(112, 3);
+  await player.play(112, 3);
   await end();
   assert.equal(player.session.s, 113, "ausgeschaltet: nächste Sure");
   audio.pause();
@@ -173,7 +180,7 @@ test("Dauerschleife: ganze Sure beginnt in jedem Modus von vorn", async () => {
 
 test("Dauerschleife-Knopf: aus → Sure → dieser Vers → aus", async () => {
   const { audio, data, player } = setup();
-  await player.free(112, 2);
+  await player.play(112, 2);
   assert.equal(player.snapshot().loop, 0);
   assert.equal(player.cycleLoop(), 1);
   assert.equal(data.repSurah, true);
@@ -191,22 +198,15 @@ test("Dauerschleife-Knopf: aus → Sure → dieser Vers → aus", async () => {
   assert.equal(audio.currentTime, 5.14, "letzter Vers wiederholt sich");
   assert.equal(audio.paused, false);
   assert.equal(player.cycleLoop(), 0);
-  assert.equal(data.rep, 1, "Lern-Einstellung bleibt");
   audio.pause();
   // Lernen: „1“ entspricht ∞ je Vers
-  await player.learn(112, 1);
-  assert.equal(player.cycleLoop(), 1);
-  assert.equal(player.cycleLoop(), 2);
-  assert.equal(data.rep, 0);
-  assert.equal(player.cycleLoop(), 0);
-  assert.equal(data.rep, 1);
-  audio.pause();
+  player.stop();
 });
 
 test("Dauerschleife Sure: der Browser wiederholt selbst – kein Ende, kein erneutes play()", async () => {
   const done = [];
-  const { audio, data, player } = setup({ onVerseDone: (m, s, a) => done.push(a) });
-  for (const mode of ["free", "listenFrom", "learn"]) {
+  const { audio, data, player } = setup({ onVerseDone: (s, a) => done.push(a) });
+  for (const mode of ["play"]) {
     data.repSurah = true; data.heard = {};
     await player[mode](112, 3);
     assert.equal(audio.loop, true, mode);
@@ -218,17 +218,17 @@ test("Dauerschleife Sure: der Browser wiederholt selbst – kein Ende, kein erne
       assert.equal(player.session.a, 1, mode); assert.equal(player.session.s, 112);
     }
     assert.equal(plays, 0, "JavaScript muss nicht neu starten");
-    assert.equal(Boolean(data.heard[112]), mode !== "learn", "gehört abgehakt");
+    assert.equal(Boolean(data.heard[112]), true, "gehört abgehakt");
     audio.play = play;
   }
-  data.repSurah = false; await player.free(112, 1);
+  data.repSurah = false; await player.play(112, 1);
   assert.equal(audio.loop, false);
   player.stop();
 });
 
 test("Dauerschleife Vers: letzter Vers läuft weiter, auch wenn das Dateiende zuerst kommt", async () => {
   const { audio, player } = setup();
-  await player.free(112, 3);
+  await player.play(112, 3);
   player.cycleLoop(); player.cycleLoop();
   assert.equal(audio.loop, true);
   for (let i = 0; i < 5; i++) {
@@ -244,7 +244,7 @@ test("Dauerschleife Vers: letzter Vers läuft weiter, auch wenn das Dateiende zu
 
 test("active: bleibt am Ende einer Sure wahr (kein Neuladen der App dazwischen), nach Pause falsch", async () => {
   const { audio, player } = setup();
-  await player.listenFrom(112, 3);
+  await player.play(112, 3);
   audio.paused = true; // am Ende der Aufnahme meldet der Browser kurz „pausiert“
   assert.equal(player.active, true);
   player.pause();
@@ -254,7 +254,7 @@ test("active: bleibt am Ende einer Sure wahr (kein Neuladen der App dazwischen),
 test("Absicherung: an der Nahtstelle angehalten → läuft weiter; Pause mitten im Vers bleibt", async () => {
   const { audio, data, player } = setup();
   audio.duration = 8; data.repSurah = true;
-  await player.free(112, 1);
+  await player.play(112, 1);
   for (const t of [7.9, 0, 0.4]) { audio.currentTime = t; audio.pause(); assert.equal(audio.paused, false, `bei ${t} s`); }
   audio.currentTime = 4; audio.pause();
   assert.equal(audio.paused, true, "Anruf/Kopfhörer mitten im Vers: bleibt pausiert");
@@ -268,7 +268,7 @@ test("Absicherung: Ladefehler und Stillstand laden neu, Vers-Schleife bleibt an"
   audio.duration = 8;
   let loads = 0; audio.load = () => { loads++; audio.error = null; audio.src = audio.src; };
   const flush = async () => { for (let i = 0; i < 5; i++) await new Promise(r => setImmediate(r)); };
-  await player.free(112, 2);
+  await player.play(112, 2);
   player.cycleLoop(); player.cycleLoop();
   audio.currentTime = 3.5; t.mock.timers.tick(1000);
   audio.error = { code: 2 }; t.mock.timers.tick(1000); await flush();
@@ -283,7 +283,7 @@ test("Absicherung: im Funkloch ruhig weiter versuchen, mit Netz läuft es wieder
   const { audio, data, player } = setup();
   audio.duration = 8; data.repSurah = true;
   let loads = 0, netz = false;
-  await player.free(112, 2);
+  await player.play(112, 2);
   audio.load = () => {
     loads++; audio.error = null; audio.readyState = 0; audio.paused = true;
     setImmediate(() => { if (netz) { audio.readyState = 1; audio.fire("loadedmetadata"); } else { audio.error = { code: 4 }; audio.fire("error"); audio.fire("pause"); } });

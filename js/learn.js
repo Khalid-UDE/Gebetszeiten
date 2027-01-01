@@ -495,8 +495,9 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     else if (b.id === "qbNext") player.next();
     else if (b.id === "qbSleep") { sleepOpen = !sleepOpen; renderBar(player.snapshot()); }
     else if (b.id === "qbTitleBtn" && player.session) {
-      // zur laufenden Sure springen – auch aus anderen Tabs
+      // zur laufenden Sure springen – aus jedem Tab und jedem Bereich (Heute, Duas, Hadithe, Wunder)
       if (!isShown()) showTab("learn");
+      if (seg !== "quran") showSeg("quran");
       if (player.session.s !== view.s) openReader(player.session.s, player.session.a);
       else document.getElementById(`qv${player.session.a}`)?.scrollIntoView({ block: "center" });
     }

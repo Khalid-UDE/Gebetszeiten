@@ -68,7 +68,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
   // store(): liefert das gespeicherte Objekt (wird direkt verändert) · store.save(): sichert es
   const s = {
     session: null, timing: null, loading: false, token: 0, want: false, sleepAt: 0, sleepTimer: 0, edgeTimer: 0, loopVerse: false, counted: "",
-    last: { v: -2, w: -2 }, hold: null, guard: null, raf: 0
+    last: { v: -2, w: -2 }, hold: null, guard: null, raf: 0, prevMs: 0
   };
   const q = () => store();
 
@@ -112,6 +112,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     s.counted = "";
     s.last = { v: -2, w: -2 };
     s.hold = hold;
+    syncLoop();
     const src = new URL(timing.audio, location.href).href;
     if (audio.src !== src) audio.src = src;
     else if (audio.error || audio.networkState === 3) audio.load(); // nach Ladefehler neu versuchen
@@ -143,6 +144,9 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
   // Beim Lernen wird „dieser Vers“ gemerkt (rep 0), beim Hören gilt es nur für die laufende Wiedergabe.
   const loopsVerse = () => (s.session?.mode === "learn" ? q().rep === 0 : s.loopVerse);
   const loopState = () => (loopsVerse() ? 2 : q().repSurah ? 1 : 0);
+  // Dauerschleife macht der Browser selbst (audio.loop): So endet die Aufnahme nie. Würde die App sie am Ende
+  // neu starten, kann iOS sie bei gesperrtem Bildschirm genau dann anhalten – die Schleife bliebe zufällig stehen.
+  function syncLoop() { audio.loop = Boolean(s.session) && loopState() > 0; }
   // Vers bis zum Ende gehört – in der Vers-Schleife nur beim ersten Durchgang zählen
   function verseDone(ses) {
     const k = `${ses.s}:${ses.a}`;
@@ -155,6 +159,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
   function seekTo(sec, a) {
     s.guard = { a, until: Date.now() + 600 };
     audio.currentTime = sec;
+    s.prevMs = sec * 1000;
   }
 
   // Stand sichern – nur im passenden Modus. Nach einem Rezitator-Wechsel wird der alte Stand
@@ -173,6 +178,15 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     const ses = s.session;
     if (!ses || !s.timing || s.loading) return;
     const ms = nowMs();
+    // Browser hat die Aufnahme selbst von vorn begonnen (audio.loop)
+    const lastV = s.timing.v.length;
+    if (audio.loop && ses.a === lastV && ms < s.prevMs - 500 && ms < s.timing.v[lastV - 1][0] - 500) {
+      s.prevMs = ms;
+      surahDone(ses);
+      if (loopsVerse()) { seekTo(verseStart(s.timing, ses.a), ses.a); scheduleEdge(); s.last = { v: -2, w: -2 }; return emit(); }
+      fromStart(ses);
+    }
+    s.prevMs = ms;
     const pos = locate(s.timing, ms);
     let vIdx = Math.max(0, pos.v);
     if (s.guard && Date.now() < s.guard.until && vIdx + 1 < s.guard.a) vIdx = s.guard.a - 1;
@@ -220,37 +234,38 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
   async function ended() {
     const ses = s.session;
     if (!ses) return;
-    verseDone(ses); // letzter Vers der Sure
+    surahDone(ses);
     if (loopsVerse() && !s.timing.v[ses.a - 1][3]) {
       seekTo(verseStart(s.timing, ses.a), ses.a);
       return audio.play().catch(() => {});
     }
-    if (ses.mode === "learn") {
-      if (q().repSurah) return loopSurah();
-      emit();
-      return;
-    }
-    // Hören: Sure abhaken; beim Weiterhören geht es mit der nächsten Sure weiter
-    (q().heard ||= {})[ses.s] = Date.now();
-    store.save();
     if (q().repSurah) return loopSurah();
-    if (ses.mode === "free") { s.want = false; emit(); return; }
+    if (ses.mode !== "listen") { s.want = false; emit(); return; }
+    // Weiterhören: mit der nächsten Sure weiter
     if (ses.s < SURAHS) await open(ses.mode, ses.s + 1, 1);
-    else { if (ses.mode === "listen") { q().listen = { s: 1, a: 1, done: true }; store.save(); } emit(); }
+    else { s.want = false; q().listen = { s: 1, a: 1, done: true }; store.save(); emit(); }
   }
 
-  // Sure in Dauerschleife: dieselbe Aufnahme von vorn (mit Basmala). Ohne Laden und ohne Wartezeit,
-  // damit es auch bei gesperrtem Bildschirm weiterläuft.
-  function loopSurah() {
-    const ses = s.session;
+  // Letzter Vers der Sure zu Ende; beim Hören die Sure abhaken
+  function surahDone(ses) {
+    verseDone(ses);
+    if (ses.mode !== "learn") { (q().heard ||= {})[ses.s] = Date.now(); store.save(); }
+  }
+
+  // Sure beginnt in der Dauerschleife wieder bei Vers 1 (mit Basmala)
+  function fromStart(ses) {
     ses.a = 1;
-    s.hold = null;
+    s.hold = s.guard = null;
     s.counted = "";
     s.last = { v: -2, w: -2 };
-    seekTo(0, 1);
     remember(); setMediaSession(ses);
-    s.want = true;
     emit();
+  }
+  // Nur falls der Browser nicht selbst wiederholt hat (z. B. Schleife im Moment des Endes eingeschaltet)
+  function loopSurah() {
+    fromStart(s.session);
+    seekTo(0, 1);
+    s.want = true;
     return audio.play().catch(() => {});
   }
 
@@ -294,6 +309,8 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     tick,
     prime,
     get session() { return s.session; },
+    // läuft oder soll laufen – auch im kurzen „pausiert“ zwischen zwei Suren
+    get active() { return s.want || !audio.paused; },
     get timing() { return s.timing; },
     // Fortlaufend weiterhören ab dem gespeicherten Hör-Stand
     resume: () => { const l = q().listen || { s: 1, a: 1 }; return open("listen", l.s, l.a); },
@@ -349,7 +366,7 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
       q().repSurah = next === 1;
       if (s.session?.mode === "learn") q().rep = next === 2 ? 0 : 1;
       else s.loopVerse = next === 2;
-      store.save(); scheduleEdge(); emit();
+      syncLoop(); store.save(); scheduleEdge(); emit();
       return next;
     },
     sleep(minutes) {
@@ -358,6 +375,6 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
       if (minutes) s.sleepTimer = setInterval(() => { checkSleep(); emit(); }, 1000);
       emit();
     },
-    stop() { s.want = false; audio.pause(); s.session = null; s.timing = null; emit(); }
+    stop() { s.want = false; audio.pause(); s.session = null; s.timing = null; syncLoop(); emit(); }
   };
 }

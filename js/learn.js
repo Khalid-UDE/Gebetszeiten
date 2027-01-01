@@ -43,7 +43,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   const audio = $("qAudio");
   let lastSesS = 0;
   let chapters = [], view = { s: 0, data: null }, paintState = { s: 0, v: -2, w: -2, after: false }, userScrollAt = 0, sleepOpen = false;
-  let loopNote = "", loopTimer = 0;
+  let loopNote = "", loopTimer = 0, openTok = 0, quranY = 0;
   let errorText = "", errorTimer = 0, pendingFollow = 0;
 
   const player = createPlayer(audio, { store, onUpdate, setMediaSession, onError, onVerseDone: countActivity });
@@ -159,7 +159,9 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
 
   // ---------- Lese-Ansicht ----------
   async function openReader(n, focusAyah) {
+    const my = ++openTok;
     const data = await loadSurah(n);
+    if (my !== openTok) return; // inzwischen etwas anderes geöffnet oder verlassen
     view = { s: n, data };
     paintState = { s: n, v: -2, w: -2, after: false };
     const q = store();
@@ -193,6 +195,14 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     const c = chapters[view.s - 1];
     if (!c) return;
     $("qrMeta").textContent = `${lt("qVerses", { n: c.verses })} · ${lt("qPageN", { p: `${c.pages[0]}${c.pages[1] !== c.pages[0] ? "–" + c.pages[1] : ""}` })} · ${lt(c.place === "makkah" ? "qMakki" : "qMadani")}`;
+    for (const [cls, n, key] of [["prev", view.s - 1, "qPrevSurah"], ["next", view.s + 1, "qNextSurah"]])
+      document.querySelectorAll(`#qReader .qnav-${cls}`).forEach(b => {
+        b.hidden = !chapters[n - 1]; // vor Al-Fatihah und nach An-Nas gibt es nichts
+        if (b.hidden) return;
+        b.dataset.open = n;
+        b.querySelector("strong").textContent = chName(n);
+        b.setAttribute("aria-label", `${lt(key)}: ${chName(n)}`);
+      });
     markToggles();
   }
 
@@ -204,13 +214,19 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     }
   }
 
-  function closeReader() {
+  // Zurück zur Liste – dort, wo die zuletzt geöffnete Sure steht (toList = false: ganz nach oben)
+  function closeReader(toList = true) {
+    const from = view.s;
+    openTok++;
     setTimeout(() => renderBar(player.snapshot()));
     $("qReader").hidden = true;
     $("qHome").hidden = false;
     view = { s: 0, data: null };
+    if (toList) $("qFilter").value = ""; // Suche leeren, damit auch die Nachbar-Suren dastehen
     renderHome();
     window.scrollTo(0, 0);
+    const row = toList && $("qList").querySelector(`[data-open="${from}"]`);
+    if (row) { row.classList.add("here"); row.scrollIntoView({ block: "center" }); }
   }
 
   // Mitlesen: nur geänderte Wörter neu einfärben
@@ -341,6 +357,8 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   const SEGS = ["today", "quran", ...(HADITH_LIVE ? ["hadith"] : []), "duas", "wunder"];
   let seg = SEGS.includes(getStore().learnSeg) ? getStore().learnSeg : "today";
   function showSeg(sg) {
+    if (isShown() && seg === "quran" && sg !== "quran") quranY = scrollY;
+    const back = seg !== sg;
     seg = sg;
     if (getStore().learnSeg !== sg) { getStore().learnSeg = sg; save(); }
     $("tView").hidden = sg !== "today";
@@ -354,7 +372,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     if (sg === "wunder") wunder.shown();
     if (sg === "today") today.render();
     renderBar(player.snapshot());
-    window.scrollTo(0, 0);
+    window.scrollTo(0, sg === "quran" && back ? quranY : 0);
   }
 
   // ---------- Heute: Weiter-Karten ----------
@@ -401,7 +419,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
       }
       const p = player.learn(q.learn.s, q.learn.a); await openReader(q.learn.s, q.learn.a); return p;
     }
-    if (go === "page") { showSeg("quran"); if (view.data) closeReader(); return; }
+    if (go === "page") { showSeg("quran"); if (view.data) closeReader(false); return; }
     if (go === "hadith") { showSeg("hadith"); return hadith.resume(); }
     showSeg(go);
   }
@@ -527,7 +545,10 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   loadChapters().then(c => { chapters = c; renderHome(); if (seg === "today") today.render(); }).catch(() => { $("qList").innerHTML = `<li class="empty">${lt("qLoadErr")}</li>`; });
 
   return {
-    isPlaying: () => !audio.paused,
+    isPlaying: () => player.active,
+    // Stelle im Koran behalten, wenn man zwischendurch in einen anderen Tab geht
+    leave() { if (seg === "quran") quranY = scrollY; },
+    restore() { if (seg === "quran") window.scrollTo(0, quranY); },
     refresh: () => renderBar(player.snapshot()),
     shown() {
       if (pendingFollow && view.data) { const n = pendingFollow; pendingFollow = 0; openReader(n); }

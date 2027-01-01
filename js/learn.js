@@ -196,14 +196,14 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     const c = chapters[view.s - 1];
     if (!c) return;
     $("qrMeta").textContent = `${lt("qVerses", { n: c.verses })} · ${lt("qPageN", { p: `${c.pages[0]}${c.pages[1] !== c.pages[0] ? "–" + c.pages[1] : ""}` })} · ${lt(c.place === "makkah" ? "qMakki" : "qMadani")}`;
-    for (const [cls, n, key] of [["prev", view.s - 1, "qPrevSurah"], ["next", view.s + 1, "qNextSurah"]])
-      document.querySelectorAll(`#qReader .qnav-${cls}`).forEach(b => {
-        b.hidden = !chapters[n - 1]; // vor Al-Fatihah und nach An-Nas gibt es nichts
-        if (b.hidden) return;
-        b.dataset.open = n;
-        b.querySelector("strong").textContent = chName(n);
-        b.setAttribute("aria-label", `${lt(key)}: ${chName(n)}`);
-      });
+    for (const [cls, n, key] of [["prev", view.s - 1, "qPrevSurah"], ["next", view.s + 1, "qNextSurah"]]) {
+      const b = document.querySelector(`#qReader .qnav-${cls}`);
+      b.hidden = !chapters[n - 1]; // vor Al-Fatihah und nach An-Nas gibt es nichts
+      if (b.hidden) continue;
+      b.dataset.open = n;
+      b.querySelector("strong").textContent = chName(n);
+      b.setAttribute("aria-label", `${lt(key)}: ${chName(n)}`);
+    }
     markToggles();
   }
 

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { completeSurah, logPage, logActivity, logOnce, streak, dayKey, activity, dayDone } from "../js/activity.js";
+import { completeSurah, creditFirstMark, logPage, logActivity, logOnce, streak, dayKey, activity, dayDone } from "../js/activity.js";
 import { canon, scoreHadith, normAr, normLat } from "../js/hadith.js";
 import { verseLabel } from "../js/wunder.js";
 
@@ -57,18 +57,43 @@ test("Hadith-Suche: Arabisch nur im Arabischen, keine Leer-Treffer", () => {
 });
 
 test("Gelesene Seiten: Abstand des Lesezeichens, Tageswert korrigiert sich selbst", () => {
-  const st = {}, d1 = day(2027, 1, 1), d2 = day(2027, 1, 2), d3 = day(2027, 1, 3);
-  assert.equal(logPage(st, undefined, 30, d1), 0, "erstes Lesezeichen ist nur der Startpunkt");
-  assert.equal(logPage(st, 30, 40, d1), 10);
-  assert.equal(logPage(st, 40, 45, d2), 5);
-  assert.equal(logPage(st, 45, 300, d2), 260); // vertippt …
-  assert.equal(logPage(st, 300, 50, d2), 10, "… und berichtigt: 40 → 50");
+  const at = (d, h, m = 0) => new Date(2027, 0, d, h, m);
+  const st = {};
+  assert.equal(logPage(st, undefined, 6, at(1, 9)), 6, "erstes Lesezeichen auf Seite 6 = 6 Seiten");
+  assert.equal(logPage(st, 6, 10, at(1, 10)), 10);
+  assert.equal(logPage(st, 10, 20, at(2, 9)), 10, "10 → 20 heißt 10 Seiten");
+  assert.equal(logPage(st, 20, 300, at(2, 10)), 290); // zu weit hinten getippt …
+  assert.equal(logPage(st, 300, 25, at(2, 10, 1)), 15, "… und berichtigt");
   assert.equal(st.activity.log["2027-01-01"].r, 10, "gestern bleibt");
-  assert.equal(logPage(st, 50, 48, d3), 0, "zurück zählt nicht negativ");
-  assert.equal(logPage({ activity: undefined }, 600, 604, d1), 4);
-  const k = {}; logPage(k, 600, 604, d1);
-  assert.equal(logPage(k, 604, 1, d1), 4, "neuer Durchgang behält den Tageswert");
-  assert.equal(logPage(k, 1, 6, d1), 9);
+  // vertippt nach vorn und gleich berichtigt: kein Sprung
+  assert.equal(logPage(st, 25, 3, at(3, 9)), 0);
+  assert.equal(logPage(st, 3, 2, at(3, 9, 1)), 0);
+  assert.equal(logPage(st, 2, 30, at(3, 9, 2)), 5);
+  // bewusst zurück: ab dort zählt es neu
+  assert.equal(logPage(st, 30, 601, at(4, 9)), 571);
+  assert.equal(logPage(st, 601, 6, at(5, 9)), 0);
+  assert.equal(logPage(st, 6, 16, at(5, 9, 40)), 10);
+  assert.equal(logPage(st, 16, 18, at(5, 12)), 12);
+  // zuerst bei Al-Fil probiert, dann auf Seite 6 gesetzt
+  const k = {}; logPage(k, undefined, 601, at(1, 9));
+  assert.equal(logPage(k, 601, 6, at(1, 9, 5)), 6);
+  // Koran zu Ende, neuer Durchgang
+  const e = {}; assert.equal(logPage(e, 600, 604, at(1, 9)), 4);
+  assert.equal(logPage(e, 604, 1, at(1, 10)), 5);
+  assert.equal(logPage(e, 1, 6, at(1, 11)), 10);
+});
+
+test("Gelesene Seiten: alter Stand ohne gezählte Seite wird einmal nachgetragen", () => {
+  const t = new Date(2027, 0, 1, 15).getTime();
+  for (const r0 of [6, 601]) { // erstes Lesezeichen direkt auf 6 – oder vorher auf 601
+    const st = { activity: { log: { "2027-01-01": { qh: 20, r0, r: 0 } } } };
+    assert.equal(creditFirstMark(st, { s: 2, a: 30, p: 6, t }), true);
+    assert.equal(st.activity.log["2027-01-01"].r, 6);
+    assert.equal(st.activity.log["2027-01-01"].qh, 20);
+    assert.equal(creditFirstMark(st, { s: 2, a: 30, p: 6, t }), false, "nur einmal");
+    assert.equal(logPage(st, 6, 9, new Date(2027, 0, 1, 16)), 9);
+  }
+  assert.equal(creditFirstMark({}, null), false);
 });
 
 test("Alle Verse abgehakt → Sure gelernt", () => {

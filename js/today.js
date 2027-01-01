@@ -48,7 +48,7 @@ export function initToday({ store, save, locale = () => "de-DE", cards = async (
     }).join("");
     const cs = await cards();
     $("tCards").innerHTML = cs.map(c => `<li><button type="button" class="tcard" data-tgo="${esc(c.go)}">
-        <span class="lbl">${esc(c.label)}</span><strong>${esc(c.value)}</strong>
+        <span class="lbl">${esc(c.label)}</span><strong>${esc(c.value)}</strong>${c.sub ? `<span class="small muted">${esc(c.sub)}</span>` : ""}
         ${c.pct != null ? `<span class="qbar-track" aria-hidden="true"><span style="width:${Math.min(100, c.pct)}%"></span></span>` : ""}
       </button></li>`).join("");
   }

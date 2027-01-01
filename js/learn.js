@@ -356,12 +356,14 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     const q = store();
     const out = [
       { go: "listen", label: lt("cListen"), value: q.listen.done ? "–" : posText(q.listen.s, q.listen.a), pct: (Object.keys(q.heard).length / 114) * 100 },
-      { go: "read", label: lt("cRead"), value: q.mark ? posText(q.mark.s, q.mark.a) : lt("qNoMark"), pct: ((q.mark?.p || 0) / PAGES) * 100 }
+      // gelernt ist, was der Nutzer selbst als „Gelernt“ abhakt – unabhängig vom Hören
+      { go: "learn", label: lt("cLearn"), value: lt("surahsLearned", { n: Object.keys(q.learned).length, t: 114 }), pct: (Object.keys(q.learned).length / 114) * 100 },
+      { go: "read", label: lt("cRead"), value: q.mark ? posText(q.mark.s, q.mark.a) : lt("qNoMark"), sub: q.mark?.p ? lt("pageOf", { p: q.mark.p, t: PAGES }) : "", pct: ((q.mark?.p || 0) / PAGES) * 100 }
     ];
     if (HADITH_LIVE) try {
       await hadith.loadIndex();
       const p = getStore().hadith?.pos, n = hadith.readCount(), t = hadith.total();
-      out.push({ go: "hadith", label: lt("cHadith"), value: p ? `${p.coll === "muslim" ? "Muslim" : "Bukhari"} ${p.n} · ${lt("hadithRead", { n, t })}` : lt("hadithNone"), pct: t ? (n / t) * 100 : 0 });
+      out.push({ go: "hadith", label: lt("segHadith"), value: lt("hadithRead", { n, t }), sub: p ? `${p.coll === "muslim" ? "Muslim" : "Bukhari"} ${p.n}` : "", pct: t ? (n / t) * 100 : 0 });
     } catch { /* Hadithe noch nicht verfügbar */ }
     try { const c = await duas.counts(); out.push({ go: "duas", label: lt("cDuas"), value: lt("duasLearned", { n: c.n, t: c.t }), pct: (c.n / c.t) * 100 }); } catch { /* offline */ }
     const w = await wunder.counts();
@@ -385,6 +387,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   }
   async function goFromToday(go) {
     if (go === "read") { showSeg("quran"); return resumeReading(); }
+    if (go === "learn") { showSeg("quran"); if (view.data) closeReader(); return; } // zur Surenliste mit den Haken
     player.prime();
     if (go === "listen") { showSeg("quran"); return resumeListening(); }
     if (go === "hadith") { showSeg("hadith"); return hadith.resume(); }

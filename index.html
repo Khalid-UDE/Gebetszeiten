@@ -227,19 +227,15 @@
     <div id="qHome" class="view">
       <section class="qstatus">
         <div class="qstat">
-          <span class="lbl" data-lt="qListen">Hören</span>
+          <span class="lbl" data-lt="qLast">Zuletzt gehört</span>
           <strong id="qListenPos">–</strong>
           <button type="button" class="qgo" id="qResume" data-lt="qResume">Weiterhören</button>
         </div>
         <div class="qstat">
-          <span class="lbl" data-lt="qLearn">Lernen</span>
-          <strong id="qLearnPos">–</strong>
-          <button type="button" class="qgo" id="qLearnGo" data-lt="qLearnGo">Weiterlernen</button>
-        </div>
-        <div class="qstat">
-          <span class="lbl" data-lt="qRead">Lesen</span>
+          <span class="lbl" data-lt="qMarkLbl">Lesezeichen</span>
           <strong id="qReadPos">–</strong>
           <button type="button" class="qgo" id="qReadGo" data-lt="qReadGo">Weiterlesen</button>
+          <div class="qreadpage" id="qReadPage" hidden><span id="qPage"></span><div class="qbar-track" aria-hidden="true"><div id="qPageBar"></div></div></div>
           <span class="qhint" id="qReadHint" data-lt="qMarkHint" hidden>Lesezeichen: beim Lesen auf das Zeichen neben der Versnummer tippen</span>
         </div>
       </section>
@@ -249,18 +245,6 @@
           <span class="t" data-lt="qReciter">Rezitator</span>
           <div class="chips" id="qReciters" role="group" aria-label="Rezitator" data-lta="qReciter"></div>
           <span class="small muted" id="qRecNote"></span>
-        </div>
-        <div class="set">
-          <span class="t" data-lt="qReadPos">Lesestand</span>
-          <div class="qpage">
-            <strong id="qPage">Seite 0 von 604</strong>
-            <div class="chips">
-              <button type="button" class="chip" id="qPageMinus" aria-label="Eine Seite zurück" data-lta="qPageBack">−1</button>
-              <button type="button" class="chip" id="qPagePlus">+1</button>
-              <button type="button" class="chip" id="qPagePlus10">+10</button>
-            </div>
-          </div>
-          <div class="qbar-track" aria-hidden="true"><div id="qPageBar"></div></div>
         </div>
       </section>
 
@@ -287,13 +271,7 @@
         <div><h2 id="qrTitle"></h2><span class="small muted" id="qrMeta"></span></div>
         <span class="qhead-ar" id="qrAr" lang="ar"></span>
       </div>
-      <div class="chips">
-        <div class="qseg" role="group" aria-label="Modus" data-lta="qModeLbl">
-          <button type="button" id="qrFree" aria-pressed="false" data-lt="qModeFree">Nur anhören</button>
-          <button type="button" id="qrListenHere" aria-pressed="false" data-lt="qModeListen">Weiterhören</button>
-          <button type="button" id="qrLearn" aria-pressed="false" data-lt="qModeLearn">Lernen</button>
-        </div>
-      </div>
+      <button type="button" class="btn primary qplaybtn" id="qrPlay"></button>
       <div class="chips">
         <button type="button" class="chip" id="qShowDe" aria-pressed="true" data-lt="qShowDe">Deutsch</button>
         <button type="button" class="chip" id="qShowTr" aria-pressed="false" data-lt="qShowTr">Umschrift</button>
@@ -301,16 +279,6 @@
         <button type="button" class="chip" id="qrLearned" aria-pressed="false">Gelernt</button>
       </div>
       <p class="hint small lt-de-note" data-lt="contentDeOnly" hidden>Übersetzungen der Inhalte derzeit auf Deutsch</p>
-      <section class="qlearn" id="qLearnCard" hidden aria-live="polite">
-        <div class="qlearn-top"><strong id="qlVerse">Vers 1 von 1</strong><span id="qlRound"></span></div>
-        <div class="qlearn-ctrl">
-          <button type="button" class="qlbtn" id="qlPrev" aria-label="Vorheriger Vers" data-lta="qPrevVerse">‹</button>
-          <button type="button" class="qlplay" id="qlPlay" aria-label="Abspielen" data-lta="qPlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg></button>
-          <button type="button" class="qlbtn" id="qlNext" aria-label="Nächster Vers" data-lta="qNextVerse">›</button>
-          <button type="button" class="qlbtn qloop" id="qlLoop" aria-label="Nicht wiederholen" aria-pressed="false"></button>
-        </div>
-        <button type="button" class="qlgot" id="qlGot" aria-pressed="false">Sitzt ✓</button>
-      </section>
       <section class="panel qtext" id="qText"></section>
     </div>
     </div>

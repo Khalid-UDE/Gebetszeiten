@@ -5,7 +5,7 @@ import { ICON } from "./icons.js";
 import { initHadith } from "./hadith.js";
 import { initWunder } from "./wunder.js";
 import { initToday } from "./today.js";
-import { logActivity } from "./activity.js";
+import { logActivity, logPage } from "./activity.js";
 import { lt, setLearnLang, learnLang } from "./learn-i18n.js";
 
 const $ = id => document.getElementById(id);
@@ -13,8 +13,6 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const AR = "٠١٢٣٤٥٦٧٨٩";
 const arNum = n => String(n).replace(/\d/g, d => AR[d]);
 const BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
-const MODE = { listen: "qModeListen", free: "qModeFree", learn: "qModeLearn" };
-const modeName = m => (MODE[m] ? lt(MODE[m]) : "");
 const SLEEP = [15, 30, 45, 60];
 const LOOP_TEXT = ["qLoopOff", "qLoopSurah", "qLoopVerse"];
 
@@ -27,14 +25,11 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     const q = st.quran;
     if (!RECITERS.some(r => r.id === q.reciter)) q.reciter = RECITERS[0].id; // Standard: Maher; auch für entfernte Rezitatoren (Alafasy, As-Sudais)
     q.listen ||= { s: 1, a: 1 };
-    q.learn ||= { s: 1, a: 1 };
     q.learned ||= {};
     q.heard ||= {};
-    q.page ||= 0;
     q.showDe ??= true;
     q.showTr ??= false;
-    if (q.rep !== 0) q.rep = 1; // Lernen: 0 = Vers in Dauerschleife, 1 = ohne (frühere 3×/5× entfallen)
-    q.mark ??= null; // Lesezeichen {s, a, t} – setzt nur der Nutzer selbst (nicht automatisch)
+    q.mark ??= null; // Lesezeichen {s, a, p, t} (p = Seite im Mushaf) – setzt nur der Nutzer selbst
     q.memorized ||= {}; // Verse, die der Nutzer selbst als „sitzt“ bestätigt hat: "s:a" → Zeitpunkt
     return q;
   };
@@ -51,9 +46,9 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   $("qbPrev").innerHTML = ICON.prev;
   $("qbNext").innerHTML = ICON.next;
   $("qbPlay").innerHTML = `<span class="ico-play">${ICON.play}</span><span class="ico-pause" hidden>${ICON.pause}</span>`;
-  for (const id of ["qbLoop", "qlLoop"]) $(id).innerHTML = `<span>${ICON.loop}</span><span hidden>${ICON.loop1}</span>`;
-  function renderLoop(id, loop) {
-    const b = $(id);
+  $("qbLoop").innerHTML = `<span>${ICON.loop}</span><span hidden>${ICON.loop1}</span>`;
+  function renderLoop(loop) {
+    const b = $("qbLoop");
     b.setAttribute("aria-pressed", String(loop > 0));
     b.setAttribute("aria-label", lt(LOOP_TEXT[loop]));
     b.firstElementChild.hidden = loop === 2;
@@ -66,21 +61,6 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
       `<button type="button" class="chip mini" data-sleep="0">${lt("qSleepOff")}</button>`;
   }
   barTexts();
-  $("qLearnCard").addEventListener("click", e => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    player.prime();
-    if (b.id === "qlLoop") player.cycleLoop();
-    else if (b.id === "qlPlay") player.toggle();
-    else if (b.id === "qlPrev") player.prev();
-    else if (b.id === "qlNext") player.next();
-    else if (b.id === "qlGot" && player.session) {
-      // Nutzer bestätigt: dieser Vers sitzt (auswendig)
-      const q = store(), k = `${player.session.s}:${player.session.a}`;
-      if (q.memorized[k]) delete q.memorized[k]; else q.memorized[k] = Date.now();
-      save(); renderMode(player.snapshot()); refreshToday();
-    }
-  });
   // Platz unten so groß wie die Leiste, damit nichts verdeckt wird
   if ("ResizeObserver" in window) new ResizeObserver(() => document.body.style.setProperty("--qbar-h", `${$("qBar").offsetHeight}px`)).observe($("qBar"));
 
@@ -102,7 +82,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
       navigator.mediaSession.metadata = new MediaMetadata({
         title: posText(ses.s, ses.a),
         artist: recName(ses.reciter),
-        album: modeName(ses.mode),
+        album: lt("segQuran"),
         artwork: [{ src: "icons/icon-512.png", sizes: "512x512", type: "image/png" }]
       });
       const h = { play: () => { if (audio.paused) player.toggle(); }, // „Play“ vom Auto/Kopfhörer darf nie anhalten
@@ -114,15 +94,12 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   // ---------- Übersicht ----------
   function renderHome() {
     const q = store();
-    const L = q.listen, R = q.learn;
+    const L = q.listen;
     $("qListenPos").textContent = L.done ? lt("qAllHeard") : posText(L.s, L.a);
-    $("qLearnPos").textContent = posText(R.s, R.a);
     renderMarkPos();
     $("qReciters").innerHTML = RECITERS.map(r =>
       `<button type="button" class="chip" data-reciter="${r.id}" aria-pressed="${r.id === q.reciter}">${esc(r.name)}</button>`).join("");
     $("qRecNote").textContent = lt("qRecNote");
-    $("qPage").textContent = lt("pageOf", { p: q.page, t: PAGES });
-    $("qPageBar").style.width = `${(q.page / PAGES) * 100}%`;
     $("qLearnedCount").textContent = lt("qHeardLearned", { h: Object.keys(q.heard).length, l: Object.keys(q.learned).length });
     renderList();
   }
@@ -132,17 +109,28 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     const m = store().mark;
     $("qReadPos").textContent = m ? posText(m.s, m.a) : lt("qNoMark");
     $("qReadHint").hidden = Boolean(m);
+    $("qReadPage").hidden = !m?.p;
+    if (m?.p) { $("qPage").textContent = lt("pageOf", { p: m.p, t: PAGES }); $("qPageBar").style.width = `${(m.p / PAGES) * 100}%`; }
   }
   // Lesezeichen in der Lese-Ansicht anzeigen (genau ein Vers)
   function markBookmark() {
     if (!view.data) return;
     const m = store().mark;
-    $("qText").querySelectorAll(".qbm").forEach(b => {
+    $("qText").querySelectorAll(".qbm[data-bm]").forEach(b => {
       const a = +b.dataset.bm, on = Boolean(m && m.s === view.s && m.a === a);
       b.setAttribute("aria-pressed", String(on));
       b.setAttribute("aria-label", lt(on ? "qMarkDel" : "qMarkSet", { n: a }));
       b.innerHTML = on ? ICON.markOn : ICON.mark;
       b.closest(".qv").classList.toggle("bm", on);
+    });
+  }
+  // Haken „sitzt“ (auswendig) je Vers
+  function markMemorized() {
+    const mem = store().memorized;
+    $("qText").querySelectorAll(".qok").forEach(b => {
+      const a = b.dataset.ok;
+      b.setAttribute("aria-pressed", String(Boolean(mem[`${view.s}:${a}`])));
+      b.setAttribute("aria-label", `${lt("qVerseN", { n: a })}: ${lt("qlGot").replace(" ✓", "")}`);
     });
   }
 
@@ -178,7 +166,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qText").innerHTML = (showBasmala ? `<p class="qbasmala" id="qBasmala" lang="ar" dir="rtl">${BASMALA}</p>` : "") +
       data.v.map(v => `<div class="qv" id="qv${v.a}" data-a="${v.a}">
         <p class="qar" lang="ar" dir="rtl">${v.w.map((w, i) => i === v.w.length - 1
-          ? `<span class="qtail"><span class="w" data-w="${i}">${esc(w)}</span>&nbsp;<button type="button" class="qnum" data-verse="${v.a}" aria-label="${esc(lt("qPlayVerse", { n: v.a }))}">﴿${arNum(v.a)}﴾</button><button type="button" class="qbm" data-bm="${v.a}" aria-pressed="false"></button></span>`
+          ? `<span class="qtail"><span class="w" data-w="${i}">${esc(w)}</span>&nbsp;<button type="button" class="qnum" data-verse="${v.a}" aria-label="${esc(lt("qPlayVerse", { n: v.a }))}">﴿${arNum(v.a)}﴾</button><button type="button" class="qbm" data-bm="${v.a}" aria-pressed="false"></button><button type="button" class="qbm qok" data-ok="${v.a}" aria-pressed="false">${ICON.check}</button></span>`
           : `<span class="w" data-w="${i}">${esc(w)}</span> `).join("")}</p>
         <p class="qtr" ${q.showTr ? "" : "hidden"}>${esc((v.tr || []).join(" "))}</p>
         <p class="qde" ${q.showDe ? "" : "hidden"}><span class="qdn">${v.a}</span> ${esc(v.de)}</p>
@@ -186,8 +174,9 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
       `<p class="foot">${esc(data.de)} · <span id="qTextSrc">${esc(lt("qTextSrc"))}</span></p>`;
     window.scrollTo(0, 0);
     markBookmark();
+    markMemorized();
     paint(player.snapshot());
-    renderMode(player.snapshot());
+    renderPlay(player.snapshot());
     if (focusAyah > 1) document.getElementById(`qv${focusAyah}`)?.scrollIntoView({ block: "center" });
   }
 
@@ -268,35 +257,24 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   }
 
   // ---------- Player-Leiste ----------
-  // Modus der Lese-Ansicht sichtbar machen und Lern-Karte zeigen
-  function renderMode(snap) {
+  // Ein Abspielen-Knopf je Sure: startet, pausiert oder geht an der zuletzt gehörten Stelle weiter
+  function startAyah() {
+    const l = store().listen;
+    return !l.done && l.s === view.s && l.a < view.data.v.length ? l.a : 1;
+  }
+  function renderPlay(snap) {
     if (!view.data) return;
-    const ses = snap.session && snap.session.s === view.s ? snap.session : null;
-    const mode = ses?.mode || "";
-    $("qrFree").setAttribute("aria-pressed", String(mode === "free"));
-    $("qrListenHere").setAttribute("aria-pressed", String(mode === "listen"));
-    $("qrLearn").setAttribute("aria-pressed", String(mode === "learn"));
-    const learning = mode === "learn";
-    $("qText").classList.toggle("learning", learning);
-    $("qLearnCard").hidden = !learning;
-    if (!learning) return;
-    $("qlVerse").textContent = lt("qlVerseOf", { a: ses.a, t: snap.verses });
-    $("qlRound").textContent = snap.loop ? lt(LOOP_TEXT[snap.loop]) : "";
-    renderLoop("qlLoop", snap.loop);
-    const qp = $("qlPlay");
-    if (qp.dataset.st !== String(snap.playing)) { qp.dataset.st = String(snap.playing); qp.innerHTML = snap.playing ? ICON.pause : ICON.play; }
-    $("qlPlay").setAttribute("aria-label", lt(snap.playing ? "qPause" : "qPlay"));
-    const q = store();
-    const got = Boolean(q.memorized[`${ses.s}:${ses.a}`]);
-    $("qlGot").setAttribute("aria-pressed", String(got));
-    $("qlGot").textContent = lt(got ? "qlGotDone" : "qlGot");
+    const here = snap.session?.s === view.s, on = here && snap.playing, a = startAyah();
+    const text = on ? lt("qPause") : !here && a > 1 ? lt("qPlayFrom", { n: a }) : lt("qPlay");
+    const b = $("qrPlay"), st = `${on}|${text}`;
+    if (b.dataset.st === st) return;
+    b.dataset.st = st;
+    b.innerHTML = `${on ? ICON.pauseSm : ICON.playSm}<span>${esc(text)}</span>`;
   }
 
   function renderBar(snap) {
     const ses = snap.session;
-    // Beim Lernen in der geöffneten Sure übernimmt die Lern-Karte die Bedienung – Leiste ausblenden
-    const learnCardShown = ses && ses.mode === "learn" && view.data && ses.s === view.s && isShown() && !$("qView").hidden && !$("qReader").hidden;
-    $("qBar").hidden = (!ses && !errorText) || learnCardShown;
+    $("qBar").hidden = !ses && !errorText;
     document.body.classList.toggle("has-qbar", !$("qBar").hidden);
     if ("mediaSession" in navigator) try { navigator.mediaSession.playbackState = ses ? (snap.playing ? "playing" : "paused") : "none"; } catch { /* alt */ }
     if (!ses) { $("qbTitle").textContent = errorText; $("qbSub").textContent = ""; return; }
@@ -304,14 +282,12 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     $("qbPlay").querySelector(".ico-pause").hidden = !snap.playing;
     $("qbPlay").setAttribute("aria-label", lt(snap.playing ? "qPause" : "qPlay"));
     $("qbTitle").innerHTML = `<span class="qbn">${esc(chName(ses.s))}</span><span class="qbv">&nbsp;· ${esc(lt("qVerseN", { n: ses.a }))}</span>`;
-    const unsureLearn = snap.pos.unsure && ses.mode === "learn";
-    $("qbSub").textContent = errorText || loopNote || `${modeName(ses.mode)} · ${recName(ses.reciter)}${snap.loading ? ` · ${lt("qLoadingSub")}` : ""}${
-      unsureLearn ? ` · ${lt("qUnsureLearn")}` : snap.pos.unsure ? ` · ${lt("qUnsure")}` : ""}`;
+    $("qbSub").textContent = errorText || loopNote || `${recName(ses.reciter)}${snap.loading ? ` · ${lt("qLoadingSub")}` : ""}${snap.pos.unsure ? ` · ${lt("qUnsure")}` : ""}`;
     const left = snap.sleepLeft;
     $("qbSleepLeft").textContent = left ? lt("qMin", { n: Math.ceil(left / 60000) }) : "";
     $("qbSleep").setAttribute("aria-label", left ? lt("qSleepLeft", { n: Math.ceil(left / 60000) }) : lt("qSleep"));
     $("qbSleep").setAttribute("aria-pressed", String(Boolean(left)));
-    renderLoop("qbLoop", snap.loop);
+    renderLoop(snap.loop);
     $("qbSleepMenu").hidden = !sleepOpen;
   }
 
@@ -326,7 +302,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   function onUpdate(snap) {
     renderBar(snap);
     paint(snap);
-    renderMode(snap);
+    renderPlay(snap);
     if (view.data) markToggles(); // z. B. nach automatischem „gehört“
     // Hören läuft in die nächste Sure: Lese-Ansicht folgt, wenn sie die laufende Sure zeigte
     const ss = snap.session?.s || 0;
@@ -339,7 +315,6 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     if (!$("qHome").hidden) {
       const q = store();
       $("qListenPos").textContent = q.listen.done ? lt("qAllHeard") : posText(q.listen.s, q.listen.a);
-      $("qLearnPos").textContent = posText(q.learn.s, q.learn.a);
     }
   }
 
@@ -381,9 +356,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     const q = store();
     const out = [
       { go: "listen", label: lt("cListen"), value: q.listen.done ? "–" : posText(q.listen.s, q.listen.a), pct: (Object.keys(q.heard).length / 114) * 100 },
-      { go: "learn", label: lt("cLearn"), value: posText(q.learn.s, q.learn.a), pct: (Object.keys(q.learned).length / 114) * 100 },
-      { go: "read", label: lt("cRead"), value: q.mark ? posText(q.mark.s, q.mark.a) : lt("qNoMark"), pct: markPct(q.mark) },
-      { go: "page", label: lt("cPage"), value: lt("pageOf", { p: q.page, t: PAGES }), pct: (q.page / PAGES) * 100 }
+      { go: "read", label: lt("cRead"), value: q.mark ? posText(q.mark.s, q.mark.a) : lt("qNoMark"), pct: ((q.mark?.p || 0) / PAGES) * 100 }
     ];
     if (HADITH_LIVE) try {
       await hadith.loadIndex();
@@ -395,32 +368,25 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     if (w) out.push({ go: "wunder", label: lt("cWunder"), value: lt("wunderRead", { n: w.n, t: w.t }), pct: (w.n / w.t) * 100 });
     return out;
   }
-  // Anteil bis zum Lesezeichen (nach Versen gezählt)
-  function markPct(m) {
-    if (!m || !chapters.length) return 0;
-    const before = chapters.slice(0, m.s - 1).reduce((n, c) => n + c.verses, 0);
-    return ((before + m.a) / chapters.reduce((n, c) => n + c.verses, 0)) * 100;
-  }
   // Weiterlesen: zum Lesezeichen (ohne Ton); ohne Lesezeichen am Anfang
   async function resumeReading() {
     const m = store().mark;
     await openReader(m ? m.s : 1, m ? m.a : 1);
     if (m) document.getElementById(`qv${m.a}`)?.scrollIntoView({ block: "start" }); // Versanfang oben (lange Verse)
   }
-  async function goFromToday(go) {
+  // Weiterhören: dort, wo zuletzt gehört wurde – egal ob zum Lernen oder nur zum Zuhören
+  async function resumeListening() {
     const q = store();
+    if (q.listen.done) q.listen = { s: 1, a: 1 };
+    const { s, a } = q.listen;
+    const go = player.play(s, a); // vor dem Laden des Textes (iOS: Ton in der Tipp-Aktion)
+    await openReader(s, a);
+    return go;
+  }
+  async function goFromToday(go) {
     if (go === "read") { showSeg("quran"); return resumeReading(); }
     player.prime();
-    if (go === "listen" || go === "learn") {
-      showSeg("quran");
-      if (go === "listen") {
-        const l = q.listen.done ? { s: 1, a: 1 } : q.listen;
-        if (q.listen.done) q.listen = { s: 1, a: 1 };
-        const p = player.listenFrom(l.s, l.a); await openReader(l.s, l.a); return p;
-      }
-      const p = player.learn(q.learn.s, q.learn.a); await openReader(q.learn.s, q.learn.a); return p;
-    }
-    if (go === "page") { showSeg("quran"); if (view.data) closeReader(false); return; }
+    if (go === "listen") { showSeg("quran"); return resumeListening(); }
     if (go === "hadith") { showSeg("hadith"); return hadith.resume(); }
     showSeg(go);
   }
@@ -443,13 +409,26 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     const b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.seg) return showSeg(b.dataset.seg);
-    if (b.closest("#dView") || b.closest("#qLearnCard") || b.closest("#hView") || b.closest("#wView") || b.closest("#tView")) return;
+    if (b.closest("#dView") || b.closest("#hView") || b.closest("#wView") || b.closest("#tView")) return;
     const q = store();
     if (b.dataset.bm) {
       // Lesezeichen setzen; auf dem gesetzten Vers erneut tippen = entfernen
       const a = +b.dataset.bm, m = q.mark;
-      q.mark = m && m.s === view.s && m.a === a ? null : { s: view.s, a, t: Date.now() };
+      if (m && m.s === view.s && m.a === a) q.mark = null;
+      else {
+        const p = view.data.v[a - 1].page;
+        logPage(getStore(), m?.p ?? q.readPage, p); // gelesene Seiten = Abstand zum letzten Lesezeichen
+        q.mark = { s: view.s, a, p, t: Date.now() };
+        q.readPage = p;
+      }
       save(); markBookmark(); refreshToday();
+      return;
+    }
+    if (b.dataset.ok) {
+      // Nutzer bestätigt: dieser Vers sitzt (auswendig)
+      const k = `${view.s}:${b.dataset.ok}`;
+      if (q.memorized[k]) delete q.memorized[k]; else q.memorized[k] = Date.now();
+      save(); markMemorized(); refreshToday();
       return;
     }
     if (b.id === "qReadGo") return resumeReading();
@@ -459,30 +438,13 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     if (b.dataset.verse) {
       const a = +b.dataset.verse;
       if (player.session?.s === view.s) player.seekVerse(a);
-      else await player.free(view.s, a);
+      else await player.play(view.s, a);
       return;
     }
     switch (b.id) {
-      case "qResume": {
-        const l = q.listen.done ? { s: 1, a: 1 } : q.listen;
-        if (q.listen.done) q.listen = { s: 1, a: 1 };
-        const go = player.listenFrom(l.s, l.a);
-        await openReader(l.s, l.a);
-        return go;
-      }
-      case "qLearnGo": { const go = player.learn(q.learn.s, q.learn.a); await openReader(q.learn.s, q.learn.a); return go; }
+      case "qResume": return resumeListening();
       case "qBack": return closeReader();
-      case "qrFree": return player.free(view.s, 1);
-      case "qrLearn": {
-        // Lernen beginnt immer am Versanfang: in einer neuen Sure bei Vers 1, sonst am gespeicherten Vers
-        const a = q.learn.s === view.s ? q.learn.a : 1;
-        return player.learn(view.s, a);
-      }
-      case "qrListenHere": {
-        // in dieser Sure: am Hör-Stand weiter, falls er hier liegt, sonst ab Vers 1
-        const a = q.listen.s === view.s && !q.listen.done ? q.listen.a : 1;
-        return player.listenFrom(view.s, a);
-      }
+      case "qrPlay": return player.session?.s === view.s ? player.toggle() : player.play(view.s, startAyah());
       case "qrLearned": case "qrHeard": {
         // abhaken / enthaken
         const m = b.id === "qrLearned" ? q.learned : q.heard;
@@ -491,7 +453,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
           // ganze Sure gelernt: alle ihre Verse als „sitzt“ zählen (bzw. beim Enthaken wieder entfernen)
           const n = chapters[view.s - 1]?.verses || 0;
           for (let a = 1; a <= n; a++) { const k = `${view.s}:${a}`; if (m[view.s]) q.memorized[k] ||= m[view.s]; else delete q.memorized[k]; }
-          refreshToday();
+          markMemorized(); refreshToday();
         }
         save(); markToggles();
         return;
@@ -503,9 +465,6 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
         $("qText").querySelectorAll(key === "showDe" ? ".qde" : ".qtr").forEach(p => { p.hidden = !q[key]; });
         return;
       }
-      case "qPageMinus": q.page = Math.max(0, q.page - 1); save(); return renderHome();
-      case "qPagePlus": q.page = Math.min(PAGES, q.page + 1); save(); return renderHome();
-      case "qPagePlus10": q.page = Math.min(PAGES, q.page + 10); save(); return renderHome();
     }
   });
   $("qText").addEventListener("click", e => {
@@ -514,7 +473,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     player.prime();
     const a = +w.closest(".qv").dataset.a, i = +w.dataset.w;
     if (player.session?.s === view.s) player.seekWord(a, i);
-    else player.free(view.s, a);
+    else player.play(view.s, a);
   });
   $("qBar").addEventListener("click", e => {
     const b = e.target.closest("button");
@@ -543,7 +502,12 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
   for (const ev of ["wheel", "touchmove"]) addEventListener(ev, () => { userScrollAt = Date.now(); }, { passive: true });
 
   showSeg(seg);
-  loadChapters().then(c => { chapters = c; renderHome(); if (seg === "today") today.render(); }).catch(() => { $("qList").innerHTML = `<li class="empty">${lt("qLoadErr")}</li>`; });
+  loadChapters().then(async c => {
+    chapters = c;
+    // ältere Lesezeichen kennen ihre Seite noch nicht
+    const q = store(), m = q.mark;
+    if (m && !m.p) try { m.p = q.readPage = (await loadSurah(m.s)).v[m.a - 1].page; save(); } catch { /* offline: beim nächsten Start */ }
+    renderHome(); if (seg === "today") today.render(); }).catch(() => { $("qList").innerHTML = `<li class="empty">${lt("qLoadErr")}</li>`; });
 
   return {
     isPlaying: () => player.active,
@@ -573,7 +537,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
         } else renderHome();
       }
       const snap = player.snapshot();
-      renderBar(snap); renderMode(snap); setMediaSession(snap.session);
+      renderBar(snap); renderPlay(snap); markMemorized(); setMediaSession(snap.session);
       duas.relang(); hadith.relang(); wunder.relang();
       if (seg === "today" && isShown()) today.render();
     }

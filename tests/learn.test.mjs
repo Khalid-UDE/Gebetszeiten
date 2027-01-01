@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { logActivity, logOnce, streak, dayKey, activity, dayDone } from "../js/activity.js";
+import { logPage, logActivity, logOnce, streak, dayKey, activity, dayDone } from "../js/activity.js";
 import { canon, scoreHadith, normAr, normLat } from "../js/hadith.js";
 import { verseLabel } from "../js/wunder.js";
 
@@ -54,4 +54,19 @@ test("Hadith-Suche: Arabisch nur im Arabischen, keine Leer-Treffer", () => {
   assert.equal(scoreHadith(e, "الصيام"), 0);
   assert.ok(scoreHadith(e, "الاعمال بالنيات") > 0);
   assert.equal(scoreHadith(e, "?!"), 0);
+});
+
+test("Gelesene Seiten: Abstand des Lesezeichens, Tageswert korrigiert sich selbst", () => {
+  const st = {}, d1 = day(2027, 1, 1), d2 = day(2027, 1, 2), d3 = day(2027, 1, 3);
+  assert.equal(logPage(st, undefined, 30, d1), 0, "erstes Lesezeichen ist nur der Startpunkt");
+  assert.equal(logPage(st, 30, 40, d1), 10);
+  assert.equal(logPage(st, 40, 45, d2), 5);
+  assert.equal(logPage(st, 45, 300, d2), 260); // vertippt …
+  assert.equal(logPage(st, 300, 50, d2), 10, "… und berichtigt: 40 → 50");
+  assert.equal(st.activity.log["2027-01-01"].r, 10, "gestern bleibt");
+  assert.equal(logPage(st, 50, 48, d3), 0, "zurück zählt nicht negativ");
+  assert.equal(logPage({ activity: undefined }, 600, 604, d1), 4);
+  const k = {}; logPage(k, 600, 604, d1);
+  assert.equal(logPage(k, 604, 1, d1), 4, "neuer Durchgang behält den Tageswert");
+  assert.equal(logPage(k, 1, 6, d1), 9);
 });

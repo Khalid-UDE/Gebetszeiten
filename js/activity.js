@@ -1,6 +1,7 @@
 // Tagesaktivität für „Heute“: Zähler je Tag, Ziele, Serie. Alles lokal im Gerät.
 export const GOALS = [
   { k: "qh", def: 20, steps: [0, 5, 10, 20, 50, 100] },
+  { k: "r", def: 2, steps: [0, 1, 2, 5, 10, 20] },
   { k: "ql", def: 3, steps: [0, 1, 3, 5, 10] },
   { k: "h", def: 3, steps: [0, 1, 3, 5, 10] },
   { k: "d", def: 1, steps: [0, 1, 3, 5] }
@@ -37,6 +38,17 @@ export function logOnce(st, key, id, now = new Date()) {
   if (ids.includes(id)) return day[key] || 0;
   ids.push(id);
   return logActivity(st, key, 1, now);
+}
+
+// Lesezeichen versetzt: heute gelesene Seiten = Abstand zur Seite, an der der Tag begann.
+// So korrigiert sich ein falsch gesetztes Lesezeichen von selbst. Das allererste ist nur der Startpunkt.
+export function logPage(st, from, to, now = new Date()) {
+  const a = activity(st);
+  const day = (a.log[dayKey(now)] ||= {});
+  if (from === 604 && to < from) day.r0 = to - (day.r || 0); // Koran zu Ende gelesen, neuer Durchgang
+  day.r0 ??= from ?? to;
+  day.r = Math.max(0, to - day.r0);
+  return day.r;
 }
 
 // Ein Tag zählt, wenn mindestens ein (eingeschaltetes) Tagesziel erreicht ist

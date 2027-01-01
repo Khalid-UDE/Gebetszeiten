@@ -5,7 +5,7 @@ import { ICON } from "./icons.js";
 import { initHadith } from "./hadith.js";
 import { initWunder } from "./wunder.js";
 import { initToday } from "./today.js";
-import { logActivity, logPage, completeSurah } from "./activity.js";
+import { logActivity, logPage, creditFirstMark, completeSurah } from "./activity.js";
 import { lt, setLearnLang, learnLang } from "./learn-i18n.js";
 
 const $ = id => document.getElementById(id);
@@ -513,6 +513,7 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     // ältere Lesezeichen kennen ihre Seite noch nicht
     const q = store(), m = q.mark;
     if (m && !m.p) try { m.p = q.readPage = (await loadSurah(m.s)).v[m.a - 1].page; save(); } catch { /* offline: beim nächsten Start */ }
+    if (creditFirstMark(getStore(), q.mark)) save();
     // Suren nachtragen, deren Verse schon früher alle abgehakt wurden
     const before = Object.keys(q.learned).length;
     for (const x of c) completeSurah(q, x.n, x.verses);

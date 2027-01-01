@@ -41,14 +41,28 @@ export function logOnce(st, key, id, now = new Date()) {
 }
 
 // Lesezeichen versetzt: heute gelesene Seiten = Abstand zur Seite, an der der Tag begann.
-// So korrigiert sich ein falsch gesetztes Lesezeichen von selbst. Das allererste ist nur der Startpunkt.
+// Alles vor dem Lesezeichen gilt als gelesen, das allererste zählt also ab Seite 1 (Seite 6 = 6 Seiten).
+// Zu weit vorn gesetzt korrigiert sich von selbst. Zurückgesetzt: ab dort wird neu gezählt –
+// außer es war nur vertippt (gleich danach wieder an oder hinter dem alten Startpunkt).
+const SLIP_MS = 10 * 60000;
 export function logPage(st, from, to, now = new Date()) {
   const a = activity(st);
   const day = (a.log[dayKey(now)] ||= {});
-  if (from === 604 && to < from) day.r0 = to - (day.r || 0); // Koran zu Ende gelesen, neuer Durchgang
-  day.r0 ??= from ?? to;
+  if (from === 604 && to < from) day.r0 = -(day.r || 0); // Koran zu Ende gelesen, neuer Durchgang
+  day.r0 ??= from ?? 0;
+  if (day.rb && to >= day.rb.r0 && now - day.rb.t < SLIP_MS) { day.r0 = day.rb.r0; delete day.rb; }
+  if (to < day.r0) { day.rb = { r0: day.rb && now - day.rb.t < SLIP_MS ? day.rb.r0 : day.r0, t: +now }; day.r0 = to; }
   day.r = Math.max(0, to - day.r0);
   return day.r;
+}
+
+// Nachtragen: Lesezeichen vorhanden, aber noch nie eine Seite gezählt (das erste galt früher nur als Startpunkt)
+export function creditFirstMark(st, mark) {
+  const a = activity(st);
+  if (!mark?.p || Object.values(a.log).some(d => d.r > 0)) return false;
+  const day = (a.log[dayKey(new Date(mark.t || Date.now()))] ||= {});
+  day.r0 = 0; day.r = mark.p; delete day.rb;
+  return true;
 }
 
 // Sure mit n Versen: sind alle Verse abgehakt, gilt sie als gelernt (Zeitpunkt = letzter Haken)

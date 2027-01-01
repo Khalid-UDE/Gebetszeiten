@@ -18,7 +18,7 @@
   --line:#2E3634; --accent:#76B8A7; --card:#2D6B5E; --oncard:#FFFFFF; --soft:#1F3530; --gold:#E2B452; --kbg:#F3E9CF;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14.5px;line-height:1.5;
   padding:calc(env(safe-area-inset-top,0px) + 20px) calc(env(safe-area-inset-right,0px) + 16px) calc(env(safe-area-inset-bottom,0px) + 32px) calc(env(safe-area-inset-left,0px) + 16px)}
 [hidden]{display:none!important}
@@ -176,23 +176,16 @@ ul.times{list-style:none;margin:0;padding:2px 6px 4px 16px}
 .qname{font-weight:600;display:flex;flex-direction:column;min-width:0}
 .qname small{font-weight:400;color:var(--muted);font-size:12.5px}
 .qar{font-family:var(--quran);font-size:20px}
-/* Suren wechseln: oben immer sichtbar, unten am Ende der Sure noch einmal */
-.qnav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}
-.qnav:not(.qnav-top){grid-template-columns:1fr 1fr;gap:10px}
-.qnav-top{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:6;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 4px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
-.qnav button{border:0;background:transparent;color:var(--accent);min-height:46px;padding:4px 6px;cursor:pointer;min-width:0;border-radius:10px;font-weight:600;font-size:13.5px}
-.qnav button[hidden]{display:none}
-.qnav-prev,.qnav-next{display:flex;align-items:center;gap:6px}
-.qnav-prev{grid-column:1;text-align:start}
-.qnav-next{grid-column:-2;justify-content:flex-end;text-align:end}
-.qnav-prev>span:first-child,.qnav-next>span:last-child{font-size:22px;line-height:1;padding-bottom:3px}
-.qnav-t{display:flex;flex-direction:column;min-width:0}
-.qnav-t strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.qnav-t small{font-weight:400;font-size:12px;color:var(--muted)}
-.qnav-top small{display:none}
-.qnav .qnav-all{grid-column:2;color:var(--ink);border-inline:1px solid var(--line);border-radius:0;padding-inline:10px}
-.qnav:not(.qnav-top) button{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-height:56px;padding:8px 12px;font-size:15px}
-@media (max-width:360px){.qnav-top{padding:0}.qnav-top button{font-size:12.5px;padding-inline:4px}.qnav-top .qnav-prev,.qnav-top .qnav-next{gap:3px}.qnav .qnav-all{padding-inline:6px}}
+/* Suren wechseln: drei gleiche Felder, bis zum Rand und beim Scrollen oben angedockt */
+.qnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  margin-inline:calc(50% - 50vw);padding-inline:max(0px,calc(50vw - 296px));background:var(--bg);border-block:1px solid var(--line)}
+.qnav button{border:0;background:transparent;color:var(--accent);min-height:48px;padding:4px;cursor:pointer;min-width:0;font-weight:600;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:5px}
+.qnav strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.qnav span{font-size:22px;line-height:1;padding-bottom:3px}
+.qnav-prev{grid-column:1}
+.qnav .qnav-all{grid-column:2;border-inline:1px solid var(--line)}
+.qnav-next{grid-column:3}
+@media (max-width:360px){.qnav button{font-size:12px;padding-inline:2px;gap:3px}}
 .qrow.here{background:var(--bg);border-radius:10px}
 .qhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .qhead h2{margin:0;font-family:var(--display);font-size:26px;line-height:1.15}
@@ -280,7 +273,7 @@ body.has-qbar main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px + 
 .qseg button{border:0;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:13.5px;min-height:44px;padding:6px 4px;cursor:pointer}
 .qseg button+button{border-inline-start:1px solid var(--line)}
 .qseg button[aria-pressed="true"]{background:var(--card);color:var(--oncard)}
-.qlearn{position:sticky;top:calc(env(safe-area-inset-top,0px) + 60px);z-index:5;background:var(--card);color:var(--oncard);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.qlearn{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:5;background:var(--card);color:var(--oncard);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.15)}
 .qlearn-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .qlearn-top strong{font-family:var(--display);font-size:16px}
 .qlearn-top span{font-size:13px;opacity:.9}

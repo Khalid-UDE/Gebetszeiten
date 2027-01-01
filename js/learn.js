@@ -5,7 +5,7 @@ import { ICON } from "./icons.js";
 import { initHadith } from "./hadith.js";
 import { initWunder } from "./wunder.js";
 import { initToday } from "./today.js";
-import { logActivity, logPage } from "./activity.js";
+import { logActivity, logPage, completeSurah } from "./activity.js";
 import { lt, setLearnLang, learnLang } from "./learn-i18n.js";
 
 const $ = id => document.getElementById(id);
@@ -430,8 +430,10 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     if (b.dataset.ok) {
       // Nutzer bestätigt: dieser Vers sitzt (auswendig)
       const k = `${view.s}:${b.dataset.ok}`;
-      if (q.memorized[k]) delete q.memorized[k]; else q.memorized[k] = Date.now();
-      save(); markMemorized(); refreshToday();
+      // alle Verse abgehakt → Sure ist gelernt; fehlt wieder einer → nicht mehr
+      if (q.memorized[k]) { delete q.memorized[k]; delete q.learned[view.s]; }
+      else { q.memorized[k] = Date.now(); completeSurah(q, view.s, view.data.v.length); }
+      save(); markMemorized(); markToggles(); refreshToday();
       return;
     }
     if (b.id === "qReadGo") return resumeReading();
@@ -511,6 +513,10 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
     // ältere Lesezeichen kennen ihre Seite noch nicht
     const q = store(), m = q.mark;
     if (m && !m.p) try { m.p = q.readPage = (await loadSurah(m.s)).v[m.a - 1].page; save(); } catch { /* offline: beim nächsten Start */ }
+    // Suren nachtragen, deren Verse schon früher alle abgehakt wurden
+    const before = Object.keys(q.learned).length;
+    for (const x of c) completeSurah(q, x.n, x.verses);
+    if (Object.keys(q.learned).length !== before) { save(); if (view.data) markToggles(); }
     renderHome(); if (seg === "today") today.render(); }).catch(() => { $("qList").innerHTML = `<li class="empty">${lt("qLoadErr")}</li>`; });
 
   return {

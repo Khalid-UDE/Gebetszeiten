@@ -128,6 +128,8 @@ export function initDuas({ store, save, beforePlay = () => {}, onActivity = () =
   }
   // Abschnitt starten: Quelle nur wechseln, wenn nötig; erst nach dem Laden an den Anfang springen
   let pendingGo = null;
+  // ∞ bei einer ganzen Aufnahme: der Browser wiederholt selbst (endet nie, siehe quran.js)
+  const syncLoop = () => { au.loop = loopsWanted === 0 && queue.length === 1 && queue[0].to == null && !queue[0].from; };
   function startSeg(i) {
     qi = i;
     const g = queue[i];
@@ -164,6 +166,7 @@ export function initDuas({ store, save, beforePlay = () => {}, onActivity = () =
   function playList(list, times) {
     beforePlay();
     queue = list; loops = 0; loopsWanted = times; queueId = `${current}|${store().quran?.reciter}`; finished = false;
+    syncLoop();
     if (!queue.length) return;
     startSeg(0);
     renderAudio();
@@ -311,6 +314,7 @@ export function initDuas({ store, save, beforePlay = () => {}, onActivity = () =
     }
     if (b.dataset.dloop !== undefined) {
       loopsWanted = +b.dataset.dloop;
+      syncLoop();
       b.parentElement.querySelectorAll("[data-dloop]").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.dloop === loopsWanted)));
       return;
     }

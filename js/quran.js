@@ -68,7 +68,8 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
   // store(): liefert das gespeicherte Objekt (wird direkt verändert) · store.save(): sichert es
   const s = {
     session: null, timing: null, loading: false, token: 0, want: false, sleepAt: 0, sleepTimer: 0, edgeTimer: 0, loopVerse: false, counted: "",
-    last: { v: -2, w: -2 }, hold: null, guard: null, raf: 0, prevMs: 0
+    last: { v: -2, w: -2 }, hold: null, guard: null, raf: 0, prevMs: 0,
+    alive: 0, seenT: -1, seenAt: 0, tries: 0, pauses: 0, reloadAt: 0
   };
   const q = () => store();
 
@@ -269,6 +270,44 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     return audio.play().catch(() => {});
   }
 
+  // Absicherung, solange gehört werden soll (s.want): bleibt der Ton von selbst stehen, geht es weiter.
+  //  - an der Nahtstelle der Dauerschleife angehalten → wieder abspielen
+  //  - Ladefehler oder 15 s kein Fortschritt (Funkloch) → neu laden, ab Anfang des Verses
+  // Eine Pause mitten im Vers (Anruf, Kopfhörer abgezogen) bleibt eine Pause.
+  const STALL_MS = 15000, RETRY_MS = 3000, MAX_TRIES = 200; // Laden: alle 3 s, höchstens etwa 10 min
+  function keepAlive() {
+    if (!s.want || !s.session) { clearInterval(s.alive); s.alive = 0; return; }
+    if (s.loading) return;
+    const t = audio.currentTime, now = Date.now();
+    if (!audio.paused && t !== s.seenT && !audio.error) { s.seenT = t; s.seenAt = now; s.tries = 0; return; }
+    if (s.tries >= MAX_TRIES) return;
+    if (audio.error ? now - s.reloadAt >= RETRY_MS : !audio.paused && now - s.seenAt > STALL_MS) {
+      s.tries++; s.seenAt = s.reloadAt = now;
+      reload();
+    } else resumeSeam();
+  }
+  function resumeSeam() {
+    const t = audio.currentTime, seam = t < 1.5 || t > audio.duration - 1.5;
+    if (!s.want || !s.session || s.loading || audio.error || !audio.paused || audio.ended || !loopState() || !seam || s.tries >= MAX_TRIES) return;
+    s.tries++;
+    audio.play().catch(() => {});
+  }
+  async function reload() {
+    const ses = s.session, loopVerse = s.loopVerse, pauses = s.pauses;
+    audio.load();
+    const p = open(ses.mode, ses.s, ses.a, true, s.hold), token = s.token;
+    const ok = await p;
+    if (token !== s.token) return; // inzwischen etwas anderes gewählt
+    s.loopVerse = loopVerse; syncLoop(); scheduleEdge();
+    if (!ok && s.session && s.pauses === pauses) s.want = true; // noch kein Netz: weiter versuchen
+    if (s.want) watchAlive();
+    emit();
+  }
+  function watchAlive() {
+    s.seenAt = Date.now();
+    if (!s.alive) { s.alive = setInterval(keepAlive, 1000); s.alive.unref?.(); }
+  }
+
   function checkSleep() {
     if (s.sleepAt && Date.now() >= s.sleepAt) {
       s.sleepAt = 0; clearInterval(s.sleepTimer);
@@ -280,16 +319,16 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
 
   audio.addEventListener("timeupdate", tick);
   audio.addEventListener("seeked", () => { tick(); scheduleEdge(); });
-  audio.addEventListener("play", () => { scheduleEdge(); cancelRaf(); frame(); emit(); });
-  audio.addEventListener("pause", () => { clearTimeout(s.edgeTimer); cancelRaf(); emit(); });
+  audio.addEventListener("play", () => { watchAlive(); scheduleEdge(); cancelRaf(); frame(); emit(); });
+  audio.addEventListener("pause", () => { clearTimeout(s.edgeTimer); cancelRaf(); emit(); resumeSeam(); });
   audio.addEventListener("ended", ended);
   function cancelRaf() { if (s.raf && typeof cancelAnimationFrame === "function") cancelAnimationFrame(s.raf); s.raf = 0; }
 
   // Nach einem Ladefehler neu laden statt stumm play() zu rufen
   const play = () => {
     const ses = s.session;
-    if (ses && (audio.error || audio.networkState === 3)) return open(ses.mode, ses.s, ses.a, true, s.hold);
-    s.want = true;
+    s.want = true; s.tries = 0;
+    if (ses && (audio.error || audio.networkState === 3)) return reload();
     return audio.play().catch(() => {});
   };
 
@@ -320,9 +359,9 @@ export function createPlayer(audio, { store, onUpdate = () => {}, setMediaSessio
     toggle() {
       if (!s.session) return this.resume();
       if (audio.paused) return play();
-      s.want = false; audio.pause();
+      s.pauses++; s.want = false; audio.pause();
     },
-    pause: () => { s.want = false; audio.pause(); },
+    pause: () => { s.pauses++; s.want = false; audio.pause(); },
     // Zu einem Vers der laufenden Sure springen (bewusste Wahl: Stand folgt sofort)
     seekVerse(a) {
       if (!s.session || !s.timing || s.loading) return;

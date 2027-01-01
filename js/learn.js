@@ -105,7 +105,8 @@ export function initLearn({ getStore, save, showTab = () => {}, isShown = () => 
         album: modeName(ses.mode),
         artwork: [{ src: "icons/icon-512.png", sizes: "512x512", type: "image/png" }]
       });
-      const h = { play: () => player.toggle(), pause: () => player.pause(), previoustrack: () => player.prev(), nexttrack: () => player.next() };
+      const h = { play: () => { if (audio.paused) player.toggle(); }, // „Play“ vom Auto/Kopfhörer darf nie anhalten
+        pause: () => player.pause(), previoustrack: () => player.prev(), nexttrack: () => player.next() };
       for (const [k, f] of Object.entries(h)) try { navigator.mediaSession.setActionHandler(k, f); } catch { /* nicht unterstützt */ }
     } catch { /* ältere Browser */ }
   }

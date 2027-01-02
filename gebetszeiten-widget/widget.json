@@ -1,5 +1,5 @@
 {
- "skill": "97be1c24.59538df3",
+ "skill": "97be1c24.354b3a28",
  "harness": "1.1",
  "name": "Gebetszeiten",
  "prompt": "Ein Widget für die Gebetszeiten, wo alle Gebetszeiten stehen, für den Sperrbildschirm. Und die nächste Zeit mit Name in einem kleinen Kreis.",
@@ -25,7 +25,7 @@
   {
    "kind": "clock",
    "origin": "inferred",
-   "every": 180
+   "every": 30
   },
   {
    "kind": "poll",

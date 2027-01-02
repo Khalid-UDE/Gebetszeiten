@@ -89,7 +89,7 @@ const sunArc = (v, now, w, h, dot = 8) => {
   const mark = (ms, d, fill) => Circle({ fill, width: d, height: d, offset: { x: X(ms) - d / 2, y: Y(ms) - d / 2 } });
   return ZStack({ align: "topLeading", width: w, height: h, label: "Sonnenlauf von Fajr bis Isha" },
     Path({ d: [["M", 0, Y(T.maghrib) / h], ["L", 1, Y(T.maghrib) / h]], width: w, height: h, stroke: "#FFFFFF66", lineWidth: 1 }),
-    Path({ d: [...steps.filter(ms => ms > T.sunrise && ms < T.maghrib).map((ms, i) => [i ? "L" : "M", X(ms) / w, Y(ms) / h]), ["Z"]], width: w, height: h, fill: "#FFFFFF2E" }),
+    Path({ d: [...[T.sunrise, ...steps.filter(ms => ms > T.sunrise && ms < T.maghrib), T.maghrib].map((ms, i) => [i ? "L" : "M", X(ms) / w, Y(ms) / h]), ["Z"]], width: w, height: h, fill: "#FFFFFF2E" }),
     trail(steps, { stroke: "#FFFFFF8C" }),
     KEYS.map(k => mark(T[k], dot, k === v.key && !v.tomorrow ? GOLD : INK)),
     noon ? mark(now, sun, GOLD) : null);
@@ -97,7 +97,7 @@ const sunArc = (v, now, w, h, dot = 8) => {
 
 // Derselbe Bogen für den Kreis am Sperrbildschirm: ohne Farben. Großer Punkt = Sonne jetzt, nachts das nächste Gebet.
 const lockArc = (v, now, w, h) => {
-  const T = v.times, c = Math.cos(2 * Math.PI * (T.maghrib - T.dhuhr) / DAY), from = T.fajr, to = T.isha, sun = 8, dot = 4, pad = sun / 2;
+  const T = v.times, c = Math.cos(2 * Math.PI * (T.maghrib - T.dhuhr) / DAY), from = T.fajr, to = T.isha, sun = 6, dot = 3.5, pad = sun / 2;
   const alt = ms => Math.cos(2 * Math.PI * (ms - T.dhuhr) / DAY) - c, top = 1 - c, low = Math.min(alt(from), alt(to), -0.05);
   const X = ms => pad + (w - 2 * pad) * (ms - from) / (to - from), Y = ms => pad + (h - 2 * pad) * (top - alt(ms)) / (top - low);
   const big = now > from && now < to ? now : v.key === "isha" ? T.isha : T.fajr;
@@ -145,13 +145,15 @@ widget = {
   },
   actions: { async refresh(ctx) { await widget.load(ctx); } },
   leftOut: { small: ["refresh"], medium: ["refresh"] },
-  // Neues Bild zu jeder Gebetszeit, um Mitternacht und alle 3 Stunden (Sonnenstand)
+  // Neues Bild zu jeder Gebetszeit, um Mitternacht und für den Sonnenstand alle 30 Minuten von Fajr bis Isha (die nächsten 12 Stunden; danach und in den zwei größten Größen alle 3 Stunden, sonst reicht der Speicher nicht)
   timeline(ctx) {
     const pos = ctx.state.pos;
     if (!pos) return [];
     const day = dayOf(ctx.now, ctx.timeZone), end = ctx.now + 26 * 3600000, at = new Set();
     for (const d of [day - 1, day, day + 1, day + 2]) for (const ms of Object.values(dayTimes(d, pos, ctx.timeZone))) at.add(ms);
-    for (let ms = ctx.now + 3 * 3600000; ms < end; ms += 3 * 3600000) at.add(ms);
+    const fine = ctx.now + (ctx.family.startsWith("extra") ? 0 : 12) * 3600000;
+    for (const d of [day - 1, day, day + 1]) { const T = dayTimes(d, pos, ctx.timeZone); for (let ms = Math.ceil(T.fajr / (30 * MIN)) * 30 * MIN; ms < T.isha; ms += 30 * MIN) if (ms <= fine) at.add(ms); }
+    for (let ms = fine + 3 * 3600000; ms < end; ms += 3 * 3600000) at.add(ms);
     for (let ms = Math.ceil(ctx.now / (30 * MIN)) * 30 * MIN; ms < end; ms += 30 * MIN) if (dayOf(ms, ctx.timeZone) !== dayOf(ms - 30 * MIN, ctx.timeZone)) at.add(ms);
     return [...at].filter(ms => ms > ctx.now && ms < end).sort((a, b) => a - b).map(ms => ({ at: ms, state: {} }));
   },

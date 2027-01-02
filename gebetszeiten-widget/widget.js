@@ -181,7 +181,7 @@ widget = {
     rectangular: ctx => { const v = dayView(ctx);
       if (!v) return VStack({ align: "leading", spacing: 0, ...LEFT }, Text("Gebetszeiten", { font: 15, weight: "semibold" }), Text("Standort fehlt", { font: 15 }));
       const cell = k => { const next = k === v.key && !v.tomorrow; return VStack({ spacing: 0, maxWidth: "infinity" },
-        Text(NAMES[k], { font: 11, weight: next ? "bold" : "regular", ...(next ? {} : { color: "secondary" }), lineLimit: 1 }),
+        Text(NAMES[k], { font: 11, weight: next ? "bold" : "regular", minScale: 0.7, ...(next ? {} : { color: "secondary" }), lineLimit: 1 }),
         Text(clock(v.times[k], ctx), { font: 14, weight: next ? "bold" : "medium", ...(next ? {} : { color: "secondary" }), lineLimit: 1, monospacedDigit: true })); };
       return VStack({ spacing: 0, maxWidth: "infinity" }, [0, 3].map(i => HStack({ spacing: 2, maxWidth: "infinity", height: 29 }, KEYS.slice(i, i + 3).map(cell)))); },
     inline: ctx => { const v = dayView(ctx); return Text(v ? NAMES[v.key] + " " + clock(v.at, ctx) : "Standort fehlt"); },

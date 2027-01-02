@@ -95,6 +95,19 @@ const sunArc = (v, now, w, h, dot = 8) => {
     noon ? mark(now, sun, GOLD) : null);
 };
 
+// Derselbe Bogen für den Kreis am Sperrbildschirm: ohne Farben. Großer Punkt = Sonne jetzt, nachts das nächste Gebet.
+const lockArc = (v, now, w, h) => {
+  const T = v.times, c = Math.cos(2 * Math.PI * (T.maghrib - T.dhuhr) / DAY), from = T.fajr, to = T.isha, sun = 8, dot = 4, pad = sun / 2;
+  const alt = ms => Math.cos(2 * Math.PI * (ms - T.dhuhr) / DAY) - c, top = 1 - c, low = Math.min(alt(from), alt(to), -0.05);
+  const X = ms => pad + (w - 2 * pad) * (ms - from) / (to - from), Y = ms => pad + (h - 2 * pad) * (top - alt(ms)) / (top - low);
+  const big = now > from && now < to ? now : v.key === "isha" ? T.isha : T.fajr;
+  const mark = (ms, d) => Circle({ width: d, height: d, offset: { x: X(ms) - d / 2, y: Y(ms) - d / 2 } });
+  return ZStack({ align: "topLeading", width: w, height: h, label: "Sonnenlauf von Fajr bis Isha" },
+    Path({ d: [["M", 0, Y(T.maghrib) / h], ["L", 1, Y(T.maghrib) / h]], width: w, height: h, stroke: "secondary", lineWidth: 1, opacity: 0.6 }),
+    Path({ d: Array.from({ length: 25 }, (_, i) => { const ms = from + (to - from) * i / 24; return [i ? "L" : "M", X(ms) / w, Y(ms) / h]; }), width: w, height: h, stroke: "secondary", lineWidth: 2, lineCap: "round" }),
+    KEYS.map(k => mark(T[k], dot)), mark(big, sun));
+};
+
 const until = (v, font) => Text({ date: v.at, style: "relative" }, { font, color: GRAY, lineLimit: 1, fixedSize: true });
 const hero = (v, ctx, font = 34, small = 15) => VStack({ align: "leading", spacing: 2 },
   t(NAMES[v.key] + (v.tomorrow ? " morgen" : ""), 15, "semibold", { color: GOLD }),
@@ -162,7 +175,7 @@ widget = {
   extraWide: ctx => widget.render(ctx),
   lockScreen: {
     circular: ctx => { const v = dayView(ctx); return VStack({ spacing: 0 }, v
-      ? [Text(NAMES[v.key], { font: 13, weight: "semibold", lineLimit: 1, minScale: 0.6, maxWidth: 46 }), Text(clock(v.at, ctx), { font: 17, weight: "bold", lineLimit: 1, minScale: 0.6, maxWidth: 52 })]
+      ? [lockArc(v, ctx.now, 46, 20), Text(NAMES[v.key], { font: 10, weight: "semibold", lineLimit: 1, minScale: 0.6, maxWidth: 48 }), Text(clock(v.at, ctx), { font: 15, weight: "bold", lineLimit: 1, minScale: 0.6, maxWidth: 48 })]
       : [Icon("map-pin", { font: 17, style: "fill", label: "Standort fehlt" }), Text("Ort?", { font: 13 })]); },
     // Alle sechs Zeiten: 3 Spalten, 2 Zeilen. Das nächste Gebet ist fett, der Rest blasser.
     rectangular: ctx => { const v = dayView(ctx);

@@ -1,0 +1,36 @@
+{
+ "skill": "97be1c24.90170fe5",
+ "harness": "1.1",
+ "name": "Gebetszeiten",
+ "prompt": "Ein Widget für die Gebetszeiten, wo alle Gebetszeiten stehen, für den Sperrbildschirm. Und die nächste Zeit mit Name in einem kleinen Kreis.",
+ "look": {
+  "level": 2,
+  "style": "Sun arc",
+  "idea": "Which prayer is next, and all times today",
+  "hero": "The next prayer with its time",
+  "archetype": "arc",
+  "palette": "the app's deep green, white ink, gold for the next prayer",
+  "type": "default"
+ },
+ "hosts": [],
+ "location": true,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": "second"
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 180
+  },
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 60
+  }
+ ]
+}
